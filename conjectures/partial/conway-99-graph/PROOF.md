@@ -11,6 +11,14 @@ Problem 2 of Conway's [Five \$1,000 Problems (Update 2017)](https://oeis.org/A24
 
 **Open.** Whether an $\mathrm{srg}(99,14,1,2)$ exists.
 
+**Proposed next step (unproved).** [`Conway99.Cells.prism_cap`](docs/grid_trade.md) gives $P\le849$ for the number of triangular prisms. At $P=849$, compare the two orders of the local moves $I,Q$ from [the axis count](docs/axis_counts.md). This borrows the idea of isolating the error from reversing two operations in [Gromov 42](../gromov-42-smooth-targets/docs/determinant_flow.md). Weight the two directions of each sector separately, then charge failures of $IQ=QI$ to [uncovered squares at neighboring vertices](docs/square_defects.md). In the notation of the grid argument, aim for $32\le 2B_x+K_x+4E_x$ at every good root. The global target is
+$$
+312P\le262944+36g+16U,
+$$
+where $g$ counts induced $3\times3$ rook grids and $U$ counts squares in no prism.
+
+Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vanishes. Try to prove that every vertex on an uncovered square then lies on at least three. Combining this with `double_bound` would rule out this case if the sharper local estimate holds. The other parameter ranges would still need an argument.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
