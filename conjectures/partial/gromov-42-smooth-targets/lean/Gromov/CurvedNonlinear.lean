@@ -45,5 +45,9 @@ public import Gromov.CurvedNonlinear.Remaining.PrimeSymbol
 public import Gromov.CurvedNonlinear.Remaining.ResidualExclusion
 public import Gromov.CurvedNonlinear.Remaining.NullityTwo
 public import Gromov.CurvedNonlinear.Remaining.SaturatedReduction
+public import Gromov.CurvedNonlinear.Remaining.JetScaling
+public import Gromov.CurvedNonlinear.Remaining.JetLimit
+public import Gromov.CurvedNonlinear.Remaining.SymbolJump
+public import Gromov.CurvedNonlinear.Remaining.ShiftLoss
 
 @[expose] public section

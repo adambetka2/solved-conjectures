@@ -28,6 +28,6 @@ N_k(S(A))=S(A)\cap D_k\quad\Longleftrightarrow\quad S(A+D)=S(A)+D_k.
 $$
 This distinguishes survival of a nonzero quotient from exactness of the first-order action. As a diagnostic example over a discrete valuation ring with uniformizer $t$, take $A$ spanned over the fraction field by $(te_1,e_2)$ and $(0,e_1)$. The shift carries the first to $t$ times the second. Both reduced generators are vertical, so the reduced action is zero on a two-dimensional space. This example is explanatory and has no separate Lean declaration.
 
-For $12\to79$, the next test on each finite jet truncation is whether every integral horizontal relation lifts to an integral pair after rescaling, up to residue. The theorem supplies the exact criterion. It leaves open the choice of scale, compatibility through truncations, and a forced increase in the filtration. In particular the two relation spaces at distinct scales need not be nested.
+The [Taylor limits argument](jet_limits.md) now gives compatible degree truncations and a strict increase over the specialized constant rows for the moving branch. It also gives a sufficient lifting criterion for the first-order action and an example where exactness fails after scaling. Checking the actual stationary symbol remains open.
 
 Build with `lake build +Gromov.CurvedNonlinear.Remaining.SaturatedReduction`.
