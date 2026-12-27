@@ -137,6 +137,8 @@ The [blocking estimate](../docs/vacuum_blocking.md) uses the actual Wilson trans
 
 One blocked corner misses a nonzero gauge-invariant excitation. Testing all six ordered turns per vertex detects every nonzero continuous vacuum-orthogonal state somewhere on the torus. No uniform lower bound on that detection or continuum mass gap has been established.
 
+## Related models and methods
+
 **Discrete models**
 
 [Cone](lean/Gromov/Quantum/Cone.lean) · [Currents](lean/Gromov/Quantum/Currents.lean) · [Odd](lean/Gromov/Quantum/Odd.lean) · [Polarization](lean/Gromov/Quantum/Polarization.lean) · [Plaquettes](lean/Gromov/Quantum/Plaquettes.lean) · [Neutral purity](lean/Gromov/Quantum/NeutralPurity.lean)
@@ -157,7 +159,7 @@ One blocked corner misses a nonzero gauge-invariant excitation. Testing all six 
 
 [Flux pair](lean/Gromov/Quantum/FluxPair.lean) · [Trace bands](lean/Gromov/Quantum/TraceBands.lean) · [Rapidity](lean/Gromov/Quantum/Rapidity.lean) · [Thermal](lean/Gromov/Quantum/Thermal.lean) · [Thermal response](lean/Gromov/Quantum/ThermalResponse.lean) · [Thermal scale](lean/Gromov/Quantum/ThermalScale.lean)
 
-### Genuine SU(N) local Hamiltonian rigidity (all N ≥ 2)
+## SU(N) local Hamiltonian rigidity (N ≥ 2)
 
 The local electric comparison is extended from the round SU(2)
 normalization to the actual special-unitary matrix group for every N ≥ 2.
@@ -298,7 +300,7 @@ The exact export contains all 109 public theorem roots, with only
 and `con-ron --verified` each accepted 43,705 declarations. Export
 SHA-256: `64da7208ab8aeb5bf9494d1220d3060cd9801f766f23d50f8d62166705612b63`.
 
-### All-SU(N) observable rigidity through the quadratic trace Poisson equation
+## SU(N) plaquette variance and the quadratic trace Poisson equation
 
 This development builds on the actual SU(N) form in #36. The strong-coupling
 nonzero plaquette variance now follows **without** a general Haar Poincaré

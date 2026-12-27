@@ -22,6 +22,19 @@ Fully verified resolutions of previously open problems from the published litera
 | Yang–Mills · [4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.6](yang-mills/proofs/square-gap/) | ✅ | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ |
 | [Formal-adjoint multiplier skip & Nash–Moser engine](frameworks/methods/) | ✅ | | |
 
+### Finite-lattice Yang–Mills theorems
+
+[Fang and Tong, §5](https://arxiv.org/pdf/2611.26720#page=17) propose extending their U(1) digitization bounds to non-Abelian gauge theories. The results below give finite-volume estimates for that direction. A sufficient electric cutoff for real-time evolution and the continuum mass gap remain open here.
+
+| Lean theorem | What it proves |
+| :--- | :--- |
+| [`physical_gram_degree_bound`](yang-mills/lean/MassGap/QuantumRigidity/WilsonLocalTaylor.lean#L638) | On a finite SU(2) lattice with $n$ spatial links, the degree-$d$ frame retains at least $1-(n2^{-d-1}e^B)^2$ of the squared norm of any finite real superposition with transfer eigenvalues $\lambda\ge\lambda_0 e^{-B}$, for $\beta\ge0$ and $d+1\ge4e\beta$. |
+| [`plaquette_product_cutoff_dim`](yang-mills/lean/MassGap/QuantumRigidity/SU2ElectricPacket.lean#L639) | For a normalized state in a real, translation-stable SU(2) link frame of dimension $D$, mean plaquette deficit $\delta$ with $m\delta\le1$ implies $(m+2)^3\le32D^2$ for every such natural number $m$. |
+| [`weak_form_relative_sqrt`](yang-mills/lean/MassGap/QuantumRigidity/SU2HamiltonianForm.lean#L718) and [`weak_form_relative_uniform`](yang-mills/lean/MassGap/QuantumRigidity/SUNWeakForm.lean#L252) | For normalized SU($N$) form states, $\kappa K_e\le E-E_0+C_N\sqrt{\kappa(\kappa+Jk)}$ for $\kappa>0$ and $J\ge0$. Here $E_0$ is the variational infimum, $k$ counts plaquettes incident on the selected link and $C_N$ depends only on $N$. The SU(2) result gives an explicit coefficient in its own normalization. |
+| [`strong_form_plaquette_variance`](yang-mills/lean/MassGap/QuantumRigidity/SUNObservableRigidity.lean#L300) and [complex version](yang-mills/lean/MassGap/QuantumRigidity/SUNObservableRigidity.lean#L473) | For each $N\ge2$ there is a volume-independent $\varepsilon_N>0$. Under the same coupling conditions, normalized states with $E\le E_0+b$ and $b+Jk\le\kappa\varepsilon_N$ have variance of the normalized real plaquette trace at least $1/8$ for $N=2$ and $1/(4N^2)$ for $N\ge3$ on each incident plaquette. |
+
+[Proofs and conventions](yang-mills/quantum/README.md) · [Gram traces and thermal bounds](yang-mills/docs/gram_trace.md) · [Vacuum-relative spatial blocking](yang-mills/docs/vacuum_blocking.md)
+
 ---
 
 ## License & citation
