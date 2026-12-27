@@ -61,6 +61,18 @@ The curved targets result reduces a failure of $\mathrm{Case}(n,q)$ to a moving 
 
 **Step 13.** For compact analytic targets the curved targets result gives a generic invertible set for every $q>s_n$, and Steps 1 to 5 apply. $\qquad\blacksquare$ (`analytic_target`)
 
+## A possible continuation of Step 12
+
+The remaining cases start at $12\to79$. The idea below is unproved. When the symbol loses rank under specialization, the first derivatives of its defining equations can disappear. For example, $(u,v)^2$ is closed under the Poisson bracket even when $\{u,v\}=1$. Its radical then fails the bracket condition needed for the exclusion argument.
+
+Try retaining the first nonzero Taylor terms in the source and covector variables $z$. If a relation $F$ has order $d$ at the special point, study
+$$
+t^{-d}F(tz)=\sum_\alpha t^{|\alpha|-d}c_\alpha z^\alpha
+$$
+along a valuation specializing the generic point. Choose the scale where a lower coefficient first survives reduction. First eliminate coefficients already accounted for by lower-order relations. Track the dimensions of the spaces spanned by the relations and their polynomial multiples modulo $(z)^{j+1}$, starting at $j=0$. The proposed induction needs a strict increase at the first changed degree and a proof that this cannot repeat indefinitely.
+
+The key gap is to make the rescaling preserve a nonzero obstruction while forcing a genuinely independent lower term. For the persistent case, try scaling the commutator parameter $\hbar$ to $\hbar/t^2$ as well, since the bracket differentiates twice. One must justify cancellation of powers of $t$ on the lifted module and show that the reduced module survives. The [determinant argument](docs/determinant_flow.md) handles two generators under its stated bracket conditions. It does not establish this rescaling step.
+
 ## Further results
 
 For $q\ge s_n+n$ there is a universal syzygy that survives flattening, so no persistent component exists. At $2\to4$, the first case with $q=s_n+1$, a surviving syzygy is checked explicitly. The homogeneous cubic flat adjoint is injective for all $n$. (`symbolAt_zeroPrime_of_ge_slots_add_n`, `no_persistent_of_ge_slots_add_n`, `symbolAt_zeroPrime_two_four`, `no_persistent_two_four`, `cubic_flat_adjoint_injective`)
