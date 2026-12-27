@@ -1,6 +1,6 @@
 # Estimates for blocks of twelve links
 
-This folder proves no mass gap and no statement about the Wilson measure. It proves three separate facts: how the unit 3-cubes of a periodic lattice cover its links, a bound on an explicit function of $\beta$, and a Poincaré inequality for an abstract system of blocks. The proved gap for four-dimensional $SU(2)$ lattice gauge theory is $\beta\le0.34$, in the [cube gap](../cube-gap/).
+This folder proves no mass gap and no statement about the Wilson measure. It proves three separate facts: how the unit 3-cubes of a periodic lattice cover its links, a bound on an explicit function of $\beta$, and a Poincaré inequality for an abstract system of blocks. The proved gap for four-dimensional $SU(2)$ lattice gauge theory is $\beta\le3/5$, in the [square gap](../square-gap/).
 
 **Result.**
 

@@ -40,7 +40,7 @@ lemma paid_bound :
   omega
 
 lemma fee_le (m : y ∈ active G x) :
-    (r.routing.fee y : ℤ) ≤ 5 * r.errors y + ∑ z ∈ active G x, r.paid y z := by
+    (r.routing.fee y : ℤ) ≤ 8 * r.errors y + ∑ z ∈ active G x, r.paid y z := by
   let d := r.head (r.shift y)
   let S := r.sector (r.tail y) (r.head y) d
   let R : ℤ := Axis.rate r.matrix (r.head y) d
@@ -63,13 +63,14 @@ noncomputable def loss := ∑ y ∈ active G x, r.errors y
 
 lemma loss_nonneg : 0 ≤ r.loss := sum_nonneg fun y _ => r.errors_nonneg y
 
-lemma weighted_bound (s : Axis.Sorted r.matrix) :
+lemma sector_estimate (s : Axis.Sorted r.matrix) :
     6 * (Axis.order r.matrix : ℤ) ≤
-      84 + 5 * r.loss + 4 * ∑ y ∈ active G x, tally G x y := by
+      84 + 8 * r.loss + 4 * (∑ y ∈ active G x, tally G x y) ∧
+    (Axis.order r.matrix ≠ 21 ∨ 68 ≤ 8 * r.loss + 4 * ∑ y ∈ active G x, tally G x y) := by
   have H := sum_le_sum fun y m => r.fee_le (y := y) m
   rw [sum_add_distrib,← mul_sum,← Nat.cast_sum] at H
   have K := H.trans (add_le_add le_rfl r.paid_bound)
-  let n := 5 * r.loss + 4 * ∑ y ∈ active G x, tally G x y
+  let n := 8 * r.loss + 4 * ∑ y ∈ active G x, tally G x y
   change _ ≤ n at K
   have L := Axis.routing_bound r.routing r.matrix_oriented s n.toNat (by omega)
     fun e => by
@@ -77,8 +78,20 @@ lemma weighted_bound (s : Axis.Sorted r.matrix) :
       have := r.loss_nonneg
       unfold n
       omega
-  unfold n at *
-  omega
+  have P := r.routing.legal r.matrix_oriented
+  constructor
+  · unfold n at *
+    omega
+  · rcases Axis.diagram_bound r.routing r.matrix_oriented s with c|q|p|p
+    · left
+      rw [Axis.cycle_eq P c,Axis.cycle_order]
+      decide
+    · left
+      rw [Axis.block_eq P q,Axis.block_order]
+      decide
+    · omega
+    · unfold n at *
+      omega
 
 lemma no_fault (cv : Covered G) (m : y ∈ active G x) : ¬r.Fault y := by
   intro q

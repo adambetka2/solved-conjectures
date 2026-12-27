@@ -18,8 +18,9 @@ namespace Root
 
 variable (r : Root G x)
 
-lemma budget (s : Axis.Sorted r.matrix) :
-    4 * (Axis.order r.matrix : ℤ) ≤ 50 + 3 * total G x + 4 * r.loss := by
+lemma budgets (s : Axis.Sorted r.matrix) :
+    4 * (Axis.order r.matrix : ℤ) ≤ 50 + 3 * total G x + 4 * r.loss ∧
+    2 * (Axis.order r.matrix : ℤ) ≤ 26 + total G x + 2 * r.loss := by
   have n := r.loss_nonneg
   have b := total_nonneg G x
   have T : (∑ y ∈ active G x, tally G x y) ≤ total G x :=
@@ -27,8 +28,9 @@ lemma budget (s : Axis.Sorted r.matrix) :
   have K := sum_le_sum fun y m => r.fee_le (y := y) m
   rw [sum_add_distrib,← mul_sum,← Nat.cast_sum] at K
   have W := K.trans (add_le_add le_rfl r.paid_bound)
-  change _ ≤ 5 * r.loss + _ at W
+  change _ ≤ 8 * r.loss + _ at W
   have h := r.routing.legal r.matrix_oriented
+  have cap := h.order_le
   rcases Axis.diagram_bound r.routing r.matrix_oriented s with c|q|p|p
   · have H := Axis.cycle_eq h c
     have := r.cycle_energy H
@@ -44,8 +46,12 @@ lemma budget (s : Axis.Sorted r.matrix) :
     obtain ⟨t,e⟩ := total_twice r.h x
     omega
 
-lemma vertex_grid (s : Axis.Sorted r.matrix) :
-    34 ≤ 3 * total G x + (∑ y ∈ across G x, coveredTriples G x y) + 4 * r.loss := by
+lemma budget (s : Axis.Sorted r.matrix) :
+    4 * (Axis.order r.matrix : ℤ) ≤ 50 + 3 * total G x + 4 * r.loss := (r.budgets s).1
+
+lemma vertex_budgets (s : Axis.Sorted r.matrix) :
+    34 ≤ 3 * total G x + (∑ y ∈ across G x, coveredTriples G x y) + 4 * r.loss ∧
+    32 ≤ 2 * total G x + (∑ y ∈ across G x, coveredTriples G x y) + 4 * r.loss := by
   have f (y : V) (m : y ∈ across G x) :
       directions G x y + (if directions G x y = 1 then 1 else 0) = 2 := by
     have := r.cover rfl y m
@@ -56,8 +62,12 @@ lemma vertex_grid (s : Axis.Sorted r.matrix) :
   change _ + ((active G x).card : ℤ) = _ at M
   rw [r.active_size] at M
   have := direction_total r.h x
-  have := r.budget s
+  have := r.budgets s
   omega
+
+lemma vertex_grid (s : Axis.Sorted r.matrix) :
+    34 ≤ 3 * total G x + (∑ y ∈ across G x, coveredTriples G x y) + 4 * r.loss :=
+  (r.vertex_budgets s).1
 
 end Root
 

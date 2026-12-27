@@ -19,7 +19,7 @@ variable (r : Root G x)
 
 lemma routed (cv : Covered G) (s : Axis.Sorted r.matrix) :
     8 * (Axis.order r.matrix : ℤ) ≤ 112 + 7 * ∑ y ∈ active G x, tally G x y := by
-  have H := r.weighted_bound s
+  have H := (r.sector_estimate s).1
   rw [r.loss_zero cv] at H
   have K := sum_nonneg (s := active G x) fun y _ => tally_nonneg G x y
   omega

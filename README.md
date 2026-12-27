@@ -19,7 +19,7 @@ Fully verified resolutions of previously open problems from the published litera
 
 | Framework / route | Lean | Framework / route | Lean |
 | :--- | :---: | :--- | :---: |
-| Yang–Mills · [4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.34](yang-mills/proofs/cube-gap/) | ✅ | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ |
+| Yang–Mills · [4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.6](yang-mills/proofs/square-gap/) | ✅ | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ |
 | [Formal-adjoint multiplier skip & Nash–Moser engine](frameworks/methods/) | ✅ | | |
 
 ---

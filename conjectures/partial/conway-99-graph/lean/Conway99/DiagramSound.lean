@@ -19,14 +19,25 @@ lemma cost_eq (h : Legal g) (b k d : Node) :
     cost (rows g) b k d = charge g b k d := by
   simp only [cost, Bool.cond_eq_ite, Nat.beq_eq, rows_bit h, rows_size h, charge, Fin.val_inj]
 
-def rate (g : Matrix7) (b d : Node) := scale (incoming g b) (incoming g d)
+def rate (g : Matrix7) (b d : Node) :=
+  scale (rows g) b d (incoming g b) (incoming g d)
 
-lemma rate_le (b d : Node) : rate g b d ≤ 5 := by
+lemma rate_le (b d : Node) : rate g b d ≤ 8 := by
   simp only [rate, scale, Bool.cond_eq_ite]
   split_ifs <;> decide
 
 lemma rate_sum (g : Matrix7) (b d : Node) : rate g b d + rate g d b = 8 := by
-  simp only [rate, scale, Bool.cond_eq_ite, Nat.blt_eq]
+  simp only [rate, scale, Bool.cond_eq_ite, Nat.blt_eq, Bool.or_eq_true, Nat.beq_eq]
+  by_cases e : incoming g b = 2 ∨ incoming g d = 2
+  · rw [ite_eq_left e,ite_eq_left e.symm]
+    split_ifs <;> omega
+  · rw [ite_eq_right e,ite_eq_right (mt Or.symm e)]
+    split_ifs <;> omega
+
+lemma rate_two {b d : Node} (e : incoming g d = 2) (p : 2 ≤ incoming g b) :
+    4 ≤ rate g b d ∧ (incoming g b ≠ 2 → rate g b d = 8) := by
+  simp only [rate, scale, Bool.cond_eq_ite, Bool.or_eq_true, Nat.beq_eq, Nat.blt_eq,
+    e, or_true, ite_true]
   split_ifs <;> omega
 
 lemma weighted_eq (h : Legal g) (b k d : Node) :
@@ -51,8 +62,8 @@ lemma verify_mem {L C : List (List ℕ)} (pr : verify ds L C = true) (hr : rs �
       · exact ih pr.2 hr
 
 structure Valid (g : Matrix7) (c : List ℕ) : Prop where
-  bound : 4 * order g + 3 * amount c 1 ≤ 50 + 3 * amount c 0 ∨
-    order g = 17 ∧ 5 + amount c 1 ≤ amount c 0
+  bound : 2 * order g + amount c 1 ≤ 27 + amount c 0 ∧
+    1 + amount c 1 ≤ amount c 0 ∧ (order g ≠ 21 ∨ 17 + amount c 1 ≤ amount c 0)
   located : ∀ p ∈ c, ∃ a b : Node, g a b = 1 ∧ p = code a b (p % 16)
   turns : ∀ a b k d : Node, g k b = 1 → k ≠ a → g a d = 1 → d ≠ b →
     balance c a b k d ≤ rate g b d * charge g b k d + reverse c a b k d
@@ -70,11 +81,12 @@ lemma valid_of_certificate (h : Legal g)
     (pr : certified (degrees g) (rows g) c = true) :
     rows g = cyclic ∨ rows g = blockRows ∨ Valid g c := by
   simp only [certified, Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true,
-    Nat.ble_eq, Nat.beq_eq, degrees_sum, List.all_eq_true] at pr
+    Nat.ble_eq, degrees_sum, List.all_eq_true] at pr
   rcases pr with (p | p) | ⟨bound,s⟩
   · exact Or.inl p
   · exact Or.inr (Or.inl p)
-  refine Or.inr (Or.inr ⟨bound, ?_, ?_⟩)
+  refine Or.inr (Or.inr ⟨⟨bound.1.1,bound.1.2,
+    bound.2.imp_left fun v e => by rw [e] at v; exact absurd v (by decide)⟩, ?_, ?_⟩)
   · intro p hp
     have e := s (p / 16) (List.mem_eraseDups.mpr (List.mem_map.mpr ⟨p,hp,rfl⟩))
     rw [checks, Bool.and_eq_true, Bool.and_eq_true, Nat.blt_eq] at e

@@ -1,6 +1,6 @@
 # Transfer matrix gap for SU(2) lattice gauge theory up to β = 0.34
 
-The question is whether four-dimensional lattice Yang–Mills theory with gauge group SU(2) and the Wilson action has a spectral gap uniform in the volume. This folder treats the strong coupling range $0\le\beta\le17/50$, extending the range $\beta\le31/100$ of the [strong coupling gap](../strong-coupling-gap/).
+The question is whether four-dimensional lattice Yang–Mills theory with gauge group SU(2) and the Wilson action has a spectral gap uniform in the volume. This folder treats the strong coupling range $0\le\beta\le17/50$, extending the range $\beta\le31/100$ of the [strong coupling gap](../strong-coupling-gap/). The [square gap](../square-gap/) proves the same statements for $\beta\le3/5$ by a different argument.
 
 Let $\Lambda_n=(\mathbb Z/n)^3$ be the spatial torus and $T_\beta$ the transfer operator of the Wilson action $\beta\sum_p\tfrac12\mathop{\mathrm{tr}}U_p$ on gauge invariant functions in $L^2(SU(2)^{\text{links of }\Lambda_n})$, with temporal links integrated out. $T_\beta$ is self-adjoint and positive, with top eigenvalue $\lambda_0>0$ and a unit vacuum $\Omega$.
 

@@ -28,10 +28,26 @@ def cost (rs : List ℕ) (b k d : ℕ) : ℕ :=
   let m := entry rs d
   bif Nat.beq k d then 3 else 3 + bit m b + bit m k - size m
 
-def scale (i j : ℕ) := bif Nat.blt j i then 5 else bif Nat.blt i j then 3 else 4
+def forward (rs : List ℕ) (u v : ℕ) : Bool :=
+  if rs == [126,116,120,50,0,0,0] || rs == [126,120,114,52,0,0,0] ||
+      rs == [124,124,120,112,0,0,0] then true
+  else u == 0 || (v == 4 && !(u == 3)) || (u == 1 && v == 2 && entry rs 1 == 120)
+
+def selective (rs : List ℕ) : Bool :=
+  rs == [126,116,120,50,0,0,0] || rs == [126,120,114,52,0,0,0] ||
+  rs == [124,124,120,112,0,0,0] || rs == [126,108,120,112,98,0,0] ||
+  rs == [126,120,106,112,100,0,0]
+
+def scale (rs : List ℕ) (b d i j : ℕ) :=
+  bif Nat.beq i 2 || Nat.beq j 2 then
+    bif Nat.blt j i then 8 else bif Nat.blt i j then 0 else 4
+  else bif selective rs then
+    bif Nat.blt b d then (bif forward rs b d then 8 else 0)
+    else bif Nat.blt d b then (bif forward rs d b then 0 else 8) else 4
+  else bif Nat.blt j i then 5 else bif Nat.blt i j then 3 else 4
 
 def weighted (rs : List ℕ) (b k d : ℕ) :=
-  scale (size (entry rs b)) (size (entry rs d)) * cost rs b k d
+  scale rs b d (size (entry rs b)) (size (entry rs d)) * cost rs b k d
 
 def present (rs : List ℕ) (a b : ℕ) := Nat.beq (bit (entry rs b) a) 1
 
@@ -43,8 +59,9 @@ def checks (rs c : List ℕ) (a b : ℕ) : Bool :=
 
 def certified (ds rs c : List ℕ) : Bool :=
   rs == cyclic || rs == blockRows ||
-    ((Nat.ble (4 * ds.sum + 3 * amount c 1) (50 + 3 * amount c 0) ||
-        (Nat.beq ds.sum 17 && Nat.ble (5 + amount c 1) (amount c 0))) &&
+    (Nat.ble (2 * ds.sum + amount c 1) (27 + amount c 0) &&
+      Nat.ble (1 + amount c 1) (amount c 0) &&
+      (!(Nat.beq ds.sum 21) || Nat.ble (17 + amount c 1) (amount c 0)) &&
       (c.map (· / 16)).eraseDups.all fun p => checks rs c (p/7) (p%7))
 
 def verify (ds : List ℕ) : List (List ℕ) → List (List ℕ) → Bool

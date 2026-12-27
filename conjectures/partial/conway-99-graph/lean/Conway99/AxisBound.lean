@@ -26,8 +26,10 @@ lemma block_order : order blockMatrix = 14 := by
 
 theorem diagram_bound (r : Routing S g) (o : ∀ i j, g i j + g j i ≤ 1) (s : Sorted g) :
     rows g = cyclic ∨ rows g = blockRows ∨
-    16 * order g ≤ 200 + 3 * (∑ y ∈ S, r.fee y) ∨
-      order g = 17 ∧ 20 ≤ ∑ y ∈ S, r.fee y := by
+    order g ≤ 12 ∨
+      8 * order g ≤ 108 + (∑ y ∈ S, r.fee y) ∧
+      4 ≤ (∑ y ∈ S, r.fee y) ∧
+      (order g ≠ 21 ∨ 68 ≤ ∑ y ∈ S, r.fee y) := by
   have h := r.legal o
   have cap := h.order_le
   by_cases small : order g ≤ 12
@@ -37,13 +39,13 @@ theorem diagram_bound (r : Routing S g) (o : ∀ i j, g i j + g j i ≤ 1) (s : 
   · push Not at p
     obtain ⟨le,d,e⟩ := p
     have := r.small_head h e
-    exact Or.inr (Or.inr (Or.inl (by omega)))
+    exact Or.inr (Or.inr (Or.inr (by omega)))
   obtain ⟨cs,ok⟩ := certificates (degrees_case h s (by omega) cap p)
   obtain ⟨c,p⟩ := verify_mem ok (listed h s)
   rcases valid_of_certificate h p with eq | eq | cert
   · exact Or.inl eq
   · exact Or.inr (Or.inl eq)
-  · exact Or.inr (Or.inr (r.valid_bound cert))
+  · exact Or.inr (Or.inr (Or.inr (r.valid_bound cert)))
 
 theorem fee_bound (r : Routing S g) (o : ∀ i j, g i j + g j i ≤ 1) (s : Sorted g) :
     rows g = cyclic ∨ 6 * order g ≤ 84 + ∑ y ∈ S, r.fee y := by

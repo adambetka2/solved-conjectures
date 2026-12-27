@@ -483,3 +483,20 @@ name = "SurfaceGap"
 srcDir = "yang-mills/proofs/surface-gap/lean"
 roots = ["SurfaceGap"]
 globs = ["SurfaceGap"]
+
+[[lean_lib]]
+name = "SquareGap"
+srcDir = "yang-mills/proofs/square-gap/lean"
+roots = ["SquareGap"]
+globs = ["SquareGap", "SquareGap.+"]
+
+[[lean_lib]]
+name = "HalvingStep"
+srcDir = "yang-mills/proofs/halving-step/lean"
+roots = ["HalvingStep"]
+globs = ["HalvingStep", "FirstFailure", "DefectSlope"]
+
+[[lean_lib]]
+name = "CubeDoubling"
+srcDir = "yang-mills/proofs/cube-doubling/lean"
+roots = ["CubeDoubling"]

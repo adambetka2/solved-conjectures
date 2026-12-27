@@ -345,6 +345,43 @@ theorem fixed_subgraph_conway99 {G : SimpleGraph V} [DecidableRel G.Adj]
       rw [hfilt, Finset.card_empty]
   exact ⟨hlam1, heven, hmu02⟩
 
+theorem prime_order_dvd_card_sub_fixed {G : SimpleGraph V} {p : ℕ} (hp : Nat.Prime p)
+    (σ : SimpleGraph.Aut G) (hord : orderOf σ = p) :
+    p ∣ (Fintype.card V - (fixedFinset σ).card) := by
+  have : Fact p.Prime := ⟨hp⟩
+  let Hcyc : Subgroup (SimpleGraph.Aut G) := Subgroup.zpowers σ
+  have hHcard : Nat.card Hcyc = p := by
+    dsimp only [Hcyc]
+    rw [Nat.card_zpowers, hord]
+  have hPgrp : IsPGroup p Hcyc := IsPGroup.of_card (n := 1) (by simpa using hHcard)
+  have hmod := hPgrp.card_modEq_card_fixedPoints (α := V)
+  have hfix_eq : Nat.card (MulAction.fixedPoints Hcyc V) = (fixedFinset σ).card := by
+    have heq_set : (MulAction.fixedPoints Hcyc V : Set V) = (fixedFinset σ : Set V) := by
+      ext v
+      simp only [MulAction.mem_fixedPoints, Finset.mem_coe, fixedFinset, Finset.mem_filter,
+        Finset.mem_univ, true_and]
+      constructor
+      · intro h
+        exact h ⟨σ, Subgroup.mem_zpowers σ⟩
+      · rintro hv ⟨τ, hτ⟩
+        have hτ' := Subgroup.mem_zpowers_iff.mp hτ
+        obtain ⟨k, rfl⟩ := hτ'
+        change (σ ^ k) v = v
+        clear hτ
+        induction k using Int.induction_on with
+        | zero => simp
+        | succ n ih =>
+          rw [zpow_add, zpow_one, SimpleGraph.Aut.mul_apply, hv, ih]
+        | pred n ih =>
+          have hinv : σ⁻¹ v = v := by
+            have := congrArg σ.symm hv
+            simpa using this.symm
+          rw [zpow_sub, zpow_one, SimpleGraph.Aut.mul_apply, hinv, ih]
+    rw [heq_set, Nat.card_coe_set_eq, Set.ncard_coe_finset]
+  rw [Nat.card_eq_fintype_card, hfix_eq] at hmod
+  have hle : (fixedFinset σ).card ≤ Fintype.card V := Finset.card_le_univ _
+  exact (Nat.modEq_iff_dvd' hle).mp hmod.symm
+
 theorem fixed_card_of_odd_prime_aut {G : SimpleGraph V} [DecidableRel G.Adj]
     (hG : IsConway99 G) {p : ℕ} (hp : Nat.Prime p) (hp3 : 3 ≤ p)
     (σ : SimpleGraph.Aut G) (hord : orderOf σ = p) :
@@ -441,40 +478,8 @@ theorem fixed_card_of_odd_prime_aut {G : SimpleGraph V} [DecidableRel G.Adj]
     · exact (hne99 h).elim
 
   have hdvd : p ∣ (99 - (fixedFinset σ).card) := by
-    have : Fact p.Prime := ⟨hp⟩
-    let Hcyc : Subgroup (SimpleGraph.Aut G) := Subgroup.zpowers σ
-    have hHcard : Nat.card Hcyc = p := by
-      dsimp only [Hcyc]
-      rw [Nat.card_zpowers, hord]
-    have hPgrp : IsPGroup p Hcyc := IsPGroup.of_card (n := 1) (by simpa using hHcard)
-    have hmod := hPgrp.card_modEq_card_fixedPoints (α := V)
-    have hfix_eq : Nat.card (MulAction.fixedPoints Hcyc V) = (fixedFinset σ).card := by
-      have heq_set : (MulAction.fixedPoints Hcyc V : Set V) = (fixedFinset σ : Set V) := by
-        ext v
-        simp only [MulAction.mem_fixedPoints, Finset.mem_coe, fixedFinset, Finset.mem_filter,
-          Finset.mem_univ, true_and]
-        constructor
-        · intro h
-          exact h ⟨σ, Subgroup.mem_zpowers σ⟩
-        · rintro hv ⟨τ, hτ⟩
-          have hτ' := Subgroup.mem_zpowers_iff.mp hτ
-          obtain ⟨k, rfl⟩ := hτ'
-          change (σ ^ k) v = v
-          clear hτ
-          induction k using Int.induction_on with
-          | zero => simp
-          | succ n ih =>
-            rw [zpow_add, zpow_one, SimpleGraph.Aut.mul_apply, hv, ih]
-          | pred n ih =>
-            have hinv : σ⁻¹ v = v := by
-              have := congrArg σ.symm hv
-              simpa using this.symm
-            rw [zpow_sub, zpow_one, SimpleGraph.Aut.mul_apply, hinv, ih]
-      rw [heq_set, Nat.card_coe_set_eq, Set.ncard_coe_finset]
-    rw [Nat.card_eq_fintype_card, hG.card_eq, hfix_eq] at hmod
-    have hle : (fixedFinset σ).card ≤ 99 := by
-      rw [← hG.card_eq]; exact Finset.card_le_univ _
-    exact (Nat.modEq_iff_dvd' hle).mp hmod.symm
+    have h := prime_order_dvd_card_sub_fixed hp σ hord
+    rwa [hG.card_eq] at h
   exact ⟨hmu2, hmem4, hdvd⟩
 
 theorem prime_order_aut_mem {G : SimpleGraph V} [DecidableRel G.Adj]

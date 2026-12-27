@@ -88,4 +88,7 @@ public import BalabanBlocking
 public import CubeGap
 public import PlaquetteGap
 public import LangevinGap
+public import SquareGap
+public import HalvingStep
+public import CubeDoubling
 public import SurfaceGap

@@ -31,6 +31,8 @@ public import MassGap.ScaleAnomaly.BrillouinSubmersion
 public import MassGap.ScaleAnomaly.BareWilsonUV
 public import MassGap.ScaleAnomaly.CurvedHodgeDualThomson
 public import MassGap.ScaleAnomaly.WeakCouplingTopBound
+public import MassGap.ScaleAnomaly.RoughClusters
+public import MassGap.ScaleAnomaly.RepeatedBlocking
 public import MassGap.ScaleAnomaly.BareWilsonRGStep
 public import MassGap.ScaleAnomaly.CoupledFlux4D
 public import MassGap.ScaleAnomaly.CoarseFlux

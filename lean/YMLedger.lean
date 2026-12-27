@@ -1,6 +1,7 @@
 import CubeGap
 import PlaquetteGap
 import LangevinGap
+import SquareGap
 import SurfaceGap
 import StrongCouplingGap
 import MassGap.ScaleAnomaly
@@ -12,7 +13,7 @@ open Lean Meta Elab Command
 namespace YMLedger
 
 def latticeNames : List String :=
-  ["ConditionalGap", "CoarseGap", "wilsonVar4", "wilsonAction4", "wilsonWeight4", "wilsonExpect4", "wilsonCov4", "condWilsonExpect4",
+  ["ConditionalGap", "CoarseGap", "wilsonVar4", "wilsonAction4", "wilsonWeight4", "wilsonMeasure4", "wilsonExpect4", "wilsonCov4", "condWilsonExpect4",
    "condWilsonVar4", "condWilsonCov4", "wilsonPartitionRect", "wilsonPhysTransfer",
    "wilsonTwoBoxDefect", "rectDefect", "wilson4DInfiniteOS"]
 
@@ -98,9 +99,16 @@ open YMLedger
 
 #eval report `Results.YMLiteralCube12.wilson_volume_gap_17_50
 #eval report `Results.YMLiteralCube12.wilson_fluxSector_gap_17_50
+#eval report `Results.YMSquareBound.wilson_volume_gap
+#eval report `Results.YMSquareBound.wilson_fluxSector_gap
 #eval report `YMMassGap.ScaleAnomaly.condWilson4D_centered_dual_thomson_bound
 #eval report `YMMassGap.ScaleAnomaly.condWilson4D_local_cutoff_large_field_dual_thomson
 #eval report `YMMassGap.ScaleAnomaly.wilson4D_rough_plaquette_bound
+#eval report `YMMassGap.ScaleAnomaly.wilson4D_large_field_rare
+#eval report `YMMassGap.ScaleAnomaly.wilson4D_rough_thresholds
+#eval report `YMMassGap.ScaleAnomaly.wilson4D_mean_plaquette_ge
+#eval report `YMMassGap.ScaleAnomaly.wilson4D_blocked_rough_rare
+#eval report `YMMassGap.ScaleAnomaly.wilson4D_repeated_rough_rare
 #eval report `YMMassGap.WeakCoupling.coarse_gradient_le
 #eval report `YMMassGap.WeakCoupling.scale_step
 #eval report `YMMassGap.WeakCoupling.colour_rigidity

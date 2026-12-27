@@ -80,8 +80,9 @@ lemma Routing.transport (c : List ℕ) :
     exact sum_congr rfl fun y hy => by rw [(r.shifted y hy).2.1, (r.shifted y hy).2.2.1]
 
 lemma Routing.valid_bound {c : List ℕ} (p : Valid g c) :
-    16 * order g ≤ 200 + 3 * (∑ y ∈ S, r.fee y) ∨
-      order g = 17 ∧ 20 ≤ ∑ y ∈ S, r.fee y := by
+    8 * order g ≤ 108 + (∑ y ∈ S, r.fee y) ∧
+      4 ≤ (∑ y ∈ S, r.fee y) ∧
+      (order g ≠ 21 ∨ 68 ≤ ∑ y ∈ S, r.fee y) := by
   have K (y : V) (hy : y ∈ S) :
       balance c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) ≤
         r.fee y + reverse c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) := by
@@ -116,39 +117,34 @@ lemma Routing.two_count {d : Node} (two : incoming g d = 2) :
   rw [r.shift_sum (fun y => if r.head y = d then 1 else 0),r.in_count,two]
 
 lemma Routing.small_head (h : Legal g) {d : Node} (two : incoming g d = 2) :
-    40 ≤ ∑ y ∈ S, r.fee y := by
+    64 ≤ ∑ y ∈ S, r.fee y := by
+  have pos (y : V) (hy : y ∈ S) : 2 ≤ incoming g (r.head y) := by
+    have p : 0 < incoming g (r.head y) :=
+      sum_pos' (fun _ _ => Nat.zero_le _) ⟨_,mem_univ _,by rw [r.arc y hy]; decide⟩
+    have l := h.ins (r.head y)
+    omega
   by_cases u : ∃ b, b ≠ d ∧ incoming g b = 2
   · obtain ⟨b,bd,b2⟩ := u
-    have L (y : V) (_ : y ∈ S) :
-        3 * (if r.head (r.shift y) = d then 1 else 0) +
-        3 * (if r.head (r.shift y) = b then 1 else 0) ≤ r.fee y := by
-      have m : 3 ≤ rate g (r.head y) (r.head (r.shift y)) := by
-        simp only [rate, scale, Bool.cond_eq_ite]
-        split_ifs <;> decide
-      have k := Nat.mul_le_mul_right (r.price y) m
+    have L (y : V) (hy : y ∈ S) :
+        4 * (if r.head (r.shift y) = d then 1 else 0) +
+        4 * (if r.head (r.shift y) = b then 1 else 0) ≤ r.fee y := by
       unfold fee
       split_ifs with a t t
       · exact (bd (t.symm.trans a)).elim
-      · have := r.weight_two two a
-        omega
-      · have := r.weight_two b2 t
-        omega
-      · omega
+      · exact Nat.mul_le_mul (rate_two (a ▸ two) (pos y hy)).1 (r.weight_two two a)
+      · exact Nat.mul_le_mul (rate_two (t ▸ b2) (pos y hy)).1 (r.weight_two b2 t)
+      · simp
     have k := sum_le_sum L
     rw [sum_add_distrib,← mul_sum,← mul_sum,r.two_count two,r.two_count b2] at k
     omega
   have L (y : V) (hy : y ∈ S) :
-      5 * (if r.head (r.shift y) = d then 1 else 0) ≤ r.fee y := by
+      8 * (if r.head (r.shift y) = d then 1 else 0) ≤ r.fee y := by
     split
     · rename_i e
       have v : incoming g (r.head y) ≠ 2 :=
         fun t => u ⟨_,(e ▸ (r.shifted y hy).2.2.2).symm,t⟩
-      have p : 0 < incoming g (r.head y) :=
-        sum_pos' (fun _ _ => Nat.zero_le _) ⟨_,mem_univ _,by rw [r.arc y hy]; decide⟩
-      have l := h.ins (r.head y)
-      have a : rate g (r.head y) (r.head (r.shift y)) = 5 := by
-        simp only [rate,e,two,scale,Bool.cond_eq_ite,Nat.blt_eq]
-        split_ifs <;> omega
+      have a : rate g (r.head y) (r.head (r.shift y)) = 8 :=
+        (rate_two (e ▸ two) (pos y hy)).2 v
       rw [fee,a]
       exact Nat.mul_le_mul_left _ (r.weight_two two e)
     · simp

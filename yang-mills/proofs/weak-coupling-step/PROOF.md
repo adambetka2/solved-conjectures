@@ -49,6 +49,17 @@ If `0 ≤ δ ≤ 1` and `2(1−δ) + κ > 0`, every differentiable invariant `F`
 
 **Large β** ([`resting_points_gap`](../../lean/MassGap/WeakCoupling/RestingPoints.lean), [`uniform_resting_points_gap`](../../lean/MassGap/WeakCoupling/UniformCoupling.lean)). For an action `βS₀` the box inequality holds for all `β ≥ β₀` if at every field where the force on the free links vanishes there is a projector `P` with `c₀|v|² ≤ H_a(v,v) − δ tr(P∇²S₀)|v|²`. If all boxes are copies of one box, `β₀` does not depend on the lattice. It comes from compactness and has no explicit value ([`patched_escape`](../../lean/MassGap/WeakCoupling/PatchedEscape.lean), [`box_of_resting_points`](../../lean/MassGap/WeakCoupling/LargeCoupling.lean)).
 
+## Influence between blocks is too large
+
+**Computed** ([code](../../experiments/block_influence.py)). At very large β with `V` flat, the fine links given `V` are Gaussian. Let `K` be their stiffness matrix, with a gauge term of free weight at every site that is not a coarse corner. The influence of the block `x` on the block `z` is the norm of `K_zz^{-1/2} K_zx K_xx^{-1/2}`. A decay rule that multiplies influences needs their sum over the neighbours of a block to be below 1.
+
+| coarse link | blocks of side 2 | blocks of side 4 | single links, best weights and pin |
+|---|---|---|---|
+| single line, `λ = 12β` | 2.7 | 4.0 | 1.000, reached only as the pin goes to infinity |
+| average, `λ = 12β` | 4.3 | 5.7 | 1.29, as the pin goes to 0 |
+
+The entries for blocks are minima over the gauge weights 0.5, 1, 2 and 4. Larger blocks make it worse, because the layer next to the face always follows its neighbour. So the condition `D(θ + Kε) < 1` of `mean_decay` cannot be met at large β with these blocks and this distance, even without rough spots. This does not say that correlations fail to decay: the matrix `K` itself is firm, as computed above. The decay has to come from the firmness of `K`, as in the box inequality, and rough spots have to be put into that argument instead. That is not done.
+
 ## Integrating links that share no plaquette
 
 **Theorem** ([`isolated_stage_gap`](../../lean/MassGap/WeakCoupling/IsolatedStage.lean)). Let `I` be a set of links such that no plaquette contains two of them. Freeze all other links at any field `U`, and let `G_e` be the sum of the six staples of `e ∈ I`. Then for every `β ≥ 0` and every differentiable `F`, under the Wilson measure for the links in `I`
@@ -82,4 +93,4 @@ These theorems use the product of two links on one line and assume a conditional
 - **Curvature with a corrector** ([`noise_cancelled_identity`](../../lean/MassGap/WeakCoupling/NoiseCancellation.lean), [`rare_curvature_mean_gap`](../../lean/MassGap/WeakCoupling/SpectralGap.lean), [`local_certificate_gap`](../../lean/MassGap/WeakCoupling/LocalCertificate.lean)). Bochner identities with a free matrix field that cancels the first-order noise of `K`, and gap bounds from pointwise inequalities. No choice that satisfies the inequalities for the Wilson action is known.
 - **Density** ([`poisson_density`](../../lean/MassGap/WeakCoupling/PoissonDensity.lean)). Functions `Lu` with smooth `u` are dense among the functions of mean zero.
 - **Loop actions with small couplings** ([`loop_variance_le`](../../lean/MassGap/WeakCoupling/LoopActionGap.lean)). For an action `Σ_i c_i ½tr(U_{w_i})` in which no word uses a link twice, `Σ_{i∋e}|c_i|(|w_i|−1) ≤ 4γ < 4` for every link gives `Var F ≤ (1−γ)⁻¹ Σ_e E(F − E[F | other links])²`. For the plain Wilson action in four dimensions this is `β < 2/9`.
-- **Rare rough spots** ([`mean_decay`](../../lean/MassGap/WeakCoupling/RoughSpots.lean)). If one step of influence is at most `θ + K 1_B`, `P(A ⊆ B) ≤ ε^{|A|}` and every site has at most `D` neighbours, the mean influence over distance `d` is at most `q^d/(1−q)` with `q = D(θ + Kε) < 1`. The one-step rule is not proved for the Wilson measure.
+- **Rare rough spots** ([`mean_decay`](../../lean/MassGap/WeakCoupling/RoughSpots.lean)). If one step of influence is at most `θ + K 1_B`, `P(A ⊆ B) ≤ ε^{|A|}` and every site has at most `D` neighbours, the mean influence over distance `d` is at most `q^d/(1−q)` with `q = D(θ + Kε) < 1`. For the plaquettes of the Wilson measure with defect at least `η` the bound on `P(A ⊆ B)` holds with `ε = (1+4βη)e^{−βη}` at every β ([rough plaquettes](../rough-plaquettes/)). For the coarse field of the single line with `λ ≥ 12β` it holds with `ε = 1458 e^{−βη/12}`. The one-step rule is not proved for the Wilson measure, and at large β it fails for the blocks tried [above](#influence-between-blocks-is-too-large).

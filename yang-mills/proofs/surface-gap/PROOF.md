@@ -1,6 +1,6 @@
 # A bound on closed surfaces gives the transfer matrix gap of SU(2) lattice gauge theory
 
-The question is whether four-dimensional lattice Yang–Mills theory with gauge group SU(2) and the Wilson action has a spectral gap uniform in the volume. This folder reduces the question at coupling $\beta$ to a bound on a sum over closed connected sets of plaquettes. The bound itself is not proved here, so this folder does not extend the proved range $\beta\le0.34$ of the [cube argument](../cube-gap/).
+The question is whether four-dimensional lattice Yang–Mills theory with gauge group SU(2) and the Wilson action has a spectral gap uniform in the volume. This folder reduces the question at coupling $\beta$ to a bound on a sum over closed connected sets of plaquettes. The bound itself is not proved here, so this folder does not extend the proved range $\beta\le3/5$ of the [square gap](../square-gap/).
 
 An expansion in boxes of side 3 that share their faces does not reach this range. Every plaquette in a shared face gives a polymer made of two or four boxes. With the weights of a single plaquette, these polymers alone violate the Kotecký–Preiss contraction condition above $\beta\approx0.27$ for every choice of nonnegative credits. This is an estimate, not a theorem.
 

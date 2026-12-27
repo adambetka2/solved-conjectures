@@ -30,7 +30,7 @@ def liftCorner4 {L T : ℕ} [NeZero L] [NeZero T] (y : Site4 L T) : Site4 (2 * L
    ⟨2 * y.2.2.1.val, by have := y.2.2.1.isLt; omega⟩,
    ⟨2 * y.2.2.2.val, by have := y.2.2.2.isLt; omega⟩)
 
-private lemma blockSite4_liftCorner4 {L T : ℕ} [NeZero L] [NeZero T] (y : Site4 L T) :
+lemma blockSite4_liftCorner4 {L T : ℕ} [NeZero L] [NeZero T] (y : Site4 L T) :
     blockSite4 (liftCorner4 y) = y := by
   rcases y with ⟨y0, y1, y2, y3⟩
   unfold blockSite4 liftCorner4
@@ -53,7 +53,7 @@ private lemma finSuccMod_twice_double {n : ℕ} [NeZero n] (a : Fin n) :
   · have heq : a.val + 1 = n := by omega
     rw [heq, Nat.mod_self, show 2 * a.val + 1 + 1 = 2 * n by omega, Nat.mod_self, mul_zero]
 
-private lemma stepSite4_twice_liftCorner4 {L T : ℕ} [NeZero L] [NeZero T]
+lemma stepSite4_twice_liftCorner4 {L T : ℕ} [NeZero L] [NeZero T]
     (y : Site4 L T) (μ : Fin 4) :
     stepSite4 (stepSite4 (liftCorner4 y) μ) μ = liftCorner4 (stepSite4 y μ) := by
   fin_cases μ <;> simp only [stepSite4, liftCorner4, finSuccMod_twice_double]

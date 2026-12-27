@@ -1,6 +1,7 @@
 module
 
 public import Conway99.FaultTransfer
+public import Conway99.FaultSize
 
 @[expose] public section
 set_option autoImplicit false

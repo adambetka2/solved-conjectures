@@ -1,6 +1,6 @@
 # One plaquette controls the transfer matrix gap of SU(2) lattice gauge theory
 
-The question is whether four-dimensional lattice Yang–Mills theory with gauge group SU(2) and the Wilson action has a spectral gap uniform in the volume. This folder reduces the question at coupling $\beta$ to one inequality about four SU(2) matrices. The inequality is proved here only for $\beta<2/9$, which is less than the range $\beta\le0.34$ already known from the [cube argument](../cube-gap/). So this folder does not extend the proved range. Floating point values at sample fields satisfy the inequality up to $\beta\approx0.73$; this is not a proof.
+The question is whether four-dimensional lattice Yang–Mills theory with gauge group SU(2) and the Wilson action has a spectral gap uniform in the volume. This folder reduces the question at coupling $\beta$ to one inequality about four SU(2) matrices. The inequality is proved here only for $\beta<2/9$, which is less than the range $\beta\le0.34$ of the [cube argument](../cube-gap/). So this folder does not extend the proved range. The [square gap](../square-gap/) builds on this reduction. It lets the loss of a link depend on the outside field and proves the gap for $\beta\le3/5$. Floating point values at sample fields satisfy the inequality up to $\beta\approx0.73$; this is not a proof.
 
 Let $T_\beta$, $\lambda_0$ and $\Omega$ be the transfer operator on $(\mathbb Z/n)^3$, its top eigenvalue and its vacuum, as in the [cube argument](../cube-gap/). For $0\le b\le\beta$ and vectors $h_0,\dots,h_3\in\mathbb R^4$ with $|h_i|\le5\beta$ let $\mu_{b,h}$ be the probability measure on $SU(2)^4$ with density proportional to
 ```math
@@ -78,7 +78,7 @@ The assumption covers every outside field, including fully aligned ones, which a
 
 - With the neighbouring links averaged instead of frozen, the largest loss drops from 0.183 to 0.151 at $\beta=0.8$ and from 0.207 to 0.176 at $\beta=0.9$. That would move the limit from 0.74 to about 0.87. Lean's `shared_gap` allows such cells, but the inequality for them has not been stated for the Wilson action.
 - For outside fields taken from thermal configurations at $\beta=1$, six times the mean loss is 1.03. So cells of a single plaquette stop near $\beta=1$.
-- An estimate on paper, with one constant for each pair of link subsets, suggests that a hand proof of $G(\beta,\gamma)$ would stop near $\beta=0.36$. It has not been carried out.
+- With one constant for each pair of link subsets, valid for every field, an estimate on paper stops near $\beta=0.36$. The [square gap](../square-gap/) uses constants that depend on the field and proves $`G(3/5,\,0.813202)`$. This constant is below $5/6$, so the theorem above does not apply to it, and that folder uses a weaker criterion.
 
 ## Lean
 

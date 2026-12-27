@@ -43,6 +43,30 @@ def code(a, b, t):
     return 112 * a + 16 * b + t
 
 
+DIRECT = {
+    (126, 116, 120, 50, 0, 0, 0),
+    (126, 120, 114, 52, 0, 0, 0),
+    (124, 124, 120, 112, 0, 0, 0),
+}
+MIXED = {(126, 108, 120, 112, 98, 0, 0), (126, 120, 106, 112, 100, 0, 0)}
+
+
+def rate(rows, b, d):
+    i = rows[b].bit_count()
+    j = rows[d].bit_count()
+    if i == 2 or j == 2:
+        return 4 + 4 * ((i > j) - (i < j))
+    if b == d:
+        return 4
+    if rows in DIRECT:
+        return 8 * (b < d)
+    if rows in MIXED:
+        u, v = sorted((b, d))
+        forward = u == 0 or (v == 4 and u != 3) or (u == 1 and v == 2 and rows[1] == 120)
+        return 8 * ((b < d) == forward)
+    return 4 + (i > j) - (i < j)
+
+
 def constraints(rows):
     for b in NODES:
         for a in ELEMENTS[rows[b]]:
@@ -54,8 +78,7 @@ def constraints(rows):
                     if d == b or not (m >> a & 1):
                         continue
                     cost = 3 if k == d else max(0, 3 + (m >> b & 1) + (m >> k & 1) - m.bit_count())
-                    gap = rows[b].bit_count() - m.bit_count()
-                    cost *= 4 + (gap > 0) - (gap < 0)
+                    cost *= rate(rows, b, d)
                     yield (
                         cost,
                         code(a, b, 0),
@@ -71,7 +94,7 @@ def certificate(rows):
     if rows in (CYCLIC, BLOCK):
         return []
     order = sum(m.bit_count() for m in rows)
-    quota = 5 if order == 17 else (4 * order - 48) // 3
+    quota = 17 if order == 21 else max(1, 2 * order - 27)
     costs = list(constraints(rows))
     lower = {}
     for cost, arc, *_ in costs:
@@ -130,7 +153,7 @@ public import Conway99.DiagramCosts
 
 @[expose] public section
 set_option autoImplicit false
-set_option maxHeartbeats 80000000
+set_option maxHeartbeats 180000000
 set_option maxRecDepth 100000
 set_option Elab.async false
 

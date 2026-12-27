@@ -1,6 +1,6 @@
 module
 
-public import Conway99.SquareDefects
+public import Conway99.FaultPairs
 
 @[expose] public section
 set_option autoImplicit false
@@ -59,6 +59,15 @@ lemma loss_size : r.loss = 0 ∨ 8 ≤ r.loss := by
   have := r.break_size (r.mem_breaks.mpr ⟨⟨m,p⟩,rfl⟩)
   have := r.break_size (r.mem_breaks.mpr ⟨⟨(r.shift_data m).1,r.fault_shift m p⟩,rfl⟩)
   change _ ∨ 8 ≤ (S.card : ℤ)
+  omega
+
+lemma weighted_bound (s : Axis.Sorted r.matrix) :
+    6 * (Axis.order r.matrix : ℤ) ≤
+      84 + 5 * r.loss + 4 * ∑ y ∈ active G x, tally G x y := by
+  have K := r.sector_estimate s
+  have := (r.routing.legal r.matrix_oriented).order_le
+  have := r.loss_size
+  have := sum_nonneg (s := active G x) fun y _ => tally_nonneg G x y
   omega
 
 end Root
