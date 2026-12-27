@@ -9,6 +9,7 @@ public import MassGap.Quantum.OSReconstruction
 public import MassGap.Quantum.SU2Harmonic
 public import MassGap.QuantumRigidity.SU2ElectricPacket
 public import MassGap.QuantumRigidity.SU2StrongFormConsequences
+public import MassGap.QuantumRigidity.SUNWeakForm
 public import MassGap.Quantum.YM2D
 public import MassGap.Lattice.Wilson4D
 public import MassGap.Lattice.MassGapTransfer
