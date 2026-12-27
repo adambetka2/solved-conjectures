@@ -13,7 +13,7 @@ namespace YMMassGap.PackingGram
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-theorem exists_inverse (G : Matrix ι ι ℂ) : ∃ H, G * H * G = G := by
+theorem exists_inverse_field {K : Type*} [Field K] (G : Matrix ι ι K) : ∃ H, G * H * G = G := by
   classical
   let f := G.mulVecLin
   obtain ⟨g,hg⟩ := f.rangeRestrict.exists_rightInverse_of_surjective f.range_rangeRestrict
@@ -27,6 +27,9 @@ theorem exists_inverse (G : Matrix ι ι ℂ) : ∃ H, G * H * G = G := by
     LinearMap.congr_fun hp _
   rw [ep]
   exact congrArg Subtype.val (LinearMap.congr_fun hg (f.rangeRestrict x))
+
+theorem exists_inverse (G : Matrix ι ι ℂ) : ∃ H, G * H * G = G :=
+  exists_inverse_field G
 
 def gram (Z : ι → E) : Matrix ι ι ℂ := Matrix.of fun i j => ⟪Z j,Z i⟫_ℂ
 def response (F : E) (Z : ι → E) (i : ι) := ⟪F,Z i⟫_ℂ
