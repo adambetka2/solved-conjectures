@@ -7,6 +7,7 @@ public import MassGap.ClassicalResult.Instantons
 public import MassGap.ClassicalResult.AsymptoticFreedom
 public import MassGap.Quantum.OSReconstruction
 public import MassGap.Quantum.SU2Harmonic
+public import MassGap.QuantumRigidity.SU2ElectricPacket
 public import MassGap.Quantum.YM2D
 public import MassGap.Lattice.Wilson4D
 public import MassGap.Lattice.MassGapTransfer
