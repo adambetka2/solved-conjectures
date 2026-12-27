@@ -9,6 +9,7 @@ public import Conway99.SquareDefects
 public import Conway99.GridTrade
 public import Conway99.TripleExtension
 public import Conway99.BinaryIncidence
+public import Conway99.TriangleLifts
 public import Conway99.SrgSpectral
 public import Conway99.NoCayley
 public import Conway99.Automorphisms

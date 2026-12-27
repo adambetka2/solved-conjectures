@@ -44,5 +44,6 @@ public import Gromov.CurvedNonlinear.Remaining.SymbolRows
 public import Gromov.CurvedNonlinear.Remaining.PrimeSymbol
 public import Gromov.CurvedNonlinear.Remaining.ResidualExclusion
 public import Gromov.CurvedNonlinear.Remaining.NullityTwo
+public import Gromov.CurvedNonlinear.Remaining.SaturatedReduction
 
 @[expose] public section
