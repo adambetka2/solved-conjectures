@@ -16,6 +16,7 @@ open YMMassGap.SUNRigidity
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm
 open YMMassGap.QuantumRigidity.SUNPlaquetteComm
 open YMMassGap.QuantumRigidity.SUNPlaquettePoisson
+
 namespace YMMassGap.QuantumRigidity.SUNObservableRigidity
 
 variable {N : ℕ} [Fact (2 ≤ N)] {n r k : ℕ}
@@ -25,7 +26,6 @@ private theorem cint {α : Type*} [TopologicalSpace α] [CompactSpace α]
     {f : α → ℝ} (h : Continuous f) : Integrable f μ :=
   h.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- The selected-link restriction of the original form domain. -/
 structure FirstState (N : ℕ) where
   wave : SUN N → ℝ
   grad : Axis N → SUN N → ℝ
@@ -34,6 +34,7 @@ structure FirstState (N : ℕ) where
   deriv_eq : ∀ i u, HasDerivAt (fun t : ℝ => wave (axisPath N i t*u)) (grad i u) 0
 
 def FirstState.mass (f : FirstState N) : ℝ := ∫ u, f.wave u^2 ∂(sunHaar N)
+
 def FirstState.kin (f : FirstState N) : ℝ :=
   ∫ u, ∑ i : Axis N, f.grad i u ^ 2 ∂(sunHaar N)
 
@@ -86,9 +87,6 @@ private theorem young_abs {t : ℝ} (ht : 0 < t) (a b : ℝ) :
     nlinarith only [h]
   exact abs_le.mpr ⟨hplus,hminus⟩
 
-/-- For any actual twice-axis-differentiable observable with a bounded
-gradient, a local physical wave's expectation of its Laplacian is controlled
-by its own link electric energy, with no global Haar Poincare premise. -/
 theorem weighted_laplace_bound (f : FirstState N) (g : TwiceState N)
     (B t : ℝ) (ht : 0 < t) (hB : ∀ u, ∑ i : Axis N, (g.first i u)^2 ≤ B) :
     |∫ u : SUN N, linkLaplace g.wave u*f.wave u^2 ∂sunHaar N| ≤
@@ -146,9 +144,6 @@ theorem meanPoisson_grad_bound (a u : SUN N) :
   simp only [meanPoisson,TwiceState.scale,traceJet,mul_pow,← Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left (stapleGrad_sq_le a u) (sq_nonneg _)
 
-/-- Mean and centered second moment are controlled on the genuine form core.
-The second inequality uses the explicitly solved degree-two Haar Poisson
-equation rather than a full Haar Poincare inequality. -/
 theorem observable_stability (N : ℕ) [Fact (2 ≤ N)] :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ (f : FirstState N) (a : SUN N) (t : ℝ), 0 < t →
       (|∫ u : SUN N, stapleTrace a u*f.wave u^2 ∂sunHaar N| ≤ t*B*f.mass+f.kin/t) ∧
@@ -166,8 +161,6 @@ theorem observable_stability (N : ℕ) [Fact (2 ≤ N)] :
   simp_rw [secondPoisson_lap] at h2
   exact ⟨h1,h2⟩
 
-/-- Freeze all the remaining links, without changing the original full
-axis-derivative form domain. -/
 def fibreState (f : FullState N n) (x : RestCfg N n) : FirstState N where
   wave := fun u => f.wave (u,x)
   grad := fun i u => f.linkGrad i (u,x)
@@ -266,8 +259,6 @@ theorem weighted_centered_square (M : LocalModel N n r k) (p : Fin k) (f : FullS
     hI.integral_prod_left (hJ.integral_prod_left.const_mul _),integral_const_mul]
   rfl
 
-/-- Volume-independent physical local moment rigidity on the original
-SU(N) finite-product form domain. -/
 theorem full_observable_stability (N : ℕ) [Fact (2 ≤ N)] :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ {n r k : ℕ} (M : LocalModel N n r k) (p : Fin k)
       (f : FullState N n) (t : ℝ), 0 < t →
@@ -293,10 +284,6 @@ theorem haarTraceVariance_le_one (N : ℕ) [Fact (2 ≤ N)] : haarTraceVariance 
     apply (div_le_iff₀ (by positivity : 0 < 2*(N:ℝ)^2)).2
     nlinarith
 
-/-- All genuine normalized near-bottom states at a group-dependent,
-volume-independent strong-coupling threshold exhibit a positive
-normalized fundamental plaquette variance. This proof bypasses the
-unproved general SU(N) Haar Poincare comparison. -/
 theorem strong_form_plaquette_variance (N : ℕ) [Fact (2 ≤ N)] :
     ∃ ε : ℝ, 0 < ε ∧ ∀ {n r k : ℕ} (M : LocalModel N n r k) (p : Fin k)
       (κ J b : ℝ), 0 < κ → 0 ≤ J → ∀ f : FullState N n,
@@ -334,7 +321,6 @@ theorem strong_form_plaquette_variance (N : ℕ) [Fact (2 ≤ N)] :
       _ ≤ σ/4 := by nlinarith
   linarith [(abs_le.mp hm2').1]
 
-/-- Scalar multiplication of the actual smooth form domain. -/
 def scaleState (c : ℝ) (f : FullState N n) : FullState N n where
   wave := fun z => c*f.wave z
   linkGrad := fun i z => c*f.linkGrad i z
@@ -371,8 +357,6 @@ theorem scaleState_energy (M : LocalModel N n r k) (κ J c : ℝ) (f : FullState
   simp_rw [he,integral_const_mul]
   ring
 
-/-- An actual normalized differentiable state arbitrarily close to the
-independently defined finite-volume variational energy bottom. -/
 theorem exists_normalized_near_bottom (M : LocalModel N n r k) (κ J b : ℝ)
     (hb : 0 < b) :
     ∃ f : FullState N n, fullMass f=1 ∧ fullEnergy M κ J f < fullBottom M κ J+b := by
@@ -390,10 +374,6 @@ theorem exists_normalized_near_bottom (M : LocalModel N n r k) (κ J b : ℝ)
     convert hvlt using 1
     ring
 
-
-/-- Genuine normalized low-energy form states with nonzero physical
-plaquette fluctuations exist for every SU(N), at a threshold independent
-of the number of links. No assumed Poincare constant or spectral theorem. -/
 theorem exists_strong_form_plaquette_fluctuation (N : ℕ) [Fact (2 ≤ N)] :
     ∃ ε : ℝ, 0 < ε ∧ ∀ {n r k : ℕ} (M : LocalModel N n r k) (p : Fin k)
       (κ J : ℝ), 0 < κ → 0 < J → J+J*(k:ℝ) ≤ κ*ε →
@@ -404,7 +384,6 @@ theorem exists_strong_form_plaquette_fluctuation (N : ℕ) [Fact (2 ≤ N)] :
   intro n r k M p κ J hκ hJ hsmall
   obtain ⟨f,hm,he⟩ := exists_normalized_near_bottom M κ J J hJ
   exact ⟨f,hm,he,h M p κ J J hκ hJ.le f hm he.le hsmall⟩
-
 
 def complexObservable (f : ComplexFullState N n) (q : SUN N × RestCfg N n → ℝ) : ℝ :=
   weightedObservable f.re q + weightedObservable f.im q
@@ -468,8 +447,6 @@ theorem complex_observable_stability (N : ℕ) [Fact (2 ≤ N)] :
     have hh := (abs_add_le _ _).trans (add_le_add h2 h4)
     convert hh using 1; ring
 
-/-- All true complex near-bottom states at the same group-dependent
-volume-independent threshold have strictly positive plaquette variance. -/
 theorem complex_strong_form_plaquette_variance (N : ℕ) [Fact (2 ≤ N)] :
     ∃ ε : ℝ, 0 < ε ∧ ∀ {n r k : ℕ} (M : LocalModel N n r k) (p : Fin k)
       (κ J b : ℝ), 0 < κ → 0 ≤ J → ∀ f : ComplexFullState N n,
@@ -506,6 +483,5 @@ theorem complex_strong_form_plaquette_variance (N : ℕ) [Fact (2 ≤ N)] :
       _ ≤ (σ/4)^2 := sq_le_sq.mpr (by rw [abs_of_nonneg (by positivity : 0≤σ/4)]; exact hm1')
       _ ≤ σ/4 := by nlinarith
   linarith [(abs_le.mp hm2').1]
-
 
 end YMMassGap.QuantumRigidity.SUNObservableRigidity

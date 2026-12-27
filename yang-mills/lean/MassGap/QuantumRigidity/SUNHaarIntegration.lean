@@ -12,17 +12,16 @@ set_option maxHeartbeats 1800000
 open scoped BigOperators Matrix Matrix.Norms.Frobenius
 open MeasureTheory Set Real Topology Filter
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm
-namespace YMMassGap
-namespace SUNRigidity
+
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ}
 
 theorem axisPath_zero (i : Axis N) : axisPath N i 0 = 1 := lieFlow_zero _
+
 theorem axisPath_add (i : Axis N) (s t : ℝ) :
     axisPath N i (s+t) = axisPath N i s * axisPath N i t := lieFlow_add _ _ _
 
-/-- Exact Haar integration by parts on the original continuous axis-derivative
-domain, without replacing that domain by a smooth-manifold assumption. -/
 theorem sunHaar_left_ibp (i : Axis N) {G G' : SUN N → ℝ}
     (hG : Continuous G) (hG' : Continuous G')
     (hderiv : ∀ u : SUN N, HasDerivAt (fun t : ℝ => G (axisPath N i t * u)) (G' u) 0) :
@@ -73,5 +72,4 @@ theorem sunHaar_left_ibp (i : Axis N) {G G' : SUN N → ℝ}
     simpa only [axisPath_zero, one_mul] using h.2
   exact hderiv_int.unique hderiv_zero
 
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

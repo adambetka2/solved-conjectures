@@ -1,7 +1,7 @@
 module
 
 public import MassGap.QuantumRigidity.SUNCompleteness
-public import MassGap.QuantumRigidity.SUNHaarIBP
+public import MassGap.QuantumRigidity.SUNHaarIntegration
 
 @[expose] public section
 noncomputable section
@@ -14,6 +14,7 @@ open scoped BigOperators Matrix Matrix.Norms.Frobenius
 open MeasureTheory Set Real Topology Matrix
 open YMMassGap.SUNRigidity
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm
+
 namespace YMMassGap.QuantumRigidity.SUNPlaquetteComm
 
 variable {N : ℕ} [Fact (2 ≤ N)]
@@ -81,7 +82,6 @@ theorem stapleSecond_sum (a u : SUN N) :
   unfold stapleSecond fundamentalCasimir stapleTrace
   rw [normTrace_mul_comm a u]
   unfold normTrace
-  -- Extract the sum of matrices before taking real trace.
   simp_rw [div_eq_mul_inv, ← Finset.sum_mul, ← Complex.re_sum, ← Matrix.trace_sum,
     ← Finset.sum_mul]
   change -((casimirMatrix N*(u*a).val).trace.re * (N:ℝ)⁻¹) = _
@@ -108,7 +108,6 @@ theorem stapleGrad_sq_le (a u : SUN N) :
     _ ≤ (N:ℝ)*((N:ℝ)^2)⁻¹ := mul_le_mul_of_nonneg_right hh (by positivity)
     _ = _ := by field_simp
 
-/-- Twice axis-differentiable genuine real states. -/
 structure TwiceState (N : ℕ) where
   wave : SUN N → ℝ
   first : Axis N → SUN N → ℝ

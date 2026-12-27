@@ -15,13 +15,10 @@ open scoped BigOperators Matrix Matrix.Norms.Frobenius ENNReal
 open MeasureTheory Set Matrix
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm (Axis axisPath normTrace_abs)
 
-namespace YMMassGap
-namespace SUNRigidity
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ} [Fact (2 ≤ N)]
 
-/-- Frobenius distance to the true identity is exactly the normalized
-fundamental-trace deficit. -/
 theorem identity_deficit (u : SUN N) :
     ‖u.val - 1‖ ^ 2 = 2*(N:ℝ)*(1 - normTrace u) := by
   rw [← real_inner_self_eq_norm_sq]
@@ -84,11 +81,9 @@ theorem cutoffSq_deriv (x : ℝ) :
       (continuous_const.mul (continuous_id.max continuous_const)).continuousAt
   · exact hne x hx
 
-/-- Smooth polynomial cap packet before normalization, on the genuine group. -/
 def capPacket (R : ℝ) (u : SUN N) : ℝ :=
   cutoffSq (1 - 2*(N:ℝ)*deficit u/R^2)
 
-/-- The witnessed derivative along a genuine orthonormal Lie direction. -/
 def capPacketGrad (R : ℝ) (X : sunLieAlgebra N) (u : SUN N) : ℝ :=
   (2 * max (1 - 2*(N:ℝ)*deficit u/R^2) 0) *
     (2*(X.val*u.val).trace.re/R^2)
@@ -253,8 +248,6 @@ theorem capK_upper {R : ℝ} (hR : 0 < R) :
   unfold capK
   simpa only [C, S, Pi.pow_apply, mul_comm] using h
 
-/-- Volume-independent analytic local kinetic cost. Constant depends only on
-the actual group, not on the number of links or the coupling. -/
 theorem capK_over_mass_bound (N : ℕ) [Fact (2 ≤ N)] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ R : ℝ, 0 < R →
       capK (N := N) R ≤ C / R^2 * capMass (N := N) R := by
@@ -275,8 +268,6 @@ theorem capK_over_mass_bound (N : ℕ) [Fact (2 ≤ N)] :
     _ ≤ d*(4/R)^2*((D:ℝ)*(4*capMass (N := N) R)) := by gcongr
     _ = _ := by ring
 
-/-- Pairing U and U⁻¹ eliminates the first-order magnetic disturbance.
-No conjugation-average identification of the packet is needed. -/
 theorem paired_trace_bound (s u : SUN N) :
     |normTrace (s*u) + normTrace (s*u⁻¹) - 2*normTrace s| ≤ ‖u.val-1‖^2/(N:ℝ) := by
   have hn : (0:ℝ) < N := by
@@ -312,8 +303,6 @@ theorem capPacket_inv (R : ℝ) (u : SUN N) : capPacket R u⁻¹ = capPacket R u
   unfold capPacket deficit
   rw [YMMassGap.QuantumRigidity.SUNHamiltonianForm.normTrace_inv]
 
-/-- The actual weighted staple mean cannot differ from its frozen value
-by more than R²/(2N) times the packet mass. -/
 theorem capPacket_trace_bound {R : ℝ} (hR : 0 < R) (s : SUN N) :
     |(∫ u : SUN N, capPacket R u^2 * normTrace (s*u) ∂sunHaar N) -
       capMass (N := N) R * normTrace s| ≤ R^2/(2*(N:ℝ))*capMass (N := N) R := by
@@ -353,7 +342,9 @@ theorem capPacket_trace_bound {R : ℝ} (hR : 0 < R) (s : SUN N) :
   have hJ := abs_integral_le_integral_abs (μ := sunHaar N)
     (f := fun u => f u + g u - 2*normTrace s*w u)
   have hJ' := hJ.trans hI
-  rw [integral_sub (f := fun u => f u + g u) (g := fun u => 2*normTrace s*w u) (hf.add hg) (hw.const_mul _), integral_add (f := f) (g := g) hf hg, integral_const_mul, heq] at hJ'
+  rw [integral_sub (f := fun u => f u + g u) (g := fun u => 2*normTrace s*w u)
+      (hf.add hg) (hw.const_mul _),
+    integral_add (f := f) (g := g) hf hg, integral_const_mul, heq] at hJ'
   change |(∫ u, f u ∂sunHaar N) + (∫ u, f u ∂sunHaar N) -
       2*normTrace s*capMass (N := N) R| ≤ R^2/(N:ℝ)*capMass (N := N) R at hJ'
   have he : (∫ u, f u ∂sunHaar N) + (∫ u, f u ∂sunHaar N) -
@@ -363,6 +354,4 @@ theorem capPacket_trace_bound {R : ℝ} (hR : 0 < R) (s : SUN N) :
   rw [show R^2/(2*(N:ℝ))*capMass (N := N) R = (R^2/(N:ℝ)*capMass (N := N) R)/2 by ring]
   linarith
 
-
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

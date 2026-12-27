@@ -12,8 +12,7 @@ set_option maxHeartbeats 1800000
 open scoped BigOperators ENNReal NNReal Matrix
 open MeasureTheory Set Matrix
 
-namespace YMMassGap
-namespace SUNRigidity
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ}
 
@@ -30,8 +29,6 @@ theorem continuous_im_entry (i j : Fin N) : Continuous (fun U : SUN N => (U.val 
 private theorem cint {f : SUN N → ℝ} (h : Continuous f) : Integrable f (sunHaar N) :=
   h.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- The determinant-one phase matrix gives exact imaginary/real symmetry on
-a row, not an ensemble approximation. -/
 def rowPhases (i k j : Fin N) : ℂ :=
   if j = i then Complex.I else if j = k then -Complex.I else 1
 
@@ -65,8 +62,6 @@ theorem rowPhase_mul_entry (i k : Fin N) (hik : i ≠ k) (U : SUN N) (j : Fin N)
   rw [Matrix.diagonal_mul]
   simp [rowPhases]
 
-/-- A row permutation accompanied by the compensating row sign, so it
-belongs to the actual determinant-one unitary group. -/
 def singleSign (k j : Fin N) : ℂ := if j = k then -1 else 1
 
 theorem singleSign_prod (k : Fin N) : ∏ j : Fin N, singleSign k j = -1 := by
@@ -122,7 +117,8 @@ theorem entry_normSq_mean (hN : 0 < N) (i j : Fin N) :
       simpa only [signedSwap_mul_entry, v] using hh
   have hsum : ∑ k : Fin N, v k = 1 := by
     dsimp [v]
-    have hi (k : Fin N) : Integrable (fun U : SUN N => ‖U.val k j‖ ^ 2) (sunHaar N) := cint ((continuous_entry k j).norm.pow 2)
+    have hi (k : Fin N) : Integrable (fun U : SUN N => ‖U.val k j‖ ^ 2) (sunHaar N) :=
+      cint ((continuous_entry k j).norm.pow 2)
     rw [← integral_finsetSum _ (fun k _ => hi k)]
     simp_rw [column_normSq]
     simp [integral_const,probReal_univ]
@@ -182,9 +178,6 @@ theorem diag_re_cross_mean_zero (hN : 3 ≤ N) (i j : Fin N) (hij : i ≠ j) :
     Complex.neg_re, neg_mul, integral_neg] at h
   linarith
 
-/-- Exact Haar variance of the normalized real fundamental trace for N≥3.
-It is the genuine one-link variance, hence also the four-link plaquette
-variance under independent product Haar. -/
 theorem trace_reSq_mean_ge_three (hN : 3 ≤ N) :
     ∫ U : SUN N, normTrace U ^ 2 ∂sunHaar N = 1 / (2 * (N : ℝ)^2) := by
   classical
@@ -213,8 +206,6 @@ theorem trace_reSq_mean_ge_three (hN : 3 ≤ N) :
   have hn : (N:ℝ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
   field_simp
 
-/-- For determinant-one two-by-two unitaries the conjugate diagonal entries
-are forced by the exact adjugate identity. -/
 theorem su2_diagonal_re (U : SUN 2) : (U.val 0 0).re = (U.val 1 1).re := by
   have ha : U.val.adjugate * U.val = 1 := by rw [Matrix.adjugate_mul, determinant_eq, one_smul]
   have hb : U.val.adjugate = U.valᴴ := by
@@ -236,8 +227,6 @@ theorem trace_reSq_mean_two :
   simp_rw [su2_normTrace_eq]
   rw [entry_reSq_mean (N := 2) (by decide)]; norm_num
 
-/-- Exact ordinary Haar variance for every nontrivial SU(N), with the
-exceptional quaternionic fundamental representation at N=2 included. -/
 theorem trace_reSq_mean (hN : 2 ≤ N) :
     ∫ U : SUN N, normTrace U ^ 2 ∂sunHaar N =
       if N = 2 then 1/4 else 1/(2*(N:ℝ)^2) := by
@@ -253,6 +242,4 @@ theorem trace_reSq_staple (hN : 2 ≤ N) (s : SUN N) :
   rw [integral_mul_left_eq_self (μ := sunHaar N) (fun U : SUN N => normTrace U ^ 2) s,
     trace_reSq_mean hN]
 
-
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

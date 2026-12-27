@@ -12,8 +12,8 @@ set_option maxHeartbeats 2400000
 
 open Matrix
 open scoped Matrix BigOperators Matrix.Norms.Frobenius
-namespace YMMassGap
-namespace SUNRigidity
+
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ}
 
@@ -82,8 +82,6 @@ def lieConjIso (U : Matrix.unitaryGroup (Fin N) ℂ) :
 
 abbrev BasisIndex (N : ℕ) := Fin (Module.finrank ℝ (sunLieAlgebra N))
 
-/-- The sum of squares is intrinsic to the real Frobenius orthonormal basis.
-A direct Parseval argument in the actual Lie subspace proves this. -/
 theorem sum_squares_basis (b c : OrthonormalBasis (BasisIndex N) ℝ (sunLieAlgebra N)) :
     ∑ j : BasisIndex N, (b j).val*(b j).val =
       ∑ i : BasisIndex N, (c i).val*(c i).val := by
@@ -162,13 +160,13 @@ theorem casimir_offdiag_zero (i j : Fin N) (hij : i ≠ j) : casimirMatrix N i j
 
 theorem casimir_diag_eq (i j : Fin N) : casimirMatrix N i i = casimirMatrix N j j := by
   let U : Matrix.unitaryGroup (Fin N) ℂ := ⟨Matrix.swap ℂ i j,
-    Matrix.mem_unitaryGroup_iff.mpr (by rw [Matrix.star_eq_conjTranspose,Matrix.conjTranspose_swap,Matrix.swap_mul_self])⟩
+    Matrix.mem_unitaryGroup_iff.mpr (by rw [Matrix.star_eq_conjTranspose,
+        Matrix.conjTranspose_swap,Matrix.swap_mul_self])⟩
   have h := congrArg (fun A : Mat N => A i j) (casimir_commutes U)
   change (Matrix.swap ℂ i j*casimirMatrix N) i j = (casimirMatrix N*Matrix.swap ℂ i j) i j at h
   rw [Matrix.swap_mul_apply_left, Matrix.mul_swap_apply_right] at h
   exact h.symm
 
-/-- Every orthonormal generator has the prescribed trace normalization. -/
 theorem basis_square_trace_re (i : BasisIndex N) :
     ((sunLieBasis N i).val*(sunLieBasis N i).val).trace.re = -1 := by
   have hh := (sunLieBasis N).orthonormal.norm_eq_one i
@@ -185,8 +183,6 @@ theorem casimir_trace_re (N : ℕ) :
   simp_rw [basis_square_trace_re]
   simp
 
-/-- Full matrix Casimir is scalar; its real part fixes the physical
-fundamental normalization. -/
 theorem casimir_real_diag (hN : 0 < N) (i : Fin N) :
     (casimirMatrix N i i).re = -((N^2-1:ℕ):ℝ)/(N:ℝ) := by
   have h := casimir_trace_re N
@@ -207,8 +203,6 @@ theorem casimir_hermitian (N : ℕ) : (casimirMatrix N)ᴴ = casimirMatrix N := 
   intro i _
   rw [Matrix.conjTranspose_mul,lie_skew,neg_mul, mul_neg,neg_neg]
 
-/-- Exact fundamental Casimir, with Frobenius normalization, for the actual
-complete orthonormal Lie basis. -/
 theorem casimir_exact (hN : 0 < N) :
     casimirMatrix N = (((-((N^2-1:ℕ):ℝ)/(N:ℝ)):ℝ):ℂ) • (1 : Mat N) := by
   ext i j
@@ -224,5 +218,4 @@ theorem casimir_exact (hN : 0 < N) :
     · simp [Matrix.smul_apply, him]
   · rw [casimir_offdiag_zero i j hij,Matrix.smul_apply,Matrix.one_apply_ne hij,smul_zero]
 
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

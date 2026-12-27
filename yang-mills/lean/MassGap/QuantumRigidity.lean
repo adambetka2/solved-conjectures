@@ -43,11 +43,6 @@ public import MassGap.QuantumRigidity.LoopEquations
 public import MassGap.QuantumRigidity.GraphHolonomy
 public import MassGap.QuantumRigidity.BartaDarboux4D
 public import MassGap.QuantumRigidity.SU2DecayONeill
-public import MassGap.QuantumRigidity.SU2ElectricPacket
-public import MassGap.QuantumRigidity.SU2StrongFormConsequences
-public import MassGap.QuantumRigidity.SUNWeakForm
-public import MassGap.QuantumRigidity.SUNObservableRigidity
-public import MassGap.QuantumRigidity.CornerOverlap
 public import MassGap.QuantumRigidity.SmallFieldBlock
 public import MassGap.QuantumRigidity.AxialBox4D
 public import MassGap.QuantumRigidity.BlockRG4D
@@ -57,7 +52,8 @@ public import MassGap.QuantumRigidity.PlaquetteHessian
 public import MassGap.QuantumRigidity.DoubleDecimation4D
 public import MassGap.QuantumRigidity.FluxInstability
 public import MassGap.QuantumRigidity.QuaternionicBound4D
-public import MassGap.QuantumRigidity.WilsonGramFrame
-public import MassGap.QuantumRigidity.WilsonLocalTaylor
+public import MassGap.QuantumRigidity.SU2PlaquetteVariance
+public import MassGap.QuantumRigidity.SUNPlaquetteVariance
+public import MassGap.QuantumRigidity.CornerOverlap
 public import MassGap.QuantumRigidity.WilsonTrace
 public import MassGap.QuantumRigidity.CompactTrace

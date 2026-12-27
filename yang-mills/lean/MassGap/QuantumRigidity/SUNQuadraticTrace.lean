@@ -1,6 +1,6 @@
 module
 
-public import MassGap.QuantumRigidity.SUNPlaquetteComm
+public import MassGap.QuantumRigidity.SUNPlaquetteCommutator
 
 @[expose] public section
 noncomputable section
@@ -14,6 +14,7 @@ open MeasureTheory Set Real Topology Matrix
 open YMMassGap.SUNRigidity
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm
 open YMMassGap.QuantumRigidity.SUNPlaquetteComm (fundamentalCasimir TwiceState)
+
 namespace YMMassGap.QuantumRigidity.SUNQuadraticTrace
 
 variable {N : ℕ} [Fact (2 ≤ N)]
@@ -23,8 +24,6 @@ def traceCLM (N : ℕ) : Mat N →L[ℝ] ℂ :=
 
 theorem traceCLM_apply (A : Mat N) : traceCLM N A = A.trace := rfl
 
-/-- Complex twice axis-differentiable functions; both derivatives are actual
-one-parameter path derivatives. -/
 structure CJet (N : ℕ) where
   wave : SUN N → ℂ
   first : Axis N → SUN N → ℂ
@@ -108,7 +107,6 @@ theorem matWord_deriv (a u : SUN N) (i : Axis N) :
   change ((lieFlow (sunLieBasis N i) t*u)*a).val = (lieFlow (sunLieBasis N i) t).val*(u*a).val
   rw [mul_assoc]; rfl
 
-/-- z = trace of the actual four-link holonomy with fixed three-link staple. -/
 def zJet (a : SUN N) : CJet N where
   wave := fun u => (matWord a u).trace
   first := fun i u => ((sunLieBasis N i).val*matWord a u).trace
@@ -125,7 +123,6 @@ def zJet (a : SUN N) : CJet N where
     · change _ = ((_ * (_ * matWord a u))).trace
       rw [mul_assoc]
 
-/-- w = trace of the square of the same actual holonomy. -/
 def wJet (a : SUN N) : CJet N where
   wave := fun u => (matWord a u*matWord a u).trace
   first := fun i u => 2*((sunLieBasis N i).val*matWord a u*matWord a u).trace
@@ -161,8 +158,6 @@ theorem z_lap (a u : SUN N) :
   rw [casimir_exact hN,Matrix.smul_mul,one_mul,Matrix.trace_smul,smul_eq_mul]
   simp [Complex.ofReal_neg,neg_div]
 
-/-- The fundamental squared trace and square-word trace form an exact
-two-dimensional invariant sector. -/
 theorem z_square_lap (a u : SUN N) :
     ((zJet a).mul (zJet a)).lap u =
       (2*(fundamentalCasimir N:ℂ)-2/(N:ℂ))*((zJet a).wave u)^2 + 2*(wJet a).wave u := by

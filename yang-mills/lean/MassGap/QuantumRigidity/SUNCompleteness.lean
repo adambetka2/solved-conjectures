@@ -9,8 +9,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 open Matrix
 open scoped Matrix BigOperators Matrix.Norms.Frobenius
-namespace YMMassGap
-namespace SUNRigidity
+
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ}
 
@@ -27,7 +27,6 @@ theorem lie_trace_pair_real (X Y : sunLieAlgebra N) :
     simp only [Complex.neg_im,Complex.ofReal_im,neg_zero]
     linarith
 
-/-- Fundamental-generator completeness as a complex-linear matrix contraction. -/
 def casimirContract (A : Mat N) : Mat N :=
   ∑ i : BasisIndex N, ((sunLieBasis N i).val*A).trace • (sunLieBasis N i).val
 
@@ -92,9 +91,6 @@ theorem casimirContract_traceless (A : Mat N) (hA : A.trace = 0) :
   rw [hsplit,casimirContract_add,casimirContract_smul,casimirContract_lie,casimirContract_lie,
     smul_neg,neg_add]
 
-/-- Fierz completeness for the actual full Frobenius-normalized Lie basis.
-No explicit generator enumeration or representation-theoretic formula is
-assumed. This is the matrix form of the degree-two contraction. -/
 theorem casimirContract_exact (hN : 0 < N) (A : Mat N) :
     casimirContract A = -A + (A.trace/(N:ℂ)) • (1:Mat N) := by
   have hn : (N:ℂ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
@@ -143,7 +139,7 @@ theorem trace_norm_contraction (hN : 0 < N) (U : SUN N) :
     nlinarith only [hr]
   field_simp
   linarith
-/-- Entrywise contraction used to resolve the second tensor representation. -/
+
 theorem generator_entry_contraction (hN : 0 < N) (a b c d : Fin N) :
     ∑ i : BasisIndex N, (sunLieBasis N i).val a b * (sunLieBasis N i).val c d =
       -(if a=d ∧ b=c then (1:ℂ) else 0) +
@@ -209,6 +205,4 @@ theorem casimir_sandwich (hN : 0 < N) (A : Mat N) :
   rw [h1,h2]
   ring
 
-
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

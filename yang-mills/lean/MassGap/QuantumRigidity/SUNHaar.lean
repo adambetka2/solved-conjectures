@@ -11,10 +11,8 @@ set_option autoImplicit false
 open scoped BigOperators ENNReal NNReal
 open MeasureTheory Set Matrix
 
-namespace YMMassGap
-namespace SUNRigidity
+namespace YMMassGap.SUNRigidity
 
-/-- The actual matrix special-unitary group, with the subspace topology. -/
 abbrev SUN (N : ℕ) := Matrix.specialUnitaryGroup (Fin N) ℂ
 
 variable {N : ℕ}
@@ -83,7 +81,6 @@ instance sunBorelSpace (N : ℕ) : BorelSpace (SUN N) := ⟨rfl⟩
 def sunUnivPosCompact (N : ℕ) : TopologicalSpace.PositiveCompacts (SUN N) :=
   ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
 
-/-- Haar probability, normalized on the entire genuine compact group. -/
 def sunHaar (N : ℕ) : Measure (SUN N) :=
   Measure.haarMeasure (sunUnivPosCompact N)
 
@@ -143,7 +140,6 @@ instance sunHaarInv (N : ℕ) : Measure.IsInvInvariant (sunHaar N) := by
     (Measure.haarMeasure_eq_iff (sunUnivPosCompact N) ν).mpr hν_univ
   exact heq.symm
 
-/-- The normalized real fundamental trace used in Wilson plaquettes. -/
 def normTrace (U : SUN N) : ℝ := U.val.trace.re / (N : ℝ)
 
 theorem continuous_normTrace : Continuous (normTrace (N := N)) := by
@@ -164,7 +160,6 @@ theorem abs_normTrace_le_one (hN : 0 < N) (U : SUN N) :
   rw [normTrace, abs_div, abs_of_pos hn]
   exact (div_le_iff₀ hn).2 (by simpa using h)
 
-/-- Two distinct rows are negated by an actual determinant-one unitary. -/
 def rowSigns (i k : Fin N) (j : Fin N) : ℂ :=
   if j = i ∨ j = k then -1 else 1
 
@@ -229,5 +224,4 @@ theorem trace_mean_zero (hN : 2 ≤ N) :
     linarith
   simp [hzero]
 
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

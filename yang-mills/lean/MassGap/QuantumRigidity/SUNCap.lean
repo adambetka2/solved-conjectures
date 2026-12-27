@@ -12,8 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 open scoped BigOperators Matrix Matrix.Norms.Frobenius ENNReal
 open MeasureTheory Set Matrix
 
-namespace YMMassGap
-namespace SUNRigidity
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ}
 
@@ -46,10 +45,6 @@ theorem matrixCap_pos {R : ℝ} (hR : 0 < R) : 0 < sunHaar N (matrixCap N R) := 
   exact (matrixCap_open (N := N) R).measure_pos (sunHaar N)
     ⟨1, by simpa [matrixCap] using hR⟩
 
-/-- Uniform doubling of genuine Haar caps in the ambient Frobenius metric.
-The proof uses a single finite cover of the unit ball in the finite-dimensional
-matrix space, rescaled to each radius. It uses no manifold chart, no assumed
-volume asymptotics, and no spectral assumption. -/
 theorem matrixCap_doubling (N : ℕ) :
     ∃ C : ℕ, ∀ R : ℝ, 0 < R →
       sunHaar N (matrixCap N R) ≤ (C : ℝ≥0∞) * sunHaar N (matrixCap N (R/2)) := by
@@ -101,5 +96,4 @@ theorem matrixCap_doubling (N : ℕ) :
       measure_biUnion_finset_le _ _
     _ = _ := by simp [matrixBall_measure]
 
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

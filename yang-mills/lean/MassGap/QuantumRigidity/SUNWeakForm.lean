@@ -7,7 +7,6 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
-set_option linter.unusedSectionVars false
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius
 open MeasureTheory Set Real Topology
@@ -113,8 +112,7 @@ theorem LocalModel.incPotential_packet_bound (M : LocalModel N n r k) (R : ℝ)
     _ ≤ ∑ p : Fin k, ((1-normTrace (M.stapleHol p x*a))+R^2/(2*(N:ℝ))) :=
       Finset.sum_le_sum (fun p _ => he p)
     _ = _ := by simp [Finset.sum_add_distrib, LocalModel.incPotential, nsmul_eq_mul]
-/-- True translated variational packet on the selected link, tensored with a
-smooth state of all the remaining links, with derivatives witnessed. -/
+
 def FullState.packetLink (R : ℝ) (hR : 0 < R) (a : SUN N) (φ : RestState N n) : FullState N n where
   wave := fun z => shiftedPacket R a z.1*φ.wave z.2
   linkGrad := fun i z => shiftedDeriv R a i z.1*φ.wave z.2
@@ -156,8 +154,6 @@ private theorem packetLink_frozen_energy (M : LocalModel N n r k) (κ J : ℝ)
       ((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).mul
         (continuous_const.mul (φ.cont.pow 2))))), integral_const_mul, integral_const_mul]
 
-
-/-- Exact selected-link trial cost for the positive shifted plaquette form. -/
 def packetCost (κ J : ℝ) (k : ℕ) (R : ℝ) : ℝ :=
   κ*(capK (N := N) R / capMass (N := N) R) + J*(k:ℝ)*(R^2/(2*(N:ℝ)))
 
@@ -216,8 +212,6 @@ theorem packetLink_energy_bound (M : LocalModel N n r k) (κ J : ℝ) (hJ : 0 �
   have h := mul_le_mul_of_nonneg_left hI hJ
   nlinarith
 
-/-- The selected-link packet compares the full variational bottom to the bottom
-of the frozen interacting fibres, retaining every incident magnetic term. -/
 theorem fullBottom_le_frozen (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (R : ℝ) (hR : 0 < R) : fullBottom M κ J ≤ frozenBottom M κ J + packetCost (N := N) κ J k R := by
   have h : fullBottom M κ J - packetCost (N := N) κ J k R ≤ frozenBottom M κ J := by
@@ -233,9 +227,6 @@ theorem fullBottom_le_frozen (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ 
     linarith
   linarith
 
-/-- Actual weak-coupling selected-link form comparison with exact packet cost.
-It only uses the ordinary smooth Haar form domain and the infimum of the full
-Rayleigh quotient, not a spectral-window assumption. -/
 theorem weak_form_relative (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (R : ℝ) (hR : 0 < R) (f : FullState N n) :
     κ*fullLinkK f ≤ fullEnergy M κ J f - fullBottom M κ J*fullMass f +
@@ -244,11 +235,6 @@ theorem weak_form_relative (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ
   have h2 := mul_le_mul_of_nonneg_right (fullBottom_le_frozen M κ J hκ hJ R hR) (fullMass_nonneg f)
   nlinarith
 
-
-
-/-- A coupling-optimized local bound with a constant depending only on the
-actual gauge group. No assumed gap, no chart-volume estimate and no lattice
-volume enters the proof. -/
 theorem weak_form_relative_uniform (N : ℕ) [Fact (2 ≤ N)] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {n r k : ℕ} (M : LocalModel N n r k) (κ J : ℝ),
       0 < κ → 0 ≤ J → ∀ f : FullState N n,
@@ -315,6 +301,5 @@ theorem complex_weak_form_relative_uniform (N : ℕ) [Fact (2 ≤ N)] :
   rw [complexBottom_eq_real M κ J hκ.le hJ]
   unfold complexEnergy complexLinkK complexMass
   nlinarith
-
 
 end YMMassGap.QuantumRigidity.SUNHamiltonianForm

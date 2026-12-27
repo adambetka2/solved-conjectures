@@ -15,6 +15,7 @@ open YMMassGap.SUNRigidity
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm
 open YMMassGap.QuantumRigidity.SUNPlaquetteComm
 open YMMassGap.QuantumRigidity.SUNQuadraticTrace
+
 namespace YMMassGap.QuantumRigidity.SUNPlaquettePoisson
 
 variable {N : ℕ} [Fact (2 ≤ N)]
@@ -50,6 +51,7 @@ theorem lap_scale (c : ℝ) (g : TwiceState N) (u : SUN N) :
   simp [TwiceState.scale,← Finset.mul_sum,mul_neg]
 
 def absJet (a : SUN N) : TwiceState N := ((zJet a).mul (zJet a).conj).realPart
+
 def reSquareJet (a : SUN N) : TwiceState N := ((zJet a).mul (zJet a)).realPart
 def squareWordJet (a : SUN N) : TwiceState N := (wJet a).realPart
 
@@ -134,9 +136,6 @@ theorem trace_square_identity_two (a u : SUN 2) :
   simp [Complex.mul_re,Complex.conj_re,Complex.conj_im,h]
   ring
 
-/-- Exact, explicitly constructed Poisson test for the centered squared
-fundamental plaquette trace. Unlike a global Haar Poincare estimate, it
-uses only the degree-two tensor sector. -/
 def secondPoisson (a : SUN N) : TwiceState N :=
   if N=2 then TwiceState.scale (1/16) (absJet a)
   else
@@ -175,15 +174,13 @@ theorem haarTraceVariance_pos (N : ℕ) [Fact (2 ≤ N)] : 0 < haarTraceVariance
     have hn : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
     positivity
 
--- The gradient is right-translation invariant in the staple argument.
 theorem secondPoisson_first_translate (a u : SUN N) (i : Axis N) :
     (secondPoisson a).first i u = (secondPoisson (1:SUN N)).first i (u*a) := by
   unfold secondPoisson
   split_ifs <;>
-    simp [TwiceState.scale,TwiceState.add,absJet,reSquareJet,squareWordJet,CJet.realPart,CJet.mul,CJet.conj,zJet,wJet,matWord]
+    simp [TwiceState.scale,TwiceState.add,absJet,reSquareJet,squareWordJet,
+      CJet.realPart,CJet.mul,CJet.conj,zJet,wJet,matWord]
 
-/-- Uniform boundedness of the explicitly constructed Poisson derivative
-over the actual compact gauge group, independent of all lattice volume. -/
 theorem secondPoisson_grad_bound (N : ℕ) [Fact (2 ≤ N)] :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ a u : SUN N,
       ∑ i : Axis N, ((secondPoisson a).first i u)^2 ≤ B := by

@@ -12,8 +12,8 @@ set_option maxHeartbeats 1800000
 
 open Matrix
 open scoped Matrix BigOperators
-namespace YMMassGap
-namespace SUNRigidity
+
+namespace YMMassGap.SUNRigidity
 
 variable {N : ℕ}
 
@@ -25,6 +25,7 @@ def starLinear (N : ℕ) : Mat N →ₗ[ℝ] Mat N where
     simp
 
 abbrev hermSpace (N : ℕ) : Submodule ℝ (Mat N) := (starLinear N - LinearMap.id).ker
+
 abbrev skewSpace (N : ℕ) : Submodule ℝ (Mat N) := (starLinear N + LinearMap.id).ker
 
 theorem mem_hermSpace (A : Mat N) : A ∈ hermSpace N ↔ Aᴴ = A := by
@@ -45,8 +46,6 @@ def skewPart (A : Mat N) : skewSpace N :=
     rw [Matrix.conjTranspose_smul, Matrix.conjTranspose_sub, Matrix.conjTranspose_conjTranspose,
       star_trivial, ← neg_sub, smul_neg])⟩
 
-/-- Hermitian and skew-Hermitian parts give the actual real-linear
-decomposition of the complex matrix vector space. -/
 def hermSkewEquiv (N : ℕ) : Mat N ≃ₗ[ℝ] (hermSpace N × skewSpace N) where
   toFun A := (hermPart A, skewPart A)
   invFun x := x.1.val + x.2.val
@@ -86,8 +85,6 @@ def hermSkewEquiv (N : ℕ) : Mat N ≃ₗ[ℝ] (hermSpace N × skewSpace N) whe
       rw [Matrix.conjTranspose_smul, star_trivial]
       module
 
-/-- Multiplication by i identifies the real Hermitian and skew-Hermitian
-matrix spaces. -/
 def hermToSkew (N : ℕ) : hermSpace N ≃ₗ[ℝ] skewSpace N where
   toFun A := ⟨Complex.I • A.val, (mem_skewSpace _).2 (by
     rw [Matrix.conjTranspose_smul, (mem_hermSpace _).1 A.property,
@@ -169,8 +166,6 @@ def lieKerTraceEquiv (N : ℕ) : sunLieAlgebra N ≃ₗ[ℝ] (traceIm N).ker whe
   map_add' X Y := by apply Subtype.ext; apply Subtype.ext; rfl
   map_smul' c X := by apply Subtype.ext; apply Subtype.ext; rfl
 
-/-- The actual Lie algebra dimension, proved by the real matrix decomposition
-and the onto imaginary-trace map, rather than an assumed generator count. -/
 theorem sunLie_finrank (hN : 0 < N) :
     Module.finrank ℝ (sunLieAlgebra N) = N^2-1 := by
   have h := LinearMap.finrank_range_add_finrank_ker (traceIm N)
@@ -178,5 +173,4 @@ theorem sunLie_finrank (hN : 0 < N) :
     Module.finrank_self, ← (lieKerTraceEquiv N).finrank_eq, skew_finrank] at h
   omega
 
-end SUNRigidity
-end YMMassGap
+end YMMassGap.SUNRigidity

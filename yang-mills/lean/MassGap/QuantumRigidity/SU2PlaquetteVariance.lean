@@ -1,7 +1,7 @@
 module
 
 public import MassGap.QuantumRigidity.SU2HamiltonianForm
-public import MassGap.QuantumRigidity.SU2PlaquetteComm
+public import MassGap.QuantumRigidity.SU2PlaquetteCommutator
 public import MassGap.QuantumRigidity.SU2HaarPath
 
 @[expose] public section
@@ -30,7 +30,6 @@ private theorem cont_integrable {X : Type*} [TopologicalSpace X] [CompactSpace X
     {μ : Measure X} [IsFiniteMeasure μ] {F : X → ℝ} (hF : Continuous F) :
     Integrable F μ := hF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- Genuine Haar projection of the selected link onto its constant mode. -/
 def linkAvg (f : FullState n) (x : RestCfg n) : ℝ :=
   ∫ u : SU2, f.wave (u,x) ∂su2Haar
 
@@ -110,7 +109,6 @@ theorem constantMass_le_mass (f : FullState n) : constantMass f ≤ fullMass f :
   rw [variance_expand] at h
   linarith
 
-/-- Uniform local Haar Poincaré estimate on actual entangled form states. -/
 theorem fluctMass_le_kinetic (f : FullState n) :
     fluctMass f ≤ 3*Real.pi^2*fullLinkK f := by
   have hpt (x : RestCfg n) :
@@ -135,8 +133,6 @@ theorem fluctMass_le_kinetic (f : FullState n) :
   rw [← integral_prod_symm _ hv, ← integral_prod_symm _ hk] at hh
   exact hh.trans_eq (by rw [fullLinkK_eq_prod]; rfl)
 
-/-- The selected-link vacuum-mode mass loss for any normalized strong-coupling
-state of the genuine smooth variational core. No eigenstate is assumed. -/
 theorem strong_form_fluctuation (M : LocalModel n r k) (κ J b : ℝ) (hκ : 0 < κ) (hJ : 0 ≤ J)
     (f : FullState n) (hm : fullMass f = 1)
     (hb : fullEnergy M κ J f ≤ fullBottom M κ J+b) :
@@ -146,9 +142,6 @@ theorem strong_form_fluctuation (M : LocalModel n r k) (κ J b : ℝ) (hκ : 0 <
     (by positivity : 0 ≤ 3*Real.pi^2)
   nlinarith
 
-
-/-- Cauchy's inequality for two actual continuous wavefunctions on a compact
-probability space, obtained from the integrated nonnegative square. -/
 private theorem integral_cauchy_sq {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [IsFiniteMeasure μ]
     (f g : X → ℝ) (hf : Continuous f) (hg : Continuous g) :
@@ -173,9 +166,6 @@ private theorem integral_cauchy_sq {X : Type*} [TopologicalSpace X] [CompactSpac
   change C^2≤A*B
   nlinarith
 
-/-- All bounded actual local observables differ from their constant-link
-contribution by a bound controlled solely by the genuine selected-link
-fluctuation norm, with no product-state or spectral assumption. -/
 theorem observable_difference_sq (f : FullState n) (w : SU2×RestCfg n → ℝ)
     (hw : Continuous w) (hwb : ∀ z, |w z| ≤ 1) :
     ((∫ z, w z*f.wave z^2 ∂productHaar n) -
@@ -199,7 +189,8 @@ theorem observable_difference_sq (f : FullState n) (w : SU2×RestCfg n → ℝ)
     have hpt (z : SU2×RestCfg n) : H z^2 ≤ 2*(f.wave z^2+(constantPart f z)^2) := by
       unfold H; nlinarith [sq_nonneg (f.wave z-constantPart f z)]
     have hh := integral_mono (cont_integrable (μ := productHaar n) (hH.pow 2))
-      (cont_integrable (μ := productHaar n) (continuous_const.mul ((f.cont.pow 2).add ((constantPart_cont f).pow 2)))) hpt
+      (cont_integrable (μ := productHaar n) (continuous_const.mul
+        ((f.cont.pow 2).add ((constantPart_cont f).pow 2)))) hpt
     change (∫ z, H z^2 ∂productHaar n) ≤ ∫ z, 2*(f.wave z^2+(constantPart f z)^2) ∂productHaar n at hh
     rw [integral_const_mul, integral_add (f := fun z => f.wave z^2) (g := fun z => constantPart f z^2)
       (cont_integrable (f.cont.pow 2)) (cont_integrable ((constantPart_cont f).pow 2)),
@@ -214,7 +205,6 @@ theorem observable_difference_sq (f : FullState n) (w : SU2×RestCfg n → ℝ)
     (cont_integrable (hw.mul (f.cont.pow 2))) (cont_integrable (hw.mul ((constantPart_cont f).pow 2)))] at hc
   nlinarith
 
-/-- One actual incident Wilson plaquette as an observable on all link factors. -/
 def observedTrace (M : LocalModel n r k) (p : Fin k) (z : SU2×RestCfg n) : ℝ :=
   stapleTrace (M.stapleHol p z.2) z.1
 
@@ -265,8 +255,6 @@ theorem plaquetteSquare_difference_sq (M : LocalModel n r k) (p : Fin k) (f : Fu
   rw [observedTrace_const_square] at hh
   exact hh
 
-/-- An actual nontrivial local plaquette fluctuation in every normalized
-strong-coupling low-energy form state, with a volume-independent threshold. -/
 theorem strong_form_plaquette_variance (M : LocalModel n r k) (p : Fin k)
     (κ J b : ℝ) (hκ : 0 < κ) (hJ : 0 ≤ J)
     (f : FullState n) (hm : fullMass f=1)
@@ -290,9 +278,6 @@ theorem strong_form_plaquette_variance (M : LocalModel n r k) (p : Fin k)
     nlinarith
   nlinarith
 
-
-
-/-- Scalar multiplication of the actual smooth form domain. -/
 def scaleState (c : ℝ) (f : FullState n) : FullState n where
   wave := fun z => c*f.wave z
   linkGrad := fun i z => c*f.linkGrad i z
@@ -329,8 +314,6 @@ theorem scaleState_energy (M : LocalModel n r k) (κ J c : ℝ) (f : FullState n
   simp_rw [he,integral_const_mul]
   ring
 
-/-- An actual normalized differentiable state arbitrarily close to the
-independently defined finite-volume variational energy bottom. -/
 theorem exists_normalized_near_bottom (M : LocalModel n r k) (κ J b : ℝ)
     (hb : 0 < b) :
     ∃ f : FullState n, fullMass f=1 ∧ fullEnergy M κ J f < fullBottom M κ J+b := by
@@ -348,11 +331,6 @@ theorem exists_normalized_near_bottom (M : LocalModel n r k) (κ J b : ℝ)
     convert hvlt using 1
     ring
 
-/-- At sufficiently strong coupling (the threshold depends only on the incident
-plaquette count, not the environment size), true normalized near-minimizers
-of the actual real Hamiltonian form have strictly positive plaquette variance.
-This is a variational non-vacuum fluctuation certificate, not a spectral-window
-existence theorem for an unbuilt selfadjoint operator. -/
 theorem exists_strong_form_plaquette_fluctuation (M : LocalModel n r k) (p : Fin k)
     (κ J : ℝ) (hκ : 0 < κ) (hJ : 0 < J)
     (hsmall : 3*Real.pi^2*(J+J*(k:ℝ)) ≤ κ/4096) :

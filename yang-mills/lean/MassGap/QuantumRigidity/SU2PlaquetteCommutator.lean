@@ -13,10 +13,8 @@ open YMMassGap.QuantumRigidity.SU2ElectricPacket
 
 namespace YMMassGap.QuantumRigidity.SU2PlaquetteComm
 
-/-- The selected-link normalized trace of a Wilson plaquette with frozen staple. -/
 def stapleTrace (a u : SU2) : ℝ := SU2.normTrace (a*u)
 
-/-- Actual directional derivative along the i-th left rotation, proved below. -/
 def stapleGrad (a : SU2) (i : Fin 3) (u : SU2) : ℝ := -(u*a).1 i.succ
 
 theorem stapleTrace_cont (a : SU2) : Continuous (stapleTrace a) :=
@@ -65,8 +63,6 @@ theorem stapleGrad_hasDeriv (a u : SU2) (i : Fin 3) :
   rw [hfun]
   exact h.congr_deriv (by ring)
 
-/-- Exact round SU(2) gradient identity for any true staple, not a bound
-postulated by the strong-coupling argument. -/
 theorem stapleGrad_sq (a u : SU2) :
     ∑ i : Fin 3, stapleGrad a i u^2 = 1-stapleTrace a u^2 := by
   unfold stapleGrad stapleTrace
@@ -84,7 +80,6 @@ theorem stapleTrace_mean (a : SU2) : ∫ u, stapleTrace a u ∂su2Haar = 0 := by
   unfold stapleTrace
   rw [integral_su2Haar_mul_left a SU2.normTrace, integral_su2Haar_normTrace]
 
-/-- Exact Haar variance of the normalized fundamental plaquette trace. -/
 theorem trace_sq_mean : ∫ u : SU2, u.1 0^2 ∂su2Haar = (1:ℝ)/4 := by
   have h0 := packetMoment_step 0
   have h1 := packetMoment_step 1
@@ -110,11 +105,9 @@ theorem stapleTrace_sq_mean (a : SU2) : ∫ u, stapleTrace a u^2 ∂su2Haar = (1
   rw [integral_su2Haar_mul_left a (fun u => SU2.normTrace u^2)]
   exact trace_sq_mean
 
-/-- Left differentiation along the actual quaternion group rotations. -/
 def axisDeriv (i : Fin 3) (f : SU2 → ℝ) (u : SU2) : ℝ :=
   deriv (fun t : ℝ => f (rotPath i t*u)) 0
 
-/-- Actual positive (minus) round-link Laplace differential expression. -/
 def linkLaplace (f : SU2 → ℝ) (u : SU2) : ℝ :=
   - ∑ i : Fin 3, axisDeriv i (axisDeriv i f) u
 
@@ -131,8 +124,6 @@ theorem staple_laplace (a u : SU2) :
   simp_rw [(stapleGrad_hasDeriv a u _).deriv]
   simp [nsmul_eq_mul]
 
-/-- Twice differentiable actual left-rotation state (the derivatives are
-witnessed, not assumed in the commutator identity). -/
 structure TwiceState where
   wave : SU2 → ℝ
   first : Fin 3 → SU2 → ℝ
@@ -154,8 +145,6 @@ theorem TwiceState.laplace (f : TwiceState) (u : SU2) :
   unfold axisDeriv
   simp_rw [(f.second_eq _ _).deriv]
 
-/-- Multiplication by the actual plaquette trace, with genuine first and
-second left-rotation derivatives. -/
 def TwiceState.traceMul (a : SU2) (f : TwiceState) : TwiceState where
   wave := fun u => stapleTrace a u*f.wave u
   first := fun i u => stapleGrad a i u*f.wave u+stapleTrace a u*f.first i u
@@ -185,8 +174,6 @@ def TwiceState.traceMul (a : SU2) (f : TwiceState) : TwiceState where
     simp only [hzero,one_mul]
     ring
 
-/-- Exact non-Abelian selected-link commutator, the local differential identity
-behind the strong-coupling non-vacuum plaquette band. -/
 theorem staple_commutator (a : SU2) (f : TwiceState) (u : SU2) :
     linkLaplace (f.traceMul a).wave u - stapleTrace a u*linkLaplace f.wave u =
       3*stapleTrace a u*f.wave u - 2*∑ i : Fin 3, stapleGrad a i u*f.first i u := by
@@ -195,8 +182,6 @@ theorem staple_commutator (a : SU2) (f : TwiceState) (u : SU2) :
     Fintype.card_fin,nsmul_eq_mul, mul_assoc, ← Finset.mul_sum]
   ring
 
-/-- Pointwise squared commutator remainder controlled by the true local
-electric gradient, not by the full volume's magnetic operator norm. -/
 theorem staple_commutator_remainder (a : SU2) (f : TwiceState) (u : SU2) :
     (linkLaplace (f.traceMul a).wave u - stapleTrace a u*linkLaplace f.wave u -
       3*stapleTrace a u*f.wave u)^2 ≤ 4*∑ i : Fin 3, (f.first i u)^2 := by

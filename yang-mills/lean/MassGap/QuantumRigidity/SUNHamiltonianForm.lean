@@ -34,7 +34,6 @@ theorem normTrace_inv (a : SUN N) : normTrace a⁻¹ = normTrace a := by
   change (a.valᴴ).trace.re / _ = a.val.trace.re / _
   rw [Matrix.trace_conjTranspose, Complex.star_def, Complex.conj_re]
 
-/-- The selected link is separated from the finite product of the other actual SU(N) links. -/
 abbrev RestCfg (N n : ℕ) := Fin n → SUN N
 
 def restHaar (N n : ℕ) : Measure (RestCfg N n) := Measure.pi (fun _ => (sunHaar N))
@@ -43,7 +42,6 @@ instance (N n : ℕ) : IsProbabilityMeasure (restHaar N n) := by
   unfold restHaar
   infer_instance
 
-/-- Oriented link in a Wilson plaquette. -/
 structure SignedLink (n : ℕ) where
   link : Fin n
   inverse : Bool
@@ -57,9 +55,6 @@ theorem SignedLink.continuous_eval {n : ℕ} (a : SignedLink n) : Continuous (a.
   · exact (continuous_apply _).inv
   · exact continuous_apply _
 
-/-- Nonincident four-link plaquettes and the three remaining factors of each
-incident plaquette. An incident trace is cyclically written as tr(staple*u);
-an inverse occurrence can first be inverted and cyclically permuted. -/
 structure LocalModel (N n r k : ℕ) where
   rest : Fin r → Fin 4 → SignedLink n
   staple : Fin k → Fin 3 → SignedLink n
@@ -114,7 +109,6 @@ theorem LocalModel.incPotential_nonneg (M : LocalModel N n r k) (u : SUN N) (x :
   intro p hp
   linarith [(abs_le.mp (normTrace_abs (M.stapleHol p x*u))).2]
 
-/-- Every distinct incident plaquette has zero trace mean over its true Haar link. -/
 theorem LocalModel.incPotential_average (M : LocalModel N n r k) (x : RestCfg N n) :
     ∫ u : SUN N, M.incPotential u x ∂(sunHaar N) = (k:ℝ) := by
   unfold LocalModel.incPotential
@@ -130,14 +124,13 @@ theorem LocalModel.incPotential_average (M : LocalModel N n r k) (x : RestCfg N 
     simp_rw [h]
     simp
   · intro p hp
-    exact (continuous_const.sub (continuous_normTrace.comp (continuous_const.mul continuous_id))).integrable_of_hasCompactSupport
+    exact (continuous_const.sub
+      (continuous_normTrace.comp (continuous_const.mul continuous_id))).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
 def restRotate (e : Fin n) (i : Axis N) (t : ℝ) (x : RestCfg N n) : RestCfg N n :=
   Function.update x e (axisPath N i t*x e)
 
-/-- Smooth real form core; derivative witnesses are actual left derivatives,
-not an assumed coercivity or ground-state property. -/
 structure RestState (N n : ℕ) where
   wave : RestCfg N n → ℝ
   grad : Fin n → Axis N → RestCfg N n → ℝ
@@ -169,8 +162,6 @@ def RestState.constant (N n : ℕ) : RestState N n where
   grad_cont := fun _ _ => continuous_const
   deriv_eq := fun _ _ _ => hasDerivAt_const _ _
 
-/-- Exactly the vacuum of the selected bare electric link, tensored with a
-genuine smooth state of all other links. -/
 def FullState.constantLink (φ : RestState N n) : FullState N n where
   wave := fun z => φ.wave z.2
   linkGrad := fun _ _ => 0
@@ -202,8 +193,6 @@ def fullMass (f : FullState N n) : ℝ :=
 def fullLinkK (f : FullState N n) : ℝ :=
   ∫ u : SUN N, ∫ x, ∑ i : Axis N, (f.linkGrad i (u,x))^2 ∂restHaar N n ∂(sunHaar N)
 
-/-- Actual positive-shifted Wilson magnetic Hamiltonian quadratic form,
-written as iterated Haar integration over the selected link and its complement. -/
 def fullEnergy (M : LocalModel N n r k) (κ J : ℝ) (f : FullState N n) : ℝ :=
   κ*fullLinkK f + ∫ u : SUN N, frozenEnergy M κ J u (f.slice u) ∂(sunHaar N)
 
@@ -278,6 +267,7 @@ def fullRayleigh (M : LocalModel N n r k) (κ J : ℝ) : Set ℝ :=
   {v | ∃ f : FullState N n, 0 < fullMass f ∧ v = fullEnergy M κ J f / fullMass f}
 
 def restBottom (M : LocalModel N n r k) (κ J : ℝ) : ℝ := sInf (restRayleigh M κ J)
+
 def frozenBottom (M : LocalModel N n r k) (κ J : ℝ) : ℝ := sInf (frozenRayleigh M κ J)
 def fullBottom (M : LocalModel N n r k) (κ J : ℝ) : ℝ := sInf (fullRayleigh M κ J)
 
@@ -355,7 +345,6 @@ private theorem frozenEnergy_integrable (M : LocalModel N n r k) (κ J : ℝ) (f
     Integrable (fun u : SUN N => frozenEnergy M κ J u (f.slice u)) (sunHaar N) :=
   (cont_integrable (μ := (sunHaar N).prod (restHaar N n)) (full_joint_density_cont M κ J f)).integral_prod_left
 
-/-- Lower comparison through actual integrated frozen fibres. -/
 theorem fullEnergy_ge_frozen (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (f : FullState N n) : κ*fullLinkK f + frozenBottom M κ J*fullMass f ≤ fullEnergy M κ J f := by
   have h := integral_mono ((fullMass_integrable f).const_mul (frozenBottom M κ J))
@@ -365,8 +354,6 @@ theorem fullEnergy_ge_frozen (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ 
   unfold fullEnergy fullMass
   linarith
 
-/-- Strong-coupling lower comparison dropping only the nonnegative incident
-magnetic terms. The bottom is defined by the actual remaining-link Rayleigh form. -/
 theorem fullEnergy_ge_rest (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (f : FullState N n) : κ*fullLinkK f + restBottom M κ J*fullMass f ≤ fullEnergy M κ J f := by
   have h := integral_mono ((fullMass_integrable f).const_mul (restBottom M κ J))
@@ -392,7 +379,6 @@ theorem constantLink_energy (M : LocalModel N n r k) (κ J : ℝ) (φ : RestStat
       (cont_integrable (continuous_const.mul
         ((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).mul (φ.cont.pow 2)))) ,
       integral_const_mul]
-    -- The multiplication in the actual density is left-associated.
   have hi : Integrable (fun z : SUN N × RestCfg N n => M.incPotential z.1 z.2*φ.wave z.2^2)
       ((sunHaar N).prod (restHaar N n)) :=
     cont_integrable (M.continuous_incPotential.mul ((φ.cont.comp continuous_snd).pow 2))
@@ -406,8 +392,6 @@ theorem constantLink_energy (M : LocalModel N n r k) (κ J : ℝ) (φ : RestStat
   simp_rw [integral_mul_const,M.incPotential_average,integral_const_mul]
   simp [integral_const,probReal_univ,restMass,mul_assoc]
 
-/-- Actual strong-coupling trial energy gives the upper comparison of infima.
-No assumed minimizer, spectrum or positivity of a ground state is used. -/
 theorem fullBottom_le_rest (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J) :
     fullBottom M κ J ≤ restBottom M κ J + J*(k:ℝ) := by
   have h : fullBottom M κ J - J*(k:ℝ) ≤ restBottom M κ J := by
@@ -421,15 +405,12 @@ theorem fullBottom_le_rest (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ
     linarith
   linarith
 
-/-- Strong-coupling local electric coercivity on the actual Haar-product
-Hamiltonian form core, relative to its independently defined variational bottom. -/
 theorem strong_form_relative (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (f : FullState N n) :
     κ*fullLinkK f ≤ fullEnergy M κ J f - fullBottom M κ J*fullMass f + J*(k:ℝ)*fullMass f := by
   have h1 := fullEnergy_ge_rest M κ J hκ hJ f
   have h2 := mul_le_mul_of_nonneg_right (fullBottom_le_rest M κ J hκ hJ) (fullMass_nonneg f)
   nlinarith
-
 
 theorem strong_form_low_energy (M : LocalModel N n r k) (κ J b : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (f : FullState N n) (hm : fullMass f = 1)
@@ -465,16 +446,12 @@ theorem SignedLink.flip_eval {n : ℕ} (a : SignedLink n) (x : RestCfg N n) :
   | mk e inv =>
     cases inv <;> simp [SignedLink.flip,SignedLink.eval]
 
-/-- Every negative selected slot may use the reversed triple with all three
-other orientations flipped: its true trace then has a positive selected link. -/
 theorem negative_staple_trace (s : Fin 3 → SignedLink n) (x : RestCfg N n) (u : SUN N) :
     normTrace ((s 0).eval x * (s 1).eval x * (s 2).eval x * u⁻¹) =
       normTrace (((s 2).flip.eval x)*((s 1).flip.eval x)*((s 0).flip.eval x)*u) := by
   rw [trace_inverse_slot]
   simp [SignedLink.flip_eval, mul_inv_rev, mul_assoc]
 
-/-- Complex smooth states are represented by their actual real and imaginary
-wavefunctions with genuine left derivative witnesses. -/
 structure ComplexFullState (N n : ℕ) where
   re : FullState N n
   im : FullState N n
@@ -489,7 +466,6 @@ def complexLinkK (f : ComplexFullState N n) : ℝ := fullLinkK f.re + fullLinkK 
 def complexEnergy (M : LocalModel N n r k) (κ J : ℝ) (f : ComplexFullState N n) : ℝ :=
   fullEnergy M κ J f.re + fullEnergy M κ J f.im
 
-/-- The complex mass is exactly the genuine L² mass in iterated Haar variables. -/
 theorem complexMass_eq_integral (f : ComplexFullState N n) :
     complexMass f = ∫ u : SUN N, ∫ x, Complex.normSq (f.wave (u,x)) ∂restHaar N n ∂(sunHaar N) := by
   have hpt (u : SUN N) (x : RestCfg N n) :
@@ -509,8 +485,6 @@ theorem complexMass_eq_integral (f : ComplexFullState N n) :
   simp_rw [heq]
   rw [integral_add h1 h2]
 
-/-- Extension of the actual local form estimate to complex wavefunctions by
-the exact real/imaginary splitting of the Dirichlet and magnetic forms. -/
 theorem complex_strong_form_relative (M : LocalModel N n r k) (κ J : ℝ) (hκ : 0 ≤ κ) (hJ : 0 ≤ J)
     (f : ComplexFullState N n) :
     κ*complexLinkK f ≤ complexEnergy M κ J f-fullBottom M κ J*complexMass f +
@@ -520,8 +494,6 @@ theorem complex_strong_form_relative (M : LocalModel N n r k) (κ J : ℝ) (hκ 
   unfold complexLinkK complexEnergy complexMass
   nlinarith
 
-/-- The independently defined real and complex Rayleigh bottoms agree, not a
-circular identification of a spectral gap. -/
 def complexRayleigh (M : LocalModel N n r k) (κ J : ℝ) : Set ℝ :=
   {v | ∃ f : ComplexFullState N n, 0 < complexMass f ∧ v = complexEnergy M κ J f / complexMass f}
 

@@ -37,9 +37,6 @@ private theorem circle_polar (x y : ℝ) :
       change y = ‖z‖*(y/‖z‖)
       field_simp
 
-/-- Bounded, exact Euler angle decomposition into three actual one-parameter
-left rotations. In particular every configuration difference has a path of
-three such segments, with no numerical decomposition or measurable selection. -/
 theorem euler_three (u : SU2) :
     ∃ a b c : ℝ, |a| ≤ Real.pi ∧ |b| ≤ Real.pi ∧ |c| ≤ Real.pi ∧
       u = rotPath 0 a * rotPath 1 b * rotPath 0 c := by
@@ -92,7 +89,6 @@ theorem euler_three (u : SU2) :
     · change u.1 3 = SU2.qmul (SU2.qmul (rotPath 0 a).1 (rotPath 1 b).1) (rotPath 0 c).1 3
       rw [hw,← hsin2,← hsin]; simp [rotPath,SU2.qmul,Real.sin_sub]; ring
 
-
 private theorem rot_add (i : Fin 3) (t s : ℝ) :
     rotPath i (t+s)=rotPath i s*rotPath i t := by
   apply Subtype.ext; funext j
@@ -111,7 +107,6 @@ theorem rot_continuous (i : Fin 3) : Continuous (rotPath i) := by
 private theorem cont_haar_integrable {f : SU2 → ℝ} (hf : Continuous f) : Integrable f su2Haar :=
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- The scalar Cauchy inequality on an actual bounded interval, from a square. -/
 theorem square_interval (q : ℝ → ℝ) (hq : Continuous q) (t : ℝ) (ht : 0 ≤ t) :
     (∫ s in (0:ℝ)..t, q s)^2 ≤ t*(∫ s in (0:ℝ)..t, q s^2) := by
   let A := ∫ s in (0:ℝ)..t, q s
@@ -135,8 +130,6 @@ theorem square_interval (q : ℝ → ℝ) (hq : Continuous q) (t : ℝ) (ht : 0 
   change A^2 ≤ t*B
   nlinarith
 
-/-- True derivative along an entire fixed-axis path follows from the actual
-derivative at identity by the group law. -/
 theorem path_hasDeriv (i : Fin 3) (f g : SU2 → ℝ)
     (hd : ∀ u, HasDerivAt (fun t : ℝ => f (rotPath i t*u)) (g u) 0)
     (u : SU2) (t : ℝ) :
@@ -164,8 +157,6 @@ theorem path_pointwise_sq (i : Fin 3) (f g : SU2 → ℝ)
   rw [← hFTC]
   exact square_interval _ hc t ht
 
-/-- Uniform integrated path cost at positive time. Haar measure is preserved
-at every point of the path, hence the bound uses genuine integrated energy. -/
 theorem step_sq_pos (i : Fin 3) (f g : SU2 → ℝ)
     (hf : Continuous f) (hg : Continuous g)
     (hd : ∀ u, HasDerivAt (fun t : ℝ => f (rotPath i t*u)) (g u) 0)
@@ -218,12 +209,9 @@ theorem step_sq (i : Fin 3) (f g : SU2 → ℝ)
     rw [heq]
     simpa [sq] using hh
 
-
 def axisEnergy (g : Fin 3 → SU2 → ℝ) : ℝ :=
   ∑ i, ∫ u : SU2, (g i u)^2 ∂su2Haar
 
-/-- Every Haar translation is controlled by the true three-axis Dirichlet form.
-The constant is not claimed sharp. -/
 theorem translate_sq (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
     (hf : Continuous f) (hg : ∀ i, Continuous (g i))
     (hd : ∀ i u, HasDerivAt (fun t : ℝ => f (rotPath i t*u)) (g i u) 0) (v : SU2) :
@@ -293,8 +281,6 @@ theorem translate_sq (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
   have h4 := mul_nonneg (sq_nonneg Real.pi) (hE 2)
   nlinarith
 
-/-- Non-sharp but entirely analytic Haar Poincaré inequality on genuine
-smooth SU(2) functions, with no imported spectral-gap assertion. -/
 theorem haar_poincare (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
     (hf : Continuous f) (hg : ∀ i, Continuous (g i))
     (hd : ∀ i u, HasDerivAt (fun t : ℝ => f (rotPath i t*u)) (g i u) 0) :

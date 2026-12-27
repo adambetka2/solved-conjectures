@@ -14,10 +14,6 @@ open MeasureTheory Set Real Filter Topology
 
 namespace YMMassGap.QuantumRigidity.SU2ElectricPacket
 
-/-- Actual unit left rotation; same quaternion rotation as
-`MasterAssembly.SU2SchwingerDyson.rotPath`. The basic private calculus
-lemmas below reproduce the repository's `LoopEquations`/`ClassKernel`
-identity at the lighter Haar import boundary. -/
 def rotPath (i : Fin 3) (t : ℝ) : SU2 :=
   ⟨fun k => if k = 0 then Real.cos t else if k = i.succ then Real.sin t else 0, by
     fin_cases i <;> simp [Real.cos_sq_add_sin_sq]⟩
@@ -33,6 +29,7 @@ private lemma rotPath_zero (i : Fin 3) : rotPath i 0 = 1 := by
   apply Subtype.ext; funext k
   change (rotPath i 0).1 k = SU2.qone k
   fin_cases i <;> fin_cases k <;> simp [rotPath, SU2.qone]
+
 private lemma integrable_su2 {f : SU2 → ℝ} (hf : Continuous f) : Integrable f su2Haar :=
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
@@ -100,8 +97,6 @@ private theorem su2Haar_left_ibp (i : Fin 3) {G G' : SU2 → ℝ}
     simpa only [rotPath_zero, one_mul] using h.2
   exact hderiv_int.unique hderiv_zero
 
-
-/-- Polynomial Haar moments of the true normalized SU(2) Haar measure. -/
 def packetMoment (n : ℕ) : ℝ :=
   ∫ u : SU2, (1 + u.1 0) ^ n ∂su2Haar
 
@@ -128,7 +123,6 @@ private theorem sphere_sum (u : SU2) :
 theorem packetMoment_zero : packetMoment 0 = 1 := by
   simp [packetMoment, integral_const, probReal_univ]
 
-/-- Exact, analytic shifted Haar-moment recurrence, by invariant integration by parts. -/
 theorem packetMoment_step (n : ℕ) :
     ((n : ℝ) + 3) * packetMoment (n+1) = (2*(n : ℝ)+3) * packetMoment n := by
   cases n with
@@ -182,7 +176,6 @@ theorem packetMoment_pos (n : ℕ) : 0 < packetMoment n := by
     have hm : 0 < ((n:ℝ)+3)*packetMoment (n+1) := by rw [h]; exact hpos
     exact pos_of_mul_pos_right hm (by positivity : 0 ≤ (n:ℝ)+3)
 
-/-- True radial unit packet, not a numerically certified approximation. -/
 def packet (m : ℕ) (u : SU2) : ℝ :=
   (1 + u.1 0)^m / Real.sqrt (packetMoment (2*m))
 
@@ -199,7 +192,6 @@ theorem packet_normalized (m : ℕ) :
   rw [integral_div]
   exact div_self (packetMoment_pos (2*m)).ne'
 
-/-- Exact Haar expectation of the identity-centered packet. -/
 theorem packet_mean (m : ℕ) :
     (∫ u : SU2, u.1 0 * packet m u ^ 2 ∂su2Haar) = (2*(m:ℝ))/(2*(m:ℝ)+3) := by
   simp_rw [packet_sq, ← mul_div_assoc]
@@ -214,8 +206,6 @@ theorem packet_mean (m : ℕ) :
   field_simp [ne_of_gt (packetMoment_pos (2*m)), show 2*(m:ℝ)+3 ≠ 0 by positivity]
   nlinarith
 
-
-/-- All imaginary quaternion means vanish by exact Haar inversion symmetry. -/
 theorem packet_imag_mean (m : ℕ) (i : Fin 3) :
     ∫ u : SU2, u.1 i.succ * packet m u^2 ∂su2Haar = 0 := by
   have hh := integral_su2Haar_inv (fun u => u.1 i.succ * packet m u^2)
@@ -231,7 +221,6 @@ theorem packet_imag_mean (m : ℕ) (i : Fin 3) :
   rw [heq, integral_neg] at hh
   linarith
 
-/-- Actual left-invariant derivative of the positive polynomial packet. -/
 theorem packet_hasDeriv (m : ℕ) (i : Fin 3) (u : SU2) :
     HasDerivAt (fun t : ℝ => packet (m+1) (rotPath i t * u))
       (-((m:ℝ)+1) * u.1 i.succ * (1+u.1 0)^m /
@@ -242,11 +231,9 @@ theorem packet_hasDeriv (m : ℕ) (i : Fin 3) (u : SU2) :
   simp only [hzero, one_mul, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
   ring
 
-/-- The round S³ electric Dirichlet form, defined by derivatives in all three actual left rotations. -/
 def dirichlet (f : SU2 → ℝ) : ℝ :=
   ∫ u : SU2, ∑ i : Fin 3, (deriv (fun t : ℝ => f (rotPath i t * u)) 0)^2 ∂su2Haar
 
-/-- Exact kinetic energy of the normalized global polynomial packet. -/
 theorem packet_dirichlet (m : ℕ) :
     dirichlet (packet (m+1)) = 3*((m:ℝ)+1)^2/(4*((m:ℝ)+1)+1) := by
   unfold dirichlet
@@ -275,8 +262,6 @@ theorem packet_dirichlet (m : ℕ) :
   field_simp [ne_of_gt (packetMoment_pos (2*m+2)), show 4*((m:ℝ)+1)+1 ≠ 0 by positivity]
   nlinarith
 
-
-/-- Bounded pole moment of true Haar, used to measure concentration without sharp caps. -/
 def scaledMoment (n : ℕ) : ℝ := packetMoment n / 2^n
 
 theorem scaledMoment_integral (n : ℕ) :
@@ -294,7 +279,6 @@ theorem scaledMoment_step (n : ℕ) :
   field_simp
   nlinarith
 
-/-- Sharp cubic power of the squared pole moment, directly from the exact recurrence. -/
 theorem scaledMoment_cubic (n : ℕ) :
     ((n:ℝ)+2)^3 * scaledMoment n ^ 2 ≤ 8 := by
   induction n with
@@ -318,9 +302,6 @@ theorem scaledMoment_cubic (n : ℕ) :
         nlinarith
       _ ≤ 8 := ih
 
-/-- An orthonormal finite frame of genuine continuous functions whose span is
-stable under all left translations. This includes any complete real matrix
-coefficient truncation, not an assumption about pointwise density. -/
 structure TranslationFrame (ι : Type*) [Fintype ι] [DecidableEq ι] where
   basis : ι → SU2 → ℝ
   continuous_basis : ∀ i, Continuous (basis i)
@@ -328,10 +309,6 @@ structure TranslationFrame (ι : Type*) [Fintype ι] [DecidableEq ι] where
   translate : ∀ (a : SU2) (c : ι → ℝ), ∃ d : ι → ℝ,
       ∀ u : SU2, (∑ i, d i * basis i u) = ∑ i, c i * basis i (a*u)
 
-/-- For every real Haar-normalized differentiable state, a small actual trace
-deficit forces large electric Dirichlet energy. The regularity assumptions are
-the existence and continuity of the genuine left derivatives, not a spectral
-or coercivity assumption. -/
 theorem radial_uncertainty
     (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
     (hf : Continuous f) (hg : ∀ i, Continuous (g i))
@@ -430,7 +407,6 @@ theorem radial_uncertainty
   have hh := congrArg (fun x : ℝ => x^2) hcTrace
   nlinarith
 
-/-- A concrete frame witness: constant modes in actual Haar L². -/
 def constantFrame : TranslationFrame Unit where
   basis := fun _ _ => 1
   continuous_basis := fun _ => continuous_const
@@ -502,7 +478,6 @@ theorem diagonal_le (x y : SU2) : W.diagonal x ≤ W.diagonal y := by
   · have hxpos : 0 < W.diagonal x := lt_of_le_of_ne (W.diagonal_nonneg x) (Ne.symm hx)
     exact le_of_mul_le_mul_left (by simpa [pow_two] using hcs) hxpos
 
-/-- Exact Haar reproducing-kernel diagonal, derived from translation stability. -/
 theorem diagonal_eq_dim (u : SU2) : W.diagonal u = (Fintype.card ι : ℝ) := by
   classical
   have hconst : W.diagonal = fun _ => W.diagonal u := by
@@ -516,15 +491,11 @@ theorem diagonal_eq_dim (u : SU2) : W.diagonal u = (Fintype.card ι : ℝ) := by
   rw [hconst, integral_const, probReal_univ, one_smul] at heq
   exact heq
 
-/-- No separately assumed `L∞` estimate: the frame hypotheses imply this exact pointwise bound. -/
 theorem eval_density (c : ι → ℝ) (u : SU2) :
     W.synth c u ^ 2 ≤ (Fintype.card ι : ℝ) * (∫ v : SU2, W.synth c v ^ 2 ∂su2Haar) := by
   rw [W.synth_norm_sq c]
   simpa [W.diagonal_eq_dim u, mul_comm] using W.synth_eval_bound c u
 
-/-- Universal observable obstruction for actual Haar states in a translation-stable
-frame, with no spectral-gap hypothesis. It uses a smooth pole moment rather than
-a numerical cap certificate. -/
 theorem deficit_bound (c : ι → ℝ) (m : ℕ) :
     (1-(Fintype.card ι : ℝ)*scaledMoment m) *
       (∫ u : SU2, W.synth c u ^ 2 ∂su2Haar) ≤
@@ -571,9 +542,6 @@ theorem deficit_bound (c : ι → ℝ) (m : ℕ) :
   change (1-(Fintype.card ι : ℝ)*scaledMoment m)*M ≤ _
   nlinarith
 
-/-- The cubic lower bound on local Hilbert dimension. When a genuine normalized
-retained state has plaquette-coordinate deficit at most 1/m, the usual local
-dimension must grow at least as m^(3/2). -/
 theorem cutoff_dim_cubic (c : ι → ℝ) (m : ℕ)
     (hnorm : (∫ u : SU2, W.synth c u ^ 2 ∂su2Haar) = 1)
     (hdef : (m:ℝ) * (∫ u : SU2, (1-u.1 0)*W.synth c u^2 ∂su2Haar) ≤ 1) :
@@ -588,8 +556,6 @@ theorem cutoff_dim_cubic (c : ι → ℝ) (m : ℕ)
   have h2 := mul_le_mul_of_nonneg_left hc (sq_nonneg (Fintype.card ι : ℝ))
   nlinarith
 
-
-/-- The same obstruction for an arbitrary plaquette staple at a fixed link fibre. -/
 theorem translated_deficit_bound (c : ι → ℝ) (m : ℕ) (a : SU2) :
     (1-(Fintype.card ι : ℝ)*scaledMoment m) *
       (∫ u : SU2, W.synth c u ^ 2 ∂su2Haar) ≤
@@ -608,10 +574,6 @@ theorem translated_deficit_bound (c : ι → ℝ) (m : ℕ) (a : SU2) :
     simp_rw [hd']
   simpa only [hm,hb] using W.deficit_bound d m
 
-/-- Four actual oriented quaternion link factors (chosen retained link in the
-second positive slot), with arbitrary environment and full entanglement across
-that product. The coefficients specify the retained link space on each fibre,
-not any restriction on the remaining-link distribution. -/
 theorem plaquette_product_deficit_bound {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (c : X → ι → ℝ) (a b k : X → SU2) (m : ℕ)
     (hM : Integrable (fun x => ∫ u : SU2, W.synth (c x) u^2 ∂su2Haar) μ)
@@ -634,8 +596,6 @@ theorem plaquette_product_deficit_bound {X : Type*} [MeasurableSpace X] (μ : Me
   simp_rw [htrace]
   exact W.translated_deficit_bound (c x) m ((b x)⁻¹*(k x)⁻¹*a x)
 
-/-- A genuine entangled product-Haar plaquette observable obstruction:
-a local deficit ≤1/m implies cubic growth of squared local Hilbert dimension. -/
 theorem plaquette_product_cutoff_dim {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (c : X → ι → ℝ) (a b k : X → SU2) (m : ℕ)
     (hM : Integrable (fun x => ∫ u : SU2, W.synth (c x) u^2 ∂su2Haar) μ)
