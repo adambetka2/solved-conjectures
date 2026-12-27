@@ -66,10 +66,10 @@ lemma at_line (j : K →+* L) (ξ : Fin n → L) (f : symbols n K) (z : L) :
     exact mul_comm _ _
   exact DFunLike.congr_fun he f
 
-theorem over_line (hn : 0 < n) (hq : slots n < q)
+theorem rescaled_line (hn : 0 < n) (hq : slots n < q)
     (ht : ¬Ambient.Tests (RingHom.ker p)) (hz : ξ ≠ 0)
     (ha : ann n q ≤ RingHom.ker (eval₂Hom (j.comp p) ξ))
-    {f : symbols n K} (h : ∀ v ∈ vertical p, f • v ∈ mapped p) :
+    {f : symbols n K} (D : FirstOrderDeform (rescale f) (original p)) :
     lineEval j ξ f = 0 := by
   have : CharZero L := (RingHom.charZero_iff j.injective).mp inferInstance
   have : Infinite L := Infinite.of_injective (algebraMap ℚ L)
@@ -84,8 +84,15 @@ theorem over_line (hn : 0 < n) (hq : slots n < q)
   have hx : X i ∉ RingHom.ker (point j (z • ξ)) := by
     rw [RingHom.mem_ker,point,eval₂Hom_X']
     exact hi
-  exact vertical_support hn hq ht (RingHom.ker_isPrime (point j (z • ξ)))
-    ((support_iff _ _ _).mpr (fun a hh => SymbolPair.scale_ann (fun _ hw => ha hw) _ a hh)) hx h
+  exact rescaled_support hn hq ht (RingHom.ker_isPrime (point j (z • ξ)))
+    ((support_iff _ _ _).mpr (fun a hh => SymbolPair.scale_ann (fun _ hw => ha hw) _ a hh)) hx D
+
+theorem over_line (hn : 0 < n) (hq : slots n < q)
+    (ht : ¬Ambient.Tests (RingHom.ker p)) (hz : ξ ≠ 0)
+    (ha : ann n q ≤ RingHom.ker (eval₂Hom (j.comp p) ξ))
+    {f : symbols n K} (h : ∀ v ∈ vertical p, f • v ∈ mapped p) :
+    lineEval j ξ f = 0 :=
+  rescaled_line hn hq ht hz ha (weightedDeformation h)
 
 def dependent (p : Pol n q →+* K) (z : Fin n → K) :=
   mapped p ⊔ RingHom.ker (centre z) • vertical p

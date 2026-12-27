@@ -78,11 +78,11 @@ def weightedDeformation {f : symbols n K} (h : ∀ v ∈ vertical p, f • v ∈
     rintro ⟨v,hv,he⟩
     exact (mapped p).sub_mem_iff_left (h v hv) |>.mp he
 
-theorem vertical_support (hn : 0 < n) (hq : slots n < q)
+theorem rescaled_support (hn : 0 < n) (hq : slots n < q)
     (ht : ¬Ambient.Tests (RingHom.ker p)) {J : Ideal (symbols n K)} (hj : J.IsPrime)
     (ha : Module.annihilator (symbols n K) (original p) ≤ J)
     {i : Fin n} (hi : X i ∉ J)
-    {f : symbols n K} (h : ∀ v ∈ vertical p, f • v ∈ mapped p) : f ∈ J := by
+    {f : symbols n K} (D : FirstOrderDeform (rescale f) (original p)) : f ∈ J := by
   have : IsNoetherianRing (coeffRing n K) := MvPowerSeries.isNoetherianRing K
   have : IsNoetherianRing (symbols n K) := MvPolynomial.isNoetherianRing
   have : Module.Finite (symbols n K) (original p) :=
@@ -94,9 +94,16 @@ theorem vertical_support (hn : 0 < n) (hq : slots n < q)
   apply supported_zero hn hq (Extension.size hn hq) ht hL.1.1
     (fun c d hc => hL.1.2 (mapped_ann p (minor_mem c d hc)))
   intro F hF G hG
-  have he := noetherian_gabber _ (weightedDeformation h) hL F hF G hG
+  have he := noetherian_gabber _ D hL F hF G hG
   rw [StarData.bracket,rescale_star,rescale_star,← mul_sub] at he
   exact (hL.1.1.mem_or_mem he).resolve_left (fun ht => hf (hl ht))
+
+theorem vertical_support (hn : 0 < n) (hq : slots n < q)
+    (ht : ¬Ambient.Tests (RingHom.ker p)) {J : Ideal (symbols n K)} (hj : J.IsPrime)
+    (ha : Module.annihilator (symbols n K) (original p) ≤ J)
+    {i : Fin n} (hi : X i ∉ J)
+    {f : symbols n K} (h : ∀ v ∈ vertical p, f • v ∈ mapped p) : f ∈ J :=
+  rescaled_support hn hq ht hj ha hi (weightedDeformation h)
 
 lemma clear_finite {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
     {J : Ideal R} (hj : J.IsPrime) {A B : Submodule R M} (hA : A.FG)

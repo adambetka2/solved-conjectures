@@ -20,9 +20,14 @@ open Gromov.Differential
 
 variable {K : Type} [Field K] [CharZero K] {p : Pol n q →+* K}
 
-theorem line_powers (hn : 0 < n) (hq : slots n < q)
+theorem rescaled_powers {M : Type} [AddCommGroup M] [Module (symbols n K) M]
+    [Module.Finite (symbols n K) M] {B W : Submodule (symbols n K) M}
+    (lift : ∀ f : symbols n K, (∀ v ∈ W, f • v ∈ B) →
+      Nonempty (FirstOrderDeform (rescale f) (original p)))
+    (hn : 0 < n) (hq : slots n < q)
     (ht : ¬Ambient.Tests (RingHom.ker p)) (hi : I n q ≤ RingHom.ker p) (d : ℕ) :
-    ¬RingHom.ker (centre (0 : Fin n → K)) ^ d • vertical p ≤ near p 0 := by
+    ¬RingHom.ker (centre (0 : Fin n → K)) ^ d • W ≤
+      sat B (RingHom.ker_isPrime (centre (0 : Fin n → K))) := by
   intro hl
   obtain ⟨E,hE,k,z,hz,hb⟩ := lifted_direction hn hq ht hi
   obtain ⟨i,hi⟩ := Function.ne_iff.mp hz
@@ -32,11 +37,12 @@ theorem line_powers (hn : 0 < n) (hq : slots n < q)
   have : IsNoetherianRing (coeffRing n K) := MvPowerSeries.isNoetherianRing K
   have : IsNoetherianRing (symbols n K) := MvPolynomial.isNoetherianRing
   obtain ⟨f,hf,he⟩ := clear_finite (RingHom.ker_isPrime _) (IsNoetherian.noetherian _) hl
-  have ha : ∀ v ∈ vertical p, (f * X i ^ d) • v ∈ mapped p := by
+  have ha : ∀ v ∈ W, (f * X i ^ d) • v ∈ B := by
     intro v hv
     rw [mul_smul]
     exact he _ (Submodule.smul_mem_smul (Ideal.pow_mem_pow hx d) hv)
-  have hh := over_line hn hq ht hz hb ha
+  obtain ⟨D⟩ := lift _ ha
+  have hh := rescaled_line hn hq ht hz hb D
   have hx' : lineEval k z (X i) ≠ 0 := by
     rw [lineEval,eval₂Hom_X']
     exact mul_ne_zero Polynomial.X_ne_zero (Polynomial.C_ne_zero.mpr hi)
@@ -46,6 +52,12 @@ theorem line_powers (hn : 0 < n) (hq : slots n < q)
   rw [h0,Polynomial.eval_zero,zero_smul,show (0 : Fin n → E) = k ∘ (0 : Fin n → K)
     by ext; simp,point_map,RingHom.comp_apply] at hg
   exact hf ((map_eq_zero_iff k k.injective).mp hg.symm)
+
+theorem line_powers (hn : 0 < n) (hq : slots n < q)
+    (ht : ¬Ambient.Tests (RingHom.ker p)) (hi : I n q ≤ RingHom.ker p) (d : ℕ) :
+    ¬RingHom.ker (centre (0 : Fin n → K)) ^ d • vertical p ≤ near p 0 :=
+  rescaled_powers (B := mapped p) (W := vertical p)
+    (fun _ h => ⟨weightedDeformation h⟩) hn hq ht hi d
 
 theorem sample_growth (hn : 0 < n) (hq : slots n < q)
     (ht : ¬Ambient.Tests (RingHom.ker p)) (hi : I n q ≤ RingHom.ker p) :

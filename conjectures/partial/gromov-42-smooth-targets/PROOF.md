@@ -75,6 +75,8 @@ The key gap is to make the rescaling preserve a nonzero obstruction while forcin
 
 ## Further results
 
+Failure in any admissible dimensions would force a loss of at least $D+1-c$ in the rank of the shifted symbol matrix whenever the monomial set contains all degrees through $D$. One characteristic line works for all finite homogeneous covers at the chosen realization, with $c$ allowed to depend on the cover. For each fixed cover a single finite order of variation detects missing relations across all sufficient monomial supports. The [finite symbol projections](docs/symbol_projection.md) give the proof and the geometric upper estimate still needed for Step 12. (`growth_failure`, `uniform_failure`, `degree_reduction`)
+
 For $q\ge s_n+n$ there is a universal syzygy that survives flattening, so no persistent component exists. At $2\to4$, the first case with $q=s_n+1$, a surviving syzygy is checked explicitly. The homogeneous cubic flat adjoint is injective for all $n$. (`symbolAt_zeroPrime_of_ge_slots_add_n`, `no_persistent_of_ge_slots_add_n`, `symbolAt_zeroPrime_two_four`, `no_persistent_two_four`, `cubic_flat_adjoint_injective`)
 
 Theorem 1 also holds for targets $\mathbb R^q$ whose metric coefficients lie in a finitely generated differential algebra, such as periodic metrics, in every $q>s_n$. (`curved_nonlinear_finiteAlgebra`, `curved_nonlinear_finiteMetric`, `curved_nonlinear_periodic`)
