@@ -291,3 +291,152 @@ The exact export contains all 109 public theorem roots, with only
 `leanchecker-paranoid` accepted the export; `con-leche --verified`
 and `con-ron --verified` each accepted 43,705 declarations. Export
 SHA-256: `64da7208ab8aeb5bf9494d1220d3060cd9801f766f23d50f8d62166705612b63`.
+
+### All-SU(N) observable rigidity through the quadratic trace Poisson equation
+
+This development builds on the actual SU(N) form in #36. The strong-coupling
+nonzero plaquette variance now follows **without** a general Haar Poincaré
+inequality, assumed spectral gap, gauge fixing, or a replacement of the
+original axis-derivative form domain with a manifold-smooth core.
+
+**Actual model and normalization.** `SUNDimension` proves that the real
+dimension of the genuine traceless anti-Hermitian Lie submodule is N²−1:
+the Hermitian/skew decomposition is a real-linear equivalence, multiplication
+by i identifies its two summands, and the imaginary trace map on the
+skew-Hermitian part is onto with kernel su(N). For the actual complete
+Frobenius-orthonormal basis X_i, `SUNCasimir` proves the matrix identity
+
+```text
+Σ_i X_i² = −c_F I,       c_F = (N²−1)/N.
+```
+
+The sum of squares is basis-independent by Parseval. Conjugation by any
+unitary is a real-linear isometry of su(N), so the sum commutes with every
+unitary. Diagonal signs make its off-diagonal entries vanish, swaps equate
+its diagonal entries, and the trace determines the scalar. This is the
+Frobenius convention of #36, not the differently normalized round SU(2)
+metric. `SUNCompleteness` proves the full matrix contractions by expanding
+in that same actual orthonormal basis, then complex-linearly decomposing
+each traceless matrix into its Hermitian/skew parts:
+
+```text
+Σ_i tr(X_i A) X_i = −A + tr(A) I/N,
+Σ_i X_i A X_i     = −tr(A) I + A/N.
+```
+
+These are standard Casimir/Fierz identities, not asserted as novel
+representation theory. They are proved from the original matrix-group
+definitions here, with no imported generator normalization.
+
+**Genuine Haar moments.** `SUNMoments` uses determinant-one paired phases,
+row signs and signed row swaps, all actual members of SU(N). From the
+unitary column norm and Haar invariance it derives E|U_ij|²=1/N and
+E(Re U_ij)²=1/(2N). For N≥3 independently flipping two rows (one outside
+a chosen distinct pair) kills cross diagonal real moments. For N=2 the
+adjugate identity instead forces conjugate diagonal entries. Thus for
+the normalized real fundamental trace O=t(U),
+
+```text
+E_Haar O = 0,
+σ_N² := E_Haar O² = 1/4      (N=2),
+                    1/(2N²) (N≥3).
+```
+
+The same identities hold for every frozen staple by Haar translation.
+
+**Actual differential spectrum of the trace sector.** The modules
+`SUNHaarIBP`, `SUNPlaquetteComm`, and `SUNQuadraticTrace` prove derivatives
+along the original actual matrix-exponential basis flows. Differentiation
+under Haar is justified by compactness, continuous witnessed derivatives
+and translation invariance. Consequently the selected-link positive
+Laplace differential expression K satisfies KO=c_F O and
+Σ_i |X_i O|²≤1/N. For twice axis-differentiable waves the exact product
+commutator is
+
+```text
+K(Of) − O Kf = c_F Of − 2 Σ_i (X_i O)(X_i f),
+|K(Of) − O Kf − c_F Of|² ≤ (4/N) Σ_i |X_i f|².
+```
+
+For the actual holonomy V=u a, z=tr(V), w=tr(V²), the verified degree-two
+identities are
+
+```text
+K(z²)    = α z² + 2 w,
+K(w)     = α w + 2 z²,
+K(|z|²)  = 2N (|z|² − 1),
+α = 2 c_F − 2/N = 2N − 4/N.
+```
+
+Every identity is on the actual matrix trace functions, with first and
+second derivatives witnessed, rather than a postulated operator table.
+
+**Explicit local Poisson test and rigidity.** For N≥3, α>2. Define
+
+```text
+P(V) = 1/(2N²) [ |z|²/(2N)
+                  + α Re(z²)/(α²−4) − 2 Re(w)/(α²−4) ].
+```
+
+For N=2 use instead P=|z|²/16, since the SU(2) trace is real. Directly
+substituting the verified quadratic identities gives
+
+```text
+K P = O² − σ_N²
+```
+
+for all N≥2. The analogous mean Poisson solution is O/c_F. The actual
+gradients of these explicitly constructed tests have a uniform bound B_N
+on the compact group, independent of the frozen staple (right translation)
+and every other lattice link. The real form wave has exactly the original
+continuous witnessed axis derivatives. Integration by parts with
+(X_i P) f² gives
+
+```text
+∫ (K P) f² = 2 ∫ Σ_i (X_i P) f (X_i f).
+```
+
+Young's inequality yields, for every t>0, the following bound on the actual
+full finite-product state after integrating the remaining links (Fubini):
+
+```text
+|mean(O)|           ≤ t B_N M + K_e/t,
+|moment(O²) − σ_N² M| ≤ t B_N M + K_e/t.
+```
+
+Here M is the state's squared L² norm and K_e the selected electric
+Dirichlet form. Both inequalities extend to the actual complex form
+through exact real/imaginary splitting; the weighted complex observable
+is proved equal to the genuine integral against |ψ|².
+
+Combining the strong local form comparison from #36, for a normalized
+state with E≤E₀+b one has κK_e≤b+Jk. Let σ=σ_N² and choose
+t=σ/(8(B_N+1)), ε=tσ/8. If b+Jk≤κε, both moment errors are at most σ/4.
+As 0<σ≤1, the normalized plaquette variance is at least σ/2. All such
+real and complex near-bottom states satisfy this inequality.
+Normalized real near-bottom states actually exist by taking a witness
+from the independently defined variational energy infimum and rescaling:
+for J>0 and J+Jk≤κε this gives a genuine state with E<E₀+J and
+
+```text
+Var(plaquette) ≥ 1/8      (N=2),
+                1/(4N²) (N≥3).
+```
+
+This volume-independent theorem is verified for the actual form and
+observable, not merely a reformulation or a test of a small truncated
+matrix. The explicit local Poisson solution removes the separate need for
+a global Haar Poincaré estimate in proving this particular fluctuation
+certificate. It does **not** yet construct the closed self-adjoint
+Hamiltonian or certify an actual spectral band or its dynamics. Entropy,
+optimal representation truncation, weak-coupling infrared control,
+and continuum identification remain separate proof obligations.
+
+**Verification.** Scoped Lake build of `SUNObservableRigidity` and the
+eight new dependencies: 6,105 jobs, pinned Lean 4.38.0 nightly
+(2026-12-13). The exact export contains all 117 public theorem roots,
+with just `propext`, `Classical.choice`, and `Quot.sound` as axiom
+records. Independent leanchecker-paranoid accepted the complete export;
+con-leche and con-ron in verified mode each accepted 45,426 declarations.
+Export SHA-256:
+`a00af7c29138b8e6b54c7fd9b5e4c55d38aaf28b80572d1fdb1d20e2de55a8cf`.
