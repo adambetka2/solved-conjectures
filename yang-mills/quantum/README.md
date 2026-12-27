@@ -150,3 +150,144 @@ The four modules above passed the scoped Lake build on the repository-pinned Lea
 **Flux and temperature**
 
 [Flux pair](lean/Gromov/Quantum/FluxPair.lean) · [Trace bands](lean/Gromov/Quantum/TraceBands.lean) · [Rapidity](lean/Gromov/Quantum/Rapidity.lean) · [Thermal](lean/Gromov/Quantum/Thermal.lean) · [Thermal response](lean/Gromov/Quantum/ThermalResponse.lean) · [Thermal scale](lean/Gromov/Quantum/ThermalScale.lean)
+
+### Genuine SU(N) local Hamiltonian rigidity (all N ≥ 2)
+
+The local electric comparison is extended from the round SU(2)
+normalization to the actual special-unitary matrix group for every N ≥ 2.
+The six modules `SUNHaar`, `SUNLie`, `SUNCap`, `SUNHamiltonianForm`,
+`SUNPacket`, and `SUNWeakForm` use the following definitions.
+
+* `G = {U ∈ M_N(ℂ) : U U* = I, det U = 1}`, literally Mathlib's
+  `Matrix.specialUnitaryGroup (Fin N) ℂ`.
+* Haar probability is constructed on this compact matrix group, and left,
+  right and inversion invariance are proved. The Wilson fundamental trace
+  is `t(U) = Re tr(U)/N`.
+* `su(N) = {X : X* = −X, tr X = 0}` is the actual real submodule with
+  Frobenius inner product `Re tr(X*Y)`. The axes are a complete
+  orthonormal basis supplied by finite-dimensional inner-product geometry,
+  not a presumed list of generators or an assumed Casimir bound.
+  The actual matrix exponential `exp(tX)` is proved to lie in G:
+  skew-Hermitian diagonalization through the Hermitian spectral theorem
+  proves `det exp(X) = exp(tr X)`, and exponential adjoint and addition
+  identities give unitarity. The path has the actual matrix derivative
+  `exp(tX) X`.
+* A selected link u is separated from the finite product x of remaining
+  links. The model stores oriented four-link rest plaquettes and the full
+  three-link staples of the k incident plaquettes. Trace cyclicity and
+  inversion justify either selected-link orientation. The selected link
+  must occur once in each incident plaquette, as on a nondegenerate
+  periodic cubic spatial lattice.
+
+The real form domain consists of continuous waves with continuous
+witnessed derivatives along these actual basis paths. Complex waves are
+the exact real/imaginary splitting. Let M(f) be the squared L² norm,
+K_e(f) the integrated sum of squared derivatives on link e, and E(f)
+the actual positive-shifted Wilson magnetic Hamiltonian form, with
+kinetic coefficient κ and magnetic coefficient J. The variational
+bottom E₀ is an independently defined infimum over positive-mass waves.
+No ground eigenstate or assumed coercivity appears in these definitions.
+
+**Theorems.** For every such finite lattice model, every real or complex
+state, and κ, J ≥ 0,
+
+```text
+κ K_e(f) ≤ E(f) − E₀ M(f) + J k M(f).
+```
+
+For every N ≥ 2 there is a constant C_N ≥ 0, independent of the number of
+remaining links, plaquette geometry, and couplings, such that for κ > 0,
+J ≥ 0,
+
+```text
+κ K_e(f) ≤ E(f) − E₀ M(f) + C_N √(κ(κ+Jk)) M(f).
+```
+
+With bounded incident count this is the desired square-root weak-coupling
+local comparison. See `strong_form_relative`,
+`complex_strong_form_relative`, `weak_form_relative_uniform`, and
+`complex_weak_form_relative_uniform`. Real and complex Rayleigh bottoms
+are proved equal, rather than identified by definition.
+
+**Analytic proof.** Write E_rest for the bottom after deleting the incident
+magnetic terms and selected electric derivative. Integrating the genuine
+remaining-link slices gives E(f) ≥ κ K_e(f) + E_rest M(f).
+The normalized constant Haar link trial has no electric cost. Each
+incident trace has zero mean: left multiplication by a diagonal unitary
+that negates two distinct rows preserves Haar and flips the selected
+matrix entry; thus every fundamental-entry mean vanishes. The trial
+therefore gives E₀ ≤ E_rest + Jk. Subtracting these independently defined
+variational quantities proves the first inequality.
+
+For the second inequality retain **every incident interaction** in the
+frozen fiber. Let E_frozen be its bottom over all frozen selected-link
+values and actual remaining-link waves. Slicing gives
+E(f) ≥ κ K_e(f) + E_frozen M(f).
+
+The packet argument does not require the Haar radial density, a chart
+Jacobian, or a highest-weight spectral assumption. With R > 0 define
+
+```text
+p_R(U) = [max(0, 1 − ‖U−I‖_F²/R²)]².
+```
+
+The exact identity ‖U−I‖_F² = 2N(1−t(U)) shows this is a differentiable
+trace packet with continuous derivative, including its compact-support
+boundary. Haar mass of a radius-R Frobenius cap is at most D_N times that
+of radius R/2: cover the fixed ambient unit ball by finitely many balls
+of radius 1/4, rescale by R, and choose an actual group representative
+in every occupied cell. Every occupied cell is then covered by a
+translate of the radius-R/2 group cap, since left multiplication by a
+unitary preserves Frobenius distance. Finite-dimensional compactness
+supplies a fixed finite D_N, and the smaller open cap has strictly
+positive Haar mass.
+
+On the smaller cap p_R² ≥ 1/4; on the larger cap each orthonormal
+direction has |X_i p_R| ≤ 4/R, using tr X_i = 0 and the Frobenius trace
+Cauchy–Schwarz inequality; outside it the derivative vanishes.
+Consequently the normalized actual packet obeys
+
+```text
+K(p_R)/M(p_R) ≤ 64 D_N dim(su(N))/R².
+```
+
+This proof does not need to prescribe the dimension numerically.
+
+For a fixed staple s, use inversion invariance of the packet:
+
+```text
+t(sU) + t(sU⁻¹) − 2 t(s) = −Re tr(s(U−I)(U−I)*)/N.
+```
+
+Cyclic trace and Frobenius Cauchy–Schwarz bound its absolute value by
+‖U−I‖_F²/N. Pairing U and U⁻¹ eliminates the first-order magnetic
+disturbance, proving the normalized weighted deviation is at most
+R²/(2N). Right translation centers this packet on any frozen link a;
+multiplying by any actual remaining-link wave retains every staple,
+and the relative variational cost is at most
+
+```text
+κ C'_N/R² + Jk R²/(2N).
+```
+
+Using R² = √(κ/(κ+Jk)) bounds the cost by
+(C'_N+1) √(κ(κ+Jk)). Taking the infimum over frozen fibers and subtracting
+gives the second inequality. All steps use exact analytic inequalities
+and Haar invariance.
+
+**Scope.** These theorems establish relative coercivity on the actual
+finite-product SU(N) form core, not the self-adjoint spectral
+identification, a positive spectral gap, a uniform physical mass as
+lattice spacing tends to zero, or the full gauge-fixed/physical
+Hilbert-space construction. The numerical value of D_N is neither
+needed nor claimed optimal. This PR does not yet formally establish
+the all-SU(N) strong-coupling spectral band, Haar Poincaré sharpness,
+or entropy/representation-truncation theorems.
+
+**Verification.** Scoped Lake build of `SUNWeakForm` and all five new
+dependencies: 6,055 jobs on the pinned Lean 4.38.0 nightly (2026-12-13).
+The exact export contains all 109 public theorem roots, with only
+`propext`, `Classical.choice`, and `Quot.sound` as axiom records.
+`leanchecker-paranoid` accepted the export; `con-leche --verified`
+and `con-ron --verified` each accepted 43,705 declarations. Export
+SHA-256: `64da7208ab8aeb5bf9494d1220d3060cd9801f766f23d50f8d62166705612b63`.
