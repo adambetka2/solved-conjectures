@@ -47,6 +47,7 @@ public import MassGap.QuantumRigidity.SU2ElectricPacket
 public import MassGap.QuantumRigidity.SU2StrongFormConsequences
 public import MassGap.QuantumRigidity.SUNWeakForm
 public import MassGap.QuantumRigidity.SUNObservableRigidity
+public import MassGap.QuantumRigidity.CornerOverlap
 public import MassGap.QuantumRigidity.SmallFieldBlock
 public import MassGap.QuantumRigidity.AxialBox4D
 public import MassGap.QuantumRigidity.BlockRG4D
