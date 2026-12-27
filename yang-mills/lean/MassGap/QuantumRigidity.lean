@@ -43,6 +43,7 @@ public import MassGap.QuantumRigidity.LoopEquations
 public import MassGap.QuantumRigidity.GraphHolonomy
 public import MassGap.QuantumRigidity.BartaDarboux4D
 public import MassGap.QuantumRigidity.SU2DecayONeill
+public import MassGap.QuantumRigidity.SU2ElectricPacket
 public import MassGap.QuantumRigidity.SmallFieldBlock
 public import MassGap.QuantumRigidity.AxialBox4D
 public import MassGap.QuantumRigidity.BlockRG4D
