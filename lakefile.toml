@@ -233,12 +233,6 @@ roots = ["FormalRealizations"]
 globs = ["FormalRealizations.+"]
 
 [[lean_lib]]
-name = "FreeSurfaces"
-srcDir = "conjectures/partial/de-leo-free-surfaces-r5/lean"
-roots = ["FreeSurfaces"]
-globs = ["FreeSurfaces.+"]
-
-[[lean_lib]]
 name = "FreeTori"
 srcDir = "conjectures/partial/de-leo-gromov-22-free-tori/lean"
 roots = ["FreeTori"]
@@ -281,18 +275,6 @@ roots = ["JetDimension"]
 globs = ["JetDimension.+"]
 
 [[lean_lib]]
-name = "KillingData"
-srcDir = "conjectures/partial/beig-chrusciel-schoen-killing-data/lean"
-roots = ["KillingData"]
-globs = ["KillingData.+"]
-
-[[lean_lib]]
-name = "LocalEmbedding"
-srcDir = "conjectures/partial/long-4d-local-isometric-embedding/lean"
-roots = ["LocalEmbedding"]
-globs = ["LocalEmbedding.+"]
-
-[[lean_lib]]
 name = "MinimumWidth"
 srcDir = "conjectures/solved/gromov-44-minimum-power-width/lean"
 roots = ["MinimumWidth"]
@@ -321,18 +303,6 @@ name = "NashTwist"
 srcDir = "conjectures/solved/gromov-60-entire-nash-twist/lean"
 roots = ["NashTwist"]
 globs = ["NashTwist.+"]
-
-[[lean_lib]]
-name = "NullDust"
-srcDir = "conjectures/partial/touati-reverse-burnett-null-dust/lean"
-roots = ["NullDust"]
-globs = ["NullDust.+"]
-
-[[lean_lib]]
-name = "PartialFreeness"
-srcDir = "conjectures/partial/de-leo-partial-freeness/lean"
-roots = ["PartialFreeness"]
-globs = ["PartialFreeness.+"]
 
 [[lean_lib]]
 name = "PeriodicMetrics"
@@ -401,34 +371,10 @@ roots = ["WeightedPullbacks"]
 globs = ["WeightedPullbacks.+"]
 
 [[lean_lib]]
-name = "RadialLt"
-srcDir = "conjectures/partial/lieb-thirring-radial-sharp/lean"
-roots = ["RadialLT"]
-globs = ["RadialLT.+"]
-
-[[lean_lib]]
-name = "HaldaneSpin2"
-srcDir = "conjectures/partial/haldane-spin-2-chain/lean"
-roots = ["HaldaneSpinTwo"]
-globs = ["HaldaneSpinTwo", "HaldaneSpinTwo.+"]
-
-[[lean_lib]]
 name = "ExpanderCutoff"
 srcDir = "conjectures/partial/vertex-transitive-expander-cutoff/lean"
 roots = ["ExpanderCutoff"]
 globs = ["ExpanderCutoff", "ExpanderCutoff.+"]
-
-[[lean_lib]]
-name = "PluralityStablest"
-srcDir = "conjectures/partial/plurality-is-stablest/lean"
-roots = ["PluralityStablest"]
-globs = ["PluralityStablest", "PluralityStablest.+"]
-
-[[lean_lib]]
-name = "HaldaneFull"
-srcDir = "conjectures/partial/haldane-full-conjecture/lean"
-roots = ["HaldaneFull"]
-globs = ["HaldaneFull", "HaldaneFull.+"]
 
 [[lean_lib]]
 name = "DpUndecidability"
@@ -443,40 +389,10 @@ roots = ["SpectralGraphs"]
 globs = ["SpectralGraphs", "SpectralGraphs.+"]
 
 [[lean_lib]]
-name = "FranklUnionClosed"
-srcDir = "conjectures/partial/frankl-union-closed-sets/lean"
-roots = ["FranklUnionClosed"]
-globs = ["FranklUnionClosed", "FranklUnionClosed.+"]
-
-[[lean_lib]]
-name = "HadamardDet"
-srcDir = "conjectures/partial/hadamard-maximal-determinant/lean"
-roots = ["HadamardDet"]
-globs = ["HadamardDet", "HadamardDet.+"]
-
-[[lean_lib]]
 name = "Conway99"
 srcDir = "conjectures/partial/conway-99-graph/lean"
 roots = ["Conway99"]
 globs = ["Conway99", "Conway99.+"]
-
-[[lean_lib]]
-name = "PolyaEigenvalues"
-srcDir = "conjectures/partial/polya-dirichlet-eigenvalues/lean"
-roots = ["PolyaEigenvalues"]
-globs = ["PolyaEigenvalues", "PolyaEigenvalues.+"]
-
-[[lean_lib]]
-name = "ReedBound"
-srcDir = "conjectures/partial/reed-chromatic-bound/lean"
-roots = ["ReedBound"]
-globs = ["ReedBound", "ReedBound.Statement", "ReedBound.BrooksSmallDegree"]
-
-[[lean_lib]]
-name = "KmExtremal"
-srcDir = "conjectures/partial/kaul-mudrock-extremal-covers/lean"
-roots = ["KmExtremal"]
-globs = ["KmExtremal", "KmExtremal.+"]
 
 [[lean_lib]]
 name = "DpKfold"
@@ -489,12 +405,6 @@ name = "DpHypergraph"
 srcDir = "conjectures/solved/dp-hypergraph-color-functions/lean"
 roots = ["DPHypergraph"]
 globs = ["DPHypergraph", "DPHypergraph.+"]
-
-[[lean_lib]]
-name = "DpSigned"
-srcDir = "conjectures/partial/dp-signed-graphs/lean"
-roots = ["DPSigned"]
-globs = ["DPSigned", "DPSigned.+"]
 
 [[lean_lib]]
 name = "DpThreshold"
@@ -573,15 +483,3 @@ name = "SurfaceGap"
 srcDir = "yang-mills/proofs/surface-gap/lean"
 roots = ["SurfaceGap"]
 globs = ["SurfaceGap"]
-
-[[lean_lib]]
-name = "BorsukR4"
-srcDir = "conjectures/partial/borsuk-partition-4d/lean"
-roots = ["BorsukR4.SimplexShaving"]
-globs = ["BorsukR4.+"]
-
-[[lean_lib]]
-name = "SampleCompression"
-srcDir = "conjectures/partial/sample-compression/lean"
-roots = ["SampleCompression"]
-globs = ["SampleCompression", "SampleCompression.+"]
