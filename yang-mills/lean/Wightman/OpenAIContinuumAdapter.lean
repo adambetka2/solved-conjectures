@@ -437,4 +437,3 @@ end YMMassGap.OpenAIContinuumAdapter
 #print axioms YMMassGap.OpenAIContinuumAdapter.openai_wightman_gap_of_calibration
 #print axioms YMMassGap.OpenAIContinuumAdapter.openai_wilson_plaquette_gtg_commutator_bounds
 #print axioms YMMassGap.OpenAIContinuumAdapter.openai_wightman_gap_of_shifted_thermal_rg
-#print axioms YMMassGap.OpenAIContinuumAdapter.openai_wightman_gap_of_three_regime_gtg_rg

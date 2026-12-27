@@ -11,6 +11,8 @@ public import MassGap.Quantum.YM2D
 public import MassGap.Lattice.Wilson4D
 public import MassGap.Lattice.MassGapTransfer
 public import MassGap.QuantumRigidity.WilsonLocalTaylor
+public import MassGap.QuantumRigidity.WilsonTrace
+public import MassGap.QuantumRigidity.CompactTrace
 
 @[expose] public section
 

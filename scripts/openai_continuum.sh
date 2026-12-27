@@ -18,6 +18,7 @@ while :; do
     single) modes="${modes}single "; cur=packing ;;
     gtg|response) modes="$modes$cur "; cur=innovation ;;
     window|odd) modes="$modes$cur "; cur=register ;;
+    gram) modes="${modes}gram "; cur=edge ;;
     pressure|bits) modes="$modes$cur "; cur=edge ;;
     stress) modes="${modes}stress charge "; cur=edge ;;
     collar|edge) modes="$modes$cur "; cur=mean ;;
@@ -57,6 +58,7 @@ add_build bits Mathlib.MeasureTheory.Integral.Pi
 add_build radial Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.Calculus.ParametricIntegral
 if has edge; then builds="$builds +MassGap.Shift"
 elif has mean; then builds="$builds +MassGap.Shift.Rhythm"; fi
+add_build gram +MassGap.QuantumRigidity.CompactTrace
 add_build pressure +MassGap.Torus.Entropy +MassGap.ScaleAnomaly.ContinuumLogTwo Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 add_build tube +MassGap.Shift.Tube
 add_build packing +MassGap.QuantumRigidity.StressPackingEdge
@@ -161,6 +163,11 @@ if [ "$CHECK_SHIFT" = full ]; then
     stage_shifts Radial
     stage yang-mills/lean/Wightman/ShiftRadialTransfer.lean ShiftRadialTransfer
     grep '^#print axioms ' "$work/ShiftRadial.lean" >> "$work/ShiftRadialTransfer.lean"
+  fi
+  if has gram; then
+    stage yang-mills/lean/Wightman/PhysicalDecay.lean PhysicalDecay
+    stage yang-mills/lean/Wightman/PhysicalDecayCheck.lean PhysicalDecayCheck
+    stage yang-mills/lean/Wightman/GramDecay.lean GramDecay
   fi
   if has pressure; then
     stage yang-mills/lean/Wightman/PhysicalDecay.lean PhysicalDecay

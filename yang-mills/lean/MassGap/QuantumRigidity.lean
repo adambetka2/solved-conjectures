@@ -54,3 +54,5 @@ public import MassGap.QuantumRigidity.FluxInstability
 public import MassGap.QuantumRigidity.QuaternionicBound4D
 public import MassGap.QuantumRigidity.WilsonGramFrame
 public import MassGap.QuantumRigidity.WilsonLocalTaylor
+public import MassGap.QuantumRigidity.WilsonTrace
+public import MassGap.QuantumRigidity.CompactTrace
