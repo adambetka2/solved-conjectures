@@ -6,6 +6,7 @@ public import MassGap.RigidityStep.Operator
 public import MassGap.ThermalBridge.Crossing
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
@@ -665,18 +666,18 @@ theorem wilsonPhysTransfer_preserves_fluxSector (β : ℝ) (e : Fin 3 → Bool)
     fluxSign e α • wilsonTransferCLM a b c β ψ.1
   rw [wilsonTransferCLM_comm_centerUnitary, hψ α, map_smul]
 
-private lemma continuous_wilsonKernelApprox (β : ℝ) (M : ℕ) :
+lemma continuous_wilsonKernelApprox (β : ℝ) (M : ℕ) :
     Continuous (fun p : SpaceRect a b c × SpaceRect a b c => wilsonKernelApprox a b c β M p.1 p.2) := by
   unfold wilsonKernelApprox
   refine continuous_finsetSum _ fun k _ => continuous_const.mul (continuous_finsetSum _ fun s _ => ?_)
   exact ((continuous_gaugeAvgMonom a b c β k s).comp continuous_fst).mul
     ((continuous_gaugeAvgMonom a b c β k s).comp continuous_snd)
 
-private def wilsonApproxCLM (β : ℝ) (M : ℕ) : LatticeL2 a b c →L[ℝ] LatticeL2 a b c :=
+def wilsonApproxCLM (β : ℝ) (M : ℕ) : LatticeL2 a b c →L[ℝ] LatticeL2 a b c :=
   kernelCLM (μ := spaceHaar a b c) (wilsonKernelApprox a b c β M)
     (continuous_wilsonKernelApprox a b c β M)
 
-private lemma wilsonApproxCLM_eq_sum_rankOne (β : ℝ) (M : ℕ) :
+theorem wilsonApproxCLM_eq_sum_rankOne (β : ℝ) (M : ℕ) :
     wilsonApproxCLM a b c β M =
       ∑ k ∈ Finset.range M, ∑ s : Fin k → CoordIdx a b c,
         rankOneCLM (μ := spaceHaar a b c) (gaugeAvgMonom a b c β k s)
@@ -772,6 +773,15 @@ private lemma wilsonApproxCLM_eq_sum_rankOne (β : ℝ) (M : ℕ) :
   refine Finset.sum_congr rfl fun s _ => ?_
   dsimp only [Hk]
   rw [toLpCont_smul]
+
+theorem wilsonApproxCLM_error (β : ℝ) (M : ℕ) :
+    ‖wilsonTransferCLM a b c β - wilsonApproxCLM a b c β M‖ ≤
+      wilsonTaylorTail a b c β M := by
+  rw [wilsonTransferCLM, wilsonApproxCLM, kernelCLM_sub]
+  have hnn := (abs_nonneg (wilsonKernel a b c β 1 1 -
+    wilsonKernelApprox a b c β M 1 1)).trans
+      (wilsonKernelApprox_error a b c β M 1 1)
+  exact kernelCLM_opNorm_le _ hnn (wilsonKernelApprox_error a b c β M)
 
 private lemma tendsto_wilsonApproxCLM (β : ℝ) :
     Tendsto (wilsonApproxCLM a b c β) atTop (nhds (wilsonTransferCLM a b c β)) := by
@@ -1727,6 +1737,74 @@ theorem wilsonTransferCLM_quad_le_of_exc_le {β r : ℝ} (hβ : 0 ≤ β)
     exact hquad_sum.summable.tsum_le_tsum hterm_le (hsumm_sq.mul_left _)
   rw [tsum_mul_left] at hstep1
   exact hstep1.trans (mul_le_mul_of_nonneg_left htsum_le (mul_nonneg hlam.le hr_nn))
+
+theorem wilsonTransferCLM_quad_le_top {β : ℝ} (hβ : 0 ≤ β)
+    (ψ : LatticeL2 a b c) :
+    inner ℝ ψ (wilsonTransferCLM a b c β ψ) ≤
+      wilsonTopEig a b c β * ‖ψ‖ ^ 2 := by
+  have hT_mem : wilsonTransferCLM a b c β ψ ∈ KerOrth a b c β := by
+    rw [Submodule.mem_orthogonal]
+    intro v hv
+    rw [LinearMap.mem_ker] at hv
+    change wilsonTransferCLM a b c β v = 0 at hv
+    rw [← wilsonTransferCLM_symm, hv, inner_zero_left]
+
+  have hrepr : HasSum (fun i : EigIdx a b c β =>
+      inner ℝ (eigVec a b c β i) (wilsonTransferCLM a b c β ψ) • eigVec a b c β i)
+      (wilsonTransferCLM a b c β ψ) := by
+    have h1 := (wilsonHilbertBasis a b c β).hasSum_repr ⟨wilsonTransferCLM a b c β ψ, hT_mem⟩
+    have h2 := h1.mapL (KerOrth a b c β).subtypeL
+    refine h2.congr_fun fun i => ?_
+    rw [map_smul, HilbertBasis.repr_apply_apply, wilsonHilbertBasis_apply]
+    rfl
+  have hquad_sum : HasSum (fun i : EigIdx a b c β =>
+      eigVal a b c β i * (inner ℝ (eigVec a b c β i) ψ) ^ 2)
+      (inner ℝ ψ (wilsonTransferCLM a b c β ψ)) := by
+    have h2 := hrepr.mapL (innerSL ℝ ψ)
+    refine h2.congr_fun fun i => ?_
+    rw [innerSL_apply_apply, real_inner_smul_right, ← wilsonTransferCLM_symm,
+      wilsonTransferCLM_eigVec, real_inner_smul_left, real_inner_comm ψ]
+    ring
+
+  have hterm_le : ∀ i : EigIdx a b c β,
+      eigVal a b c β i * (inner ℝ (eigVec a b c β i) ψ) ^ 2 ≤
+        wilsonTopEig a b c β * (inner ℝ (eigVec a b c β i) ψ) ^ 2 := fun i =>
+    mul_le_mul_of_nonneg_right (eigVal_bounds a b c hβ i).2 (sq_nonneg _)
+  have hbes := (eigVec_orthonormal a b c β).tsum_inner_products_le ψ
+  have hsumm_bes := (eigVec_orthonormal a b c β).inner_products_summable ψ
+  have hsumm_sq : Summable (fun i : EigIdx a b c β => (inner ℝ (eigVec a b c β i) ψ) ^ 2) :=
+    hsumm_bes.congr fun i => by rw [Real.norm_eq_abs, sq_abs]
+  have htsum_le : ∑' i : EigIdx a b c β, (inner ℝ (eigVec a b c β i) ψ) ^ 2 ≤ ‖ψ‖ ^ 2 := by
+    have heq : (fun i : EigIdx a b c β => (inner ℝ (eigVec a b c β i) ψ) ^ 2) =
+        fun i => ‖inner ℝ (eigVec a b c β i) ψ‖ ^ 2 := funext fun i => by rw [Real.norm_eq_abs, sq_abs]
+    rw [heq]; exact hbes
+  have hstep1 : inner ℝ ψ (wilsonTransferCLM a b c β ψ) ≤
+      ∑' i : EigIdx a b c β, wilsonTopEig a b c β * (inner ℝ (eigVec a b c β i) ψ) ^ 2 := by
+    rw [← hquad_sum.tsum_eq]
+    exact hquad_sum.summable.tsum_le_tsum hterm_le (hsumm_sq.mul_left _)
+  rw [tsum_mul_left] at hstep1
+  exact hstep1.trans (mul_le_mul_of_nonneg_left htsum_le (wilsonTopEig_pos a b c β).le)
+
+theorem wilsonTransferCLM_norm_eq_top {β : ℝ} (hβ : 0 ≤ β) :
+    ‖wilsonTransferCLM a b c β‖ = wilsonTopEig a b c β := by
+  apply le_antisymm
+  · rw [ContinuousLinearMap.norm_eq_iSup_rayleighQuotient _
+      (wilsonTransferCLM_isSymmetric a b c β)]
+    refine ciSup_le fun f => ?_
+    by_cases hf : f = 0
+    · simp [hf, (wilsonTopEig_pos a b c β).le]
+    have hden : 0 < ‖f‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hf)
+    change |(wilsonTransferCLM a b c β).reApplyInnerSelf f / ‖f‖^2| ≤ _
+    rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+    change |inner ℝ (wilsonTransferCLM a b c β f) f / ‖f‖^2| ≤ _
+    rw [real_inner_comm f (wilsonTransferCLM a b c β f),
+      abs_of_nonneg (div_nonneg (wilsonTransferCLM_nonneg a b c hβ f) hden.le),
+      div_le_iff₀ hden]
+    exact wilsonTransferCLM_quad_le_top a b c hβ f
+  · have h := ContinuousLinearMap.le_opNorm (wilsonTransferCLM a b c β) (wilsonVac a b c β)
+    rw [wilsonTransferCLM_vac, norm_smul, Real.norm_eq_abs,
+      abs_of_pos (wilsonTopEig_pos a b c β), wilsonVac_norm, mul_one, mul_one] at h
+    exact h
 
 end WilsonTransferOperator
 

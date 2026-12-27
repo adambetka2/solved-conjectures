@@ -10,6 +10,7 @@ public import MassGap.Quantum.SU2Harmonic
 public import MassGap.Quantum.YM2D
 public import MassGap.Lattice.Wilson4D
 public import MassGap.Lattice.MassGapTransfer
+public import MassGap.QuantumRigidity.WilsonLocalTaylor
 
 @[expose] public section
 

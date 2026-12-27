@@ -521,10 +521,15 @@ private lemma wilsonKernelApprox_eq_gaugeAvg (a b c : ℕ) [NeZero a] [NeZero b]
   · intro k _
     exact (integrable_finsetSum _ fun s _ => (hint_m k s x).mul_const _).const_mul _
 
-theorem wilsonKernelApprox_tendsto_uniform (a b c : ℕ) [NeZero a] [NeZero b] [NeZero c] (β : ℝ) :
-    Tendsto (fun M => sSup {r : ℝ | ∃ x y : SpaceRect a b c,
-        r = |wilsonKernel a b c β x y - wilsonKernelApprox a b c β M x y|})
-      atTop (nhds 0) := by
+def wilsonTaylorTail (a b c : ℕ) (β : ℝ) (M : ℕ) : ℝ :=
+  Real.exp (|β| * (3 * (Fintype.card (VertexRect a b c) : ℝ))) *
+    (Real.exp (|β| * (Fintype.card (EdgeRect a b c) : ℝ)) -
+      ∑ k ∈ Finset.range M, (|β| * (Fintype.card (EdgeRect a b c) : ℝ)) ^ k / (k.factorial : ℝ))
+
+theorem wilsonKernelApprox_error (a b c : ℕ) [NeZero a] [NeZero b] [NeZero c] (β : ℝ)
+    (M : ℕ) (x y : SpaceRect a b c) :
+    |wilsonKernel a b c β x y - wilsonKernelApprox a b c β M x y| ≤
+      wilsonTaylorTail a b c β M := by
   let E := Fintype.card (EdgeRect a b c)
   let V := Fintype.card (VertexRect a b c)
   let R : ℝ := |β| * (E : ℝ)
@@ -552,14 +557,6 @@ theorem wilsonKernelApprox_tendsto_uniform (a b c : ℕ) [NeZero a] [NeZero b] [
           rw [← normTrace_mul_inv_eq_inner]
           exact SU2.abs_normTrace_le_one _
       _ = (E : ℝ) := by simp [E]
-  have htail_lim : Tendsto (fun M => C * (Real.exp R - ∑ k ∈ Finset.range M, R ^ k / (k.factorial : ℝ)))
-      atTop (nhds 0) := by
-    have hsum : HasSum (fun k : ℕ => R ^ k / (k.factorial : ℝ)) (Real.exp R) := by
-      simpa [Real.exp_eq_exp_ℝ] using (NormedSpace.expSeries_div_hasSum_exp R)
-    have hsub : Tendsto (fun M => Real.exp R - ∑ k ∈ Finset.range M, R ^ k / (k.factorial : ℝ))
-        atTop (nhds (Real.exp R - Real.exp R)) :=
-      tendsto_const_nhds.sub hsum.tendsto_sum_nat
-    simpa [sub_self, mul_zero] using hsub.const_mul C
   have hpt : ∀ M x y, |wilsonKernel a b c β x y - wilsonKernelApprox a b c β M x y| ≤
       C * (Real.exp R - ∑ k ∈ Finset.range M, R ^ k / (k.factorial : ℝ)) := by
     intro M x y
@@ -648,13 +645,31 @@ theorem wilsonKernelApprox_tendsto_uniform (a b c : ℕ) [NeZero a] [NeZero b] [
         _ = Real.exp R - ∑ k ∈ Finset.range M, R ^ k / (k.factorial : ℝ) :=
             htail_R.tsum_eq
     exact mul_le_mul hpre hrem (abs_nonneg _) (Real.exp_pos _).le
+  exact hpt M x y
+
+theorem wilsonKernelApprox_tendsto_uniform (a b c : ℕ) [NeZero a] [NeZero b] [NeZero c] (β : ℝ) :
+    Tendsto (fun M => sSup {r : ℝ | ∃ x y : SpaceRect a b c,
+        r = |wilsonKernel a b c β x y - wilsonKernelApprox a b c β M x y|})
+      atTop (nhds 0) := by
+  let E := Fintype.card (EdgeRect a b c)
+  let V := Fintype.card (VertexRect a b c)
+  let R : ℝ := |β| * (E : ℝ)
+  let C : ℝ := Real.exp (|β| * (3 * (V : ℝ)))
+  have htail_lim : Tendsto (fun M => C * (Real.exp R - ∑ k ∈ Finset.range M, R ^ k / (k.factorial : ℝ)))
+      atTop (nhds 0) := by
+    have hsum : HasSum (fun k : ℕ => R ^ k / (k.factorial : ℝ)) (Real.exp R) := by
+      simpa [Real.exp_eq_exp_ℝ] using (NormedSpace.expSeries_div_hasSum_exp R)
+    have hsub : Tendsto (fun M => Real.exp R - ∑ k ∈ Finset.range M, R ^ k / (k.factorial : ℝ))
+        atTop (nhds (Real.exp R - Real.exp R)) :=
+      tendsto_const_nhds.sub hsum.tendsto_sum_nat
+    simpa [sub_self, mul_zero] using hsub.const_mul C
   refine squeeze_zero (fun M => ?_) (fun M => ?_) htail_lim
   · refine Real.sSup_nonneg ?_
     rintro r ⟨x, y, rfl⟩
     exact abs_nonneg _
   · refine csSup_le ⟨|wilsonKernel a b c β 1 1 - wilsonKernelApprox a b c β M 1 1|, 1, 1, rfl⟩ ?_
     rintro r ⟨x, y, rfl⟩
-    exact hpt M x y
+    exact wilsonKernelApprox_error a b c β M x y
 
 private lemma bddAbove_range_of_cont {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace Y] [CompactSpace Y] {g : X → Y → ℝ}
