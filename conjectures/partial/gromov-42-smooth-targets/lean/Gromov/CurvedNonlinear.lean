@@ -64,5 +64,22 @@ public import Gromov.CurvedNonlinear.Remaining.ComponentJump
 public import Gromov.CurvedNonlinear.Remaining.DefectSupport
 public import Gromov.CurvedNonlinear.Remaining.CorrectionOrders
 public import Gromov.CurvedNonlinear.Remaining.UniformCorrection
+public import Gromov.CurvedNonlinear.Tools.ComponentLoss
+public import Gromov.CurvedNonlinear.Tools.ConnectionVariation
+public import Gromov.CurvedNonlinear.Tools.DefectLine
+public import Gromov.CurvedNonlinear.Tools.DifferentialSpan
+public import Gromov.CurvedNonlinear.Tools.DualTransport
+public import Gromov.CurvedNonlinear.Tools.FiniteAction
+public import Gromov.CurvedNonlinear.Tools.FiniteTable
+public import Gromov.CurvedNonlinear.Tools.IndependentCorrection
+public import Gromov.CurvedNonlinear.Tools.JetGrowth
+public import Gromov.CurvedNonlinear.Tools.Precision
+public import Gromov.CurvedNonlinear.Tools.PresentationGap
+public import Gromov.CurvedNonlinear.Tools.RelationFiber
+public import Gromov.CurvedNonlinear.Tools.Specialization
+public import Gromov.CurvedNonlinear.Tools.SymbolVariation
+public import Gromov.CurvedNonlinear.Tools.TableRank
+public import Gromov.CurvedNonlinear.Tools.WaveInverse
+public import Gromov.CurvedNonlinear.Tools.WaveRecovery
 
 @[expose] public section

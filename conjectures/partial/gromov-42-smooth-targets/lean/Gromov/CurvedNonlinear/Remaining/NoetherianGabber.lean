@@ -1,5 +1,6 @@
 module
 
+public import Gromov.CurvedNonlinear.Tools.FiniteAction
 public import Gromov.Curved.Quadratic.Bracket
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
@@ -1291,7 +1292,7 @@ def FirstOrderDeform.localize {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A]
 
 section NoetherianGabber
 
-private lemma deriv_pow_ideal {B : Type*} [CommRing B] [Algebra ℚ B]
+lemma deriv_pow_ideal {B : Type*} [CommRing B] [Algebra ℚ B]
     (d : Derivation ℚ B B) (I : Ideal B) (k : ℕ) :
     ∀ a ∈ I ^ (k + 1), d a ∈ I ^ k := by
   induction k with
@@ -1813,7 +1814,8 @@ private def sectionModule {B E M_P : Type*} [CommRing B] [Field E] [AddCommGroup
   zero_smul := fun m => by change hat 0 • m = 0; rw [hhat_zero, zero_smul]
 
 private lemma artinian_finite_over_field {B E M_P : Type*} [CommRing B] [IsLocalRing B]
-    [IsNoetherianRing B] [Field E] [AddCommGroup M_P] [Module B M_P] [Module.Finite B M_P]
+    [Field E] [AddCommGroup M_P] [Module B M_P] [Module.Finite B M_P]
+    (hfg : (maximalIdeal B • (⊤ : Submodule B M_P)).FG)
     [Module E M_P] (hat : E → B) (resB : B →+* E)
     (hresB_hat : ∀ c : E, resB (hat c) = c)
     (hresB_mem_m : ∀ b : B, b ∈ maximalIdeal B ↔ resB b = 0)
@@ -1834,8 +1836,8 @@ private lemma artinian_finite_over_field {B E M_P : Type*} [CommRing B] [IsLocal
       have : Module.Finite E (V_E (d - k)) := ih (by omega)
       let r0 := d - (k + 1)
       have hr0 : r0 + 1 = d - k := by omega
-      have : IsNoetherian B M_P := isNoetherian_of_isNoetherianRing_of_finite B M_P
-      have hfgB : (V_B r0).FG := IsNoetherian.noetherian (V_B r0)
+      have hfgB : (V_B r0).FG :=
+        Gromov.Differential.FiniteAction.finite_layers hfg Module.Finite.fg_top r0
       obtain ⟨s, hs⟩ := hfgB
       have hspan : (V_E r0 : Submodule E M_P) ≤ Submodule.span E (s : Set M_P) ⊔ V_E (r0 + 1) := by
         intro m hm
@@ -1924,9 +1926,10 @@ private lemma quotient_local_nilpotent {B : Type*} [CommRing B] [IsLocalRing B]
   exact eq_bot_iff.mpr (hpow.trans (le_of_eq hbot))
 
 private theorem local_gabber_of_section {n : ℕ} {B : Type*} [CommRing B] [Algebra ℚ B]
-    [IsLocalRing B] [IsNoetherianRing B]
+    [IsLocalRing B]
     (S' : StarData n B) {M_P : Type*} [AddCommGroup M_P] [Module B M_P]
     [Module.Finite B M_P] [Nontrivial M_P]
+    (hfg : (maximalIdeal B • (⊤ : Submodule B M_P)).FG)
     (D_P : FirstOrderDeform S' M_P) {d : ℕ}
     (hmd_ann : ∀ x ∈ maximalIdeal B ^ d, ∀ m : M_P, x • m = 0)
     (hmd2_kill : ∀ z ∈ maximalIdeal B ^ (2 * d + 1), ∀ x : D_P.Mtilde,
@@ -1964,14 +1967,15 @@ private theorem local_gabber_of_section {n : ℕ} {B : Type*} [CommRing B] [Alge
   have hVE_anti (r : ℕ) : V_E (r + 1) ≤ V_E r := fun _ hm =>
     Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_succ r)) hm
   have : Module.Finite E M_P :=
-    artinian_finite_over_field hat resB hresB_hat hresB_mem_m hsmulE_eq d V_E hVE_eq hVE_0 hVE_d
+    artinian_finite_over_field hfg hat resB hresB_hat hresB_mem_m hsmulE_eq d V_E hVE_eq hVE_0 hVE_d
   exact fun fB hfB gB hgB => local_gabber_trace S' D_P d hmd2_kill hat resB hhat_zero hhat_mul
     hhat_sum hresB_hat hresB_mem_m hsmulE_eq V_E hVE_eq hVE_0 hVE_d hVE_anti fB gB hfB hgB
 
 private theorem local_gabber_artinian {n : ℕ} {B : Type*} [CommRing B] [Algebra ℚ B]
-    [IsLocalRing B] [IsNoetherianRing B]
+    [IsLocalRing B]
     (S' : StarData n B) {M_P : Type*} [AddCommGroup M_P] [Module B M_P]
     [Module.Finite B M_P] [Nontrivial M_P]
+    (hfg : (maximalIdeal B • (⊤ : Submodule B M_P)).FG)
     (D_P : FirstOrderDeform S' M_P) {d : ℕ} (hd_pos : 0 < d)
     (hmd_ann : ∀ x ∈ maximalIdeal B ^ d, ∀ m : M_P, x • m = 0) :
     ∀ fB ∈ maximalIdeal B, ∀ gB ∈ maximalIdeal B, S'.bracket fB gB ∈ maximalIdeal B := by
@@ -2080,13 +2084,18 @@ private theorem local_gabber_artinian {n : ℕ} {B : Type*} [CommRing B] [Algebr
       exact hnu (hu.map mkQ)
   let modE : Module E M_P := sectionModule (𝔪 ^ D2) hat hhat_zero hhat_one hhat_add hhat_mul
     (fun z hz m => hmd_ann z (Ideal.pow_le_pow_right (by omega : d ≤ D2) hz) m)
-  exact @local_gabber_of_section n B _ _ _ _ S' M_P _ _ _ _ D_P d hmd_ann hmd2_kill E instFieldE _
+  exact @local_gabber_of_section n B _ _ _ S' M_P _ _ _ _ hfg D_P d hmd_ann hmd2_kill E instFieldE _
     modE hat resB hhat_zero hhat_mul hhat_sum hresB_hat hresB_mem_m (fun _ _ => rfl)
 
-theorem noetherian_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [IsNoetherianRing A]
+def finiteActionAt {A : Type*} [CommRing A] (P : Ideal A) (M : Type*) [AddCommGroup M]
+    [Module A M] : Prop :=
+  ∀ [P.IsPrime], (maximalIdeal (Localization.AtPrime P) •
+    (⊤ : Submodule (Localization.AtPrime P) (LocalizedModule P.primeCompl M))).FG
+
+theorem finite_action_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A]
     (S : StarData n A) {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (D : FirstOrderDeform S M) {P : Ideal A}
-    (hP : P ∈ (Module.annihilator A M).minimalPrimes) :
+    (hP : P ∈ (Module.annihilator A M).minimalPrimes) (hfin : finiteActionAt P M) :
     ∀ f ∈ P, ∀ g ∈ P, S.bracket f g ∈ P := by
   classical
   have : P.IsPrime := hP.1.1
@@ -2166,14 +2175,11 @@ theorem noetherian_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [Is
       rw [← hmap, hP_eq]
       exact (IsLocalization.AtPrime.map_eq_maximalIdeal P B)
     rw [hq_eq]
-  have : IsNoetherianRing B := IsLocalization.isNoetherianRing P.primeCompl B inferInstance
-  obtain ⟨d₀, hd₀⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hle_rad (IsNoetherian.noetherian 𝔪)
-  let d : ℕ := d₀ + 1
-  have hmd_ann : ∀ x ∈ 𝔪 ^ d, ∀ m : M_P, x • m = 0 := by
-    intro x hx m
-    have hx' : x ∈ (Module.annihilator A M).map j :=
-      (Ideal.pow_le_pow_right (Nat.le_succ d₀)).trans hd₀ hx
-    clear hx
+  have hfg : (𝔪 • (⊤ : Submodule B M_P)).FG := hfin
+  have hact : (Module.annihilator A M).map j ≤ Module.annihilator B M_P := by
+    intro x hx'
+    apply Module.mem_annihilator.mpr
+    intro m
     induction hx' using Submodule.span_induction with
     | mem y hy =>
       obtain ⟨a, ha, rfl⟩ := hy
@@ -2183,6 +2189,9 @@ theorem noetherian_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [Is
     | zero => simp
     | add u v _ _ hu hv => rw [add_smul, hu, hv, add_zero]
     | smul b u _ hu => rw [smul_eq_mul, mul_smul, hu, smul_zero]
+  obtain ⟨d₀,hd₀⟩ := Gromov.Differential.FiniteAction.nilpotence hfg hle_rad hact
+  have hmd_ann : ∀ x ∈ 𝔪 ^ (d₀+1), ∀ m : M_P, x • m = 0 :=
+    fun _ hx => Module.mem_annihilator.mp (hd₀ (Ideal.pow_le_pow_right (Nat.le_succ d₀) hx))
   intro f hf g hg
   have hfB : j f ∈ 𝔪 := by
     change algebraMap A B f ∈ maximalIdeal B
@@ -2194,7 +2203,7 @@ theorem noetherian_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [Is
     exact Ideal.mem_map_of_mem _ hg
   have hmem_m : j (S.bracket f g) ∈ 𝔪 := by
     rw [← S.locStarData_bracket P.primeCompl f g]
-    exact local_gabber_artinian S' D_P (Nat.succ_pos d₀) hmd_ann (j f) hfB (j g) hgB
+    exact local_gabber_artinian S' hfg D_P (Nat.succ_pos d₀) hmd_ann (j f) hfB (j g) hgB
   have hcomap : 𝔪.comap j = P := by
     have hdisj : Disjoint (P.primeCompl : Set A) (P : Set A) := Set.disjoint_left.mpr fun _ hx => hx
     change (maximalIdeal B).under A = P
@@ -2202,6 +2211,30 @@ theorem noetherian_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [Is
     exact IsLocalization.under_map_of_isPrime_disjoint P.primeCompl B hP.1.1 hdisj
   rw [← hcomap]
   exact hmem_m
+
+theorem finite_action_radical {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A]
+    (S : StarData n A) {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
+    (D : FirstOrderDeform S M)
+    (hf : ∀ P ∈ (Module.annihilator A M).minimalPrimes, finiteActionAt P M) :
+    ∀ f ∈ (Module.annihilator A M).radical, ∀ g ∈ (Module.annihilator A M).radical,
+      S.bracket f g ∈ (Module.annihilator A M).radical := by
+  intro f hf' g hg
+  rw [← Ideal.sInf_minimalPrimes] at hf' hg ⊢
+  rw [Submodule.mem_sInf] at hf' hg ⊢
+  intro P hP
+  exact finite_action_gabber S D hP (hf P hP) f (hf' P hP) g (hg P hP)
+
+theorem noetherian_gabber {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [IsNoetherianRing A]
+    (S : StarData n A) {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
+    (D : FirstOrderDeform S M) {P : Ideal A}
+    (hP : P ∈ (Module.annihilator A M).minimalPrimes) :
+    ∀ f ∈ P, ∀ g ∈ P, S.bracket f g ∈ P := by
+  have : P.IsPrime := hP.1.1
+  apply finite_action_gabber S D hP
+  intro
+  have : IsNoetherianRing (Localization.AtPrime P) :=
+    IsLocalization.isNoetherianRing P.primeCompl _ inferInstance
+  exact IsNoetherian.noetherian _
 
 theorem noetherian_gabber_radical {n : ℕ} {A : Type*} [CommRing A] [Algebra ℚ A] [IsNoetherianRing A]
     (S : StarData n A) {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -2217,6 +2250,7 @@ theorem noetherian_gabber_radical {n : ℕ} {A : Type*} [CommRing A] [Algebra �
 end NoetherianGabber
 
 end DualDeformSection
+
 
 end Gromov.CurvedNonlinear.Frontier
 end
