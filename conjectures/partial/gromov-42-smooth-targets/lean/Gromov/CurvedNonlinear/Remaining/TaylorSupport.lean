@@ -49,12 +49,13 @@ lemma no_test_bound (P : Ideal (Pol n q)) (ht : ¬Ambient.Tests P) : Bounded P :
   by_contra h
   exact ht (Conditions.tests (many h _))
 
-lemma position_bound (hb : Bounded (RingHom.ker p)) {L : Type} [Field L]
-    (w : coeffRing n K →+* L) : Bounded (RingHom.ker (w.comp (expand p))) := by
+lemma position_cases (hb : Bounded (RingHom.ker p)) {L : Type} [Field L]
+    (w : coeffRing n K →+* L) :
+    RingHom.ker (w.comp (expand p)) = RingHom.ker p ∨ ¬Ambient.Tests (RingHom.ker (w.comp (expand p))) := by
   have : CharZero L :=
     (RingHom.charZero_iff (w.comp (MvPowerSeries.C : K →+* coeffRing n K)).injective).mp inferInstance
   by_cases hx : ∃ i, w (MvPowerSeries.X (some i)) ≠ 0
-  · exact no_test_bound _ (Slice.Freedom.no_tests (Slice.freedom (ξ := 0) (η := 0) hb hx))
+  · exact Or.inr (Slice.Freedom.no_tests (Slice.freedom (ξ := 0) (η := 0) hb hx))
   push Not at hx
   have he : RingHom.ker (w.comp (expand p)) = RingHom.ker p := by
     ext a
@@ -62,7 +63,13 @@ lemma position_bound (hb : Bounded (RingHom.ker p)) {L : Type} [Field L]
       Slice.central commute 0 hx]
     exact map_eq_zero_iff (w.comp (MvPowerSeries.C : K →+* coeffRing n K))
       (RingHom.injective _)
-  rwa [he]
+  exact Or.inl he
+
+lemma position_bound (hb : Bounded (RingHom.ker p)) {L : Type} [Field L]
+    (w : coeffRing n K →+* L) : Bounded (RingHom.ker (w.comp (expand p))) := by
+  rcases position_cases hb w with he|ht
+  · rwa [he]
+  exact no_test_bound _ ht
 
 lemma base_bound (ht : ¬Ambient.Tests (RingHom.ker p)) {J : Ideal (symbols n K)}
     (hj : J.IsPrime) :

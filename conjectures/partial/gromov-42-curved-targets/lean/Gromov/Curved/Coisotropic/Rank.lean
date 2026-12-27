@@ -68,9 +68,12 @@ lemma normal_change (A : Adapter p ν) (l : ν) (ξ : Fin n → K) (u : Fin n �
 
 variable {F : Symb n q} {u : Fin n → Pol n q}
 
+def Along (p : Pol n q →+* K) (ξ : Fin n → K) (F : Symb n q) (J : Ideal (Symb n q)) :=
+  ∀ G ∈ low n q, G ∈ J → ∀ j : ℕ, eval₂Hom p ξ ((poisson (horizontal q) F)^[j] G) = 0
+
 omit [CharZero K] in
-lemma follow (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
-    (hf : F ∈ low n q) (hz : F ∈ J)
+lemma follow_along (h : Along p ξ F J) (hp : Bounded (RingHom.ker p))
+    (hf : F ∈ low n q)
     (hu : Integral u) (hs : eval₂Hom p ξ (speed u F) ≠ 0) (l : Fin q) :
     ∃ a : K, ∀ G ∈ low n q, G ∈ J →
       eval₂Hom p ξ (Slice.lift (vertical l u 0) G) = a * eval₂Hom p ξ (velocity u G) := by
@@ -79,17 +82,25 @@ lemma follow (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
   have he (G) (hg : G ∈ low n q) (hh : G ∈ J) :
       ψ (Slice.lift (vertical l u 0) G) = a * ψ (velocity u G) := by
     have H := proportional (shifts l hu) (hf l u) (hg l u) (hp.stable l u)
-      (h F hf hz G hg hh) hs
+      (h G hg hh) hs
     rw [velocity_apply]
     change ψ (dx (vertical l u 0) G) = _ / _ * _
     rw [div_mul_eq_mul_div,eq_div_iff hs,mul_comm]
     exact H.trans (mul_comm _ _)
   exact ⟨a,he⟩
 
-theorem stationary (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
+omit [CharZero K] in
+lemma follow (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
+    (hf : F ∈ low n q) (hz : F ∈ J)
+    (hu : Integral u) (hs : eval₂Hom p ξ (speed u F) ≠ 0) (l : Fin q) :
+    ∃ a : K, ∀ G ∈ low n q, G ∈ J →
+      eval₂Hom p ξ (Slice.lift (vertical l u 0) G) = a * eval₂Hom p ξ (velocity u G) :=
+  follow_along (h F hf hz) hp hf hu hs l
+
+theorem stationary_along (h : Along p ξ F J) (hp : Bounded (RingHom.ker p))
     (hq : slots n < q) (hξ : ξ ≠ 0) (hb : A.B ξ *ᵥ b = 0) (hn : b ≠ 0)
     (ht : Tangent A ξ b J)
-    (hf : F ∈ low n q) (hz : F ∈ J) :
+    (hf : F ∈ low n q) :
     (fun i => eval₂Hom p ξ (pderiv i F)) = 0 := by
   classical
   by_contra hv
@@ -111,7 +122,7 @@ theorem stationary (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
   apply capacity (A.onto hξ) (by rw [symSlot_card,Fintype.card_fin]; exact hq.trans_le A.count)
     hb hn (w := W *ᵥ b) hc
   intro l
-  obtain ⟨a,hδ⟩ := follow h hp hf hz hu hs (A.index l)
+  obtain ⟨a,hδ⟩ := follow_along h hp hf hu hs (A.index l)
   let V := A.bundle.map (fun v => eval₂Hom p ξ (dx (vertical (A.index l) u 0) v))
   have hm := ht _ _ _ hδ
   have heq : A.bundle.map (fun v => eval₂Hom p ξ (Slice.lift (vertical (A.index l) u 0) v) -
@@ -122,6 +133,13 @@ theorem stationary (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
   rw [heq,Matrix.sub_mulVec,smul_mulVec,show V *ᵥ b = _ from normal_change A l ξ u b] at hm
   refine ⟨a,?_⟩
   convert hm using 4
+
+theorem stationary (h : Compatible p ξ J) (hp : Bounded (RingHom.ker p))
+    (hq : slots n < q) (hξ : ξ ≠ 0) (hb : A.B ξ *ᵥ b = 0) (hn : b ≠ 0)
+    (ht : Tangent A ξ b J)
+    (hf : F ∈ low n q) (hz : F ∈ J) :
+    (fun i => eval₂Hom p ξ (pderiv i F)) = 0 :=
+  stationary_along (h F hf hz) hp hq hξ hb hn ht hf
 
 end Gromov.Curved.Conormal.Coisotropic
 end

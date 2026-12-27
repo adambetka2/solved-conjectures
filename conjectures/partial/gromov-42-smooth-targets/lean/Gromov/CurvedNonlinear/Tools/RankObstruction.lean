@@ -30,20 +30,17 @@ def irredundant : Prop :=
   ∀ i, rows p E i ∉ sat (Submodule.span (symbols n K)
     (Set.range fun a : {x : ι // x ≠ i} => rows p E a.val)) (RingHom.ker_isPrime (lineEval j ξ))
 
-theorem minimal_rows :
-    ∃ (ι : Type) (_ : Fintype ι) (E : ι → equation n q), coversLine p j ξ E ∧
-      irredundant p j ξ E := by
+theorem minimal_subfamily (hc : coversLine p j ξ E) :
+    ∃ (α : Type) (_ : Fintype α) (g : α → ι), coversLine p j ξ (E ∘ g) ∧
+      irredundant p j ξ (E ∘ g) := by
   classical
-  let R (m : ℕ) := ∃ (ι : Type) (_ : Fintype ι) (E : ι → equation n q),
-    coversLine p j ξ E ∧ Fintype.card ι = m
-  have he : ∃ m, R m := by
-    obtain ⟨ι,hi,e,h⟩ := finite_rows p
-    have hh : LinearMap.range (synth (rows p e)) = mapped p := h
-    exact ⟨_,ι,hi,e,hh.ge.trans (le_sat _ _),rfl⟩
-  obtain ⟨ι,hi,e,h,hm⟩ := Nat.find_spec he
-  refine ⟨ι,hi,e,h,fun i hx => ?_⟩
-  let τ := {x : ι // x ≠ i}
-  let D : τ → equation n q := fun a => e a.val
+  let R (m : ℕ) := ∃ (α : Type) (_ : Fintype α) (g : α → ι),
+    coversLine p j ξ (E ∘ g) ∧ Fintype.card α = m
+  have he : ∃ m, R m := ⟨_,ι,inferInstance,_root_.id,hc,rfl⟩
+  obtain ⟨α,hi,g,h,hm⟩ := Nat.find_spec he
+  refine ⟨α,hi,g,h,fun i hx => ?_⟩
+  let τ := {x : α // x ≠ i}
+  let D : τ → equation n q := E ∘ g ∘ Subtype.val
   have hs : coversLine p j ξ D := by
     refine le_trans h (Local.through _ ?_)
     rw [synth,synth,Fintype.range_linearCombination,Fintype.range_linearCombination]
@@ -53,9 +50,17 @@ theorem minimal_rows :
     · subst a
       exact hx
     exact le_sat _ _ (Submodule.subset_span (Set.mem_range.mpr ⟨⟨a,ha⟩,rfl⟩))
-  have hl := Nat.find_min' he (show R (Fintype.card τ) from ⟨τ,inferInstance,D,hs,rfl⟩)
+  have hl := Nat.find_min' he (show R (Fintype.card τ) from ⟨τ,inferInstance,g ∘ Subtype.val,hs,rfl⟩)
   rw [← hm] at hl
   exact (Fintype.card_subtype_lt (p := fun x => x ≠ i) (x := i) (fun h => h rfl)).not_ge hl
+
+theorem minimal_rows :
+    ∃ (ι : Type) (_ : Fintype ι) (E : ι → equation n q), coversLine p j ξ E ∧
+      irredundant p j ξ E := by
+  obtain ⟨α,hα,e,h⟩ := finite_rows p
+  have hh : LinearMap.range (synth (rows p e)) = mapped p := h
+  obtain ⟨β,hβ,g,hg,hi⟩ := minimal_subfamily p j ξ e (hh.ge.trans (le_sat _ _))
+  exact ⟨β,hβ,e ∘ g,hg,hi⟩
 
 theorem minimal_coefficients (hm : irredundant p j ξ E) {z : ι → symbols n K}
     (hz : z ∈ relations (rows p E)) (i : ι) : lineEval j ξ (z i) = 0 := by
