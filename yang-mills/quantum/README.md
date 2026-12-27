@@ -60,6 +60,12 @@ Related primary literature: Fang–Tong, [arXiv:2611.26720](https://arxiv.org/ab
 
 On repository-pinned Lean 4.38.0 nightly (2026-12-13), the scoped Lake build of the new module completed successfully (5735 jobs). All 26 public theorem roots were audited, with only `propext`, `Classical.choice`, and `Quot.sound`. All 26 were present in the exported proof closure; the independent leanchecker-paranoid replay accepted it, and both con-leche and con-ron in verified mode accepted the 39,447-declaration root closure. This covers the actual analytic module above, not the separate paper-level SU(N) Hamiltonian or thermal rotor results.
 
+## Vacuum-relative cost under spatial blocking
+
+The [blocking estimate](../docs/vacuum_blocking.md) uses the actual Wilson transfer and its positive normalized vacuum. For $k$ disjoint ordered link pairs, $\beta\ge0$, and positive packet degree $m\ge16\beta^2 k^2$, the normalized one-step transfer loss is at least $1/(8e)$ times the squared variation remaining after fitting the vacuum inside each packet. The variation equals the full squared norm on states with vanishing vacuum-weighted packet averages.
+
+One blocked corner misses a nonzero gauge-invariant excitation. Testing all six ordered turns per vertex detects every nonzero continuous vacuum-orthogonal state somewhere on the torus. No uniform lower bound on that detection or continuum mass gap has been established.
+
 **Discrete models**
 
 [Cone](lean/Gromov/Quantum/Cone.lean) · [Currents](lean/Gromov/Quantum/Currents.lean) · [Odd](lean/Gromov/Quantum/Odd.lean) · [Polarization](lean/Gromov/Quantum/Polarization.lean) · [Plaquettes](lean/Gromov/Quantum/Plaquettes.lean) · [Neutral purity](lean/Gromov/Quantum/NeutralPurity.lean)
