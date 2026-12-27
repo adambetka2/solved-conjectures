@@ -60,6 +60,77 @@ Related primary literature: Fang–Tong, [arXiv:2611.26720](https://arxiv.org/ab
 
 On repository-pinned Lean 4.38.0 nightly (2026-12-13), the scoped Lake build of the new module completed successfully (5735 jobs). All 26 public theorem roots were audited, with only `propext`, `Classical.choice`, and `Quot.sound`. All 26 were present in the exported proof closure; the independent leanchecker-paranoid replay accepted it, and both con-leche and con-ron in verified mode accepted the 39,447-declaration root closure. This covers the actual analytic module above, not the separate paper-level SU(N) Hamiltonian or thermal rotor results.
 
+## True selected-link SU(2) Hamiltonian form comparison
+
+[Hamiltonian form](../lean/MassGap/QuantumRigidity/SU2HamiltonianForm.lean) · [Local plaquette commutator](../lean/MassGap/QuantumRigidity/SU2PlaquetteComm.lean) · [Integrated Haar path inequality](../lean/MassGap/QuantumRigidity/SU2HaarPath.lean) · [Strong-coupling consequences](../lean/MassGap/QuantumRigidity/SU2StrongFormConsequences.lean)
+
+This develops the actual smooth finite-product Haar Hamiltonian quadratic form, not a surrogate matrix model. The selected link is an actual SU(2) variable $u$ and the remaining links are a finite product $x$ of SU(2) variables. Signed links, ordered four-link nonincident plaquettes, and ordered triples of signed links for incident staples define the original shifted Wilson magnetic terms. Every incident plaquette in which the chosen link occurs exactly once can be cyclically rewritten with normalized trace $t(A(x)u)$, where $t=\operatorname{Re}\operatorname{Tr}/2$; a negative occurrence is converted by inversion and reversing and flipping the other three orientations. Both cyclic identities and the inverse-staple identity are verified.
+
+The real smooth form state has a continuous wavefunction and continuous genuine left-rotation derivatives at every link. These witnesses specify the form domain, not a conjectured inequality. Its mass is the product Haar integral of the squared wavefunction, its selected-link electric energy $K_e$ is the product integral of the sum of the three left derivative squares, and its full energy $\mathcal H$ is the actual sum of the kinetic and nonnegative shifted Wilson magnetic forms. The remaining-link, frozen-interaction, and full variational bottoms $E_R,E_F,E_0$ are defined independently as infima of their actual Rayleigh quotients over nonzero-mass form states. Nonemptiness, lower boundedness and every needed derivative witness are proved. No existence of a minimizing state is assumed for these results.
+
+### Exact strong- and weak-coupling local comparison
+
+Let $k$ count the incident plaquettes, $D=Jk$, and let $M_f=\|f\|^2$. The form results for every real smooth state are
+
+$$
+\begin{aligned}
+\kappa K_e(f)
+&\le \mathcal H(f)-E_0 M_f +D M_f,\\
+\kappa K_e(f)
+&\le \mathcal H(f)-E_0 M_f+
+ \tfrac32\kappa\left(\sqrt{2D/\kappa}+1\right)M_f
+ \quad(\kappa>0).
+\end{aligned}
+$$
+
+The first is useful at strong coupling; the second has the desired weak-coupling scale $O(\sqrt{\kappa Jk}+\kappa)$. Both are uniform in the number of other links.
+
+For the strong comparison, each nonincident rest form satisfies its Rayleigh lower bound $E_R\|\phi\|^2$. Integrate it over the selected link, dropping only the nonnegative incident magnetic terms. This gives $\mathcal H(f)\ge \kappa K_e(f)+E_RM_f$. Conversely, an arbitrary rest trial state tensored with the constant normalized Haar state on the chosen link has zero selected-link kinetic energy. Conditional on the complement, each incident trace averages to zero by Haar invariance. Its full energy is precisely the rest energy plus $D$ times the mass. Taking infima gives $E_0\le E_R+D$, proving the first comparison without a global perturbation norm.
+
+For the weak comparison, retain **every incident magnetic interaction** in the frozen slice form. Its Rayleigh quotient has the independent joint infimum $E_F$, over the frozen group element and rest state. Integrating the frozen lower bound gives $\mathcal H(f)\ge\kappa K_e(f)+E_FM_f$. Start at arbitrary frozen $a$ and rest trial $\phi$, use the genuine translated positive packet $\chi_p(ua^{-1})\phi(x)$ from the electric-packet module, where $p=m+1\ge1$. Haar invariance gives its original mass and selected-link kinetic energy $3p^2/(4p+1)$ times mass. Its trace mean against every staple is exactly $\alpha_p t(Aa)$ with $\alpha_p=2p/(2p+3)$: expand the actual quaternion trace and use the exact radial packet mean and vanishing imaginary means. Thus the increase of each incident term is at most $J(1-\alpha_p)$ times the mass. The full trial has energy at most the frozen trial energy plus
+
+$$
+C_p M_\phi,\qquad
+C_p=\kappa\frac{3p^2}{4p+1}+D\frac{3}{2p+3}.
+$$
+
+Taking infima gives $E_0\le E_F+C_p$. Choose the integer $p=\lceil\sqrt{2D/\kappa}\rceil+1$ and use $C_p\le3\kappa p/4+3D/(2p)$; this proves the displayed analytic bound. This is the actual finite-product variational comparison, not a formal assumption about a vacuum gap. For a normalized form state with energy at most $E_0+b$, the theorems directly give $\kappa K_e\le b+D$ or the corresponding weak cost.
+
+Complex form states are represented by their genuine real and imaginary component functions and derivatives. Their mass is the actual complex Haar $L^2$ mass; kinetic and magnetic forms add on the two components. Adding the real estimates proves the complex estimates. Applying Rayleigh bounds separately and embedding a real state with zero imaginary component also proves equality of the independently defined real and complex variational bottoms.
+
+### Local strong-coupling fluctuation and commutator
+
+The non-sharp, entirely analytic SU(2) Haar Poincaré inequality in the genuine left-rotation derivatives is
+
+$$
+\int\left(f-\int f\right)^2\,d\mu\ \le\
+3\pi^2\sum_{i=1}^{3}\int |X_if|^2\,d\mu .
+$$
+
+Every quaternion admits an exact Euler decomposition into three fixed-axis rotations with angles bounded by $\pi$. The fundamental theorem of calculus and interval Cauchy--Schwarz give a single rotation step's integrated squared difference bounded by the squared angle times the actual integrated derivative energy (use Haar invariance at each intermediate angle). For the three-step path use the squared triangle inequality. Integrating the resulting bound over both Haar variables, invariance identifies the averaged squared difference as twice the variance. The proof uses no spectral-gap assertion.
+
+Apply this on each fibre of an entangled product-Haar form state. Write $A(x)=\int f(u,x)d\mu(u)$ for its actual constant-link projection and $F=\|f-A\|^2$. Then $F\le3\pi^2 K_e(f)$ and $\|A\|^2=M_f-F$. For a normalized near-minimizer with energy at most $E_0+b$, the strong comparison implies $\kappa F\le3\pi^2(b+Jk)$.
+
+For an incident plaquette observable $O=t(A_p(x)u)$, conditional Haar mean is zero and squared mean exactly $1/4$. Thus the constant-link part has zero plaquette mean and squared plaquette expectation $\|A\|^2/4$. For any bounded real continuous observable $w$, $|w|\le1$, integrated Cauchy--Schwarz on the actual product Haar state gives
+$$
+\left|\int w f^2-\int w A^2\right|^2\le4 M_f F
+$$
+by factoring $(f-A)(f+A)$ and using $\|A\|^2\le M_f$. Applying this to $O$ and $O^2$ gives the normalized state's actual variance at least $1/8$ when $3\pi^2(b+Jk)\le\kappa/4096$. The infimum definition and exact scalar rescaling of the smooth form domain prove existence of a normalized state with energy $<E_0+J$ for every $J>0$; no eigenstate is assumed. The stated strong-coupling threshold with $b=J$ therefore certifies an actual nontrivial plaquette fluctuation in genuine near-minimizing form states uniformly in spatial volume.
+
+The selected-link Laplace differential expression $K=-\sum_iX_i^2$ satisfies $K O=3O$ and $\sum_i|X_iO|^2=1-O^2$ for the round SU(2) normalization, with every staple fixed. For actual twice differentiable states the product rule gives the exact commutator
+
+$$
+K(Of)-O K f=3Of-2\sum_i(X_iO)(X_i f).
+$$
+
+The squared remainder after subtracting $3Of$ is pointwise bounded by $4\sum_i|X_i f|^2$ by finite Cauchy--Schwarz. This is the local commutator ingredient of the paper-level strong-coupling spectral concentration argument.
+
+**Scope:** these are complete actual smooth-form comparison, Poincaré, near-minimizer fluctuation and local commutator theorems, not a proof of the existence of the self-adjoint Hamiltonian, the identification of the physical ground state or compact-resolvent spectral projection, the exact nonvacuum spectral band / factorial tail, or the SU(N) extension. The pure SU(N) paper-level argument for these spectral claims remains separate. Related: Fang–Tong [arXiv:2611.26720](https://arxiv.org/abs/2611.26720), Liang–Qian [arXiv:2611.14188](https://arxiv.org/abs/2611.14188) on the Abelian case. No continuum mass-gap claim.
+
+### Verification
+
+The four modules above passed the scoped Lake build on the repository-pinned Lean 4.38.0 nightly (2026-12-13), 5743 jobs. All 115 public theorem roots were audited with only `propext`, `Classical.choice`, and `Quot.sound` and confirmed in the exact export. Independent leanchecker-paranoid accepted this export; both con-leche and con-ron in verified mode accepted the 42,350-declaration root closure. These checks cover precisely the form and local fluctuation results above.
+
 **Discrete models**
 
 [Cone](lean/Gromov/Quantum/Cone.lean) · [Currents](lean/Gromov/Quantum/Currents.lean) · [Odd](lean/Gromov/Quantum/Odd.lean) · [Polarization](lean/Gromov/Quantum/Polarization.lean) · [Plaquettes](lean/Gromov/Quantum/Plaquettes.lean) · [Neutral purity](lean/Gromov/Quantum/NeutralPurity.lean)
