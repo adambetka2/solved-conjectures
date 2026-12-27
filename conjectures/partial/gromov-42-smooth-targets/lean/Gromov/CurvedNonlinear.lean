@@ -49,5 +49,20 @@ public import Gromov.CurvedNonlinear.Remaining.JetScaling
 public import Gromov.CurvedNonlinear.Remaining.JetLimit
 public import Gromov.CurvedNonlinear.Remaining.SymbolJump
 public import Gromov.CurvedNonlinear.Remaining.ShiftLoss
+public import Gromov.CurvedNonlinear.Remaining.ConormalSupport
+public import Gromov.CurvedNonlinear.Remaining.TaylorSupport
+public import Gromov.CurvedNonlinear.Remaining.TaylorEquations
+public import Gromov.CurvedNonlinear.Remaining.SymbolDescent
+public import Gromov.CurvedNonlinear.Remaining.PairDefect
+public import Gromov.CurvedNonlinear.Remaining.PivotReduction
+public import Gromov.CurvedNonlinear.Remaining.PolynomialLoss
+public import Gromov.CurvedNonlinear.Remaining.LossCriterion
+public import Gromov.CurvedNonlinear.Remaining.CorrectionMap
+public import Gromov.CurvedNonlinear.Remaining.MinimalFailure
+public import Gromov.CurvedNonlinear.Remaining.NormalNilpotent
+public import Gromov.CurvedNonlinear.Remaining.ComponentJump
+public import Gromov.CurvedNonlinear.Remaining.DefectSupport
+public import Gromov.CurvedNonlinear.Remaining.CorrectionOrders
+public import Gromov.CurvedNonlinear.Remaining.UniformCorrection
 
 @[expose] public section

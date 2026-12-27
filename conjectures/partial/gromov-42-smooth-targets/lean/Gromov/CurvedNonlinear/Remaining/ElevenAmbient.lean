@@ -613,37 +613,58 @@ lemma crossS_add_right (D : Fin n → Derivation ℚ S S) (f : SymbS n S) (u v :
     Finset.sum_add_distrib]
 
 @[instance_reducible]
-def pairVecModule (D : Fin n → Derivation ℚ S S) :
-    Module (StarData.DualDeform (starDataS D)) (PairVec n S) where
-  smul a p := ⟨a.fst • p.fst, a.fst • p.snd + a.snd • p.fst + crossS D a.fst p.fst⟩
+def crossStar (H : StarData n (SymbS n S)) (a : SymbS n S) (u : VecS n S) : VecS n S :=
+  fun i => H.star1 a (u i)
+
+lemma crossStar_eq (D : Fin n → Derivation ℚ S S) (a : SymbS n S) (u : VecS n S) :
+    crossStar (starDataS D) a u = crossS D a u := by
+  funext i
+  simp only [crossStar, StarData.star1, starDataS, Derivation.restrictScalars_apply,
+    crossS, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, rateS]
+  rfl
+
+@[instance_reducible] def starPairModule (H : StarData n (SymbS n S)) :
+    Module (StarData.DualDeform H) (PairVec n S) where
+  smul a p := ⟨a.fst • p.fst, a.fst • p.snd + a.snd • p.fst + crossStar H a.fst p.fst⟩
   one_smul p := PairVec.mk_eq (one_smul _ _) (by
-    change (1 : SymbS n S) • p.snd + (0 : SymbS n S) • p.fst + crossS D 1 p.fst = p.snd
-    simp [crossS_one_left])
+    funext s
+    change (1 : SymbS n S) * p.snd s + 0 * p.fst s + H.star1 1 (p.fst s) = p.snd s
+    simp [StarData.star1_one_left])
   mul_smul a b p := PairVec.mk_eq (mul_smul _ _ _) (by
-    change (a.fst * b.fst) • p.snd +
-        (a.fst * b.snd + a.snd * b.fst + (starDataS D).star1 a.fst b.fst) • p.fst +
-        crossS D (a.fst * b.fst) p.fst =
-      a.fst • (b.fst • p.snd + b.snd • p.fst + crossS D b.fst p.fst) +
-        a.snd • (b.fst • p.fst) + crossS D a.fst (b.fst • p.fst)
-    rw [crossS_mul, crossS_smul, smul_add, smul_add, add_smul, add_smul, mul_smul, mul_smul,
-      mul_smul]
-    abel)
+    funext s
+    change (a.fst * b.fst) * p.snd s +
+        (a.fst * b.snd + a.snd * b.fst + H.star1 a.fst b.fst) * p.fst s +
+        H.star1 (a.fst * b.fst) (p.fst s) =
+      a.fst * (b.fst * p.snd s + b.snd * p.fst s + H.star1 b.fst (p.fst s)) +
+        a.snd * (b.fst * p.fst s) + H.star1 a.fst (b.fst * p.fst s)
+    rw [StarData.star1_mul_left,StarData.star1_mul_right]
+    ring)
   smul_zero a := PairVec.mk_eq (smul_zero _) (by
-    change a.fst • (0 : VecS n S) + a.snd • 0 + crossS D a.fst 0 = 0
-    simp [crossS_zero_right])
+    funext s
+    change a.fst * 0 + a.snd * 0 + H.star1 a.fst 0 = 0
+    simp [StarData.star1_zero_right])
   smul_add a p q := PairVec.mk_eq (smul_add _ _ _) (by
-    change a.fst • (p.snd + q.snd) + a.snd • (p.fst + q.fst) + crossS D a.fst (p.fst + q.fst) =
-      (a.fst • p.snd + a.snd • p.fst + crossS D a.fst p.fst) +
-        (a.fst • q.snd + a.snd • q.fst + crossS D a.fst q.fst)
-    rw [crossS_add_right, smul_add, smul_add]; abel)
+    funext s
+    change a.fst * (p.snd s + q.snd s) + a.snd * (p.fst s + q.fst s) +
+        H.star1 a.fst (p.fst s + q.fst s) =
+      a.fst * p.snd s + a.snd * p.fst s + H.star1 a.fst (p.fst s) +
+        (a.fst * q.snd s + a.snd * q.fst s + H.star1 a.fst (q.fst s))
+    rw [StarData.star1_add_right]
+    ring)
   add_smul a b p := PairVec.mk_eq (add_smul _ _ _) (by
-    change (a.fst + b.fst) • p.snd + (a.snd + b.snd) • p.fst + crossS D (a.fst + b.fst) p.fst =
-      (a.fst • p.snd + a.snd • p.fst + crossS D a.fst p.fst) +
-        (b.fst • p.snd + b.snd • p.fst + crossS D b.fst p.fst)
-    rw [crossS_add_left, add_smul, add_smul]; abel)
+    funext s
+    change (a.fst + b.fst) * p.snd s + (a.snd + b.snd) * p.fst s +
+        H.star1 (a.fst + b.fst) (p.fst s) =
+      a.fst * p.snd s + a.snd * p.fst s + H.star1 a.fst (p.fst s) +
+        (b.fst * p.snd s + b.snd * p.fst s + H.star1 b.fst (p.fst s))
+    rw [StarData.star1_add_left]
+    ring)
   zero_smul p := PairVec.mk_eq (zero_smul _ _) (by
-    change (0 : SymbS n S) • p.snd + (0 : SymbS n S) • p.fst + crossS D 0 p.fst = 0
-    simp [crossS_zero_left])
+    funext s
+    change (0 : SymbS n S) * p.snd s + 0 * p.fst s + H.star1 0 (p.fst s) = 0
+    simp [StarData.star1_zero_left])
+
+abbrev pairVecModule (D : Fin n → Derivation ℚ S S) := starPairModule (starDataS D)
 
 def pairSubS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S) :
     @Submodule (StarData.DualDeform (starDataS D)) (PairVec n S) _ _ (pairVecModule D) := by
@@ -663,20 +684,23 @@ def pairSubS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S) :
         have hfst : a.fst • p.fst + 0 = a.fst • p.fst := add_zero _
         have hsnd : a.fst • p.snd + crossS D a.fst p.fst + a.snd • p.fst =
             a.fst • p.snd + a.snd • p.fst + crossS D a.fst p.fst := by abel
-        change PairS D F (a.fst • p.fst) (a.fst • p.snd + a.snd • p.fst + crossS D a.fst p.fst)
+        change PairS D F (a.fst • p.fst) (a.fst • p.snd + a.snd • p.fst + crossStar (starDataS D) a.fst p.fst)
+        rw [crossStar_eq]
         rwa [hfst, hsnd] at h12 }
 
-def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S) :
-    FirstOrderDeform (starDataS D) (VecS n S ⧸ leadingS D F) := by
-  let _instPV : Module (StarData.DualDeform (starDataS D)) (PairVec n S) := pairVecModule D
-  let Psub := pairSubS D F
+def deformOfPairs (H : StarData n (SymbS n S))
+    (L : Submodule (SymbS n S) (VecS n S))
+    (Psub : @Submodule (StarData.DualDeform H) (PairVec n S) _ _ (starPairModule H))
+    (horizontal : ∀ u, u ∈ L ↔ ∃ v, (⟨u,v⟩ : PairVec n S) ∈ Psub)
+    (vertical : ∀ u, u ∈ L ↔ (⟨0,u⟩ : PairVec n S) ∈ Psub) :
+    FirstOrderDeform H (VecS n S ⧸ L) := by
+  let _instPV : Module (StarData.DualDeform H) (PairVec n S) := starPairModule H
   let Mt := PairVec n S ⧸ Psub
-  let M := VecS n S ⧸ leadingS D F
-  let mkM : VecS n S →+ M := (Submodule.mkQ (leadingS D F)).toAddMonoidHom
+  let M := VecS n S ⧸ L
+  let mkM : VecS n S →+ M := (Submodule.mkQ L).toAddMonoidHom
   let mkMt : PairVec n S →+ Mt := (Submodule.mkQ Psub).toAddMonoidHom
-  have hmemP (p : PairVec n S) : p ∈ Psub ↔ PairS D F p.fst p.snd := Iff.rfl
   let ι_hom : M →+ Mt :=
-    QuotientAddGroup.lift (leadingS D F).toAddSubgroup
+    QuotientAddGroup.lift L.toAddSubgroup
       { toFun := fun u => mkMt ⟨0, u⟩
         map_zero' := by simp [mkMt]; rfl
         map_add' := fun u v => by
@@ -685,8 +709,8 @@ def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S
           rw [this, map_add] }
       (fun u hu => by
         change Submodule.Quotient.mk (⟨0, u⟩ : PairVec n S) = 0
-        rw [Submodule.Quotient.mk_eq_zero, hmemP]
-        exact leadS_pair_zero hu)
+        rw [Submodule.Quotient.mk_eq_zero]
+        exact (vertical u).mp hu)
   let π_hom : Mt →+ M :=
     QuotientAddGroup.lift Psub.toAddSubgroup
       { toFun := fun p => mkM p.fst
@@ -695,7 +719,7 @@ def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S
       (fun p hp => by
         change Submodule.Quotient.mk p.fst = 0
         rw [Submodule.Quotient.mk_eq_zero]
-        exact ⟨p.snd, hp⟩)
+        exact (horizontal p.fst).mpr ⟨p.snd, hp⟩)
   have hι_mk (u : VecS n S) : ι_hom (Submodule.Quotient.mk u) = Submodule.Quotient.mk ⟨0, u⟩ := rfl
   have hπ_mk (p : PairVec n S) : π_hom (Submodule.Quotient.mk p) = Submodule.Quotient.mk p.fst := rfl
   refine
@@ -711,8 +735,8 @@ def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S
         rw [← sub_eq_zero, ← Submodule.Quotient.mk_sub, Submodule.Quotient.mk_eq_zero]
         have h0 : (⟨0, u₁⟩ - ⟨0, u₂⟩ : PairVec n S) = ⟨0, u₁ - u₂⟩ :=
           PairVec.mk_eq (by simp) (by simp)
-        rw [h0, hmemP] at h
-        exact pairS_drop h
+        rw [h0] at h
+        exact (vertical _).mpr h
       π_surj := by
         intro y
         obtain ⟨u, rfl⟩ := Submodule.Quotient.mk_surjective _ y
@@ -722,26 +746,27 @@ def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S
         obtain ⟨⟨u, v⟩, rfl⟩ := Submodule.Quotient.mk_surjective _ z
         rw [hπ_mk, Submodule.Quotient.mk_eq_zero]
         constructor
-        · rintro ⟨v', hv'⟩
+        · intro hu
+          obtain ⟨v', hv'⟩ := (horizontal u).mp hu
           refine ⟨Submodule.Quotient.mk (v - v'), ?_⟩
           rw [hι_mk, ← sub_eq_zero, ← Submodule.Quotient.mk_sub, Submodule.Quotient.mk_eq_zero]
           have hsub : (⟨0, v - v'⟩ - ⟨u, v⟩ : PairVec n S) = -⟨u, v'⟩ :=
             PairVec.mk_eq (by simp) (by simp)
           rw [hsub]
-          exact Psub.neg_mem ((hmemP ⟨u, v'⟩).mpr hv')
+          exact Psub.neg_mem hv'
         · rintro ⟨y, hy⟩
           obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective _ y
           rw [hι_mk, ← sub_eq_zero, ← Submodule.Quotient.mk_sub, Submodule.Quotient.mk_eq_zero] at hy
           have hsub : (⟨0, w⟩ - ⟨u, v⟩ : PairVec n S) = ⟨-u, w - v⟩ :=
             PairVec.mk_eq (by simp) (by simp)
           rw [hsub] at hy
-          have hneg : PairS D F u (v - w) := by
+          have hneg : (⟨u, v - w⟩ : PairVec n S) ∈ Psub := by
             have h' := Psub.neg_mem hy
             have heq : -(⟨-u, w - v⟩ : PairVec n S) = ⟨u, v - w⟩ :=
               PairVec.mk_eq (by simp) (by simp)
-            rw [heq, hmemP] at h'
+            rw [heq] at h'
             exact h'
-          exact ⟨v - w, hneg⟩
+          exact (horizontal u).mpr ⟨v - w, hneg⟩
       π_smul := by
         intro a z
         obtain ⟨p, rfl⟩ := Submodule.Quotient.mk_surjective _ z
@@ -757,17 +782,24 @@ def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S
         rw [hι_mk]
         congr 1
         refine PairVec.mk_eq (smul_zero _) ?_
-        change a.fst • u + a.snd • 0 + crossS D a.fst 0 = a.fst • u
-        simp [crossS_zero_right]
+        change a.fst • u + a.snd • 0 + crossStar H a.fst 0 = a.fst • u
+        funext i
+        simp [crossStar, StarData.star1_zero_right]
       T_smul := by
         intro z
         obtain ⟨p, rfl⟩ := Submodule.Quotient.mk_surjective _ z
         rw [hπ_mk, hι_mk]
-        change Submodule.Quotient.mk ((starDataS D).T • p) = Submodule.Quotient.mk ⟨0, p.fst⟩
+        change Submodule.Quotient.mk (H.T • p) = Submodule.Quotient.mk ⟨0, p.fst⟩
         congr 1
         refine PairVec.mk_eq (zero_smul _ _) ?_
-        change (0 : SymbS n S) • p.snd + (1 : SymbS n S) • p.fst + crossS D 0 p.fst = p.fst
-        simp [crossS_zero_left] }
+        change (0 : SymbS n S) • p.snd + (1 : SymbS n S) • p.fst + crossStar H 0 p.fst = p.fst
+        funext i
+        simp [crossStar, StarData.star1_zero_left] }
+
+def firstOrderDeformS (D : Fin n → Derivation ℚ S S) (F : Fin q → RowS n S) :
+    FirstOrderDeform (starDataS D) (VecS n S ⧸ leadingS D F) := by
+  exact deformOfPairs (starDataS D) (leadingS D F) (pairSubS D F) (fun _ => Iff.rfl)
+    (fun _ => ⟨fun h => leadS_pair_zero h,fun h => pairS_drop h⟩)
 
 end GeneralGradedDeform
 
