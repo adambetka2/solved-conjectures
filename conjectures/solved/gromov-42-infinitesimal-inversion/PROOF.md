@@ -27,6 +27,8 @@ The nonlinear conclusion gives such a $U$ on which metric induction is locally o
 
 ## Relation to earlier work
 
+See the [priority audit](docs/priority.md) for the dated Euclidean results and the scope of the curved-target theorem.
+
 [De Leo, Section 6, Theorem 7](https://archive.intlpress.com/site/pub/files/_fulltext/journals/ajm/2019/0023/0006/AJM-2019-0023-0006-a002.pdf#page=11) treats a class of full second-rank maps to Euclidean space with a dimension condition. [Hu, Theorem 1.1](https://hexagonmath.org/pdf/2612.05247v2#page=4) treats the range $q>s$ for closed sources and Euclidean targets. The adjoint strategy here shares the idea of recovering a tensor from differentiated measurements, including [extraction from a power](https://hexagonmath.org/pdf/2612.05247v2#page=9).
 
 The [existing curved-target library](../../partial/gromov-42-curved-targets/PROOF.md) makes the connection jets part of the coefficient ring. Codimension has to come from the map jets alone, because the target metric is fixed. The argument below proves that condition without a rank hypothesis or any finite generation assumption on the jets of the prescribed connection. The [earlier dimension reduction](../../partial/gromov-42-smooth-targets/PROOF.md) left a range beginning with $(12,79)$. The proof works directly for all $q>s$.
