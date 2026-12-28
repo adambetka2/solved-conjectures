@@ -9,8 +9,8 @@
 
 ## 2. Searching prior work
 
-- **2.1** Search for earlier solutions in arXiv and papers citing the source (semantic scholar, openalex), proofatlas, erdosproblems.com, wikipedia's list of unsolved problems (its solved section), oeis, google-deepmind/formal-conjectures, openai/math, prove2me and formalpedia, lefttosolve2/open-math-agents, PrincipiaMathOrg/math-solutions, conjectures.io, hexagonmath.org, the palomar registry, datacite (zenodo, figshare, researchgate) and 1337isnot1337/solved-conjectures.
-- **2.2** Before writing new Lean, search this repo, arXiv, Hexagon (hexagonmath.org), mathlib (loogle, leansearch), openai/math, google-deepmind/formal-papers (never use its @[megatheorem] results), formal-conjectures, TauCeti, cslib-frontier, lean-pool, formalpedia and reservoir.
+- **2.1** Search arXiv, Zenodo, HAL and Preprints.org directly for earlier solutions. Check papers citing the source through Semantic Scholar and OpenAlex. Also search proofatlas, erdosproblems.com, wikipedia's list of unsolved problems (its solved section), oeis, google-deepmind/formal-conjectures, openai/math, prove2me and formalpedia, lefttosolve2/open-math-agents, PrincipiaMathOrg/math-solutions, conjectures.io, hexagonmath.org, the palomar registry, DataCite, Figshare, ResearchGate and 1337isnot1337/solved-conjectures.
+- **2.2** Before writing new Lean, search this repo, the four preprint sources in 2.1, Hexagon (hexagonmath.org), mathlib (loogle, leansearch), openai/math, google-deepmind/formal-papers (never use its @[megatheorem] results), formal-conjectures, TauCeti, cslib-frontier, lean-pool, formalpedia and reservoir.
 - **2.3** Reuse only under a compatible licence, and credit the source.
 - **2.4** Cite only sources you fetched and checked, never from memory.
 
