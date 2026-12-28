@@ -1,0 +1,32 @@
+# Statement review
+
+The definitions in [Coefficient.lean](../lean/ControlledCurvature/Coefficient.lean), [Subfree.lean](../lean/ControlledCurvature/Subfree.lean) and [Statement.lean](../lean/ControlledCurvature/Statement.lean) were written before the proofs. Two independent statement-only readings compared them with the [journal version](https://jamathr.org/index.php/jamr/article/download/Vol-1Issue-1Paper-1/6455/21699) on 28 December 2026. The second reviewer also checked the theorem signatures and the weaker [FreeLayers](../lean/ControlledCurvature/FreeLayers.lean) condition without reading the proofs. This records the scope and limitations of those readings.
+
+## Quantifiers
+
+* Fix $m,N$ and a real coefficient $C$. The manifolds, their metrics, and the smooth strictly short input map are universal. $X$ is compact, Hausdorff and second countable. $Y$ is complete and second countable. The ordinary smooth charts here have no boundary. The paper does not impose orientability or compactness of $Y$.
+* For every choice of these data there must be one family of maps indexed by all $\delta>0$. No continuity in $\delta$ is required. Each map must be smooth, pull the target metric back to the source metric, and move every point by at most $\delta$ from its prescribed image. Positive definiteness makes the differential injective. For radii above one the approximant at one can be reused.
+* If $N\ge s_m+m$, the same maps can be required to be $m$-subfree. The ordinary threshold $N\ge s_m+1$ and the subfree threshold are respectively 16 and 20 for $m=5$. Both inequalities include equality.
+* After the family is chosen, for every $\varepsilon>0$ the curvature bound $(C+\varepsilon)/\delta$ must hold for all sufficiently small positive $\delta$. For an isometry the coordinate expression in `CurvatureLE` is the squared norm of the target acceleration along a source geodesic. The right side is $K^2g(v,v)^2$, with $K\ge0$. This accounts for nonunit $v$.
+* `MatchesDistance` aligns the component charts from the Gromov libraries with mathlib's Euclidean-model charts and requires the metric to agree on tangent vectors. This is a choice of compatible presentation. The fixed Euclidean example proves [standard_metric and standard_distance](../lean/ControlledCurvature/FlatMetrics.lean) explicitly. No representation theorem for every possible choice of atlas is needed for a counterexample.
+* `counterexample` has quantifiers $\forall C\,\neg\mathrm{Case3A}(5,20,C)$. The stronger fixed-data reading follows from `Obstruction.no_approximation`, where the source, metric, target and input are independent of $C$. `Obstruction.no_free_layers` even excludes a single smooth map obeying the weaker recursion.
+
+## Local exponential images
+
+On p. 11 the recursion starts with freeness, meaning full second osculating dimension $m+s_m$ as on p. 2. At depth $k+1$ choose a tangent hyperplane at the current point. Near that point the restriction to its exponential image must be free, and **every nearby point off that image** must have depth $k$ on the original $m$-dimensional domain. Only the depth drops. The definition also discusses finite-order poles.
+
+The proof uses the local embedded exponential germ, consistent with the paper's references to hypersurfaces in small balls. A sufficiently small open star-shaped domain in the tangent hyperplane gives a smooth embedded parametrization with injective derivative, and its radial lines solve the geodesic equation. `ExponentialSlice` asks for these necessary properties. A reading allowing remote returning branches of the exponential of an entire hyperplane to remove additional points, or arbitrary hypersurfaces chosen without the prescribed metric, would be a different assumption.
+
+The paper's description of poles does not determine a unique jet convention. `FinitePoles` uses finite jets of the map and target metric, a polynomial common denominator nonzero off the slice with a nonzero derivative of some finite order, possibly zero, at each point on it, and polynomial numerators for a differential right inverse on smooth symmetric inputs. Equivalence with all readings of that clause is not asserted. `Subfree.freeLayers` drops both this entire clause and freeness on the slices. It allows a separately chosen finite depth at each point. The contradiction uses only this necessary condition. It also permits the chart witnesses of this weakened condition to be chosen pointwise. Smaller genuine germs can always be taken inside chart domains.
+
+## Coefficients and scope
+
+In §2.A the numerical range is $2\le m^2\le 2N$. An error profile has a universal bound there and vanishes at $N\ge8(m^2+m)$. Its values at $(2,4)$ are not specified. The printed §3.A uses $\Delta(m,N)$, with $N$ now the ambient dimension. In §2.C an auxiliary dimension $n$ and $\lfloor N/2\rfloor$ appear instead. The extra low-dimensional conventions at $m=0,1$ play no role in either example.
+
+`JointStatement` requires one profile satisfying exact §2.A and §3.A. `LimitingStatement` allows a different matrix at every positive tolerance in §2.A. `NumericalStatement` retains only the numerical restrictions on the profile alongside §3.A. The geometric obstruction excludes §3.A for every function, even without any numerical restrictions. The separate `no_section_two_a` concerns only closed invariant subtori with exact attainment. Its use of integer periods and the distinction from real tangent planes are detailed in [the coefficient argument](curvature_bounds.md).
+
+## Supporting statements
+
+The sequence comparison uses all positive integer indices. Sparse subsequences do not suffice for the stated equivalence. The product construction gives coefficient $\sqrt m$ into $\mathbb R^{2m}$ for the angular torus of every positive dimension, without a subfree requirement. Only at $m=2$ is the sharp coefficient for this datum established by the pair of estimates here.
+
+In the application of [survey item 42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42), the generic set, differential right inverse, local openness and lifting conclusions concern the pullback operator. The approximation window follows the choice of the generic center. It tests smooth symmetric tensors, and the immersion conclusion uses positive definiteness. Failure of the recursion is always evaluated for the fixed source metric. It is not asserted separately for every induced metric.
