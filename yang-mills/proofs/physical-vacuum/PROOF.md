@@ -49,3 +49,7 @@ Equality holds at the ground eigenvector, and core density identifies the variat
 ## Scope
 
 The Hamiltonian formulation is standard, originating with [Kogut–Susskind (1975)](https://doi.org/10.1103/PhysRevD.11.395) and its [general non-Abelian extension](https://doi.org/10.1016/0550-3213(75)90173-X). The result here supplies the operator and gauge-sector construction for the repository's existing real finite-lattice form. It proves neither uniqueness nor strict positivity of the vacuum, no estimate on the mass gap, no continuum or thermodynamic limit, and no complex real-time evolution.
+
+## Verification
+
+The checked [Lean revision](https://github.com/adambetka2/solved-conjectures/tree/93b62a5fa5b3be09eb4e2bc51b88898043b5aee4) builds with `lake build +MassGap.QuantumRigidity.PeriodicLattice` (6,609 jobs) on `nightly-2026-12-13`. The 33 audited theorem roots depend only on `propext`, `Classical.choice` and `Quot.sound`. The export is accepted by `leanchecker-paranoid`, `con-leche --verified` and `con-ron --verified` (57,478 declarations in each of the latter two); SHA-256 `0f7d117fbb93f26e430df2b06ebaf5a85e79f198b2a47e3289dffc7faa32e666`. A separate statement audit checked the domain, gauge action, periodic potential, normalization and quantifiers.
