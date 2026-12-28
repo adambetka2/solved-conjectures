@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[hmargin=27mm,vmargin=26mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Infinitesimal inversion of metric induction for pseudo-Riemannian targets},pdfauthor={Adam Betka}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{id}}
+\title[Infinitesimal inversion of metric induction]{Infinitesimal inversion of metric induction\\ for pseudo-Riemannian targets}
+\author{Adam Betka}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove Gromov's Conjecture~42 on infinitesimal inversion of metric induction. Let $M$ and $N$ be smooth manifolds of dimensions $n$ and $q$, respectively, and let $h$ be a smooth pseudo-Riemannian metric on $N$. If $q>n(n+1)/2$, the linearization of $f\mapsto f^*h$ admits a differential right inverse on a strong Whitney open dense subset of $C^\infty(M,N)$. Its coefficients depend smoothly on a finite jet of $f$. The main point is to estimate the codimension of the exceptional jets with $h$ held fixed.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Given a smooth map $f:M\to N$, is it possible to vary $f$ so as to obtain a prescribed infinitesimal change in the form it induces on $M$? If in addition one asks that the variation at $x$ depend only on data in an arbitrarily small neighborhood of $x$, one is led to a question raised by Gromov \cite[\S3.6.2]{G}.
+
+In what follows $M$ and $N$ are smooth Hausdorff manifolds without boundary, with countable bases, of dimensions $n$ and $q$, respectively. We put $s=n(n+1)/2$, write $\Phi(f)=f^*h$ and give $C^\infty(M,N)$ the strong Whitney topology.
+\begin{theorem}\label{main}
+If $q>s$, there are an open dense set $\mathcal U\subset C^\infty(M,N)$ and a differential operator $\mathcal R$ of finite order in each argument such that
+\[
+  D\Phi_f\,\mathcal R(f,g)=g\qquad (f\in\mathcal U,\quad g\in C^\infty(M,S^2T^*M)).
+\]
+Here $\mathcal R(f,g)$ is a smooth section of $f^*TN$. In local coordinates it is linear in the jet of $g$, with coefficients smooth on an open set containing the jets of the maps in $\mathcal U$.
+\end{theorem}
+
+For a free map one obtains such an inverse by solving at each point a linear system in which $n+s$ vectors in $\R^q$ are required to be independent. For $s<q<s+n$ this is impossible even in Euclidean space. For an inversion theorem under a full second rank hypothesis in a restricted range of dimensions, see De Leo \cite[Theorem~7]{D}.
+
+To see the difficulty in passing to a general metric, observe that in a coordinate neighborhood of $f(x)$ we may differentiate the equations as often as we please, but that all derivatives of the Christoffel symbols at $f(x)$ are prescribed. We shall see that varying the derivatives of $f$ of positive order alone gives $n+1$ independent conditions on the exceptional jets, so that no assumption on the derivatives of the curvature is needed.
+
+It is useful to explain here why we pass to the adjoint equations. If, by differentiating these equations, we can recover the unknown at a point, then by transposition we obtain just the inverse we seek. Now even if a formula is valid in a dense open set of jets, there is no reason for the jet of a typical map to remain in this set. It is enough, however, that the set where all the formulae fail have codimension greater than $n$.
+
+There are two cases to consider. If a nonzero characteristic direction persists, the freedom in the higher derivatives of $f$ leads to a contradiction. The difficulty is that we may be left with a system of finite rank, in which case there are no such characteristics. In \S5 we show how to obtain one by passing to a limit in a suitably chosen basis.
+
+We outline the proof and refer to the Lean~4 formalization \cite{B} for details, including local openness and short-time lifting at fixed induced form. We assume $n>0$, as the zero operator suffices when $n=0$.
+
+\section{The adjoint equations}
+In local coordinates put $U_i=\partial_i f$, $H_{ij}=\partial_i\partial_j f+\Gamma(f)(U_i,U_j)$ and $w=h(f)V$, where $\Gamma$ denotes the Levi-Civita connection of $h$. By compatibility of the connection with the metric we have
+\[
+ (D\Phi_f V)_{ij}=\partial_i(U_j\cdot w)+\partial_j(U_i\cdot w)-2H_{ij}\cdot w .
+\]
+Thus, if we pair a symmetric form with a symmetric tensor density $y$ by summing over all ordered pairs of indices, then $D\Phi_f V=-2E^*w$, where
+\begin{equation}\label{adj}
+ E_r y=\sum_{i,j=1}^n(H^r_{ij}y_{ij}+U^r_j\partial_i y_{ij}),\qquad 1\le r\le q .
+\end{equation}
+Let $R$ be the polynomial ring over $\R$ in formal map jets and connection jets, with commuting total derivatives $D_i$ acting by shifts on map jets and by the chain rule on connection jets.
+
+Consider the free $R$-module with one generator for each derivative of each of the $s$ components of $y$, and denote the generators of order zero by $e_\sigma$. Differentiation of a row in this module gives an operator $L_i$ which acts by $D_i$ on the coefficients and by a shift on the generators. Let $W_0$ be the submodule generated by the rows of \eqref{adj} and all their derivatives. For any submodule $W$ we put
+\[
+ A(W)=\{a\in R:ae_\sigma\in W\ \text{for all }\sigma\},\qquad I=A(W_0).
+\]
+\begin{lemma}\label{codim}
+For each prime ideal $P\supseteq I$ there are $F_1,\ldots,F_{n+1}\in P$ and variables $t_1,\ldots,t_{n+1}$ corresponding to derivatives of the map of positive order such that
+\[
+ \partial_{t_j}F_i\in P\quad(i<j),\qquad \partial_{t_i}F_i\notin P .
+\]
+\end{lemma}
+
+To deduce Theorem~\ref{main}, observe first that for fixed $F_i,t_j$ the set of primes for which the indicated conditions hold is open in the constructible topology. Together with the sets $\{P:a\notin P\}$, $a\in I$, these sets cover $\operatorname{Spec}R$. Take a finite subcover and let $b$ be the sum of squares of the finitely many $a$ so obtained. At any real point at which $b=0$ all these $a$ vanish, so that one of the selected systems applies.
+
+By definition of $I$ there is a matrix $B$ of differential operators such that $BE=b\,\id$. Taking adjoints we see that, wherever $b\ne0$, we may take
+\[
+ V=-\tfrac12 h(f)^{-1}B^*(g/b).
+\]
+It is worth pointing out that $B^*$ acts on the quotient, so that in general derivatives of $1/b$ also occur. Since only finitely many rows enter in the expression for each $be_\sigma$, there is a bound for both orders in the formula independent of $f$ and $g$. It remains to see that $b$ can be kept different from zero at all points simultaneously. For this purpose it suffices to vary the map by polynomials times a cutoff which is identically one on a smaller coordinate ball. At each point in this ball the parameters give arbitrary variations in the finite jet. Since the variables $t_j$ have positive order, the triangular minor remains nonsingular after substitution of the prescribed connection. Thus each exceptional piece has codimension at least $n+1$ in the space of points and parameters, and its projection to parameter space has measure zero.
+
+\newpage
+For a noncompact source it is convenient to work in a locally finite family of compact coordinate neighborhoods, each mapped into a target chart. In a basic Whitney neighborhood one controls derivatives up to a common finite order on such pieces, allowing a different positive tolerance on each. Thus the condition that $b$ be nonzero is open, and the perturbations can be made successively so as to preserve the strict inequalities already obtained. More precisely, if $\rho_\alpha$ is a partition of unity subordinate to these neighborhoods and $\mathcal R_\alpha$ is the corresponding local inverse, we set
+\[
+ V=\sum_\alpha\mathcal R_\alpha(f,\rho_\alpha g).
+\]
+Each summand can be extended by zero, and on applying $D\Phi_f$ we get $\sum_\alpha\rho_\alpha g=g$. Had we multiplied the local solutions by $\rho_\alpha$ after solving, we would have introduced terms involving $d\rho_\alpha$.
+
+\section{The characteristic directions}
+Suppose that the conclusion of Lemma~\ref{codim} fails at $P$. On $R[\zeta_1,\ldots,\zeta_n]$ we use the bracket
+\[
+ \{F,G\}=\sum_i(\partial_{\zeta_i}F\,D_iG-\partial_{\zeta_i}G\,D_iF).
+\]
+An ideal is said to be involutive if it is closed under this bracket, and by a normal minor we mean the determinant formed from $s$ rows of the form
+\begin{equation}\label{rows}
+ y\longmapsto\sum_{r,i,j}(c_r H^r_{ij}+d_r U^r_j\zeta_i)y_{ij},
+ \qquad \sum_r c_r U^r_j=0\quad(1\le j\le n),
+\end{equation}
+where $c,d\in R^q$. The assumption that the relations on $c$ hold identically in $R$ is needed to eliminate derivatives of $y$ before specializing the coefficients.
+
+\begin{lemma}\label{ray}
+Let $p:R\to K$ be a homomorphism to a field with $\ker p\subseteq P$. No involutive prime containing the normal minors vanishes over $p$ on a whole line $\zeta=\lambda\xi$ with $\xi\ne0$.
+\end{lemma}
+
+Following \cite{B}, choose a valuation ring in $K$ dominating $(R/\ker p)_{P/\ker p}$ and divide $\xi$ by a coordinate with largest absolute value. The point obtained by reduction then lies over $P$ and its direction is nonzero. Among involutive primes lying between the given prime and the prime so obtained choose a maximal one, say $Z$.
+
+The Taylor contraction argument realizes $Z$ as the kernel of a homomorphism obtained by first expanding at the reduced point and then mapping the resulting series ring into a field. For elements in $R$ only horizontal variables occur in this expansion. If they all vanish we have $Z\cap R=P$, and if they do not, we can vary higher derivatives in the Taylor expansion to conclude that the test in Lemma~\ref{codim} still fails at $Z\cap R$. In either case all partial derivatives with respect to map variables of sufficiently high order preserve $Z\cap R$. Otherwise the following construction would give the required triangular matrix.
+
+Indeed, if $F_1,\ldots,F_k$ have already been chosen, it suffices to find in $Z\cap R$ a polynomial whose derivative with respect to a new variable does not belong to $Z\cap R$. Since the earlier polynomials are independent of this variable, the new column has precisely the zeros required in Lemma~\ref{codim}.
+
+It is at this point that the dimension hypothesis enters the degeneration argument in \cite{B}. Since $q>s$ implies $q\ge2n$, there is a normal minor which survives as a polynomial in the symbol variables over this base. A Taylor displacement preserving $Z$ then gives a strict decrease in the nullity of the rows \eqref{rows} at the generic point. This is impossible, since the nullity is positive by the vanishing of the minors and is determined by the prime itself. This proves Lemma~\ref{ray}.
+
+\newpage
+\section{Reduction to a system of finite rank}
+Choose $W$ maximal among the submodules containing $W_0$, invariant under the $L_i$, and satisfying $A(W)\subseteq P$. The reason that one can take unions along chains is that there are only finitely many $e_\sigma$. Since saturation at any minimal prime over $A(W)$ contained in $P$ is admissible, it follows that $Q=\sqrt{A(W)}$ is prime.
+
+To see that $D_iQ\subseteq Q$, recall that the conormal ideal of the vectors $(D_i a)_i$ modulo $Q$, $a\in Q$, is prime and involutive and contains the normal minors by the conormal calculation in \cite{B}. Put $K=\Frac(R/Q)$. If one of these vectors were nonzero, replacing $a$ by its constant multiples would give a line over $K$, contrary to Lemma~\ref{ray}. Moreover $Q$ is strictly contained in the largest differential ideal of $P$. Indeed this ideal is the kernel of horizontal Taylor expansion at $P$ and still fails the test of Lemma~\ref{codim}, whereas the minimal component argument of \cite{B} gives arbitrarily many independent conditions at $Q$.
+
+Pass to $K$ and filter the row module modulo the prolonged equations by differential order in $y$. By involutivity for the order filtration, the annihilator in $K[\zeta]$ of the associated graded module has involutive radical, whose contraction contains all normal minors. If some $\zeta_i$ did not belong to this radical, homogeneity would give a nonzero line in the support. A minimal prime over the contraction contained in the ideal of this line is involutive, in contradiction with Lemma~\ref{ray}.
+
+Thus all monomials of sufficiently high degree annihilate the graded module, and on passing to the quotient by $W$ over $K$ we obtain a space of finite dimension $d$. It is nonzero, for some $e_\sigma$ lies outside $W$ and, by maximality and the invariance of $Q$, the annihilator of each nonzero class modulo $W$ is $Q$. In a basis the quotient map $Y$ satisfies, for suitable matrices $A_i$,
+\[
+ Y(L_i w)=D_iY(w)+A_iY(w).
+\]
+Write $y_u=Y(L_u e_\sigma)$ for a word $u$ in the indices of prolongation, suppressing $\sigma$, so that these vectors span $K^d$.
+
+Now if $J$ is a differential prime with $Q\subsetneq J\subseteq P$, adjoining all $J$-multiples of rows to $W$ gives a strictly larger invariant module. By maximality it admits a multiplier outside $P$, and differentiation shows that some power of this multiplier works for any given word. For a valuation centered at $J$ this multiplier is a unit. It follows that if a linear functional is integral on all $y_u$, its reduction vanishes on each of them, since the terms with coefficients in $J$ disappear on reduction.
+
+Clear denominators in the $A_i$, the $y_\varnothing$ and the reciprocal of one nonzero coordinate, obtaining $f_0\notin Q$. Then $f_0\in J$, for otherwise all the coordinates lie in the differential local ring at $J/Q$ and one is a unit, contrary to what was just proved for a valuation dominating this ring. Choose $J$ minimal among differential primes containing $Q+(f_0)$ inside the differential core of $P$. The construction in \cite{B} gives a differential point centered at $J$ whose kernel contains $Q$ and avoids $f_0$, hence is precisely $Q$. The resulting valuation on $K$ satisfies $|D_i x|\le |x|$, an inequality which persists on passing to an algebraic closure.
+
+\newpage
+\section{The limiting system}
+Choose $N\ge d$ so that the words of length less than $N$ span. For $0<|t|\le1$ set $Z_u=t^{|u|}y_u$ and choose $|t|$ as large as possible subject to the requirement that in some basis chosen from the $Z_u$ with $|u|<N$ every $Z_u$ with $|u|=N$ be integral. This maximum is attained, since for each basis the inequalities involve only positive exponents $N-|u|$. Taking a basis of maximal determinant makes the shorter columns integral as well.
+
+If $A_i$ now denotes the matrix in this basis and $B_i=tA_i$, applying the formula
+\[
+ Z_{iu}=tD_iZ_u+B_iZ_u-|u|(D_it)Z_u
+\]
+to the basis columns shows that the $B_i$ are integral, and hence so are all the $Z_u$. We must have $0<|t|<1$, for otherwise the coordinate functionals would contradict the conclusion in $\S4$. By maximality at least one column with $|u|=N$ has nonzero reduction.
+
+Denoting reduction by a bar and the induced derivations by $\delta_i$, put $C_i=\overline{B_i}$ and $a_i=D_it/t$. Commutation of the prolongations gives
+\[
+ [B_i,B_j]=tO_{ij},\qquad O_{ij}=D_jB_i-a_jB_i-D_iB_j+a_iB_j .
+\]
+We see that the $C_i$ commute and that $\overline{Z_{iu}}=C_i\overline{Z_u}$. There is a common left eigenvector $v$ for which the eigenvalues $\xi_i$ are not all zero, for otherwise the $C_i$ would be simultaneously strictly triangular and every product with $d$ factors would vanish.
+
+Expanding $[B_i^{m+1},B_j]$, multiplying by $B_j^b$ and taking the trace, we obtain after division by $t$ and reduction
+\[
+ \tr(C_i^m C_j^b\overline{O_{ij}})=0\qquad(m,b\ge0).
+\]
+It follows that the same identity holds for the two spectral projections associated to $\xi_i,\xi_j$, whose product $E$ is an idempotent with nonzero trace since $vE=v$. Differentiating $E^2=E$ gives $\tr((\delta E)X)=0$ whenever $X$ commutes with $E$. Hence, on differentiating $\tr(EC_i)=\xi_i\tr E$, we find
+\[
+ \delta_i\xi_j-\delta_j\xi_i=\overline{a_i}\xi_j-\overline{a_j}\xi_i.
+\]
+This is precisely the integrability condition which makes the ideal of the line through $\xi$ over the residue point involutive. Pairing $v$ with the reduced columns of order zero gives a nonzero symmetric array, since otherwise $v$ would kill every column. To obtain the symbol terms in \eqref{rows} one multiplies \eqref{adj} by $t$ before reducing, whereas in the combinations with coefficients $c_r$ the derivatives cancel and one reduces directly. Thus this array annihilates \eqref{rows} on the whole line, contradicting Lemma~\ref{ray} since $J\subseteq P$. This proves Theorem~\ref{main}. \hfill\qedsymbol
+
+\section*{Use of artificial intelligence}
+The author directed the development of the proofs and obtained the results presented here with the assistance of Astra~6.3.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{B} A. Betka, \emph{Infinitesimal inversion of metric induction}, Lean 4 formalization in \href{https://github.com/adambetka2/solved-conjectures/blob/dccc2c055fbf81f8865595a32956553c701a0e38/conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md}{\texttt{adambetka2/solved-conjectures}}, revision \texttt{dccc2c05} (2026), \href{https://github.com/adambetka2/solved-conjectures/blob/dccc2c055fbf81f8865595a32956553c701a0e38/conjectures/partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean#L25}{\texttt{Gromov.Curved.conjecture42}}.
+\bibitem{D} R. De Leo, \href{https://archive.intlpress.com/site/pub/files/_fulltext/journals/ajm/2019/0023/0006/AJM-2019-0023-0006-a002.pdf}{\emph{Proof of a Gromov conjecture on the infinitesimal invertibility of the metric-inducing operators}}, Asian J. Math. \textbf{23} (2019), 919--932.
+\bibitem{G} M. Gromov, \href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf}{\emph{Geometric, algebraic and analytic descendants of Nash isometric embedding theorems}}, manuscript, 2015.
+\end{thebibliography}
+\end{document}

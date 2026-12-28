@@ -1,5 +1,7 @@
 # Gromov 42. Infinitesimal inversion of metric induction
 
+[Paper (PDF)](docs/metric_inversion.pdf) · [LaTeX source](docs/metric_inversion.tex)
+
 ## Statement
 
 [Gromov, Conjecture 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks for infinitesimal invertibility on an open dense set when the target dimension exceeds the number of symmetric tensor components. The [locked statement](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean) is `Gromov.Curved.Conjecture42`.
@@ -20,16 +22,21 @@ The [case definition](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/
 | [`Gromov.Curved.whitney_inversion`](docs/whitney_inversion.md) | `Whitney42` with Mathlib smooth maps, `IsOpen`, `Dense` and `HasDerivAt`, allowing empty manifolds |
 | [`Gromov.CurvedNonlinear.nonlinear42`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | Local openness and short-time lifting on a generic set with a differential inverse for $n>0$ |
 | [`Gromov.CurvedNonlinear.nonlinear_inversion`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/AllDimensions.lean) | [`NonlinearCase42 n q`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/CasesResult.lean) for every $q>s$, including $n=0$, on nonempty manifolds |
+| [`Gromov.Curved.riemannian_prediction`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/RiemannianPrediction.lean) | The [2023 prediction](docs/consequences.md#generic-immersions) with Mathlib's smooth Riemannian metric and $q\ge s+n$ |
+| [`Gromov.CurvedNonlinear.sharp_threshold`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Deformations.lean) | For $n>0$ the universal inversion, immersion, nonlinear and joint deformation statements each hold exactly for $q>s$ |
+| [`Gromov.Curved.bundle_realization`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/BundleRealization.lean) | Every smooth symmetric tensor is induced by an immersed graph over any one of the generic maps in the [complete lift](docs/consequences.md#exact-realization-in-the-tangent-bundle) for $q>s$ |
 
 The orders and the rule are chosen before $f,g$. In each chart pair the rule is smooth on an open set containing all relevant map jets. On actual inputs the outputs agree by the tangent transition maps on every overlap. A neighborhood imposes one finite order of jet control on a countable locally finite family of compact chart pieces, with an arbitrary positive tolerance on each piece. This is the [strong Whitney convention](docs/whitney_inversion.md#mapping-space-topology) on noncompact sources. Gromov leaves the topology implicit on p. 42. The distinction matters. On $\mathbb R^n$ with $n>0$ the weak compact-open topology would allow a map into $\mathbb R^q$ to be made constant in a ball outside the controlled compact sets. There its linearization vanishes.
 
 The nonlinear conclusion gives such a $U$ on which metric induction is locally open. It also gives relative short-time lifting of local deformations through solutions for compact Hausdorff parameter spaces. The [definitions](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Statement.lean) specify the support, the common time interval, and preservation of stationary parameters. The general classification question also numbered 42 on [p. 43](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=43) is separate.
 
+The [consequences](docs/consequences.md) include the Euclidean specialization to the first item 77, the localized bending dimension law, splicing and a comparison with the Euclidean rigidity and multiplicity results away from the critical dimension.
+
 ## Relation to earlier work
 
 See the [priority audit](docs/priority.md) for the dated Euclidean results and the scope of the curved-target theorem.
 
-[De Leo, Section 6, Theorem 7](https://archive.intlpress.com/site/pub/files/_fulltext/journals/ajm/2019/0023/0006/AJM-2019-0023-0006-a002.pdf#page=11) treats a class of full second-rank maps to Euclidean space with a dimension condition. [Hu, Theorem 1.1](https://hexagonmath.org/pdf/2612.05247v2#page=4) treats the range $q>s$ for closed sources and Euclidean targets. The adjoint strategy here shares the idea of recovering a tensor from differentiated measurements, including [extraction from a power](https://hexagonmath.org/pdf/2612.05247v2#page=9).
+[De Leo, Section 6, Theorem 7](https://archive.intlpress.com/site/pub/files/_fulltext/journals/ajm/2019/0023/0006/AJM-2019-0023-0006-a002.pdf#page=11) treats a class of full second-rank maps to Euclidean space with a dimension condition.
 
 The [existing curved-target library](../../partial/gromov-42-curved-targets/PROOF.md) makes the connection jets part of the coefficient ring. Codimension has to come from the map jets alone, because the target metric is fixed. The argument below proves that condition without a rank hypothesis or any finite generation assumption on the jets of the prescribed connection. The [earlier dimension reduction](../../partial/gromov-42-smooth-targets/PROOF.md) left a range beginning with $(12,79)$. The proof works directly for all $q>s$.
 
