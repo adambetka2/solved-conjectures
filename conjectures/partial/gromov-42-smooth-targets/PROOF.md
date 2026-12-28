@@ -1,8 +1,10 @@
-# Local openness and lifting for curved targets
+# Infinitesimal inversion, local openness and lifting
+
+**Full result.** [The proof for all dimensions](../../solved/gromov-42-infinitesimal-inversion/PROOF.md) gives `Gromov.Curved.conjecture42` with the [original statement](../gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean). For every $q>n(n+1)/2$, `Gromov.Curved.infinitesimal_inversion` and `Gromov.CurvedNonlinear.nonlinear_inversion` also cover $n=0$. Theorems 2–4 below describe the earlier dimension and target reductions.
 
 [Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks whether, for $q>s_n=n(n+1)/2$ and any metric $h$ on the target $N^q$, the operator $X\mapsto X^*h$ is infinitesimally invertible on a generic set of maps $M^n\to N^q$, and what follows for the nonlinear operator.
 
-Throughout, $M$ and $N$ are nonempty smooth Hausdorff second-countable manifolds of dimensions $n\ge1$ and $q>s_n$, and $h$ is a smooth nondegenerate symmetric tensor on $N$ of any signature. Write $\mathrm{Case}(n,q)$ for the statement proved in the [curved targets result](../gromov-42-curved-targets/): for all such $M$, $N$, $h$ there is a set $U$ of smooth maps $M\to N$, open and dense in the strong Whitney topology, and a differential operator of finite order, smooth in a jet of $X$ and linear in a jet of $g$, which inverts the linearization of $X\mapsto X^*h$ at every $X\in U$.
+Throughout, $M$ and $N$ are nonempty smooth Hausdorff second-countable manifolds of dimensions $n\ge1$ and $q>s_n$, and $h$ is a smooth nondegenerate symmetric tensor on $N$ of any signature. Write $\mathrm{Case}(n,q)$ for the [case statement](../gromov-42-curved-targets/lean/Gromov/Curved/SurfaceManifold.lean). For all such $M$, $N$, $h$ there is a set $U$ of smooth maps $M\to N$, open and dense in the strong Whitney topology, and a differential operator of finite order, smooth in a jet of $X$ and linear in a jet of $g$, which inverts the linearization of $X\mapsto X^*h$ at every $X\in U$.
 
 **Theorem 1 (openness and lifting).** If $\mathrm{Case}(n,q)$ holds, then for all $M$, $N$, $h$ as above there is such a set $U$ on which, in addition:
 
@@ -11,7 +13,7 @@ Throughout, $M$ and $N$ are nonempty smooth Hausdorff second-countable manifolds
 
 **Theorem 2 (dimension pairs).** Put $r=q-s_n$. For every $r>0$ and $0<n<3(r+3)$ the linear and nonlinear conclusions hold. This includes $(11,67)$ at the first positive excess. (`case42_nullity_two`, `nonlinear_case42_nullity_two`)
 
-**Theorem 3 (what remains).** Gromov's statement holds for all $n\ge1$, $q>s_n$ if and only if $\mathrm{Case}(n,q)$ holds for every $r>0$ and $3(r+3)\le n$. The first such pair is $(12,79)$. (`conjecture42_iff_higher_nullity`)
+**Theorem 3 (earlier reduction).** Gromov's statement holds for all $n\ge1$, $q>s_n$ if and only if $\mathrm{Case}(n,q)$ holds for every $r>0$ and $3(r+3)\le n$. The first such pair is $(12,79)$. (`conjecture42_iff_higher_nullity`)
 
 **Theorem 4 (compact analytic targets).** If $N$ is compact and every point of $N$ has a chart in which $h$ is real analytic at that point, the conclusion of Theorem 1 holds for every $n\ge1$ and $q>s_n$.
 
@@ -61,9 +63,15 @@ The curved targets result reduces a failure of $\mathrm{Case}(n,q)$ to a moving 
 
 **Step 13.** For compact analytic targets the curved targets result gives a generic invertible set for every $q>s_n$, and Steps 1 to 5 apply. $\qquad\blacksquare$ (`analytic_target`)
 
-## A possible continuation of Step 12
+## Proof in all dimensions
 
-The remaining cases start at $12\to79$. The idea below is unproved. When the symbol loses rank under specialization, the first derivatives of its defining equations can disappear. For example, $(u,v)^2$ is closed under the Poisson bracket even when $\{u,v\}=1$. Its radical then fails the bracket condition needed for the exclusion argument.
+Take a maximal differential system of adjoint equations subject to failure at the prescribed prime. [Taylor contraction](docs/bracket_position.md) excludes nonzero involutive conormal directions, forcing the support to be stationary. It also forces [finite rank](docs/stationary_frame.md) at the generic point of this support.
+
+A [weighted basis and a trace identity](docs/weighted_frame.md) produce a nonzero characteristic direction from this finite system after specialization. Its entire ray has involutive ideal, contradicting the same exclusion. This proves `no_bad_prime` without a restriction on nullity. The universal finite tests and manifold construction yield `case42`. Combining this theorem with Theorem 1 gives `nonlinear42`. The zero-dimensional case uses the order-zero inverse.
+
+## Earlier approach to Step 12
+
+Step 12 had reduced the problem to a range starting at $12\to79$. The following proposed induction is unused in the proof above. When the symbol loses rank under specialization, the first derivatives of its defining equations can disappear. For example, $(u,v)^2$ is closed under the Poisson bracket even when $\{u,v\}=1$. Its radical then fails the bracket condition needed for the exclusion argument.
 
 Try retaining the first nonzero Taylor terms in the source and covector variables $z$. If a relation $F$ has order $d$ at the special point, study
 $$
@@ -75,11 +83,19 @@ The key gap is to make the rescaling preserve a nonzero obstruction while forcin
 
 ## Further results
 
-Failure in any admissible dimensions would force a loss of at least $D+1-c$ in the rank of the shifted symbol matrix whenever the monomial set contains all degrees through $D$. One characteristic line works for all finite homogeneous covers at the chosen realization, with $c$ allowed to depend on the cover. For each fixed cover a single finite order of variation detects missing relations across all sufficient monomial supports. The [finite symbol projections](docs/symbol_projection.md) give the proof and the geometric upper estimate still needed for Step 12. (`growth_failure`, `uniform_failure`, `degree_reduction`)
+For each minimal prime over the universal multiplier ideal the Taylor equations have a proper multiplier ideal. This yields a [criterion for containment in any prime](docs/simple_systems.md). Specializing from a minimal prime to a prime failing the map-jet tests forces a derivative pole in every normalized conormal plane or projective adjoint solution. The [order bound](docs/pole_order.md) depends only on the dimensions. (`minimal_reflection`, `reflection_criterion`, `chart_bound`, `frames_exist`, `bounded_pole`)
+
+A differential valuation exists at a minimal stable center, possibly after enlarging the starting kernel. A nonzero conical point with bracket-closed kernel specializes along any such valuation when the horizontal derivatives descend and obey the valuation bound. See [Specializing a cone](docs/valued_cones.md). (`monotone_place`, `specialize_cone`)
+
+[Contraction under Taylor expansion](docs/bracket_position.md) for maximal involutive primes excludes all moving minimal components of the multiplier ideal beneath a failed prime, also for enlarged differential systems containing the adjoint rows. (`bracket_position`, `no_cone_below`, `system_stable_below`)
+
+Any remaining obstruction gives a [stationary system of finite rank](docs/stationary_frame.md) over a valued differential field. The valuation preserves the kernel at the generic point of its support and bounds each horizontal derivative. (`symbol_nilpotent`, `finite_row_space`, `frame_isolated`, `stationary_frame`)
+
+Failure in any admissible dimensions would force a loss of at least $D+1-c$ in the rank of the shifted symbol matrix whenever the monomial set contains all degrees through $D$. One characteristic line works for all finite homogeneous covers at the chosen realization, with $c$ allowed to depend on the cover. For each fixed cover a single finite order of variation detects missing relations across all sufficient monomial supports. The [finite symbol projections](docs/symbol_projection.md) give the proof and the geometric upper estimate proposed for that approach to Step 12. (`growth_failure`, `uniform_failure`, `degree_reduction`)
 
 At a prime failing the map-jet tests, for each sufficiently large leading degree one finite family of genuine adjoint equations covers all nonzero lines. Its shifted rank loss equals the dimension contributed by horizontal derivatives of normal determinants modulo the specialized leading equations. For a monomial set containing all degrees through $k$, the loss on this family is zero or at least $k+1$. (`geometric_bound`, `horizontal_dichotomy`, `sharp_loss`)
 
-For any derivation preserving the coefficient prime, a positive power of the first derivative of each selected determinant takes every coordinate vector into the specialized leading module, with the exponent allowed to depend on the slot. When one axis preserves the prime, any first failure of this power condition on that axis has order at least two. The [adjoint calculation](docs/adjoint_flow.md) gives the alternative for mixed tangents and the remaining exclusion in Step 12. (`tangent_probe`, `tangent_failure`, `stable_exit`)
+For any derivation preserving the coefficient prime, a positive power of the first derivative of each selected determinant takes every coordinate vector into the specialized leading module, with the exponent allowed to depend on the slot. When one axis preserves the prime, any first failure of this power condition on that axis has order at least two. The [adjoint calculation](docs/adjoint_flow.md) gives the alternative for mixed tangents and the exclusion proposed for Step 12. (`tangent_probe`, `tangent_failure`, `stable_exit`)
 
 For $q\ge s_n+n$ there is a universal syzygy that survives flattening, so no persistent component exists. At $2\to4$, the first case with $q=s_n+1$, a surviving syzygy is checked explicitly. The homogeneous cubic flat adjoint is injective for all $n$. (`symbolAt_zeroPrime_of_ge_slots_add_n`, `no_persistent_of_ge_slots_add_n`, `symbolAt_zeroPrime_two_four`, `no_persistent_two_four`, `cubic_flat_adjoint_injective`)
 
@@ -90,7 +106,11 @@ Theorem 1 also holds for targets $\mathbb R^q$ whose metric coefficients lie in 
 | File | Content |
 |---|---|
 | [CurvedNonlinear.lean](lean/Gromov/CurvedNonlinear.lean) | Library root |
+| [InfinitesimalInversion.lean](lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | Finite tests, Conjecture 42 and nonlinear conclusion |
+| [AllDimensions.lean](lean/Gromov/CurvedNonlinear/AllDimensions.lean) | Statements including dimension zero |
+| [Tools/FrameSymbol.lean](lean/Gromov/CurvedNonlinear/Tools/FrameSymbol.lean) | Exclusion of every prime failing the tests |
 | [Statement.lean](lean/Gromov/CurvedNonlinear/Statement.lean) | Local openness, lifting, remainder and loss |
+| [WhitneyInversion.lean](lean/Gromov/CurvedNonlinear/WhitneyInversion.lean) | Open dense set of Mathlib smooth maps and first variation, including empty manifolds |
 | [StatementAudit.lean](lean/Gromov/CurvedNonlinear/StatementAudit.lean) | Checks of the definitions against Mathlib |
 | [Taylor.lean](lean/Gromov/CurvedNonlinear/Taylor.lean) | Quadratic remainder for curved targets |
 | [SharpClock.lean](lean/Gromov/CurvedNonlinear/SharpClock.lean) | Frequency schedule for the solver |
@@ -158,4 +178,4 @@ Theorem 1 also holds for targets $\mathbb R^q$ whose metric coefficients lie in 
 | [Remaining/ResidualExclusion.lean](lean/Gromov/CurvedNonlinear/Remaining/ResidualExclusion.lean) | Contradiction at a residual point |
 | [Remaining/NullityTwo.lean](lean/Gromov/CurvedNonlinear/Remaining/NullityTwo.lean) | The pair $(11,67)$ and Theorems 2 and 3 |
 | [Remaining/Audit.lean](lean/Gromov/CurvedNonlinear/Remaining/Audit.lean) | Axiom reports for the final reduction |
-| [Audit.lean](lean/Gromov/CurvedNonlinear/Audit.lean) | Axiom reports for Theorem 1 and $(10,56)$ |
+| [Audit.lean](lean/Gromov/CurvedNonlinear/Audit.lean) | Axiom reports for the full result, Theorem 1 and $(10,56)$ |

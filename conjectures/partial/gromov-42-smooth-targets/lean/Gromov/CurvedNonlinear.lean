@@ -8,6 +8,9 @@ public import Gromov.CurvedNonlinear.Quantitative
 public import Gromov.CurvedNonlinear.CurvedOpen
 public import Gromov.CurvedNonlinear.CurvedLifting
 public import Gromov.CurvedNonlinear.CasesResult
+public import Gromov.CurvedNonlinear.InfinitesimalInversion
+public import Gromov.CurvedNonlinear.AllDimensions
+public import Gromov.CurvedNonlinear.WhitneyInversion
 public import Gromov.CurvedNonlinear.SyzygyFlat
 public import Gromov.CurvedNonlinear.TenFiftySix
 public import Gromov.CurvedNonlinear.Persist1056
@@ -110,6 +113,8 @@ public import Gromov.CurvedNonlinear.Tools.MinimalRelation
 public import Gromov.CurvedNonlinear.Tools.MinorRestriction
 public import Gromov.CurvedNonlinear.Tools.MissingSlot
 public import Gromov.CurvedNonlinear.Tools.NormalVariation
+public import Gromov.CurvedNonlinear.Tools.OrderDefect
+public import Gromov.CurvedNonlinear.Tools.PoleOrder
 public import Gromov.CurvedNonlinear.Tools.PolynomialRelations
 public import Gromov.CurvedNonlinear.Tools.Precision
 public import Gromov.CurvedNonlinear.Tools.PresentationGap

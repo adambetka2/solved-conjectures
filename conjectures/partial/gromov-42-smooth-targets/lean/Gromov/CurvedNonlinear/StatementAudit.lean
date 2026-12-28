@@ -1,4 +1,8 @@
-import Gromov.CurvedNonlinear.Statement
+module
+
+public import Gromov.CurvedNonlinear.Statement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -889,24 +893,3 @@ end Goal3Audit
 
 end CurvedNonlinearAudit
 end
-
-#print axioms CurvedNonlinearAudit.smooth_iff_contMDiff
-#print axioms CurvedNonlinearAudit.pullback_chart_indep
-#print axioms CurvedNonlinearAudit.pullback_bilinear
-#print axioms CurvedNonlinearAudit.pullback_mfderiv
-#print axioms CurvedNonlinearAudit.pullback_smoothTensor
-#print axioms CurvedNonlinearAudit.curved_first_variation
-#print axioms CurvedNonlinearAudit.euclidean_recovery
-#print axioms CurvedNonlinearAudit.curvedRemainder_zero_deriv
-#print axioms CurvedNonlinearAudit.minkowski_pseudoMetric
-#print axioms CurvedNonlinearAudit.curved_generic_iff
-#print axioms CurvedNonlinearAudit.curved_open_iff
-#print axioms CurvedNonlinearAudit.curvedMaps_contMDiff
-#print axioms CurvedNonlinearAudit.sharpLoss_lt_old
-#print axioms CurvedNonlinearAudit.sharpLoss_ge
-#print axioms CurvedNonlinearAudit.sharpLoss_asymptotic
-#print axioms CurvedNonlinearAudit.denomMargin_in_domain
-#print axioms CurvedNonlinearAudit.poleOrder_divide
-#print axioms CurvedNonlinearAudit.five_implies_free5
-#print axioms CurvedNonlinearAudit.four_implies_five
-#print axioms CurvedNonlinearAudit.planarDegenerate_implies_identity

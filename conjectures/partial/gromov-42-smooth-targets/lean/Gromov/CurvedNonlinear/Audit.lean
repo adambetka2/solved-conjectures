@@ -1,5 +1,51 @@
 import Gromov.CurvedNonlinear
 
+#print Gromov.Curved.Conjecture42
+#print Gromov.Curved.Inverts
+#print Gromov.Curved.Generic
+#print Gromov.Curved.Whitney42
+#print Gromov.Curved.DerivativeInversion
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.reflection_criterion
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.gap_at_minimal
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.chart_bound
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.bounded_pole
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.specialize_cone
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.bracket_position
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.no_cone_below
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.stationary_frame
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.weighted_basis
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.eigen_frobenius
+#print axioms Gromov.Curved.whitney_inversion
+#print axioms Gromov.CurvedNonlinear.Characteristic.Simple.no_bad_prime
+#print axioms Gromov.Curved.finite_tests
+#print axioms Gromov.Curved.case42
+#print axioms Gromov.Curved.conjecture42
+#print axioms Gromov.CurvedNonlinear.nonlinear42
+#print axioms Gromov.Curved.zero_source
+#print axioms Gromov.Curved.infinitesimal_inversion
+#print axioms Gromov.CurvedNonlinear.nonlinear_inversion
+
+#print axioms CurvedNonlinearAudit.smooth_iff_contMDiff
+#print axioms CurvedNonlinearAudit.pullback_chart_indep
+#print axioms CurvedNonlinearAudit.pullback_bilinear
+#print axioms CurvedNonlinearAudit.pullback_mfderiv
+#print axioms CurvedNonlinearAudit.pullback_smoothTensor
+#print axioms CurvedNonlinearAudit.curved_first_variation
+#print axioms CurvedNonlinearAudit.euclidean_recovery
+#print axioms CurvedNonlinearAudit.curvedRemainder_zero_deriv
+#print axioms CurvedNonlinearAudit.minkowski_pseudoMetric
+#print axioms CurvedNonlinearAudit.curved_generic_iff
+#print axioms CurvedNonlinearAudit.curved_open_iff
+#print axioms CurvedNonlinearAudit.curvedMaps_contMDiff
+#print axioms CurvedNonlinearAudit.sharpLoss_lt_old
+#print axioms CurvedNonlinearAudit.sharpLoss_ge
+#print axioms CurvedNonlinearAudit.sharpLoss_asymptotic
+#print axioms CurvedNonlinearAudit.denomMargin_in_domain
+#print axioms CurvedNonlinearAudit.poleOrder_divide
+#print axioms CurvedNonlinearAudit.five_implies_free5
+#print axioms CurvedNonlinearAudit.four_implies_five
+#print axioms CurvedNonlinearAudit.planarDegenerate_implies_identity
+
 #print Gromov.CurvedNonlinear.CurvedLocallyOpen
 #print Gromov.CurvedNonlinear.CurvedLifts
 #print Gromov.CurvedNonlinear.curvedRemainder
