@@ -92,6 +92,22 @@ roots = [
   "Gromov.CurvedNonlinear.InfinitesimalInversion",
   "Gromov.CurvedNonlinear.AllDimensions",
   "Gromov.CurvedNonlinear.WhitneyInversion",
+  "Gromov.CurvedNonlinear.InversionStatements",
+  "Gromov.CurvedNonlinear.Immersion",
+  "Gromov.CurvedNonlinear.GenericImmersions",
+  "Gromov.CurvedNonlinear.Deformations",
+  "Gromov.CurvedNonlinear.LiftStatement",
+  "Gromov.CurvedNonlinear.LiftMetric",
+  "Gromov.CurvedNonlinear.TangentGraph",
+  "Gromov.CurvedNonlinear.MultiplicityStatement",
+  "Gromov.CurvedNonlinear.Multiplicity",
+  "Gromov.CurvedNonlinear.BundleStatement",
+  "Gromov.CurvedNonlinear.FormCoordinates",
+  "Gromov.CurvedNonlinear.ChartForms",
+  "Gromov.CurvedNonlinear.RiemannianPrediction",
+  "Gromov.CurvedNonlinear.LiftCharts",
+  "Gromov.CurvedNonlinear.LiftSection",
+  "Gromov.CurvedNonlinear.BundleRealization",
 ]
 
 [[lean_lib]]
