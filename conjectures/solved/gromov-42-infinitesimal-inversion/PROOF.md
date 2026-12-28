@@ -1,6 +1,6 @@
 # Gromov 42. Infinitesimal inversion of metric induction
 
-[Lean sources](lean/Gromov/CurvedNonlinear/) · [Paper (PDF)](docs/gromov_42_inversion.pdf) · [LaTeX source](docs/gromov_42_inversion.tex)
+[Lean sources](lean/Gromov/CurvedNonlinear/) · [Paper (PDF)](docs/gromov_42_inversion.pdf) · [LaTeX source](docs/gromov_42_inversion.tex) · [Hexagon](https://hexagonmath.org/2612.10215v1)
 
 ## Statement
 
