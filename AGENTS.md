@@ -41,6 +41,12 @@
 - **6.2** every result is a full solution, a precise partial result, an unchecked candidate, or already solved by someone else. only the first counts as solved, but record partial progress precisely, it is never wasted.
 - **6.3** a counterexample or disproof is a full result too.
 
+### Root README.md
+
+- **6.4** Keep the existing headings, introductory text, table layout and reading order unless Adam explicitly requests a redesign. Under `## Results`, use one table with the header `| Topic | Lean | Topic | Lean |`. Read down the left pair, then down the right. Leave unused cells blank.
+- **6.5** Give each result the same treatment. Use a short linked mathematical name in Topic and ✅ in Lean for a verified result. Put theorem statements, papers, consequences and verification links in the result’s `PROOF.md`. Never promote a result above the table or split off “Other verified results”.
+- **6.6** Before committing, compare the README diff with the existing format, check every changed link and verify that each result appears exactly once. Preserve the separate Methods & Yang–Mills table.
+
 ## 7. Files
 
 - **7.1** name every file for the mathematics it contains in one to three plain words, using PascalCase for Lean files and folders (NoncompactBound.lean), snake_case for Python (haar_moments.py) and Markdown (gauss_cost.md) except README.md and PROOF.md.

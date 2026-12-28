@@ -4,13 +4,7 @@ Having some time during Christmas break, I've decided to pursue some open conjec
 
 ## Results
 
-**[Gromov 42 · Infinitesimal inversion of metric induction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md)** · ✅ Lean verified
-
-For any smooth pseudo-Riemannian target of dimension q > n(n+1)/2, the linearized metric induction operator admits a differential right inverse on a strong Whitney open dense set of smooth maps from an n-manifold.
-
-[Paper (PDF)](conjectures/solved/gromov-42-infinitesimal-inversion/docs/metric_inversion.pdf) · [Lean theorem](conjectures/partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) · [Verification](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#verification)
-
-### Other verified results
+Fully verified resolutions of previously open problems from the published literature. Read down the left half, then the right.
 
 | Topic | Lean | Topic | Lean |
 | :--- | :---: | :--- | :---: |
@@ -20,6 +14,7 @@ For any smooth pseudo-Riemannian target of dimension q > n(n+1)/2, the linearize
 | [Gromov 45 · Entire differential powers (p ≥ 2)](conjectures/solved/gromov-45-entire-differential-powers/) | ✅ | [Duhamel–Cazenave spectral corpus (31/31 inequalities & controls)](conjectures/solved/duhamel-cazenave-spectral-graphs/) | ✅ |
 | [De Leo · Formal homotopy classes on Tⁿ (all n ≥ 3)](conjectures/solved/de-leo-formal-homotopy-classes/) | ✅ | [De Leo · Cross-free maps (2,3) & (3,3)](conjectures/solved/de-leo-cross-free-odd-tori/) | ✅ |
 | [Gromov 44 · Smooth and analytic minimum on the plane](conjectures/solved/gromov-44-minimum-power-width/PROOF.md) | ✅ | [Gromov 59 · Polynomial and entire weighted powers (p ≥ 3)](conjectures/solved/gromov-59-weighted-differential-powers/PROOF.md) | ✅ |
+| [Gromov 42 · Infinitesimal inversion of metric induction for q > n(n+1)/2](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) | ✅ | | |
 
 ## Methods & Yang–Mills program
 
