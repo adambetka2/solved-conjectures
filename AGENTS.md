@@ -60,3 +60,4 @@
 
 - **9.1** claim a problem or folder before working on it, touch only your own files, and never commit, reset or undo another agent's work.
 - **9.2** commit only as adambetka2, with no co-author or AI attribution lines.
+- **9.3** keep `main` as the only permanent branch locally and on GitHub. use temporary branches only for isolated work and delete them after verifying integration. before deleting an unmerged branch, review its unique changes and preserve any work worth keeping.
