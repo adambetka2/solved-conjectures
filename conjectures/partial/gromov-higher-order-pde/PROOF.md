@@ -134,6 +134,6 @@ so $H-K$ is a smooth function of $g$ and its first derivatives. (`secondForm_nor
 | [Lower.lean](lean/HigherOrderPDE/MongeAmpere/Lower.lean) | No right inverse for $k\le k_0(n)$ |
 | [Seed.lean](lean/HigherOrderPDE/MongeAmpere/Seed.lean) | Nonzero multiplier for $k>k_0(n)$ |
 | [Openness.lean](lean/HigherOrderPDE/MongeAmpere/Openness.lean) | Openness of $\mathrm{VK}$ and $\mathrm{DH}$ near a point |
-| [AllPoints.lean](lean/HigherOrderPDE/MongeAmpere/AllPoints.lean) | Openness of $\mathrm{VK}$ and $\mathrm{DH}$ at all points |
+| [AllPoints.lean](../../solved/lewicka-von-karman-strain-flexibility/lean/HigherOrderPDE/MongeAmpere/AllPoints.lean) | Openness of $\mathrm{VK}$ and $\mathrm{DH}$ at all points |
 | [Potential2d.lean](lean/HigherOrderPDE/MongeAmpere/Potential2d.lean) | Moment conditions in two dimensions |
 | [StatementAudit.lean](lean/StatementAudit.lean) | Basic identities stated in full |

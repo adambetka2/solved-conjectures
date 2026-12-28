@@ -364,8 +364,8 @@ globs = ["SteinSources.+"]
 [[lean_lib]]
 name = "StrainCorrection"
 srcDir = "conjectures/solved/lewicka-von-karman-strain-flexibility/lean"
-roots = ["StrainCorrection"]
-globs = ["StrainCorrection.+"]
+roots = ["StrainCorrection", "HigherOrderPDE.MongeAmpere.AllPoints"]
+globs = ["StrainCorrection.+", "HigherOrderPDE.MongeAmpere.AllPoints"]
 
 [[lean_lib]]
 name = "WeightedPowers"

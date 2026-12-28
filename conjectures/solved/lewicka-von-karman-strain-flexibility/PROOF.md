@@ -15,7 +15,7 @@ and let $C_2$ be the linearized curvature operator $`C_2(e)_{ijst}=\partial_{is}
 ```
 The same $s,\varepsilon$ work for all base maps close to $(v,w)$ on $L$ in the $s$-jet. $\qquad$(`monge_ampere_all_points_openness`)
 
-This theorem is proved in the [higher-order PDE folder](../../partial/gromov-higher-order-pde/). This folder contains only its expanded audit.
+The proof of [`monge_ampere_all_points_openness`](lean/HigherOrderPDE/MongeAmpere/AllPoints.lean) uses the [higher-order PDE library](../../partial/gromov-higher-order-pde/). Run `lake build StrainCorrection` to build the proof and check the expanded statement and its axioms.
 
 ## Proof
 
@@ -35,4 +35,4 @@ This theorem is proved in the [higher-order PDE folder](../../partial/gromov-hig
 |---|---|
 | [Audit.lean](lean/StrainCorrection/Audit.lean) | The theorem with all quantifiers written out, with axiom reports |
 
-The proof is in [AllPoints.lean](../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/MongeAmpere/AllPoints.lean), with the identities in [Identities.lean](../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/MongeAmpere/Identities.lean) and the local solver in [Openness.lean](../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/MongeAmpere/Openness.lean).
+The proof is in [AllPoints.lean](lean/HigherOrderPDE/MongeAmpere/AllPoints.lean), with the identities in [Identities.lean](../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/MongeAmpere/Identities.lean) and the local solver in [Openness.lean](../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/MongeAmpere/Openness.lean).
