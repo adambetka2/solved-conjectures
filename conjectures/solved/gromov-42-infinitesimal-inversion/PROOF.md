@@ -1,6 +1,6 @@
 # Gromov 42. Infinitesimal inversion of metric induction
 
-[Paper (PDF)](docs/metric_inversion.pdf) · [LaTeX source](docs/metric_inversion.tex)
+[Lean sources](lean/Gromov/CurvedNonlinear/) · [Paper (PDF)](docs/gromov_42_inversion.pdf) · [LaTeX source](docs/gromov_42_inversion.tex)
 
 ## Statement
 
@@ -17,11 +17,11 @@ The [case definition](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/
 
 | Lean theorem | Conclusion |
 |---|---|
-| [`Gromov.Curved.conjecture42`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | `Gromov.Curved.Conjecture42` with its original definitions |
-| [`Gromov.Curved.infinitesimal_inversion`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/AllDimensions.lean) | `Case42 n q` for every $q>s$, including $n=0$ |
-| [`Gromov.Curved.whitney_inversion`](docs/whitney_inversion.md) | `Whitney42` with Mathlib smooth maps, `IsOpen`, `Dense` and `HasDerivAt`, allowing empty manifolds |
-| [`Gromov.CurvedNonlinear.nonlinear42`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | Local openness and short-time lifting on a generic set with a differential inverse for $n>0$ |
-| [`Gromov.CurvedNonlinear.nonlinear_inversion`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/AllDimensions.lean) | [`NonlinearCase42 n q`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/CasesResult.lean) for every $q>s$, including $n=0$, on nonempty manifolds |
+| [`Gromov.Curved.conjecture42`](lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | `Gromov.Curved.Conjecture42` with its original definitions |
+| [`Gromov.Curved.infinitesimal_inversion`](lean/Gromov/CurvedNonlinear/AllDimensions.lean) | `Case42 n q` for every $q>s$, including $n=0$ |
+| [`Gromov.Curved.whitney_inversion`](lean/Gromov/CurvedNonlinear/WhitneyInversion.lean) | [`Whitney42`](docs/whitney_inversion.md) with Mathlib smooth maps, `IsOpen`, `Dense` and `HasDerivAt`, allowing empty manifolds |
+| [`Gromov.CurvedNonlinear.nonlinear42`](lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | Local openness and short-time lifting on a generic set with a differential inverse for $n>0$ |
+| [`Gromov.CurvedNonlinear.nonlinear_inversion`](lean/Gromov/CurvedNonlinear/AllDimensions.lean) | [`NonlinearCase42 n q`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/CasesResult.lean) for every $q>s$, including $n=0$, on nonempty manifolds |
 
 The orders and the rule are chosen before $f,g$. In each chart pair the rule is smooth on an open set containing all relevant map jets. On actual inputs the outputs agree by the tangent transition maps on every overlap. A neighborhood imposes one finite order of jet control on a countable locally finite family of compact chart pieces, with an arbitrary positive tolerance on each piece. This is the [strong Whitney convention](docs/whitney_inversion.md#mapping-space-topology) on noncompact sources. Gromov leaves the topology implicit on p. 42. The distinction matters. On $\mathbb R^n$ with $n>0$ the weak compact-open topology would allow a map into $\mathbb R^q$ to be made constant in a ball outside the controlled compact sets. There its linearization vanishes.
 
@@ -156,7 +156,7 @@ The prime ideal of this ray is involutive by the displayed Frobenius identity. I
 
 The repository's full package check is `sh scripts/verify.sh nonlinear`. It checks the original statement audit, reports the axioms of the theorem roots listed in [Audit.lean](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Audit.lean), then replays their export in four kernels.
 
-The proof extends the existing `Gromov.CurvedNonlinear` library. Its source paths retain the historical `partial` directory so existing imports and verification targets continue to work. From the repository root with its pinned Lean toolchain and dependencies, run
+Run `lake build MetricInversion` to build the three [theorem files](lean/Gromov/CurvedNonlinear/) and their dependencies. They retain their `Gromov.CurvedNonlinear` module names and import the [shared machinery](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/). From the repository root with its pinned Lean toolchain and dependencies, run
 
 ```sh
 lake build +Gromov.CurvedNonlinear

@@ -55,6 +55,7 @@
 - **7.4** every lean file is imported by the build or deleted. no drafts, orphans or copied lemmas.
 - **7.5** usually there is no reason for temporary files - either build unified python programs that assist in proofs, or reuse the existing ones.
 - **7.6** if a ledger for the purpose of working on the experiments is to be added, use small local database.
+- **7.7** keep each solved conjecture's theorem files in `conjectures/solved/<problem>/lean/` beside `PROOF.md`. Link each main theorem directly to its local `.lean` file from `PROOF.md` and give the build and axiom checks. Keep shared dependencies in their existing libraries and link to them. When promoting a result, move the canonical files once, preserve module names where possible, update Lake, verification targets and incoming links, and check the build from a clean checkout. Follow 7.4 throughout.
 
 ## 8. Code
 
@@ -67,3 +68,11 @@
 - **9.1** claim a problem or folder before working on it, touch only your own files, and never commit, reset or undo another agent's work.
 - **9.2** commit only as adambetka2, with no co-author or AI attribution lines.
 - **9.3** keep `main` as the only permanent branch locally and on GitHub. use temporary branches only for isolated work and delete them after verifying integration. before deleting an unmerged branch, review its unique changes and preserve any work worth keeping.
+
+## 10. Papers
+
+- **10.1** `PROOF.md` normally suffices. When publication is requested, keep the LaTeX source and PDF together in the result's `docs/` folder. Use a matching short stem identifying the problem and subject, e.g. `gromov_42_inversion`. Link both from `PROOF.md` and keep the README result in the format required by 6.4–6.6.
+- **10.2** Read representative pre-2020 papers in the field. For PDEs, use established journal conventions and a restrained AMS layout. Compare like samples of prose with the same extraction method, excluding formulas and references. Check sentence length distributions, word lengths and common word frequencies. Revise and measure again, preserving mathematical precision and original wording.
+- **10.3** Name the conjecture, number where applicable and mathematical subject in the title. Open the abstract with the precise result. State the hypotheses, scope and topology as verified in Lean. Give the argument in mathematical language. Identify any proof sketch and link to the full proof. Cite checked prior work under 2.3–2.4 and separate priority claims from verification.
+- **10.4** Aim for at most five pages including references. Give the Lean theorem name and a permanent link to the verified revision with reproduction instructions. When AI contributed, include a short professional disclosure immediately before the references stating the actual model, contribution and author's role. Rule 9.2 governs commit attribution.
+- **10.5** Compile until cross-references stabilize, check citations and links, inspect every rendered page and verify the page count. Obtain authorization before external submission.

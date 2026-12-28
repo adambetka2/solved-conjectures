@@ -106,11 +106,11 @@ Theorem 1 also holds for targets $\mathbb R^q$ whose metric coefficients lie in 
 | File | Content |
 |---|---|
 | [CurvedNonlinear.lean](lean/Gromov/CurvedNonlinear.lean) | Library root |
-| [InfinitesimalInversion.lean](lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | Finite tests, Conjecture 42 and nonlinear conclusion |
-| [AllDimensions.lean](lean/Gromov/CurvedNonlinear/AllDimensions.lean) | Statements including dimension zero |
+| [InfinitesimalInversion.lean](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) | Finite tests, Conjecture 42 and nonlinear conclusion |
+| [AllDimensions.lean](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/AllDimensions.lean) | Statements including dimension zero |
 | [Tools/FrameSymbol.lean](lean/Gromov/CurvedNonlinear/Tools/FrameSymbol.lean) | Exclusion of every prime failing the tests |
 | [Statement.lean](lean/Gromov/CurvedNonlinear/Statement.lean) | Local openness, lifting, remainder and loss |
-| [WhitneyInversion.lean](lean/Gromov/CurvedNonlinear/WhitneyInversion.lean) | Open dense set of Mathlib smooth maps and first variation, including empty manifolds |
+| [WhitneyInversion.lean](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/WhitneyInversion.lean) | Open dense set of Mathlib smooth maps and first variation, including empty manifolds |
 | [StatementAudit.lean](lean/Gromov/CurvedNonlinear/StatementAudit.lean) | Checks of the definitions against Mathlib |
 | [Taylor.lean](lean/Gromov/CurvedNonlinear/Taylor.lean) | Quadratic remainder for curved targets |
 | [SharpClock.lean](lean/Gromov/CurvedNonlinear/SharpClock.lean) | Frequency schedule for the solver |

@@ -20,7 +20,7 @@ For the strong Whitney convention see [Hjelle and Schmeding, Definition 1.6](htt
 
 ## Lean statement and proof
 
-[`Gromov.Curved.whitney_inversion : Gromov.Curved.Whitney42`](../../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/WhitneyInversion.lean) is the formulation above. Its `SmoothMaps` is an abbreviation for Mathlib's `ContMDiffMap`. The topology `strongWhitney` is `TopologicalSpace.generateFrom` applied to the chart windows. The local instance in the statement selects this topology explicitly.
+[`Gromov.Curved.whitney_inversion : Gromov.Curved.Whitney42`](../lean/Gromov/CurvedNonlinear/WhitneyInversion.lean) is the formulation above. Its `SmoothMaps` is an abbreviation for Mathlib's `ContMDiffMap`. The topology `strongWhitney` is `TopologicalSpace.generateFrom` applied to the chart windows. The local instance in the statement selects this topology explicitly.
 
 1. For a nonempty source, `window_basis` proves that every open neighborhood of a smooth map contains a chart window centered there. Recenter a generating window using compactness on each piece. For intersections refine the two windows to the larger order and interleave their compact families. For a union choose a member containing the map. The whole space contains the window having only empty compact pieces.
 2. `generic_whitney` now transports `Generic` to `IsOpen` and `Dense` for smooth maps. It uses [`smooth_iff_contMDiff`](../../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/StatementAudit.lean) to pass between the two descriptions of smoothness.
