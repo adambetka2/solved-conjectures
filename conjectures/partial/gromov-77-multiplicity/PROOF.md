@@ -10,7 +10,7 @@ Localized bendings. Fix charts, a point $p$ and a closed set $D$ with $p$ in its
 ```math
 qk^n\le m_k+s(k+b)^n,\qquad s\,k^n+m_{k+1}\le q(k+1)^n,\qquad \lim_{k\to\infty}\frac{m_k}{k^n}=q-s .
 ```
-In particular this law holds on the generic family of item 42 whenever case $(n,q)$ of item 42 holds. For $4\to11$ the limit is one per derivative index. This counts realizable derivatives; it gives no parametrization by free functions.
+For nonempty $M^n,N^q$ and each fixed smooth pseudo-Riemannian metric on $N$, [`Gromov.CurvedNonlinear.deformations`](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/Deformations.lean) gives this limit on a generic family of immersions for every $q>s$. For $4\to11$ the limit is one per derivative index. This counts realizable derivatives and gives no parametrization by free functions.
 
 **Theorem 2 (Euclidean dichotomy).** Let $n\ge1$, $q\ne s$, and let $M$ be connected, with more than one point, admitting an immersion into $\mathbb R^q$.
 
@@ -20,9 +20,16 @@ In particular this law holds on the generic family of item 42 whenever case $(n,
 
 **Theorem 3 (multiplicity).** Under the hypotheses of Theorem 2, typically $X$ is the only realization of its metric up to rigid motion if and only if $q<s$. Typically the following holds if and only if $q>s$: for every nonempty open $O\ne M$ and every $l$, there is a family $u\in[0,1]^l\mapsto Y_u$ with all derivatives jointly continuous in position and parameter, $Y_0=X$, every $Y_u$ in the generic class, $`Y_u^*\delta=X^*\delta`$, all $Y_u$ equal to $X$ outside a common compact subset of $O$, and $Y_v=BY_u+c$ with $B^{\mathsf T}B=I$ only if $u=v$.
 
-**Theorem 4 (equivalences).** Let $n,q>0$, $q\ne s$, and $M$ as in Theorem 2. Generic differential inversion for all targets in the [background class](../../../frameworks/methods/lean/Gromov/Unification/Background.lean) holds if and only if localized bendings are typically abundant, if and only if some generic class realizes every localized bending germ by isometric paths, if and only if generic immersions typically slide (every local translation velocity is realized by a compactly supported isometric path), if and only if the cubes of Theorem 3 typically exist. Its negation is equivalent to typical vanishing of localized bendings, to typical kernel rigidity, to typical anchoring (a realization agreeing with $X$ near one point equals $X$) and to typical uniqueness up to rigid motion. The same equivalences hold with case $(n,q)$ of item 42 in place of the background class when $n\le9$, or $n\le3(q-s)+5$, or $n\le4(q-s)+3$ and $n<3(q-s+3)$, or $q\le s$.
+**Theorem 4 (equivalences).** Suppose $n,q>0$, $q\ne s$, and $M$ is as in Theorem 2. Each row gives the same answer for the [background class](../../../frameworks/methods/lean/Gromov/Unification/Background.lean) and for the [universal case of item 42](../../solved/gromov-42-infinitesimal-inversion/PROOF.md#multiplicity-away-from-equality). There is no upper bound on $n$.
 
-All the conditions in Theorem 4 are decided by $q$ versus $s$, so the equivalences do not infer the open curved cases of item 42 from the Euclidean ones. The comparison does not cover congruence modulo reparametrization, arbitrary prescribed metrics, analytic maps or infinitely many parameters.
+| Statement | Each of the following is equivalent to it |
+|---|---|
+| Item 42 holds in dimensions $(n,q)$ | Typical abundance of localized bendings, typical extension of bendings from a neighborhood of a compact set, realization of bending germs by isometric paths on a generic class, typical local slides, typical existence of the cubes in Theorem 3 |
+| Item 42 fails in dimensions $(n,q)$ | Typical vanishing of localized bendings, typical kernel rigidity, typical congruence on connected open sets, typical anchoring, typical uniqueness up to rigid motion |
+
+In each row one generic class witnesses all the properties simultaneously. In the first row the cubes can be kept in the same class. A slide performs a prescribed translation near a point for short time with compact support in a prescribed open set. Anchoring means a realization agreeing with $X$ near one point equals $X$ everywhere.
+
+The equivalences compare thresholds. They use both the proof for arbitrary smooth targets and the independent Euclidean rigidity and flexibility theorems. They do not address congruence modulo reparametrization, arbitrary prescribed metrics, analytic maps or infinitely many parameters.
 
 ## Proof
 
@@ -48,7 +55,7 @@ and a rigid motion preserves these chords, so each determines $u_i\in[0,1]$. Thi
 
 **Step 9. Multiplicity.** Global rigidity gives uniqueness up to rigid motion below the threshold. Uniqueness and a cube with $l=1$ are incompatible on a source with two points. This gives Theorem 3. (`one`, `clash_many`, `multiplicity`)
 
-**Step 10. Equivalences.** The background class of item 42 holds exactly when $q>s$, and so does case $(n,q)$ in the stated range. Combined with Theorems 2 and 3 and the path and motion criteria, this gives Theorem 4. $\qquad\blacksquare$ (`sharp_background`, `unified_background`, `geometric_tests`, `unified_layer`, `unified_reorder`)
+**Step 10. Equivalences.** Both the background class and the universal case of item 42 hold exactly when $q>s$. Apply the Euclidean criteria for paths, bendings, slides and multiplicity. Above the threshold, the same class used to integrate velocities also supplies the cubes. Below it, full affine span and congruence give anchoring and uniqueness on the class from Step 6. The [comparison proof](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/Multiplicity.lean) removes the dimension restrictions in `unified_layer` and `unified_reorder`. (`case42_iff_background`, `flexible_class`, `rigid_class`, `multiplicity_criterion`)
 
 ## The critical dimension $q=s$
 
@@ -77,5 +84,6 @@ These theorems do not classify the metric fibres at $q=s$. Two cases are checked
 | [Cubes.lean](lean/Gromov/Freedom/Cubes.lean) | One lift for a cube of translations |
 | [Chords.lean](lean/Gromov/Freedom/Chords.lean) | Chords separate the parameters |
 | [Multiplicity.lean](lean/Gromov/Freedom/Multiplicity.lean) | Uniqueness, cubes of realizations, geometric equivalences |
+| [MultiplicityStatement.lean](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/MultiplicityStatement.lean) and [Multiplicity.lean](../../solved/gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/Multiplicity.lean) | Theorem 4 for the full case of item 42, checked by `sh scripts/verify.sh nonlinear` |
 | [Critical.lean](lean/Gromov/Freedom/Critical.lean) | The cases $1\to1$ and $2\to3$ |
 | [Audit.lean](lean/Gromov/Freedom/Audit.lean) | Definitions and axiom reports |

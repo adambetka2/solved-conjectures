@@ -14,7 +14,7 @@ Fully verified resolutions of previously open problems from the published litera
 | [Gromov 45 · Entire differential powers (p ≥ 2)](conjectures/solved/gromov-45-entire-differential-powers/) | ✅ | [Duhamel–Cazenave spectral corpus (31/31 inequalities & controls)](conjectures/solved/duhamel-cazenave-spectral-graphs/) | ✅ |
 | [De Leo · Formal homotopy classes on Tⁿ (all n ≥ 3)](conjectures/solved/de-leo-formal-homotopy-classes/) | ✅ | [De Leo · Cross-free maps (2,3) & (3,3)](conjectures/solved/de-leo-cross-free-odd-tori/) | ✅ |
 | [Gromov 44 · Smooth and analytic minimum on the plane](conjectures/solved/gromov-44-minimum-power-width/PROOF.md) | ✅ | [Gromov 59 · Polynomial and entire weighted powers (p ≥ 3)](conjectures/solved/gromov-59-weighted-differential-powers/PROOF.md) | ✅ |
-| [Gromov 42 · Infinitesimal inversion of metric induction for q > n(n+1)/2](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) | ✅ | | |
+| [Gromov 42 · Infinitesimal inversion of metric induction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) & [2023 generic invertibility prediction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#generic-immersions) | ✅ | [Gromov 77 · Infinitesimal inversion for Euclidean targets](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#euclidean-specialization-and-item-77) | ✅ |
 
 ## Methods & Yang–Mills program
 

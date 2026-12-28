@@ -25,6 +25,73 @@ import Gromov.CurvedNonlinear
 #print axioms Gromov.Curved.infinitesimal_inversion
 #print axioms Gromov.CurvedNonlinear.nonlinear_inversion
 
+#print Gromov.Curved.ImmersionCase
+#print Gromov.Curved.GenericImmersions
+#print Gromov.CurvedNonlinear.Deformations
+#print Gromov.CurvedNonlinear.DeformationCase
+#print Gromov.CurvedNonlinear.SharpThreshold
+#print Gromov.CurvedNonlinear.EuclideanDeformations
+#print Gromov.Curved.LiftMetric
+#print Gromov.Curved.GraphRealization
+#print Gromov.Freedom.FlexibleClass
+#print Gromov.Freedom.RigidClass
+#print Gromov.Freedom.GeometricTests
+#print Gromov.Freedom.MultiplicityCriterion
+#print Gromov.Curved.TangentForm
+#print Gromov.Curved.SmoothSymmetric
+#print Gromov.Curved.FiberNondegenerate
+#print Gromov.Curved.chartTensor
+#print Gromov.Curved.RiemannianPrediction
+#print Gromov.Curved.IsCompleteLift
+#print Gromov.Curved.BundleRealization
+
+#check (Gromov.Curved.generic_immersions : Gromov.Curved.GenericImmersions)
+#check (Gromov.CurvedNonlinear.sharp_threshold : Gromov.CurvedNonlinear.SharpThreshold)
+#check (Gromov.CurvedNonlinear.euclidean_deformations : Gromov.CurvedNonlinear.EuclideanDeformations)
+#check (Gromov.CurvedNonlinear.microflexibility : Gromov.Targets.Microflexibility)
+#check (Gromov.Lifting.parametric : Gromov.Lifting.Parametric)
+#check (Gromov.Curved.lift_metric)
+#check (Gromov.Curved.graph_realization : Gromov.Curved.GraphRealization)
+#check (Gromov.Freedom.multiplicity_criterion : Gromov.Freedom.MultiplicityCriterion)
+#check (Gromov.Curved.riemannian_prediction : Gromov.Curved.RiemannianPrediction)
+#check (Gromov.Curved.bundle_realization : Gromov.Curved.BundleRealization)
+
+#print axioms Gromov.Curved.Inverts.chart_injective
+#print axioms Gromov.Curved.Inverts.immersion
+#print axioms Gromov.Curved.Case42.immersions
+#print axioms Gromov.Curved.ImmersionCase.toCase42
+#print axioms Gromov.Curved.generic_immersions
+#print axioms Gromov.CurvedNonlinear.deformations_of_inversion
+#print axioms Gromov.CurvedNonlinear.deformations
+#print axioms Gromov.CurvedNonlinear.sharp_threshold
+#print axioms Gromov.CurvedNonlinear.euclidean_pullback
+#print axioms Gromov.CurvedNonlinear.euclidean_deformations
+#print axioms Gromov.CurvedNonlinear.microflexibility
+#print axioms Gromov.Lifting.parametric
+#print axioms Gromov.Curved.lifted_transition
+#print axioms Gromov.Curved.lifted_nondegenerate
+#print axioms Gromov.Curved.lifted_signature
+#print axioms Gromov.Curved.lift_metric
+#print axioms Gromov.Curved.lift_identity
+#print axioms Gromov.Curved.Along.smooth_graph
+#print axioms Gromov.Curved.Along.immersed_graph
+#print axioms Gromov.Curved.Along.graph_pullback
+#print axioms Gromov.Curved.graph_realization
+#print axioms Gromov.Freedom.case42_iff_background
+#print axioms Gromov.Freedom.flexible_class
+#print axioms Gromov.Freedom.rigid_class
+#print axioms Gromov.Freedom.multiplicity_criterion
+#print axioms Gromov.Curved.form_smooth_of_eval
+#print axioms Gromov.Curved.frameVector_bijective
+#print axioms Gromov.Curved.tensorValue_chartTensor
+#print axioms Gromov.Curved.SmoothSymmetric.chart
+#print axioms Gromov.Curved.SmoothSymmetric.pseudo
+#print axioms Gromov.Curved.riemannian_prediction
+#print axioms Gromov.Curved.formInChart_lift
+#print axioms Gromov.Curved.lift_section_smooth
+#print axioms Gromov.Curved.lift_section
+#print axioms Gromov.Curved.bundle_realization
+
 #print axioms CurvedNonlinearAudit.smooth_iff_contMDiff
 #print axioms CurvedNonlinearAudit.pullback_chart_indep
 #print axioms CurvedNonlinearAudit.pullback_bilinear
