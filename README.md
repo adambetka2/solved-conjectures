@@ -29,6 +29,7 @@ For any smooth pseudo-Riemannian target of dimension q > n(n+1)/2, the linearize
 | [Formal-adjoint multiplier skip & Nash–Moser engine](frameworks/methods/) | ✅ | [SU(2) · Wilson Gram bounds](yang-mills/proofs/wilson-gram/PROOF.md) | ✅ |
 | [SU(2) · Plaquette cutoff dimension](yang-mills/proofs/electric-packets/PROOF.md) | ✅ | [SU(2) · Vacuum cost of spatial blocking](yang-mills/proofs/vacuum-blocking/PROOF.md) | ✅ |
 | [SU(N) · Single-link energy bounds](yang-mills/proofs/link-energy/PROOF.md) | ✅ | [SU(N) · Strong-coupling plaquette variance](yang-mills/proofs/plaquette-variance/PROOF.md) | ✅ |
+| [SU(N) · Periodic physical vacuum](yang-mills/proofs/physical-vacuum/PROOF.md) | ✅ | | |
 
 ---
 
