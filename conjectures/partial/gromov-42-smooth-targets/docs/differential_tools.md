@@ -95,15 +95,15 @@ $$
 
 For $p,\xi,T,d$ form the $K$-linear image $R_T(d)$ of $G_T$ in
 
-$
+$$
 (F/D_\xi^{2d})\ \times\ (F/(N_T+D_\xi^d)).
-$
+$$
 
 Let $\pi$ project onto the first factor and put
 
-$
+$$
 \Delta_{p,\xi}(T,d)=\dim_K R_T(d)-\dim_K\pi R_T(d).
-$
+$$
 
 [`finite_rows`, `excess_eq` and `excess_zero`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) prove that these spaces are finite-dimensional, that $\Delta$ is the kernel dimension and that $\Delta=0$ is equivalent to the full finite dual lift, for **every** $T,d$. The difference counts all visible truncated tails. It differs from $\rho_p(\xi)$, which counts local generators after removing multiples. The construction uses algebraic quotient spaces. No executable matrix enumeration or numerical stopping test is part of this theorem.
 
@@ -112,10 +112,10 @@ At the origin, for a failed-test prime $P=\ker p$ in the stated dimensions there
 - If $I\nsubseteq P$, [`detects`](../lean/Gromov/CurvedNonlinear/Tools/FiniteTable.lean) and [`excess_pos`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) give a fixed seed and threshold beyond which every rank difference is zero.
 - If $I\subseteq P$, [`excess_growth`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) gives
 
-$
+$$
 \exists c\ \forall d\ \exists t_d\ \forall T\supseteq t_d\quad
 \forall e\ge d,\qquad d\le \Delta_{p,0}(T,e)+c.
-$
+$$
 
 Here the seed **can depend on $d$**. In particular at $e=d$ the lower bound is $d-c$. The estimate does not require unbounded growth on one fixed finite table.
 

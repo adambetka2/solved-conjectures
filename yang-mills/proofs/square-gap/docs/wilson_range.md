@@ -53,10 +53,12 @@ The [search](../experiments/field_search.py) compiles [a vectorized loop](../exp
 Group the terms in the square of the sum of heat bath projections. The sum over all pairs of parallel links in one transverse slice, including diagonal terms, is a squared norm. Different nonparallel links sharing a plaquette meet at a vertex. There are also pairs of opposite incident links at a vertex. They belong to different transverse slices. This suggests bounding the remaining terms using a gap greater than one on gauge-invariant functions at a vertex.
 
 Label the eight outward links by $i=0,\ldots,7$, with $2j,2j+1$ opposite. At fixed exterior the density of these links is proportional to
-$
+
+$$
 \exp \sum_{i>j,\ \lfloor i/2\rfloor\ne\lfloor j/2\rfloor}
    \langle x_i,x_j R_{ij}\rangle.
-$
+$$
+
 Here $R_{ij}$ is a quaternion including the coupling. The observables $\overline{x_i}x_j$ are invariant under simultaneous left multiplication. For a real linear combination $F$ of their components, the [sampler](../experiments/star_gap.cpp) evaluates $HF$ for $H=\sum_i Q_i$ using the conditional mean of a single quaternion. The [script](../experiments/star_gap.py) estimates the minima of $\langle F,HF\rangle/\mathrm{Var}(F)$ and $\|HF\|^2/\langle F,HF\rangle$ on this span and evaluates both at the fixed action.
 
 ```sh

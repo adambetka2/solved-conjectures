@@ -62,7 +62,7 @@ $$
 A steady outcome consists of a finite nonnegative measure $\mu$ on the cell and four finite nonnegative face measures $\nu_i$. For every $C^2$ test on the plane require integrability and
 
 $$
- \sum_i\int f\,d\nu_i=\mathbb E[f(X,Y)]+\int\mathcal L f\,d\mu . \tag{1}
+ \sum_i\int f\,d\nu_i=\mathbb E[f(X,Y)]+\int\mathcal L f\,d\mu . \qquad (1)
 $$
 
 The expectation uses the bent source. The constant test gives unit total exit mass. This is an occupation and exit measure formulation of the kind used by [Henrion, Junca and Velasco](https://arxiv.org/abs/2101.06009). The argument uses existence and allows multiple outcomes.
@@ -88,7 +88,7 @@ The threshold is signed. If it is negative the criterion below already holds at 
 **Theorem ([critical_current](../lean/Fusion/Geometry/CurrentPolicy.lean)).** Under Appendix A and the report assumptions, fix $k$ and $I$. There exist $J,C,h_0>0$ such that for every $0<h\le h_0$ and $0<Ca_0\le h$ a policy with $|u(y)|\le I$ guarantees mass at most $Jh$ in every closed window of half-width $h$ on either collector, for all compatible states, steady outcomes and resolved landings, if and only if
 
 $$
- \boxed{ I>I_*\quad\text{or}\quad (p>0\ \text{and}\ I=I_*) .} \tag{2}
+ \boxed{ I>I_*\quad\text{or}\quad (p>0\ \text{and}\ I=I_*) .} \qquad (2)
 $$
 
 In the feasible case the same policy works at every scale. Otherwise there are $G,C,h_0>0$ and a single report such that each command admits a compatible state for which every permitted outcome at every such scale places at least $G\sqrt h$ in some open window on the positive collector. The window center can depend on the outcome. The state can depend on the command.
@@ -126,7 +126,7 @@ Here is the estimate behind the scale dependence. Put $S_0=R^2+Q^2$, $\mathcal B
 
 $$
  \left|\sum_i\int W\,d\nu_i-\mathbb E W\right|
- \le 7\mathcal B (a/d)^2\,\mathbb E W . \tag{3}
+ \le 7\mathcal B (a/d)^2\,\mathbb E W . \qquad (3)
 $$
 
 To see why the error is relative, write $N=X^2+Y^2$ and $P=2S_0-N-k^2N^2$. The bend restriction gives $0\le P\le2S_0$. Since $\mathcal Z\lambda=0$, the parallel part annihilates $W$. The [two pointwise bounds](../lean/Fusion/Transport/HeatWeight.lean) under the scale restriction are

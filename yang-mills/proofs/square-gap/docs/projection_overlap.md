@@ -37,11 +37,15 @@ For $s=0$ use $j=0$ directly. Substitution and cancellation prove the displayed 
 ## Change of weight
 
 For a two-link potential $S$ with maximal correlation at most $0\le r<1$ and a second potential $T$ with $|T-S-c|\le e$, [Angle.tilt](../lean/SquareGap/Range/CorrelationAngle.lean) gives maximal correlation at most $r+e$. This is an application of the angle comparison for equivalent inner products to the variance forms on functions modulo constants. Compare the variances of the sum and the difference of two rescaled single-link observables. The quotient of normalization constants cancels. Indeed, writing $V_S,V_T$ for the variances, for every rescaling $x,y$ of the two single-link observables one has
-$
+
+$$
 (1-r)V_S(x+y)\le(1+r)V_S(x-y).
-$
+$$
+
 Minimizing over a constant proves $e^{-e} V_S(f)\le Z V_T(f)\le e^e V_S(f)$ for $Z=E_S \exp(T-S-c)$. For $e<1$, use $(1-e)\exp e\le(1+e)\exp(-e)$ to obtain
-$
+
+$$
 (1-r)(1-e)V_T(x+y)\le(1+r)(1+e)V_T(x-y).
-$
+$$
+
 Expanding and optimizing the two scales gives the claim, with the case $e\ge1$ following from Cauchy–Schwarz. This applies to both integrations.
