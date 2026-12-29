@@ -474,9 +474,33 @@ Choose $|V|=128|T|+1$ and then $r\ge64$ sufficiently large. The pair difference 
 
 Raise each entry and each absorbing family to the same Cartesian power $q$. [Take the union](lean/Frankl/Assembly.lean) of the entries, the distinct pair products and the absorbing families for distinct triples. This family is union-closed. Overlaps between entries are contained in pair products. Hence the [errors in counting size and degrees](lean/Frankl/AssemblySize.lean) are bounded by constants depending on $s$ times $(m-1)^q$. At each point the deficit of twice its degree in the sum of the entries is at least $m^{q-1}$, by integrality before taking powers. [Frankl.Phase.Separated.counterexample](lean/Frankl/AssemblyPower.lean) chooses a finite $q$ making all these deficits strict in the assembled family. This proves [Frankl.PairWitness.refutes](lean/Frankl/PairTransfer.lean).
 
+## Two families with complementary degrees
+
+These [three criteria](lean/Frankl/CrossCriterion.lean) each quantify over two nonempty finite union-closed families $F,G$ of finite sets on a common ground. Neither must contain the empty set. For the first two assume $p_F(x)+p_G(x)\le 1$ for every point, where $p_F=d_F/|F|$ and $p_G=d_G/|G|$.
+
+* [Frankl.conjecture_iff_cross](lean/Frankl/AbsorbingPair.lean) gives equivalence to $|F\vee G|^2\ge |F||G|$.
+* [Frankl.conjecture_iff_absorption](lean/Frankl/AbsorbingPair.lean) gives equivalence to $|F|\le |G|$ whenever also $F\vee G\subseteq G$.
+* [Frankl.conjecture_iff_equal](lean/Frankl/EqualDegrees.lean) gives equivalence to the following purely integral statement. If $|F|=|G|=m$ and $d_F(x)+d_G(x)=m$ at every point of $\bigcup F\cup\bigcup G$, then there are at least $m$ distinct unions in $F\vee G$.
+
+[Frankl.PairCriterion.cross](lean/Frankl/CrossBound.lean) applies the preceding inequality to just two entries. Conversely, split any finite counterexample at a point of **maximum** degree into the omitting family $F$ and the containing family $G$. Then $|G|<|F|$, $F\vee G\subseteq G$ and even $d_F(y)+d_G(y)\le |G|$ for each $y$. This proves the reduction to absorbing pairs.
+
+### Imposing both equalities
+
+Suppose the first criterion fails. Take the two products $F\times G$ and $G\times F$ on the same pair of disjoint grounds. [Frankl.Twin.swap](lean/Frankl/SwappedPair.lean) gives two families of the same size $m$ with degree sums at most $m$ whose union product has size $c<m$. Temporarily rename these products $F,G$.
+
+Put $k=m!$. For each point choose $0\le a_x\le k$ satisfying
+
+$$a_x(m-d_F(x))=k(m-d_F(x)-d_G(x)).$$
+
+If the first bracket vanishes take zero. Otherwise it divides $k$. Choose $b_x$ by interchanging $F,G$. The same choices work for every positive Cartesian power in each copy. Use the same label $i\in\{0,\ldots,k-1\}$ across **all** copies in a row of a power. Replace each original coordinate in the row by two identical bits. In the first family force the first of the two bits to one whenever $i<a_x$, leaving its twin untouched. In the second do this on the opposite bit using $b_x$.
+
+For $0\le j<k$, add a label coordinate $j$ in the first family when $i\le j$ and in the second when $i+j+1<k$. The [two chains of labels](lean/Frankl/TwinLabels.lean) are decreasing in $i$. They recover the index and have respective column counts $j+1$ and $k-j-1$. The untouched bits recover the row. Unions take the smaller label and the union of the original rows. Thus [both families are closed](lean/Frankl/TwinFamilies.lean), each with $km^q$ rows for power $q$. By the [degree formulas](lean/Frankl/TwinCounts.lean) the two counts add to $km^q$ at each used point.
+
+Each cross union is determined by the two labels and the original union. Hence the number of cross unions is at most $k^2c^q$. [Frankl.Twin.Failure.power_size](lean/Frankl/TwinBalance.lean) takes $q$ large enough to give a strict deficit even after this factor. Thus any failure of the first criterion would violate the third as well.
+
 ## Remaining implication
 
-The two-family inequality is open for general entries. The Boolean trace argument uses both the least member and a full set of independent marks, which can fail even in a three-row chain. I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+For equal sizes and complementary degrees the remaining question is whether at least $m$ distinct cross unions must occur. The two-family inequality is open for general entries. The Boolean trace argument uses both the least member and a full set of independent marks. A three-row chain has a least member but cannot have a bijective trace on a power set. I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 

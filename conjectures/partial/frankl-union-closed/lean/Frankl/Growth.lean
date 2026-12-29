@@ -29,12 +29,6 @@ theorem omissions_joins (I : Finset ι) (a : ι → Finset α) (x : α) :
   simp only [mem_filter, mem_product, joins, mem_union]
   tauto
 
-theorem omissions_anti (hab : ∀ i ∈ I, a i ⊆ b i) (x : α) : omissions I b x ≤ omissions I a x := by
-  apply card_le_card
-  intro i hi
-  obtain ⟨hi', hx⟩ := mem_filter.mp hi
-  exact mem_filter.mpr ⟨hi', fun h => hx (hab i hi' h)⟩
-
 theorem omissions_width (hab : ∀ i ∈ I, a i ⊆ b i) (hS : ∀ i ∈ I, b i ⊆ S) :
     ∑ i ∈ I, (b i \ a i).card = ∑ x ∈ S, (omissions I a x - omissions I b x) := by
   classical

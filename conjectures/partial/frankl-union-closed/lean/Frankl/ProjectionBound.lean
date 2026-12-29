@@ -24,15 +24,14 @@ def hull (F : Finset (Finset α)) := F.biUnion powerset
 @[simp] theorem mem_hull : A ∈ hull F ↔ ∃ B ∈ F, A ⊆ B := by
   simp [hull]
 
-theorem hull_lower (F : Finset (Finset α)) : IsLowerSet (↑(hull F) : Set (Finset α)) := by
-  intro A B hba ha
-  obtain ⟨C, hc, hac⟩ := mem_hull.mp ha
-  exact mem_hull.mpr ⟨C, hc, Subset.trans hba hac⟩
-
 theorem hull_closure (F : Finset (Finset α)) :
     (↑(hull F) : Set (Finset α)) = lowerClosure (↑F : Set (Finset α)) := by
   ext A
   exact mem_hull.trans mem_lowerClosure.symm
+
+theorem hull_lower (F : Finset (Finset α)) : IsLowerSet (↑(hull F) : Set (Finset α)) := by
+  rw [hull_closure]
+  exact (lowerClosure _).lower
 
 noncomputable def traceEntropy (G : Finset (Finset α)) (W : Finset α) : ℝ :=
   (∑ R ∈ G, (Real.log G.card - Real.log (lifts G W (R ∩ W)).card)) / G.card

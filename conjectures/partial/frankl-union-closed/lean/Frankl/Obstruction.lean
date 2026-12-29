@@ -22,11 +22,6 @@ theorem joint_subset {T : Finset α} (ha : A ∈ joint G T) : T ⊆ A := by
   obtain ⟨hA, x, hx, h⟩ := mem_joint.mp ha
   exact h A hA Subset.rfl hx
 
-theorem joint_mono {T U : Finset α} (h : T ⊆ U) : joint G U ⊆ joint G T := by
-  intro A ha
-  obtain ⟨hA, x, hx, h'⟩ := mem_joint.mp ha
-  exact mem_joint.mpr ⟨hA, x, hx, fun B hb hba hxb => h.trans (h' B hb hba hxb)⟩
-
 theorem joint_closed (hc : SupClosed (↑G : Set (Finset α))) (T : Finset α) :
     SupClosed (↑(G \ joint G T) : Set (Finset α)) := by
   intro A ha B hb

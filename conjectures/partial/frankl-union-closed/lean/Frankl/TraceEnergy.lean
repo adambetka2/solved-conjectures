@@ -110,11 +110,6 @@ theorem loss_nonneg (hs : W ⊆ S) (ha : A ∈ F) (hb : B ∈ F) :
     sups_nonempty.mpr ⟨nonempty ha S, nonempty hb S⟩)
     (Nat.cast_le.mpr <| card_le_card <| sups_subset (anti hs) (anti hs)))
 
-theorem loss_comm (F : Finset (Finset α)) (W S A B : Finset α) :
-    loss F W S A B = loss F W S B A := by
-  unfold loss
-  rw [sups_comm (part F W A), sups_comm (part F S A)]
-
 theorem loss_self (hc : SupClosed (↑F : Set (Finset α))) (W S A : Finset α) :
     loss F W S A A = drop F W S A := by
   simp only [loss, drop, Mixture.sups_id (closed hc W A), Mixture.sups_id (closed hc S A)]

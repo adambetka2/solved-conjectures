@@ -14,6 +14,7 @@ import Frankl.SectionMarks
 import Frankl.ActiveMass
 import Frankl.LocalDefect
 import Frankl.PairTransfer
+import Frankl.EqualDegrees
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -274,3 +275,28 @@ import Frankl.PairTransfer
 #print axioms Frankl.PairWitness.refutes
 #print axioms Frankl.Conjecture.pair
 #print axioms Frankl.conjecture_iff_pair
+#print axioms Frankl.CrossPair.frequency_le
+#print axioms Frankl.PairCriterion.log_bound
+#print axioms Frankl.PairCriterion.cross
+#print axioms Frankl.CrossCriterion.absorption
+#print axioms Frankl.Counterexample.absorbing_pair
+#print axioms Frankl.AbsorptionCriterion.conjecture
+#print axioms Frankl.conjecture_iff_cross
+#print axioms Frankl.conjecture_iff_absorption
+#print axioms Frankl.EqualPair.cross
+#print axioms Frankl.CrossCriterion.equal
+#print axioms Frankl.Twin.swap
+#print axioms Frankl.Twin.adjust
+#print axioms Frankl.Twin.Adjust.power
+#print axioms Frankl.Twin.label_inj
+#print axioms Frankl.Twin.label_count
+#print axioms Frankl.Twin.shift_inj
+#print axioms Frankl.Twin.size
+#print axioms Frankl.Twin.closed
+#print axioms Frankl.Twin.unions
+#print axioms Frankl.Twin.column
+#print axioms Frankl.Twin.balance
+#print axioms Frankl.Twin.Failure.power_size
+#print axioms Frankl.Twin.Failure.refutes
+#print axioms Frankl.EqualCriterion.cross
+#print axioms Frankl.conjecture_iff_equal
