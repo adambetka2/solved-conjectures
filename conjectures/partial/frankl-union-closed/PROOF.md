@@ -56,7 +56,7 @@ Suppose that each interval $[a_i,b_i]$ lies in a union-closed family $G$ and has
 
 ## Remaining implication
 
-The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width.
+The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record three limits on the proposed reductions.
 
 ## Reproduction
 
