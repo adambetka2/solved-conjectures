@@ -41,3 +41,23 @@ Use coefficients $w_A\ge0$ satisfying $\sum_{A\ni a} w_A=1$ for every $a\in F$. 
 The goal is to rule out the joint conditions imposed by all replacements. Nonnegativity of the quadratic expression for every family would be false. Even a single point occurring in fewer than half the rows gives a negative test.
 
 For any point $i$ varying within some block of positive weight at the minimum, ask whether the total mass $\sum_{A:i\in\bigcup A}|A| w_A$ must strictly exceed $|F|/2$. This uses the weights of whole blocks. The actual occurrence count is $\sum_A w_A d_A(i)=d_F(i)$, which would be strictly below $|F|/2$ in a counterexample.
+
+## Simultaneous refinements
+
+For every finite nonempty union-closed family $F$ of $m$ finite sets, and $W\subseteq V=\bigcup F$, write $D_A(W)=\{B\in F:B\cap W=A\cap W\}$. Define
+
+$$L(W)=\sum_{A\in F}\log|D_A(W)|,\qquad
+M(W)=\sum_{A,B\in F}\log|D_A(W)\vee D_B(W)|,\qquad
+\Phi(W)=M(W)-m L(W).$$
+
+Select an inclusion-maximal minimizer of $\Phi$ over subsets of $V$. If $F$ violates the conjecture, the intended obstruction is a nonempty proper $W$ such that for every $W\subsetneq S\subseteq V$,
+
+$$0<M(W)-M(S)<m\left(L(W)-L(S)\right).$$
+
+In particular each remaining point has a fibre where it varies. Ask whether each must also have a varying fibre where some row lacks a partner differing only at that point. With all partners available the information lost under refinement is fixed, and the loss for a pair of fibres follows from their two types of endpoints. The comparison uses the unaltered frequencies on $F$. It refines all fibres along the same coordinates simultaneously.
+
+For each pair of coarse fibres $D,E$, ask what information from the two finer traces can be recovered from the union. For any statistic of the fine pair which is a function of its output in $D\vee E$, the mean log loss for this pair of fibres should dominate the entropy of that statistic. In particular take the two traces on $S\setminus\bigcup E$ and $S\setminus\bigcup D$ respectively. The two labels are independent for uniform sampling in $D\times E$. This yields a simultaneous restriction on the information retained on all subsets of the remaining coordinates after masking by the grounds of random fibres.
+
+A stronger test allows two disjoint sets $P,Q\subseteq S$ with $E$ stable under simultaneous removal of $P$ and $D$ stable under simultaneous removal of $Q$. For fixed fine labels send $L\in D,M\in E$ to $(L\setminus Q)\cup(M\setminus P)$. The original union is recovered by adjoining the erasures, which are fixed on these labels. Can the resulting bound $H_D(P)+H_E(Q)$ force an obstruction at every singleton refinement?
+
+For each nonempty $T\subseteq V\setminus W$ compare the number of rows whose whole fibre avoids $T$ with the number whose fibre contains a row whose deletion of $T$ leaves $F$. The first count should be strictly smaller. To see the proposed comparison, let $r(D)=2$ for a fibre avoiding $T$, $1$ for any other fibre stable under removal of $T$, and $0$ otherwise. On each pair of fibres aim to lower-bound twice the mean loss by $r(E)H_D(T)+r(D)H_E(T)$.

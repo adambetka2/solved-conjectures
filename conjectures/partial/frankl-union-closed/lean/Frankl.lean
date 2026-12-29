@@ -76,3 +76,11 @@ public import Frankl.MixtureMass
 public import Frankl.ProductSlices
 public import Frankl.ProductGain
 public import Frankl.ActiveMass
+public import Frankl.TraceEnergy
+public import Frankl.PointEnergy
+public import Frankl.DecodedLoss
+public import Frankl.VisibleLoss
+public import Frankl.Restoration
+public import Frankl.EraseCost
+public import Frankl.EraseBalance
+public import Frankl.LocalDefect

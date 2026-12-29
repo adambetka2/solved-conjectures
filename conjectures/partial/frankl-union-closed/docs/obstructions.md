@@ -144,3 +144,23 @@ where $h$ denotes binary entropy in bits.
 For $A=B_j$ the bracket is $1/2$ for the three partners $B_k$ and for $D$, since adjoining $j$ to $D$ gives the full cube above $j$. For $C$ it is zero. For $A=D$ one has $p=7/15$ and the three values against $B_j,D,C$ are $p,-p\log_2 p,0$. The expected value is less than $h(p)/2$. Indeed $-\log_2 p<11/10$ by $(15/7)^{10}<2^{11}$, so the expectation is less than $1.007p$. Concavity gives $h(p)\ge (2/15)h(1/4)+13/15> 29/30$ using $h(1/4)>3/4$, and $1.007p<29/60$.
 
 Thus every split at this one point passes its strict first-variation test. The other points do not have this property. This law does not give a uniform distribution on the rows of its support. It is not a feasible minimizer of the row-constrained problem.
+
+## Maximal shattered sets and minimal hitting sets
+
+A family shatters $W$ when its traces on $W$ are all subsets of $W$. For every $\varepsilon>0$ there is a separating union-closed family $F$ containing the empty set in which **every** inclusion-maximal shattered set has mean point frequency below $\varepsilon$. This also holds for every inclusion-minimal hitting set of the nonempty rows. The example has abundant points.
+
+Here is a construction in complements. Choose $k\ge 3$ and take $k$ disjoint groups of $k^2$ points, each partitioned into $k$ blocks of size $k$ indexed by $j=1,\ldots,k$. Call their union $H$. Take a disjoint set $L$ of $k2^{k^3}$ labels, equally divided among the same $k$ indices. Define an intersection-closed family $D$ on $H\cup L$ by the following rows.
+
+* With no labels use every subset of $H$.
+* With all labels use any union of whole groups.
+* With just one label of index $j$, choose independently in each group either the empty set or a set containing every point outside block $j$ in that group.
+
+Intersections of rows with distinct single labels have no labels. With one fixed label the group choices are closed under intersections. Intersecting with a row containing all labels preserves or clears each group. This proves closure. The complements $F$ contain the empty set. Singletons of all points occur in $D$, so the columns are distinct.
+
+There are $k2^{k^3}(1+2^k)^k$ rows with a single label. The other $2^{k^3}+2^k$ rows have fraction at most $2/k$. On a uniform row with a single label a point of $H$ is present with probability
+$$\frac{2^k}{1+2^k}\left(1-\frac{1}{2k}\right).$$
+Thus its frequency in $F$ is at most $2/k+2^{-k}+1/(2k)$. The labels themselves are present in almost every row of $F$ as $k$ grows.
+
+Shattering is unchanged by complementation. No three labels are shattered, since two of them cannot occur without the third in $D$. Any shattered set avoiding a group can be enlarged by one point from that group. For every witnessing row, that group can be set to empty or full without changing any other point. Consequently a maximal shattered set has size at least $k$ and contains at most two labels. Its mean frequency in $F$ is at most $2/k+2^{-k}+1/(2k)+2/k$, tending to zero.
+
+Every minimal hitting set of the nonempty rows of $F$ has a private singleton trace for each of its points. Unions and the empty row supply all traces. Only the empty row has empty trace on this hitting set, so no additional point can be shattered together with it. This proves the second assertion.

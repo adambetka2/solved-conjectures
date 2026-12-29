@@ -377,6 +377,57 @@ The two smaller products are contained in $B\vee D$, so $J(B)\le |B|T$. This is 
 
 The occurrence count in the left inequality weights only rows through $i$ within each block. I have not ruled out a minimizer that satisfies both inequalities.
 
+## Simultaneous refinements of a trace
+
+For a nonempty union-closed family $F$ of $m$ finite sets write $V=\bigcup F$. Fix $W\subseteq V$. The fibre containing $A$ is $D_A=\{B\in F:B\cap W=A\cap W\}$. Independent uniform rows of $F$ give probability $|D|/m$ to a fibre $D$. Use natural logarithms. Put
+
+$$L(W)=\sum_{A\in F}\log|D_A|,\quad M(W)=\sum_{A,B\in F}\log|D_A\vee D_B|,\quad \Phi(W)=M(W)-mL(W).$$
+
+Take an inclusion-maximal minimizer of $\Phi$ among subsets of $V$. Such a $W$ exists by finiteness. It minimizes over the trace partitions, which need not minimize over the larger class of covers above. In any counterexample $\Phi(W)<0$ and $\varnothing\ne W\subsetneq V$. Indeed at the two ends the energy vanishes, and at a singleton it equals $K(G,H)$ for the two fibres. Each used point of a counterexample gives negative energy there.
+
+For **every** $W\subsetneq S\subseteq V$,
+
+$$0<L(W)-L(S)\le M(W)-M(S)<m\left(L(W)-L(S)\right).$$
+
+The upper bound follows from strict increase of $\Phi$. Every summand of $M$ decreases weakly. Its diagonal gives exactly the difference of the two $L$ values since $D_A\vee D_A=D_A$. See [Frankl.Refinement.Deepest.compare](lean/Frankl/TraceEnergy.lean) and [Frankl.Refinement.critical](lean/Frankl/PointEnergy.lean).
+
+### Information in a union
+
+For $A\in D$, write $D[A,S]$ for its fibre inside $D$ at $S$ and put $h_D(A,S)=\log|D|-\log|D[A,S]|$. Its mean is the entropy $H_D(S)$ of the trace of a uniform row on $S$. For nonempty $D,E$ and independent $A\in D,B\in E$ uniform within their families write
+
+$$b(D,E;S)=\mathbb E\left[\log|D\vee E|-\log|D[A,S]\vee E[B,S]|\right].$$
+
+[Frankl.Refinement.decoded and decoded_pair](lean/Frankl/DecodedLoss.lean) bound $b$ below by the entropy of **any** label of $(A,B)$ that can be read from every element of $D[A,S]\vee E[B,S]$. Group pairs by their label and use the log-sum inequality with the sizes of the label classes in the input and output. In particular one can read the pair of traces on $S\setminus\bigcup E$ and $S\setminus\bigcup D$ respectively. Since the inputs are independent, their entropies add.
+
+For coincident coarse fibres that pair of traces is constant. Here closure puts the whole product of the two finer fibres inside the finer fibre containing $A\cup B$. Thus for the minimizing $W$ and every strict refinement as above, [Frankl.Refinement.Deepest.mask](lean/Frankl/VisibleLoss.lean) gives
+
+$$2\sum_{A,B\in F} h_{D_A}(A,S\setminus\bigcup D_B)
++\sum_{\substack{A,B\in F\\ A\cap W=B\cap W}} h_{D_A}(A\cup B,S)
+<m\big(L(W)-L(S)\big).$$
+
+The second sum is at least $L(W)-L(S)$ by its diagonal.
+
+### Deletion within a fibre
+
+Say $D$ **clears** $Q$ if $L\setminus Q\in D$ for every $L\in D$. This is a simultaneous deletion. Suppose $P,Q\subseteq S$ are disjoint, $D$ clears $Q$ and $E$ clears $P$. Then [Frankl.Refinement.route_bound](lean/Frankl/Restoration.lean) gives
+
+$$H_D(P)+H_E(Q)\le b(D,E;S).$$
+
+For fixed $A,B$ use the outputs $(L\setminus Q)\cup(M\setminus P)$ for $L\in D[A,S],M\in E[B,S]$. They lie in $D\vee E$ and reveal $A\cap P,B\cap Q$. Adjoining the fixed set $(A\cap Q)\cup(B\cap P)$ recovers the original output $L\cup M$. The number of modified outputs is therefore at least the number of original outputs. Apply the decoding inequality.
+
+Fix any nonempty $T\subseteq V\setminus W$. Put $r(D)=2$ if all rows of $D$ avoid $T$, $1$ if $D$ clears $T$ and some row meets $T$, and $0$ otherwise. Taking one of $P,Q$ empty gives
+
+$$r(E)H_D(T)+r(D)H_E(T)\le 2 b(D,E;T).$$
+
+For example when $E$ avoids $T$ the second entropy is zero and $E$ clears $T$. See [Frankl.Refinement.charges](lean/Frankl/EraseCost.lean). Sum with the fibre probabilities and apply strict increase at $W\cup T$. Since $L(W)>L(W\cup T)$, it follows that $\sum_A r(D_A)<m$. Equivalently [Frankl.Refinement.Deepest.imbalance](lean/Frankl/EraseBalance.lean) gives
+
+$$|\{A\in F:\text{every row of }D_A\text{ avoids }T\}|<
+|\{A\in F:D_A\text{ fails to clear }T\}|.$$
+
+If at least half the rows of $F$ avoid $T$, some fibre both meets and avoids $T$ on different rows and either fails to clear $T$ or has strictly more avoiding rows than meeting rows. Otherwise $r(D)|D|$ would dominate twice the number of avoiding rows on every fibre.
+
+In particular for **each** $x\in V\setminus W$ with $2d_F(x)\le m$, there are rows $A,B$ of the same fibre with $x\notin A$, $x\in B$, and at least one of $A\cup\{x\}$ and $B\setminus\{x\}$ absent from $F$. When more rows avoid $x$ than contain it, insertion cannot pair all avoiding rows. See [Frankl.Refinement.Deepest.local_gap and unpaired](lean/Frankl/LocalDefect.lean). All points outside $W$ satisfy the degree condition in a counterexample. These results leave open the possibility of dependencies between all the remaining points.
+
 ## Remaining implication
 
 I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.

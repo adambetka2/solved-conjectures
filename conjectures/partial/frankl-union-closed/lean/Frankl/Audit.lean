@@ -12,6 +12,7 @@ import Frankl.Cancellation
 import Frankl.PairedTraces
 import Frankl.SectionMarks
 import Frankl.ActiveMass
+import Frankl.LocalDefect
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -204,3 +205,27 @@ import Frankl.ActiveMass
 #print axioms Frankl.Mixture.negative_pair
 #print axioms Frankl.Mixture.active
 #print axioms Frankl.Mixture.obstruction
+#print axioms Frankl.Refinement.diagonal
+#print axioms Frankl.Refinement.deepest_exists
+#print axioms Frankl.Refinement.Deepest.compare
+#print axioms Frankl.Refinement.point_energy
+#print axioms Frankl.Refinement.point_negative
+#print axioms Frankl.Refinement.Deepest.negative
+#print axioms Frankl.Refinement.critical
+#print axioms Frankl.Refinement.decoded
+#print axioms Frankl.Refinement.decoded_pair
+#print axioms Frankl.Refinement.decoded_masks
+#print axioms Frankl.Refinement.internal_le
+#print axioms Frankl.Refinement.visible_bound
+#print axioms Frankl.Refinement.internal_diagonal
+#print axioms Frankl.Refinement.Deepest.mask
+#print axioms Frankl.Refinement.restore
+#print axioms Frankl.Refinement.route_bound
+#print axioms Frankl.Refinement.Clears.bound
+#print axioms Frankl.Refinement.charges
+#print axioms Frankl.Refinement.erase_bound
+#print axioms Frankl.Refinement.Deepest.light
+#print axioms Frankl.Refinement.Deepest.imbalance
+#print axioms Frankl.Refinement.Deepest.local_gap
+#print axioms Frankl.Refinement.unpaired_low
+#print axioms Frankl.Refinement.Deepest.unpaired
