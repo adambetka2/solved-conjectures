@@ -68,3 +68,23 @@ Take a simple 4-regular graph with no triangles or quadrilaterals. For example t
 Fix an edge $v=ab$. The two stars minus $v$ form disjoint triples $P,Q$. Keep every edge outside $\{v\}\cup P\cup Q$ present. With $v$ absent, every subset of $P\cup Q$ is possible. Take the stars at distance at least two from $\{a,b\}$, then the stars of the desired neighbours. No two of the six neighbours are adjacent, by the cycle restrictions. With $v$ present the possible subsets are exactly those containing $P$ or $Q$.
 
 Thus there are $7^2=49$ deficits at $v$ in this section. Any allowed payment must stay in the section. The edge $v$ never gives an unpaired credit there. Only points of the unique complete triple can give credits, when the other triple is incomplete. Each of the six neighbours can therefore give at most seven credits. Summing over $v$, a point belongs to six such triples. The total capacity available is at most $42\sum_j w_j$, whereas the debt is $49\sum_v w_v$. This disproves the restriction. Payments using points already present, or applying a different pairing, are outside this calculation.
+
+## Entropy after an independent intersection
+
+Let $Y$ be uniform on a nonempty intersection-closed family $D$ and let $Z$ be an independent random member with every inclusion probability exactly $1/2$. Consider the proposed inequality
+
+$$\mathbb E_y H(Z\cap y)\le \tfrac12\log_2 |D|.$$
+
+Here and below entropy is in bits. This inequality fails. The following construction separates observing an arbitrary projection from counting the information added by successive coordinates.
+
+Start with $D_0=\{\varnothing,a,ab,ac,abc\}$, writing strings for sets. Give $Z_0$ these five values with probabilities $(3,1,2,2,4)/12$. The inclusion probabilities are $3/4,1/2,1/2$. For the five choices of $y$ in order, the entropies of $Z_0\cap y$ are $0,h(1/4),3/2,3/2,3-h(1/4)$, where $h$ is binary entropy. Their mean $6/5$ exceeds $\tfrac12\log_2 5$.
+
+For a balanced example take $n=300$ copies of $D_0$ on disjoint coordinates. In each copy replace $a$ by nine coordinates. For any row of the product and any set $R\subseteq\{1,\ldots,9\}$, encode each present $a$ by the copies indexed by $R$, using the **same** $R$ in all $n$ factors. Let $D$ be all encodings. Intersecting two such rows intersects the underlying rows and the index sets, so $D$ is intersection-closed and $|D|\le 2^9 5^n$.
+
+Encode $n$ independent copies of $Z_0$ using a common independent uniform six-element set $T$ of indices. The resulting $Z$ has all marginals $1/2$. A nonempty $R$ encodes the entire product injectively. Two different nonempty choices of $R$ share only the empty encoded row. The choice $R=\varnothing$ gives extra rows when a leaf is present. The upper bound on the denominator includes them.
+
+For each nonempty $R$, sum the entropies of the observations over its $5^n$ encoded rows. Conditioning the observation on $T$ gives a lower bound. If $T\cap R\ne\varnothing$, decoding gives exactly the original observation in every factor. Otherwise at most one bit per factor is lost. Averaged over the 511 nonempty choices of $R$, the probability of missing $T$ is $7/511=1/73$. The multiply counted empty row has entropy zero. Consequently
+
+$$\mathbb E_y H(Z\cap y)\ \ge\ \frac{511}{512}\,n\left(\frac65-\frac1{73}\right)>\frac92+\frac{7n}6 > \tfrac12\log_2 |D|,$$
+
+using $5^3<2^7$. The estimate uses the upper bound for the denominator and only the rows with nonempty $R$ for the numerator. The inequality for observations does not follow from the balance and intersection hypotheses.

@@ -117,9 +117,49 @@ For each lift $L$ of $A$ choose a minimal extension $R$ with trace $B$. One exis
 
 To prove the assertion for all $K_i$, take at each integer $t$ from $0$ to $|F|-1$ the layer of rows $A\in H$ such that $m_i(B)>t$ for every $B\in H$ containing $A$. At each $A$ the number of these layers containing it lies between the numbers of lifts in $K_i$ and $U_i$. Minimality gives a point $y$ at least half frequent in this one collection of layers on $H$. Its omissions bound the omissions in $K_i$ from above and its occurrences are bounded by those in $U_i$. The [level counts](lean/Frankl/Fibres.lean) give the displayed inequality. A strict deficit forces a counted occurrence and hence an outgoing arrow at every cut. A one- or two-point member would also contradict the deficit by adjoining it to each row disjoint from it in each layer. Finally, if $W$ has no outgoing arrow, [Frankl.ClosedBlock.level and Frankl.ClosedBlock.project](lean/Frankl/ClosedBlock.lean) show that the full projected multiplicities give layers on $H$ preserving the total mass and each count in $W$.
 
+## Large balanced subfamilies
+
+For a finite family $G$ of finite sets, call $B\subseteq G$ balanced on the ground of $G$ if
+
+$2d_B(x)=|B|\qquad\text{for every }x\in\bigcup G.$
+
+There is no closure assumption on $B$. Here the universe of ambient types is fixed, and the ambient type within that universe can vary.
+
+[Frankl.conjecture_iff_balanced](lean/Frankl/BalancedPowers.lean) gives an equivalence. Frankl's conjecture fails if and only if there are positive integers $k,c$ such that for every natural number $n$ there is a union-closed family $G$ of at least $n$ distinct finite sets, with nonempty ground, containing such a balanced $B$, and satisfying
+
+$|G|\le c|B|,\qquad 2k d_G(x)+|G|\le k|G|\quad\text{for all }x.$
+
+In particular the relative deficit from one half is at least $1/(2k)$ at every point and the fraction occupied by the balanced family is at least $1/c$. The two constants are fixed before $n$ is chosen. See the [definitions](lean/Frankl/Balanced.lean) and [Frankl.Counterexample.sequence](lean/Frankl/BalancedPowers.lean).
+
+[Frankl.conjecture_iff_dense](lean/Frankl/BalancedPowers.lean) gives a second equivalence. Fix **any** natural number $e$. It suffices to prove the half-frequency conclusion for every union-closed $G$ of finite sets with nonempty ground containing a balanced subfamily $B$ as above with
+
+$|G|^e\le |B|^{e+1}.$
+
+Indeed choose $n=c^{e+1}$ in the first equivalence. Then $c^e\le |B|$. In the other direction the full conjecture applies to each such $G$. No conjecture about the distribution outside $B$ enters the reduction.
+
+### Construction with two auxiliary blocks
+
+Take a finite counterexample $F$, adjoining the empty set if needed. Write $m=|F|$ and $d_x=d_F(x)$. The inequality $2m d_x+m\le m^2$ follows by integrality. The same relative bound holds in the [Cartesian powers](lean/Frankl/Copies.lean) $F^N$ on disjoint coordinates. Each row has two identical copies of every point in the following encoding. Put $r=m!$ and choose
+
+$a_x=r\,\frac{m-2d_x}{m-d_x}\in\{0,\ldots,r\}.$
+
+The ratios are unchanged in every positive power. Index the modifications by $(j,b)$ for $0\le j<r$ and $b\in\{0,1\}$. In each factor force copy $b$ of $x$ to be present if $j<a_x$. On the separate label set $\{0,\ldots,r\}$ add $\{j\}$ for one value of $b$ and its complement for the other. The [labels](lean/Frankl/Labels.lean) distinguish the modifications. Copy $1-b$ recovers the original row, giving [injectivity](lean/Frankl/Encoding.lean). Each label occurs half the time. For a fixed copy of a point in one factor, the number of occurrences among the $2r m^N$ encoded rows is
+
+$m^{N-1}\big(2r d_x+a_x(m-d_x)\big)=r m^N.$
+
+Write $A$ for the duplicated rows with no label, $B_0$ for the encoded rows, and $H$ for all rows of $A$ with the additions from an arbitrary subset of the $2r$ modifications. Then $A\subseteq H$, $B_0\subseteq H$, both $A$ and $H$ are union-closed and $|H|\le 2^{2r}|A|$. The [cover theorem](lean/Frankl/Envelope.lean) gives the balance of $B_0$ on the whole ground of $H$.
+
+Choose another power $T$ of $F$ of size at least $8m\cdot 2^{2r}$, independently of $N$. Put $V=\bigcup T$ and let $P=(\{V\}\times T)\cup(T\times\{V\})$. Work with [products on disjoint coordinates](lean/Frankl/Products.lean). Define
+
+$G=(A\times T\times T)\cup(H\times P),\qquad B=B_0\times\{(V,\varnothing),(\varnothing,V)\}.$
+
+The [two auxiliary blocks](lean/Frankl/Frame.lean) keep $G$ union-closed since $P$ absorbs union with $T\times T$. They extend exact balance to every coordinate. The extra part has size at most $2|H||T|\le |A||T|^2/(4m)$. Even if every extra row contains a particular point, the enlarged family still satisfies the required deficit inequality with $k=2m$. [Frankl.BalancedCover.construct](lean/Frankl/BalancedCover.lean) gives $|G|\le |T|^2|B|$. The size $|G|\ge m^N$ is unbounded while $T$ stays fixed.
+
+This uses product and masking ideas also present in [Peng, Appendix E](https://hexagonmath.org/pdf/2612.00255v1#page=22) and [Long, Section 2](https://hexagonmath.org/pdf/2612.01607v1#page=2). Here exact balance is required on a subfamily of distinct rows whose relative size stays bounded below. The surrounding union-closed family retains the strict deficit.
+
 ## Remaining implication
 
-The counts now apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+The equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 

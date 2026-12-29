@@ -23,3 +23,12 @@ public import Frankl.Retention
 public import Frankl.Overlap
 public import Frankl.Arrows
 public import Frankl.ClosedBlock
+public import Frankl.Balanced
+public import Frankl.Products
+public import Frankl.Copies
+public import Frankl.Frame
+public import Frankl.BalancedCover
+public import Frankl.Labels
+public import Frankl.Encoding
+public import Frankl.Envelope
+public import Frankl.BalancedPowers

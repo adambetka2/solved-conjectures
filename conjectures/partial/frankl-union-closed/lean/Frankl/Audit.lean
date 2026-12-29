@@ -4,6 +4,7 @@ import Frankl.Cuts
 import Frankl.Intervals
 import Frankl.Forcing
 import Frankl.ClosedBlock
+import Frankl.BalancedPowers
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -65,3 +66,24 @@ import Frankl.ClosedBlock
 #print axioms Frankl.ClosedBlock.project
 #print axioms Frankl.ClosedBlock.alternative
 #print axioms Frankl.ClosedBlock.frequent
+#print axioms Frankl.Counterexample.margin
+#print axioms Frankl.tensor_card
+#print axioms Frankl.Margin.tensor
+#print axioms Frankl.copies_card
+#print axioms Frankl.copies_degree
+#print axioms Frankl.Margin.copies
+#print axioms Frankl.frame_absorbs
+#print axioms Frankl.poles_half
+#print axioms Frankl.framed_closed
+#print axioms Frankl.Margin.enlarge
+#print axioms Frankl.BalancedCover.construct
+#print axioms Frankl.Counterexample.fits
+#print axioms Frankl.Fits.copies
+#print axioms Frankl.encode_inj
+#print axioms Frankl.encoded_card
+#print axioms Frankl.Fits.payload
+#print axioms Frankl.Fits.cover
+#print axioms Frankl.Counterexample.balanced_powers
+#print axioms Frankl.Counterexample.sequence
+#print axioms Frankl.conjecture_iff_balanced
+#print axioms Frankl.conjecture_iff_dense
