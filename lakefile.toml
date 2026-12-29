@@ -549,3 +549,10 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "MembranePressure"
+srcDir = "conjectures/solved/kruzik-riva-membrane-pressure/lean"
+roots = ["MembranePressure"]
+globs = ["MembranePressure", "MembranePressure.+"]
+
