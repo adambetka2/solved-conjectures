@@ -549,3 +549,10 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "AllaireCompliance"
+srcDir = "conjectures/partial/allaire-compliance-local-minima/lean"
+roots = ["AllaireCompliance"]
+globs = ["AllaireCompliance", "AllaireCompliance.+"]
+
