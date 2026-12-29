@@ -3,6 +3,7 @@ module
 import Frankl.Cuts
 import Frankl.Intervals
 import Frankl.Forcing
+import Frankl.ClosedBlock
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -39,3 +40,28 @@ import Frankl.Forcing
 #print axioms Frankl.Layer.destination
 #print axioms Frankl.Relocation.forcing
 #print axioms Frankl.Narrow.transfer
+#print axioms Frankl.traces_closed
+#print axioms Frankl.traces_ground
+#print axioms Frankl.levels_filter
+#print axioms Frankl.tower_mass
+#print axioms Frankl.tower_count
+#print axioms Frankl.lift_collision
+#print axioms Frankl.FirstLift.forces
+#print axioms Frankl.lift_drop
+#print axioms Frankl.StrictArrow.lift
+#print axioms Frankl.Narrow.traceMinimal
+#print axioms Frankl.Layered.minimal_trace
+#print axioms Frankl.TraceMinimal.frequent
+#print axioms Frankl.TraceMinimal.retained
+#print axioms Frankl.Layer.retention
+#print axioms Frankl.Overlap.arrow
+#print axioms Frankl.TraceMinimal.overlaps
+#print axioms Frankl.TraceMinimal.crossing
+#print axioms Frankl.Layer.two
+#print axioms Frankl.Layered.three
+#print axioms Frankl.TraceMinimal.connected
+#print axioms Frankl.Layered.obstruction
+#print axioms Frankl.ClosedBlock.level
+#print axioms Frankl.ClosedBlock.project
+#print axioms Frankl.ClosedBlock.alternative
+#print axioms Frankl.ClosedBlock.frequent

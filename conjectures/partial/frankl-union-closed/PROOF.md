@@ -78,9 +78,48 @@ The first term in each summand counts possible starting rows outside the cut, th
 
 One can raise each $P_i$ by moving a row to any empty position above it until the sum of row sizes is maximal. The number of rows outside any layer never increases. For Hall's condition on the unmatched rows, use as $S$ the upward closure of an arbitrary subset of those rows and cancel the rows common to $P_i$ and $J_i$ inside $S$. The projected copy of $U_i$ is already a layer of $G$ by union closure. Use that copy and $J_i$ as two new layers. Their sizes sum to $|U_i|$. The ground has decreased, so the new layers have a point of frequency at least half. The matching counts exactly how many occurrences of that point were gained. To obtain the local implication, take any point of $B\setminus C$. A row through it contained in $B$ would contradict maximality of $C$.
 
+## Implications across arbitrary projections
+
+Work on a finite ground $S=\bigcup F$. Write $F|_W=\{A\cap W:A\in F\}$. Draw an arrow $z\to x$ in $F$ if there are $M\subseteq R$ in $F$ such that $z\in R\setminus M$, $x\in M$, and
+
+$D\in F,\quad D\subseteq R,\quad z\in D\qquad\Longrightarrow\qquad x\in D.$
+
+Thus the implication holds below $R$ and $M$ disproves the reverse there. The context $R$ can depend on the arrow. [Frankl.StrictArrow.lift](lean/Frankl/Collision.lean) says that every arrow of $F|_W$ is an arrow of $F$ when $F$ is union-closed.
+
+[Frankl.Layered.obstruction](lean/Frankl/Arrows.lean) gives a necessary condition on the **original** family $F$ with a layer distribution satisfying $2D(y)<N$ everywhere, including the uniform case. There is a nonempty $B\subseteq S$ with both properties below.
+
+* Every member of $F$ meeting $B$ contains at least three points of $B$.
+* Any two points in $B$ are joined in both directions by directed paths in the arrow graph of $F|_B$. A path of length zero is allowed. In particular every nonempty proper subset of $B$ has an arrow in $F$ from it into the rest of $B$.
+
+[Frankl.ClosedBlock.frequent](lean/Frankl/ClosedBlock.lean) also locates a frequent point. Let $\varnothing\ne W\subseteq S$ have no arrow of $F$ from $W$ to $S\setminus W$. Suppose that for each nonempty $B\subseteq W$ whose induced arrow graph in $F$ is strongly connected there is an $R\in F$ with $1\le |R\cap B|\le 2$. Then some point **in $W$** belongs to at least half the members of $F$. [Frankl.ClosedBlock.alternative](lean/Frankl/ClosedBlock.lean) gives the corresponding alternative for an arbitrary collection of layers. For the hypothesis one can take $W=S$ or a terminal strongly connected component. The arrow condition can be checked using paths inside $B$, or by testing for an outgoing arrow at each nonempty proper cut of $B$.
+
+### Counting lost lifts
+
+[Frankl.Layered.minimal_trace](lean/Frankl/MinimalTrace.lean) selects a nonempty trace supporting a layer distribution with all points below half such that no proper trace supports any such distribution. The layers on the selected trace may be different from the original layers. Write $F$ for this selected family and $U_i$ for its layers. The same minimality holds in the minimum-ground formulation above. Fix $\varnothing\ne W\subsetneq S$, set $H=F|_W$ and let $m_i(A)$ count the rows of $U_i$ with trace $A$.
+
+[Frankl.TraceMinimal.retained](lean/Frankl/Retention.lean) gives one $y\in W$ such that the following holds for **every** collection of subfamilies $K_i\subseteq U_i$. Suppose that for all $A\subseteq B$ in $H$ and all $i$, the number of lifts of $A$ in $K_i$ is at most $m_i(B)$. Then
+
+$\sum_i|\{L\in K_i:y\notin L\}|\le D(y).$
+
+Here is a specific choice of $K_i$. Say that $L\in U_i$ is counted if there are $M,R\in F$ satisfying the following conditions.
+
+* $L\subsetneq M\subseteq R$ and $M\cap W=L\cap W$.
+* $R$ is inclusion-minimal among the members of $F$ containing $L$ with trace $R\cap W$.
+* For every $x\in M\setminus L$ we have $x\notin W$, and some $z\in (R\cap W)\setminus L$ implies $x$ below $R$ and has an arrow to $x$ in $F$.
+
+Retain the uncounted rows. Write $b_W(y)$ for the number of counted occurrences missing $y$, counting each $(i,L)$ at most once regardless of how many choices of $M,R,x,z$ it admits. By [Frankl.Layer.retention and Frankl.TraceMinimal.overlaps](lean/Frankl/Overlap.lean), these subfamilies meet the lift bound, and for some $y\in W$,
+
+$N-2D(y)\le b_W(y).$
+
+### Argument for the count
+
+For each lift $L$ of $A$ choose a minimal extension $R$ with trace $B$. One exists by adjoining any lift of $B$. If more retained rows lift $A$ than all rows lifting $B$, two retained lifts have the same chosen extension. Take one of them for $L$ and their union for $M$, choosing $L$ so that $L\subsetneq M$. For any $x\in M\setminus L$, take the largest member of $F$ inside $R$ missing $x$. This member contains $L$. It cannot have trace $B$, by minimality of $R$. A missing point of $B$ therefore implies $x$ below $R$, with $M$ witnessing strictness. This would count $L$. See [Frankl.lift_collision, Frankl.FirstLift.forces and Frankl.lift_drop](lean/Frankl/Collision.lean).
+
+To prove the assertion for all $K_i$, take at each integer $t$ from $0$ to $|F|-1$ the layer of rows $A\in H$ such that $m_i(B)>t$ for every $B\in H$ containing $A$. At each $A$ the number of these layers containing it lies between the numbers of lifts in $K_i$ and $U_i$. Minimality gives a point $y$ at least half frequent in this one collection of layers on $H$. Its omissions bound the omissions in $K_i$ from above and its occurrences are bounded by those in $U_i$. The [level counts](lean/Frankl/Fibres.lean) give the displayed inequality. A strict deficit forces a counted occurrence and hence an outgoing arrow at every cut. A one- or two-point member would also contradict the deficit by adjoining it to each row disjoint from it in each layer. Finally, if $W$ has no outgoing arrow, [Frankl.ClosedBlock.level and Frankl.ClosedBlock.project](lean/Frankl/ClosedBlock.lean) show that the full projected multiplicities give layers on $H$ preserving the total mass and each count in $W$.
+
 ## Remaining implication
 
-The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+The counts now apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 
