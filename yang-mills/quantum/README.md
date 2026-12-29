@@ -27,3 +27,7 @@
 **Wilson transfer and link energy**
 
 [Wilson Gram bounds](../proofs/wilson-gram/PROOF.md) · [Electric packets](../proofs/electric-packets/PROOF.md) · [Spatial blocking](../proofs/vacuum-blocking/PROOF.md) · [Link energy](../proofs/link-energy/PROOF.md) · [Plaquette variance](../proofs/plaquette-variance/PROOF.md)
+
+**Digitization**
+
+[Weak-coupling digitization](docs/weak_coupling_digitization.md) · [Lean formalization](lean/Digitization.lean) · [Statement audit](lean/Digitization/StatementAudit.lean)

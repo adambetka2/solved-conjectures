@@ -543,3 +543,9 @@ name = "Frankl"
 srcDir = "conjectures/partial/frankl-union-closed/lean"
 roots = ["Frankl"]
 globs = ["Frankl", "Frankl.+"]
+
+[[lean_lib]]
+name = "Digitization"
+srcDir = "yang-mills/quantum/lean"
+roots = ["Digitization"]
+globs = ["Digitization", "Digitization.+"]
