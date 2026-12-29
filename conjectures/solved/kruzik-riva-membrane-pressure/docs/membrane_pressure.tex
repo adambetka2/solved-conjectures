@@ -1,0 +1,364 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[a4paper,textwidth=148mm,textheight=228mm,headsep=6mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,68,99}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Hydrostatic pressure in nonlinear membranes and the Kruzik--Riva conjecture (2.1)},pdfauthor={Research draft}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\K}{Kru\v z\'ik--Riva}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\md}{\mathrm d}
+\newcommand{\KR}{W_{\mathrm{KR}}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Pressure in nonlinear membranes]{Hydrostatic pressure in nonlinear membranes\\ and the Kru\v z\'ik--Riva conjecture (2.1)}
+\date{}
+\begin{document}
+\begin{abstract}
+For the cubic energy of Kru\v z\'ik and Riva, every nonzero admissible pressure changes the relaxed membrane density by a nonconstant function of the gradient. At pressure $\pi>-1$ the free minimizers are precisely the Sobolev maps whose gradients have operator norm at most $(1+\pi)^{-1/6}$ almost everywhere. For $\pi>0$ the difference between the relaxed densities at $\pi$ and at zero has range
+$[2\sqrt{1+\pi}-2,\,2\sqrt\pi)$.
+We obtain this range by minimizing a strictly convex function of the metric. For general materials we characterize the minimizing gradients by the projected bulk wells. For isotropic materials with a single nondegenerate well at the rotations, the set of minimizing gradients shrinks strictly as the pressure increases near zero. We also exhibit materials with unchanged minimizers both with and without a constant shift.
+\end{abstract}
+\maketitle
+
+\section{The conjecture and a short disproof}
+
+Write $F=(A\mid a)$, where $A\in\R^{3\times2}$ and $a\in\R^3$, and set $P F=A$. We use the Frobenius norm $|\cdot|$. Let $W\colon\R^{3\times3}\to(-\infty,+\infty]$ be continuous in the extended sense. Assume as in \cite[Theorem 1.2]{KR} that
+\begin{equation}\label{hyp}
+\begin{aligned}
+ W(F)=+\infty &\iff \det F\le 0,\\
+ W(F)&\ge c_1|F|^p-c_2,\\
+ W(F)&\le C_\delta(1+|F|^p) \quad\text{if }\det F\ge\delta>0 .
+\end{aligned}
+\end{equation}
+Here $c_1,c_2>0$, the last bound holds for every $\delta>0$, and $p\ge3$. The pressure $\pi$ is real, with $\pi>-c_1$ when $p=3$. Put
+\[
+ V_\pi(F)=W(F)+\pi\det F,\qquad
+ f_\pi(A)=\inf_a V_\pi(A\mid a),\qquad q_\pi=\Q f_\pi .
+\]
+Here $\Q f$ is the greatest quasiconvex minorant of $f$. In the membrane scaling the limit energy on a bounded Lipschitz domain $S\subset\R^2$ is
+\begin{equation}\label{energy}
+ E_\pi(y)=\int_S q_\pi(\nabla y)\,\md x,\qquad y\in W^{1,p}(S;\R^3).
+\end{equation}
+We identify $y$ with the map $(x,x_3)\mapsto y(x)$ on $S\times(-1/2,1/2)$, as in \cite[(1.21)]{KR}. No boundary values are imposed.
+
+For each such $W$ and $\pi$, Kru\v z\'ik and Riva conjecture the existence of $c_\pi\in\R$ with
+\begin{equation}\tag{KR}\label{conjecture}
+ q_\pi(A)=q_0(A)+c_\pi\qquad\text{for every }A\in\R^{3\times2}.
+\end{equation}
+This is equation (2.1) of \cite{KR}, also stated there as (0.1). They ask in particular whether the set of minimizers of \eqref{energy} is independent of pressure. Both questions have negative answers. The counterexample in \cite{PR} uses the material from \cite[Section 2.1]{KR}. We give a short disproof using convex minorants and compute the envelope in Section~\ref{exact}.
+
+\begin{theorem}\label{short}
+On $\det F>0$ take
+\begin{equation}\label{model}
+ \KR(F)=\frac{|F_1|^3+|F_2|^3+|F_3|^3}{3}+\frac1{\det F},
+\end{equation}
+and set $\KR=+\infty$ elsewhere. For any $-1<s<t$, $q_t-q_s$ is nonconstant and the sets of free minimizers differ. In particular this refutes \eqref{conjecture} for every positive pressure.
+\end{theorem}
+\begin{proof}
+The first term $B_3(F)$ in \eqref{model} is at least $|F|^3/(3\sqrt3)$ by the power mean inequality. The upper bound in \eqref{hyp} and continuity follow directly. Thus $p=3$, $c_1=1/(3\sqrt3)$ and $c_2=1$ suffice. With $d=\det F>0$, the arithmetic-geometric mean inequality and Hadamard's inequality give
+\[
+ B_3(F)\ge |F_1||F_2||F_3|\ge d .
+\]
+Equality throughout holds precisely at positive scalar multiples of rotations. For any $u>-1$, $V_u(F)\ge\min(1,1+u)B_3(F)$, so coercivity persists even beyond the stated sufficient pressure range. Minimizing $(1+u)d+d^{-1}$ gives
+\begin{equation}\label{bulk}
+ m_u:=\min V_u=2\sqrt{1+u},\qquad
+ \argmin V_u=r_u\SO,\qquad r_u=(1+u)^{-1/6}.
+\end{equation}
+Let $U=(e_1\mid e_2)$ and $A_u=r_uU$. The constant $m_u$ is a minorant, and testing with $r_u\Id_3$ gives $q_u(A_u)=m_u$.
+
+Since $r_s>r_t$, choose $b$ strictly between them. The convex function
+$\psi(A)=(|A_1|-b)_+$ vanishes on a neighborhood of the projected $t$-wells. There is an $\ep>0$ such that
+\[
+ m_t+\ep\psi(PF)\le V_t(F)\qquad\text{for every }F.
+\]
+Indeed, on $|F_1|\ge b$ the ratio $(V_t-m_t)/(1+|F|)$ tends to infinity at infinity and has a positive infimum by lower semicontinuity and \eqref{bulk}. Taking the infimum in $a$ and using convexity gives $q_t(A_s)>m_t$. Hence
+\begin{equation}\label{twopoints}
+ (q_t-q_s)(A_s)>m_t-m_s\ \ge\ (q_t-q_s)(A_t).
+\end{equation}
+The affine map $y_s(x)=A_s x$ minimizes $E_s$, whereas $E_t(y_s)>E_t(y_t)$ for $y_t(x)=A_t x$. Both maps belong to $W^{1,3}(S;\R^3)$.
+\end{proof}
+
+The formal passage in \cite[(2.4)]{KR} keeps the convex column term unchanged while relaxing the area term separately. This gives a lower bound. For equality one would need a single sequence of gradients minimizing both contributions. Already at $A=0$ the proposed value $2\sqrt\pi$ for $\pi\ge0$ lies below the constant minorant $2\sqrt{1+\pi}$. The comparison \eqref{twopoints} rules out \emph{every} choice of the constant, including a correction to the proposed value.
+
+\section{What can be read from the bulk wells?}\label{wells}
+
+We return to \eqref{hyp}. It suffices in what follows that $V_\pi$ retain a lower bound $\alpha|F|^p-\beta$ with $\alpha>0$. This follows in the stated range from $|\det F|\le |F|^3$ and holds for \eqref{model} throughout $(-1,\infty)$. Write
+\[
+ m_\pi=\min V_\pi,\qquad K_\pi=P(\argmin V_\pi).
+\]
+Coercivity and lower semicontinuity give nonempty compact sets of wells. Let $\mathcal H_p$ consist of continuous quasiconvex $h\colon\R^{3\times2}\to\R$ with $|h(A)|\le C_h(1+|A|^p)$. Quasiconvexity means that
+\[
+ h(A)\le\int_{(0,1)^2}h(A+\nabla\varphi)\,\md x
+\]
+for every Lipschitz $\varphi$ vanishing on the boundary. Define
+\[
+ H_p(K)=\{A:h(A)\le\max_K h\ \text{for all }h\in\mathcal H_p\}.
+\]
+
+We recall why $q_\pi\in\mathcal H_p$ here. After adding a constant, $V_\pi$ is nonnegative and bounds $\alpha|F|^p$ from below. If $|A_1\times A_2|\ge\delta$, choosing the unit normal for $a$ gives $f_\pi(A)\le C'_\delta(1+|A|^p)$. Hence the growth condition (6) of Anza Hafsa and Mandallena \cite{AH} holds for this reduced density. By \cite[Propositions A.3 and A.5]{AHapp}, as applied in \cite[Section 2.3]{AH}, its quasiconvex envelope is finite, continuous and of $p$-growth. Subtracting the constant restores $q_\pi$. In particular $q_\pi$ is rank-one convex. To see the last assertion, test on fine parallel stripes with the two prescribed gradients in the desired proportions. For endpoints $A+(1-\theta)b\otimes n$ and $A-\theta b\otimes n$ with $|n|=1$, take $k^{-1}b\,w(kx\cdot n)$, where $w$ is periodic of period one with successive slopes $1-\theta,-\theta$ on intervals of lengths $\theta,1-\theta$. Multiply by a cutoff equal to one outside a boundary strip of width $k^{-1/2}$ with derivative bounded by $C\sqrt k$. The gradients are uniformly bounded, the strip contributes $o(1)$ and averaging the stripes gives the desired inequality.
+
+The separate $C^1_c$ cell formula in \cite{PR} differs from $q_\pi$. If $\operatorname{rank}A<2$, each test leaves a boundary strip with $f_\pi(A)=+\infty$, whereas $q_\pi(A)$ is finite. Theorem~\ref{short} uses only full-rank affine gradients.
+
+\begin{theorem}\label{hull}
+For every material satisfying \eqref{hyp},
+\begin{equation}\label{hullformula}
+ \min q_\pi=m_\pi,\qquad \argmin q_\pi=H_p(K_\pi).
+\end{equation}
+The free minimizers at two pressures coincide exactly when the corresponding sets $H_p(K_\pi)$ coincide.
+\end{theorem}
+\begin{proof}
+The constant minorant and evaluation on $K_\pi$ give the first equality and $q_\pi=m_\pi$ on $K_\pi$. Testing with $q_\pi$ gives the inclusion of $H_p(K_\pi)$ in the minimum set. Conversely, if $A\notin H_p(K_\pi)$, take $h\in\mathcal H_p$ and $\max_{K_\pi}h<b<h(A)$. For small enough $\ep>0$,
+\[
+ m_\pi+\ep(h(PF)-b)\le V_\pi(F).
+\]
+Outside a large ball this follows from coercivity and the growth of $h$. Inside the ball the closed set $h(PF)\ge b$ misses all wells, so compactness gives a positive gap there. The left side defines a quasiconvex minorant after projection. Thus $q_\pi(A)>m_\pi$. Finally the minimum of \eqref{energy} is $|S|m_\pi$ and is attained precisely when $\nabla y\in H_p(K_\pi)$ almost everywhere. Affine maps detect any difference between these sets.
+\end{proof}
+
+To test \eqref{conjecture} in the bulk, set for $h\in\mathcal H_p$
+\[
+ L_\pi(h)=\inf_{F:\det F>0}\{V_\pi(F)-h(PF)\}-m_\pi .
+\]
+Then \eqref{conjecture} holds if and only if $L_\pi=L_0$, allowing values $-\infty$. Indeed the infimum before subtracting $m_\pi$ equals $\inf_A(q_\pi-h)$. Any finite lower bound on $f_\pi-h$ can be added to $h$ to give a quasiconvex minorant, and $q_\pi\le f_\pi$ gives the reverse inequality. Necessity follows since $c_\pi=m_\pi-m_0$. Conversely, $L_0(q_\pi)=L_\pi(q_\pi)=-m_\pi$ gives $q_\pi-m_\pi\le q_0-m_0$, and $h=q_0$ gives the reverse inequality. This criterion still involves all quasiconvex tests. For the minimizing gradients, a single metric often suffices.
+
+\begin{lemma}\label{fold}
+If $G$ is a positive definite $2\times2$ matrix, then
+\[
+ H_p(\{B:B^TB=G\})=\{A:A^TA\preceq G\}.
+\]
+Here $\preceq$ denotes the order of quadratic forms.
+\end{lemma}
+\begin{proof}
+Testing with $B\mapsto |Bv|^2$ gives one inclusion. For the reverse inclusion take a singular value decomposition $AG^{-1/2}=U_0\operatorname{diag}(\sigma_1,\sigma_2)R$, where $U_0^TU_0=\Id_2$, $R$ is orthogonal and $0\le\sigma_i\le1$. Replace each $\sigma_i$ in turn by $+1$ and $-1$ with weights $(1+\sigma_i)/2$ and $(1-\sigma_i)/2$. Each split has rank-one difference, also after right multiplication by $G^{1/2}$. All four terminal matrices have metric $G$. Apply rank-one convexity twice.
+\end{proof}
+
+In \eqref{model} every orthonormal two-frame extends to a rotation. Thus $K_\pi$ consists of all frames of metric $r_\pi^2\Id_2$. We obtain
+\begin{equation}\label{minball}
+ \argmin E_\pi=\{y\in W^{1,3}(S;\R^3):
+      \|\nabla y\|_{\op}\le r_\pi\ \text{a.e.}\}.
+\end{equation}
+These sets shrink strictly with pressure. Every constant map belongs to all of them.
+
+\newpage
+\begin{proposition}\label{negative}
+If $p>3$, every material in \eqref{hyp} has different free minimizers at zero and at all sufficiently large negative pressures.
+\end{proposition}
+\begin{proof}
+Set $\pi=-T$ and $\lambda=\eta T^{1/(p-3)}$. By testing $\lambda\Id_3$ in the growth bound for $\delta=1$ and fixing $\eta>0$ sufficiently small, we get $m_{-T}\le -cT^{p/(p-3)}$ for large $T$. On $|PF|\le M$, on the other hand,
+\[
+ V_{-T}(F)\ge c_1|a|^p-c_2-TM^2|a|
+ \ge -C_M(1+T^{p/(p-1)}).
+\]
+Thus every projected well eventually leaves each fixed ball. The set $H_p(K_0)$ is bounded by the test $|A|^2$. Apply Theorem~\ref{hull}.
+\end{proof}
+
+\section{The full relaxed density for the cubic material}\label{exact}
+
+Let $G=\left(\begin{smallmatrix}x&z\\z&y\end{smallmatrix}\right)>0$ and $T=\sqrt{\det G}$. For $\pi>-1$ define
+\begin{align}
+ h_\pi(T)&=\min_{d>0}\left\{\frac{d^3}{3T^3}+\frac1d+\pi d\right\},
+       & B(G)&=\frac{x^{3/2}+y^{3/2}}3,\label{scalar}\\
+ \Phi_\pi(G)&=B(G)+h_\pi(\sqrt{\det G}).\nonumber
+\end{align}
+When $A$ has rank two, the shortest third column of determinant $d$ is normal to the first two and has length $d/T$, where $T=|A_1\times A_2|$. Thus $f_\pi(A)=\Phi_\pi(A^TA)$.
+
+\begin{theorem}\label{range}
+For the material \eqref{model} and every $\pi>-1$,
+\begin{equation}\label{formula}
+ q_\pi(A)=\min_{G>0,\ G\succeq A^TA}\Phi_\pi(G).
+\end{equation}
+The objective is strictly convex in $G$. For $-1<s<t$ the range of $q_t-q_s$ on $\R^{3\times2}$ is
+\begin{equation}\label{osc}
+ \begin{cases}
+ [\,2\sqrt{1+t}-2\sqrt{1+s},\ 2\sqrt t-2\sqrt s\,),&s\ge0,\\
+ [\,2\sqrt{1+t}-2\sqrt{1+s},\ +\infty\,),&s<0 .
+ \end{cases}
+\end{equation}
+The left endpoint is attained exactly when $\|A\|_{\op}\le r_t$.
+\end{theorem}
+
+\subsection*{Convexity in the metric}
+The expression in braces in \eqref{scalar} is strictly convex in $d$ and tends to infinity at either end of $(0,\infty)$. Denote its unique minimizer by $d_\pi(T)$. The stationarity condition and differentiation at the minimum give, with $d=d_\pi(T)$ and $k=d^2/T^3$,
+\begin{equation}\label{stationary}
+ k+\pi=d^{-2},\qquad k(k+\pi)=T^{-3},\qquad
+ h_\pi'(T)=-d^3/T^4=-\sqrt T\,k^{3/2}.
+\end{equation}
+In particular $k=(\sqrt{\pi^2+4T^{-3}}-\pi)/2$. For negative pressures $h_\pi$ need not be convex at infinity. We separate off a term which can be absorbed by $B$. Set $b=\max(0,-\pi)$ and
+\[
+ g(T)=h_\pi(T)+\tfrac23 b^{3/2}T^{3/2}.
+\]
+This function is strictly decreasing since $k>b$. It is strictly convex as well. In fact $Tk'=-3k(k+\pi)/(2k+\pi)$, so
+\begin{equation}\label{gconvex}
+ 2\sqrt T\,g''(T)=
+ \frac{9k^{3/2}(k+\pi)}{2k+\pi}-(k^{3/2}-b^{3/2})>0 .
+\end{equation}
+For $\pi\ge0$ the fraction is at least $\tfrac92 k^{3/2}$. For $\pi=-b<0$ it is at least $\tfrac92\sqrt k(k-b)$, whereas the subtracted term is at most $\tfrac32\sqrt k(k-b)$.
+
+The map $G\mapsto T$ is concave, with strict inequality on segments joining nonproportional matrices. Indeed its second variation in a direction $H$, divided by $T$, is $(\tr M)^2/4-\tr(M^2)/2$ for $M=G^{-1/2}HG^{-1/2}$. Hence $g(T)$ is strictly convex in $G$, including on rays by \eqref{gconvex}.
+
+Since $0\le b^{3/2}<1$, the function $\Phi_\pi-g(T)$ is a convex combination of $B(G)$ and $B(G)-\tfrac23(\det G)^{3/4}$. It remains to check the convexity of the latter. Integrating in the off-diagonal entry gives
+\begin{equation}\label{split}
+ \frac{(x^{3/4}-y^{3/4})^2}{3}
+   +\frac12\int_0^1\frac{z^2}{(xy-u z^2)^{1/4}}\,\md u .
+\end{equation}
+For the first summand write $v=x^{3/4},w=y^{3/4}$. Multiplying its Hessian on both sides by $\operatorname{diag}(x,y)$ and scaling by $8$ gives
+\[
+ \begin{pmatrix}2v^2+vw&-3vw\\-3vw&2w^2+vw\end{pmatrix},
+\]
+whose determinant is $2vw(v-w)^2$. In the integral the denominator is positive and concave, by the concavity of the square root of the determinant applied with off-diagonal entry $\sqrt u\,z$, followed by another square root. The function $(z,l)\mapsto z^2/l$ is convex and decreasing in $l>0$. This proves convexity of \eqref{split}. Together with the strict convexity of $g(T)$ it proves the assertion about $\Phi_\pi$.
+
+\subsection*{Relaxation}
+We include the argument for the metric formula of Pipkin and Le Dret--Raoult \cite{Pipkin,LR}, since $f_\pi$ is infinite at deficient rank. The minimum in \eqref{formula} exists. Bounded energy bounds the lengths of all three columns by coercivity, and keeps $d$ away from zero by \eqref{model}. Hence $T$ stays away from zero too. Feasibility follows by taking a sufficiently large multiple of $\Id_2$. Strict convexity gives uniqueness.
+
+The right side of \eqref{formula} is convex in $A$. Indeed, if $G_i\succeq A_i^TA_i$, then $\theta G_1+(1-\theta)G_2$ is feasible at $\theta A_1+(1-\theta)A_2$ since the extra quadratic term is $\theta(1-\theta)(A_1-A_2)^T(A_1-A_2)\succeq0$. The value is a minorant of $f_\pi$, hence at most $q_\pi$. Conversely, for any feasible $G$ the two splittings in Lemma~\ref{fold} give
+\[
+ q_\pi(A)\le\max_{C^TC=G}q_\pi(C)\le\Phi_\pi(G).
+\]
+This proves \eqref{formula} for every rank.
+
+\subsection*{The pressure derivative}
+Fix $A$ and let $G$ be the optimal metric at pressure $\pi$. Write $D_\pi(A)=d_\pi(\sqrt{\det G})$. The optimizer depends continuously on pressure. Indeed the preceding compactness bounds are uniform on compact subintervals of $(-1,\infty)$, and any subsequential limit minimizes the limiting objective. Uniqueness identifies the limit. Using the pair $(G,d)$ optimal at each pressure as a competitor at the other gives, for $u>\pi$,
+\[
+ D_u(A)\le\frac{q_u(A)-q_\pi(A)}{u-\pi}\le D_\pi(A).
+\]
+Using the same inequalities from the left gives $\partial_\pi q_\pi(A)=D_\pi(A)$.
+
+We claim that
+\begin{equation}\label{D}
+ D_\pi(A)\ge(1+\pi)^{-1/2},
+ \qquad\text{with equality precisely for }\|A\|_{\op}\le r_\pi .
+\end{equation}
+Put $d=D_\pi(A)$ and $a_*=d/T$. At the optimal $G$, all positive semidefinite increments are feasible. Differentiating in such directions and using \eqref{stationary} gives
+\[
+ 2\nabla_G\Phi_\pi=\operatorname{diag}(\sqrt x,\sqrt y)-a_*^3G^{-1}\succeq0.
+\]
+Equivalently $G\succeq a_*^3\operatorname{diag}(x^{-1/2},y^{-1/2})$. In particular $x,y\ge a_*^2$. Expanding the determinant of the positive semidefinite difference gives
+\begin{align*}
+ T^2=xy-z^2
+ &\ge a_*^3(y/\sqrt x+x/\sqrt y)-a_*^6/\sqrt{xy}\\
+ &\ge 2a_*^3(xy)^{1/4}-a_*^6/\sqrt{xy}\ge a_*^4 .
+\end{align*}
+Consequently $k=a_*^2/T\le1$, which proves the bound by \eqref{stationary}. Equality forces $x=y=a_*^2$ and $z=0$, so $d=a_*^3$ and $G=r_\pi^2\Id_2$. This metric is feasible exactly on the ball in \eqref{D}, and there it realizes the bulk minimum.
+
+\subsection*{Sharp endpoints}
+Integrating \eqref{D} from $s$ to $t$ gives the left endpoint of \eqref{osc}. Since $r_\pi$ is decreasing and $D_\pi$ is continuous in pressure, equality holds precisely on the ball of radius $r_t$. For $\pi>0$, \eqref{stationary} gives the strict upper bound $D_\pi(A)<\pi^{-1/2}$. Integration gives the strict upper endpoint for $s\ge0$, also when $s=0$ by integrability.
+
+To see sharpness, take $A=\lambda U$. Every feasible metric satisfies $T\ge\lambda^2$. Thus $k\to0$ for fixed $\pi>0$ and $k\to-\pi$ for fixed $\pi<0$ as $\lambda\to\infty$. It follows that $D_\pi(\lambda U)\to\pi^{-1/2}$ at positive pressure and tends to infinity at negative pressure. Dominated convergence for $s\ge0$, and Fatou's lemma on a subinterval of negative pressures for $s<0$, give both suprema. Continuity along the ray supplies every intermediate value. This proves Theorem~\ref{range}.\qed
+
+\section{Isotropic materials and the reference well}\label{iso}
+
+Assume $W(RFQ)=W(F)$ for $R,Q\in\SO$ and $\argmin W=\SO$. Write $\lambda_1(F)\ge\lambda_2(F)\ge\lambda_3(F)>0$ for the singular values on $\det F>0$.
+
+\begin{proposition}\label{criterion}
+The free minimizers at $\pi$ and at zero coincide if and only if both of the following hold.
+\begin{enumerate}
+\item Every minimizer of $V_\pi$ has $\lambda_1\le1$.
+\item Some minimizer of $V_\pi$ has $\lambda_1=\lambda_2=1$.
+\end{enumerate}
+If $W$ is differentiable at the identity, coincidence is impossible at any admissible negative pressure.
+\end{proposition}
+\begin{proof}
+At zero the minimizing gradients form the unit operator norm ball by Lemma~\ref{fold}. Right rotations can place a largest principal stretch in the first column. Thus coincidence requires the first condition. Under that condition $K_\pi$ is in the ball. If the second condition fails, compactness gives $\max_{K_\pi}|A|^2<2$, since $|PF|^2\le\lambda_1^2+\lambda_2^2$. The test $|A|^2$ then excludes $U$. Conversely the second condition places all orthonormal two-frames in $K_\pi$ by rotations. Lemma~\ref{fold} gives the whole ball, and the first condition excludes anything larger.
+
+For $\pi<0$, every $F$ with $\det F\le1$ has $V_\pi(F)\ge V_\pi(\Id_3)$. Yet the derivative at $l=1$ of $V_\pi(l\Id_3)$ is $3\pi<0$. A well therefore has determinant greater than one and violates the first condition.
+\end{proof}
+
+\begin{theorem}\label{small}
+Assume in addition that $W$ is $C^2$ near $\SO$ and
+$W(F)-W(\Id_3)\ge c\,\operatorname{dist}^2(F,\SO)$ there, for some $c>0$.
+There exists $\ep>0$ such that for $|\pi|<\ep$ the minimizing gradients form a ball of radius $\rho(\pi)$ in operator norm. The radius is $C^1$, strictly decreasing, and satisfies
+\[
+ \rho(0)=1,\qquad \rho'(0)=-3/w''(1),\qquad w(l)=W(l\Id_3).
+\]
+In particular \eqref{conjecture} fails for every sufficiently small nonzero pressure.
+\end{theorem}
+\begin{proof}
+Use polar decomposition $F=RH$ with $H$ symmetric positive definite. The lower bound makes the Hessian of $W$ restricted to symmetric matrices positive definite at $\Id_3$, because $\operatorname{dist}(H,\SO)=|H-\Id_3|$. The implicit function theorem gives a unique nearby critical stretch $H(\pi)$ of $W(H)+\pi\det H$. Every minimizing stretch is nearby for small pressures. Otherwise uniform coercivity would give a subsequence converging to a positive definite minimizer of $W$ distinct from $\Id_3$. The determinant cannot tend to zero by the blow-up assumption.
+
+Conjugation by rotations preserves the energy. Uniqueness forces $H(\pi)=\rho(\pi)\Id_3$. Differentiating $w'(\rho)+3\pi\rho^2=0$ at zero yields the asserted derivative, which is strictly negative. Shrink the interval and apply Lemma~\ref{fold}.
+\end{proof}
+
+For a global version assume, in place of local nondegeneracy, that $W$ is differentiable on $\det F>0$ and that at each fixed determinant $d>0$ the only minimizers of $W$ are $d^{1/3}\SO$. Then for every admissible $\pi$ the radius is
+\[
+ R(\pi)=\max\argmin_{l>0}\{w(l)+\pi l^3\}.
+\]
+Indeed the projected wells are unions of scaled two-frames and the largest radius gives the whole ball. If $s<t$ and $l_s,l_t$ are any minimizing stretches, addition of the minimality inequalities gives $(t-s)(l_t^3-l_s^3)\le0$. Equality would give the same stretch satisfying $w'(l)+3s l^2=w'(l)+3t l^2=0$, which is impossible. Thus the balls strictly shrink even across a change of wells.
+
+For example, the smooth isotropic material in \cite{PR} is
+\[
+ W(F)=|F|^4/12+1/\det F-7/4\qquad(\det F>0).
+\]
+It satisfies \eqref{hyp} with $p=4$. The inequality $|F|^2\ge3d^{2/3}$ gives the fixed-determinant condition and equality exactly on $d^{1/3}\SO$. The minimizing stretch is the unique positive solution of $l+\pi=l^{-6}$, since $w(l)=3l^4/4+l^{-3}-7/4$. Thus $R(0)=1$ and the conclusion holds for all real pressures.
+
+\section{When the minimizers stay the same}\label{same}
+
+The two assertions are logically distinct even for frame-indifferent materials with one stress-free well. We give two examples with the same bulk minimum and the same minimizing gradients for all $\pi\ge0$. In the first example, the third column alone can accommodate the pressure at every relaxed metric. In the second, a coupling to the in-plane strain prevents this as soon as the membrane is stretched equally in both directions beyond its reference length. Let $G=A^TA$, $d=\det(A\mid a)$, and for $j=0,1$ put
+\begin{equation}\label{exception}
+ W_j(A\mid a)=
+ \left(1+j\frac{(d-1)^2}{1+(d-1)^2}\right)|G-\Id_2|^2
+ +|A^Ta|^2+(|a|^2-4)_+^2+d+d^{-1}-2
+\end{equation}
+on $d>0$, with infinite value otherwise. The first and third terms bound $c(|A|^4+|a|^4)-C$ from below. The coefficient of the first term is bounded, so \eqref{hyp} holds for $p=4$. Both energies are smooth near rotations and invariant under left rotations. Their zero set is exactly $\SO$, because $G=\Id_2$, $A^Ta=0$ and $d=1$ force the third column to be the oriented unit normal.
+
+Write $q_\pi^{(j)}$ for the corresponding envelopes. The minimum of $(1+\pi)d+d^{-1}-2$ is $v_\pi=2\sqrt{1+\pi}-2$ at $d_\pi=(1+\pi)^{-1/2}$. For $\pi\ge0$ this is realized with any orthonormal frame and third column of length $d_\pi$ along its normal. Conversely equality in the bulk requires $G=\Id_2$. Thus both materials have the same unit ball of minimizing gradients for every $\pi\ge0$.
+
+\newpage
+Define the convex function
+\[
+ L(A)=\min_{H\succeq A^TA}|H-\Id_2|^2
+     =\sum_{i=1}^2(\sigma_i(A)^2-1)_+^2 ,
+\]
+where $\sigma_i(A)$ are the singular values. The last equality follows by diagonalizing $A^TA$, discarding the off-diagonal entries of $H$ in this basis and clipping its diagonal entries from below at one. Convexity follows by the feasible-metric argument in Section~\ref{exact}. We have
+\begin{equation}\label{sameeq}
+ q_\pi^{(0)}=L+v_\pi,\qquad q_0^{(1)}=L .
+\end{equation}
+In each case the indicated right side is a convex minorant. At the optimizing $H\succeq\Id_2$ each frame of metric $H$ can be completed with a normal of length $d_\pi/\sqrt{\det H}\le1$. This gives the matching upper bound by the two rank-one splittings, using $d_0=1$ in the second case.
+
+For $j=1$ and $\pi>0$ the shift fails. Fix $A_*=\lambda U$, $\lambda>1$, and let $\ell$ be the affine tangent to $A\mapsto |A^TA-\Id_2|^2$ at $A_*$. The exact identity
+\[
+ |A^TA-\Id_2|^2-\ell(A)
+ =|A^TA-\lambda^2\Id_2|^2+2(\lambda^2-1)|A-A_*|^2
+\]
+shows that $W_1(F)+\pi d-v_\pi-\ell(PF)$ is nonnegative. Equality would require $A=A_*$ and $d=d_\pi$, where the extra coefficient in \eqref{exception} contributes strictly positively. By coercivity and lower semicontinuity the infimum is strictly positive. Adding this gap to $v_\pi+\ell$ yields an affine minorant proving
+\[
+ q_\pi^{(1)}(A_*)>v_\pi+L(A_*)=v_\pi+q_0^{(1)}(A_*).
+\]
+At $U$ the shift equals $v_\pi$. Thus even complete knowledge of the minimizing maps cannot establish the additive identity.
+
+\section*{Scope and disclosure}
+Kru\v z\'ik and Riva \cite{KR} posed the problem. Neon \cite{PR} gave the cubic and isotropic counterexamples. That revision gives build instructions for \texttt{not\_kruzikRivaConjecture}. The further results here are paper proofs. No priority claim is made.
+
+\href{https://adambetka.com/}{Adam Betka} requested a paper proof and identified the question of scope. OpenAI GPT-6 (Codex) examined the sources, developed the arguments and prepared this draft. It has not been independently refereed.
+
+\begin{thebibliography}{6}
+\bibitem{AHapp} O. Anza Hafsa and J.-P. Mandallena,
+\href{https://arxiv.org/pdf/math/0504169}{The nonlinear membrane energy: variational derivation under the constraint $\det\nabla u\ne0$},
+arXiv:math/0504169v2 (2006), Appendix A.
+\bibitem{AH} O. Anza Hafsa and J.-P. Mandallena,
+\href{https://arxiv.org/pdf/math/0507310}{The nonlinear membrane energy: variational derivation under the constraint $\det\nabla u>0$},
+Bull. Sci. Math. \textbf{132} (2008), 272--291. Numbering follows the linked preprint.
+\bibitem{KR} M. Kru\v z\'ik and F. Riva,
+\href{https://doi.org/10.1007/s00332-026-10254-y}{The effects of pressure loads in the dimension reduction of elasticity models},
+J. Nonlinear Sci. \textbf{36} (2026), article 37.
+\href{https://library.utia.cas.cz/separaty/2026/MTR/kruzik-0648729.pdf}{Journal text}, pp.~7, 10--11, 15--16.
+\bibitem{LR} H. Le Dret and A. Raoult,
+\href{https://www.ljll.fr/ledret/publis/preprints/1995-4.pdf}{Quasiconvex envelopes of stored energy densities that are convex with respect to the strain tensor},
+in \emph{Progress in Partial Differential Equations}, Pitman, 1995, 138--146.
+\bibitem{Pipkin} A. C. Pipkin,
+\href{https://doi.org/10.1093/imamat/52.3.297}{Relaxed energy densities for large deformations of membranes},
+IMA J. Appl. Math. \textbf{52} (1994), 297--308.
+\bibitem{PR} Neon, \href{https://github.com/adambetka2/solved-conjectures/pull/46}{Disprove \K\ Conjecture (2.1) on hydrostatic pressure loads in nonlinear elastic membranes}, \href{https://github.com/adambetka2/solved-conjectures}{solved-conjectures}, pull request 46,
+\href{https://github.com/adambetka2/solved-conjectures/blob/2a4f38a2599471ad99a795688095794829966e37/conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md}{revision 2a4f38a} (2026).
+\end{thebibliography}
+\end{document}

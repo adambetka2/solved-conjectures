@@ -4,6 +4,15 @@
 
 [Kružík & Riva, *Journal of Nonlinear Science* 36, 37 (2026), pp. 4, 7, 10–11, 15–16](https://library.utia.cas.cz/separaty/2026/MTR/kruzik-0648729.pdf) ([DOI 10.1007/s00332-026-10254-y](https://doi.org/10.1007/s00332-026-10254-y) · [arXiv:2504.15864v2](https://arxiv.org/abs/2504.15864)) · [Locked statement](docs/statement.md) · [Definitions](lean/MembranePressure/Statement.lean) · [Source audit](docs/source_audit.md) · [Literature](docs/literature.md)
 
+## Paper results
+
+These two manuscripts give paper proofs. The Lean declarations below cover the original counterexamples. The additional results have not been formalized or independently refereed.
+
+- [Hydrostatic pressure in nonlinear membranes and the Kružík–Riva conjecture (2.1)](docs/membrane_pressure.pdf) · [LaTeX](docs/membrane_pressure.tex). Theorem 1.1 gives a two-gradient disproof. For the cubic material, equation (7) identifies all free minimizers and Theorem 3.1 computes the relaxed energy and the exact range of every pressure difference. At $\pi>0$ the proposed shift $2\sqrt\pi$ is an unattained supremum. The compactly supported cell tests below give infinite energy at deficient rank, where the quasiconvex envelope is finite.
+- [Hydrostatic buckling of a clamped composite disk](docs/clamped_pressure.pdf) · [LaTeX](docs/clamped_pressure.tex). Theorem 2.1 derives a joint thin-plate and small-pressure limit. For a disk of radius one with shear modulus one, first Lamé parameter zero inside radius $a$ and $L$ outside, the limiting flat state has a finite positive buckling threshold at $0<\gamma<1$ exactly when $L>4$ and $a^2<(L-4)/(3L)$. Here $\gamma=\lim\varepsilon/(\varepsilon+h^2)$, $h$ is the thickness and $\varepsilon$ is the strain scale. Theorems 5.1 and 6.1 give the relaxed ring and the onset asymptotics in their respective regimes. Theorem 7.2 compares the two orders of taking limits on displacements.
+
+From this directory, rebuild both manuscripts with `latexmk -pdf -cd docs/membrane_pressure.tex docs/clamped_pressure.tex`.
+
 ## Statement and scope
 
 Let $W : \mathbb{R}^{3\times 3} \to (-\infty,+\infty]$ be continuous and satisfy hypotheses (1.3a)–(1.3c) of Kružík–Riva (2026, p. 7) with exponent $p \ge 3$ and constants $c_1, c_2 > 0$:
