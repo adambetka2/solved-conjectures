@@ -527,6 +527,12 @@ srcDir = "yang-mills/proofs/cube-doubling/lean"
 roots = ["CubeDoubling"]
 
 [[lean_lib]]
+name = "Fusion"
+srcDir = "fusion/lean"
+roots = ["Fusion"]
+globs = ["Fusion", "Fusion.+"]
+
+[[lean_lib]]
 name = "ControlledCurvature"
 srcDir = "conjectures/solved/gromov-3a-controlled-curvature/lean"
 roots = ["ControlledCurvature"]
