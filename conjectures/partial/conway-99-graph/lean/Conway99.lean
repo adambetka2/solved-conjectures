@@ -7,6 +7,7 @@ public import Conway99.PrismDeletion
 public import Conway99.SquareReversal
 public import Conway99.PlaneTransfer
 public import Conway99.SimultaneousCrossings
+public import Conway99.BinaryBases
 public import Conway99.OrientationCost
 public import Conway99.ComponentArithmetic
 public import Conway99.ExceptionalSquares
