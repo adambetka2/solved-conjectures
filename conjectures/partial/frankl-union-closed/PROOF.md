@@ -526,7 +526,114 @@ For $0\le j< k$, add a label coordinate $j$ in the first family when $i\le j$ an
 
 Each cross union is determined by the two labels and the original union. Hence the number of cross unions is at most $k^2c^q$. [Frankl.Twin.Failure.power_size](lean/Frankl/TwinBalance.lean) takes $q$ large enough to give a strict deficit even after this factor. Thus any failure of the first criterion would violate the third as well.
 
+## One shared bit
+
+For an equal pair write $C=F\vee G$ and $m=|F|=|G|$. [Frankl.conjecture_iff_bit](lean/Frankl/SharedBit.lean) equates the locked statement with the existence, **for every equal pair**, of an injection
+
+$$F\hookrightarrow C\times\{0,1\}.$$
+
+There is no restriction on the relation between the input and the union. One bit is available for the entire row, including when a row is a word of length $n$ on disjoint grounds. [Frankl.EqualPair.power](lean/Frankl/SharedBit.lean) preserves the hypotheses. A strict loss $|C|<m$ would give $2|C|^n<m^n$ for some positive $n$. The cross unions of the powers belong to $C^n$, so that power could have no such injection.
+
+### Changing the whole word
+
+For finite families of finite sets, [Frankl.Whole.code_iff_cuts](lean/Frankl/WholeHall.lean) gives an exact test for a more restrictive code. The following three conditions are equivalent, even without the equal-pair hypotheses.
+
+1. Choose an involution $s$ of $F$, allowing fixed points. Encode each $A$ injectively by a pair $(X,b)$. If $b=0$ use $X=A\cup B$ for some $B\in G$. If $b=1$ use $X=s(A)\cup B$ for some $B\in G$.
+2. On some $D\subseteq F$ with $2|D|\ge|F|$, choose distinct unions $A\cup B_A$ with $B_A\in G$.
+3. For every $S\subseteq F$,
+   $$2|S|\le |F|+2|S\vee G|.$$
+
+To get the matching, keep a larger bit class, applying $s$ to its inputs if the bit is one. Conversely [pair each unmatched input with a different matched input](lean/Frankl/WholeExchange.lean). Swap these pairs and fix the remaining rows. The bit distinguishes each unmatched input from its partner. The third condition follows by counting the matched members of $S$. To go back, add $\lfloor |F|/2\rfloor$ common dummy outputs to all neighborhoods and apply mathlib’s Hall marriage theorem (`Finset.all_card_le_biUnion_card_iff_existsInjective'`). Discard the dummy matches. On a power the involution may depend on the length and mix all positions.
+
+### Containing unions and minimal obstructions
+
+Suppose $F$ is union-closed. Replacing the partner family $G$ by $C$ allows **every** $X\in C$ containing the selected row. Indeed adjoining a member of $F$ preserves $C$, and if $A\subseteq X$ we may take $X$ itself as partner. On a layer $U$ of $F$ the neighborhood is still $U\vee C=U\vee G$, since $U\vee F=U$.
+
+[Frankl.Whole.failure_iff](lean/Frankl/WholeLayer.lean) says that this containment code fails exactly when there is a layer $U$ of $F$ such that
+
+$$2|U|>|F|+2|U\vee G|,\qquad
+ 2|S|\le |F|+2|S\vee C|\quad(S\subsetneq U).$$
+
+Take a smallest violating set for the containment neighborhoods. [Raising](lean/Frankl/Raising.lean) preserves its size and places it inside its upward closure, so the containing neighborhood can only shrink. Thus we get a layer, and minimality holds against **all** its proper subsets.
+
+Write $N=U\vee G$. [Frankl.Whole.Defect.size and lower](lean/Frankl/WholeDefect.lean) give
+
+$$|U|=|N|+\lfloor |F|/2\rfloor+1,\qquad |U\cap D|>|N\cap D|$$
+
+for every downward-closed region $D$ meeting $U$. The first equality follows by removing one input. For the second, removing $U\cap D$ removes at least $N\cap D$ from the neighborhood. Apply minimality to what remains.
+
+For every minimal $A\in U$ and every $R\in G$, use the region of all subsets of $A\cup R$. It contains an output, so it contains at least two inputs. Joining $A$ to a different one produces a strict extension in $U$ inside $A\cup R$. For equal pairs, [Frankl.Whole.Defect.traces](lean/Frankl/WholeTraces.lean) now gives a set $W\subseteq(\bigcup U)\setminus A$ of size at least two meeting every member of $G$. For each nonempty $T\subseteq W$ some $L\in U$ and $X\in N$ satisfy
+
+$$A\subseteq L\subseteq X,\qquad W\cap L=W\cap X=T.$$
+
+This reuses [private points](lean/Frankl/PrivatePoints.lean). A singleton transversal in $\bigcup U$ would occur in every member of $G$ and at least once in $F$, violating the degree equation.
+
+[Frankl.Whole.simultaneous](lean/Frankl/WholeTraces.lean) shows that $2|C|<m$ forces these layers in **both** directions. [Frankl.Whole.sufficient](lean/Frankl/WholeTraces.lean) would give Frankl's conjecture if no equal pair admitted both layers. This is a sufficient condition. The implication from two such layers back to $2|C|<m$ has not been established.
+
+### Where the two layers meet
+
+Let $U\subseteq F$ and $V\subseteq G$ be the two layers. [Frankl.Whole.overlap](lean/Frankl/CommonUnions.lean) gives
+
+$$(U\vee G)\cap(F\vee V)=U\vee V.$$
+
+For an output with both representations, join its two left constituents and its two right constituents. The layer property puts the resulting rows in $U$ and $V$.
+
+Choose an inclusion-minimal $X\in U\vee V$. Use subscripts $X$ for the rows contained in $X$. Write $P$ for the points present in some but absent in other rows of $U_X$, and $Q$ for the corresponding points of $V_X$. Every $A\in U_X$ and $B\in V_X$ satisfy $A\cup B=X$. Hence every member of $V_X$ contains $P$ and every member of $U_X$ contains $Q$. In particular $P$ and $Q$ are disjoint.
+
+[Frankl.Whole.common and Defect.touches](lean/Frankl/CommonUnions.lean) give more. Both sets are nonempty. Every member of $G_X$ meets $P$, and every member of $F_X$ meets $Q$. Indeed, if $B\in G_X$ avoided $P$, adjoining $B$ would preserve every distinction among the rows of $U_X$. This would inject $U_X$ into $(U\vee G)_X$, contradicting the lower-region inequality. Exchange the families for the other direction.
+
+For each $x\in P$, [Frankl.Whole.MinimalUnion.outside](lean/Frankl/CommonUnions.lean) counts exactly $d_F(x)>0$ rows of $G$ omitting $x$. All are outside $V_X$. This conclusion allows such a row to be in $G_X\setminus V_X$, where it must meet $P$ at a different point. It also allows the row to extend outside $X$. The pointwise counts do not specify which omissions occur together.
+
+## Limits of local encoding rules
+
+### Retaining the input and exchanging bits
+
+Use the points $a,b,t,u,v$ in that order. Write a string of letters for the corresponding set and put $T=tuv$. In [Frankl.TagExample](lean/Frankl/TagExample.lean) the first family consists of all subsets of $uv$ and the four sets obtained by adjoining a subset of $ab$ to $T$. The second family consists of $a,b,at,bt,ab,abt,abuv,abtuv$. Their degree vectors are $(2,2,4,6,6)$ and $(6,6,4,2,2)$.
+
+The four inputs containing $T$ have only three possible containing unions. In the third power $64>2\cdot27$. [Frankl.TagExample.three_blocks and finite_labels](lean/Frankl/TagExample.lean) exclude retaining the original input with one bit on that power and with any fixed finite supply of labels on some power.
+
+[Frankl.TagExample.shared](lean/Frankl/TagExchange.lean) does encode every length with one bit by switching all letters together. Exchange each low letter, a subset of $uv$, with the high letter obtained by relabeling $u,v$ as $a,b$ and adjoining $T$. Choose the orientation with at least as many low as high letters. At a high letter adjoin $b$ if present and $a$ otherwise. To decode it suffices to know whether $a$ was present originally in that orientation. Each low letter can store such a bit by adjoining $a$ or $b$. The outputs reveal the high positions via $t$, so the decoder knows the same assignment of high positions to low positions. [Frankl.Exchange.Rule.code and sufficient](lean/Frankl/BitExchange.lean) give the general construction and its consequence for cardinalities.
+
+### Two positions
+
+[Frankl.Exchange.two_positions](lean/Frankl/TwoPositions.lean) shows that a common letterwise involution at length two requires
+
+$$|U|^2\le 2|U\vee G|\,|C|\qquad(U\subseteq F).$$
+
+Use inputs in $U\times s(U)$. Either the first union is in $U\vee G$ or the second is, according to the bit.
+
+Here is the [equal pair](lean/Frankl/WindowBalance.lean) used to violate this condition. Take disjoint sets $T,Z$ of sizes $104,98$. The first family consists of the proper subsets of $T$ together with $U$, all $2^{98}$ sets containing $T$ on this ground. To construct the second, first work on $P\sqcup Z$ where $P$ consists of a copy of $Z$ and four special points. Use every proper subset of $P$ and, for each $j\in Z$, all rows consisting of $j$ together with a subset of $P$ in the following interval.
+
+* In the copy of $Z$, require $j,j+1,j+2$ present and $j+3$ absent, modulo 98.
+* Require special point $\min(3,\lfloor j/2\rfloor)$ present for $j<53$ and absent otherwise. Indices start at zero.
+
+Each interval has 97 free points. Distinct labeled branches intersect in the unlabeled part, and each branch is closed under intersections. [Frankl.Window.masks and weights](lean/Frankl/WindowMasks.lean) check the incidence counts. Each point of $P$ is forced present twice more often than absent. Duplicate the first special point twice to reach $T$, then complement each row. The [counts](lean/Frankl/WindowDegrees.lean) before complementation give size $2^{104}+2^{98}-1$, degree $2^{103}+2^{98}-1$ on $T$ and $2^{97}$ on $Z$, as in the first family.
+
+Every member of the resulting $G$ misses at most one point of $Z$. Thus $|U\vee G|\le99$ and $|C|\le99\cdot2^{104}$. [Frankl.Window.no_flip](lean/Frankl/WindowObstruction.lean) excludes every such involution. Since $\varnothing\in F$, one has $G\subseteq C$ and the unrestricted inequality holds.
+
+Take the two products $F\times G$ and $G\times F$ on disjoint grounds. [Frankl.Window.symmetric, neither_empty and symmetric_size](lean/Frankl/SymmetricEscape.lean) verify the equal-pair hypotheses, the absence of empty rows and the unrestricted inequality. In the forward direction designate $U\times G$ and in the reverse direction $G\times U$. [Frankl.Window.both_escape](lean/Frankl/SymmetricEscape.lean) applies to any one-bit injection on two letters, in either direction. For any two subsets of the input alphabet each the size of the designated family, some input in their product has **neither** output letter containing any designated row. Indeed at most $4\cdot99|C|^3$ outputs with a bit can have such a containment, fewer than the inputs in the rectangle. This also excludes separate fixed permutations of the alphabet for each position and bit. Take the preimage of the designated family in the first position for bit zero and in the second for bit one.
+
+### Allowing the complement
+
+[Frankl.SignedCover](lean/Frankl/SignedCover.lean) asks for distinct pairs of a cross union and a label. For each input separately the union must contain the input or its complement on the joint ground. The choice need not be encoded by the label.
+
+Use an auxiliary [equal pair](lean/Frankl/TripleBalance.lean) with eight label coordinates, twelve ordinary points, and a marker for each triple of ordinary points. For each index $0\le i<8$ and each subset $Y$ of the ordinary points, use the two [label chains](lean/Frankl/TwinLabels.lean) described above with $k=8$. In the first family include all markers if $i=0$ and none otherwise. In the second include precisely the markers for triples meeting $Y$. Both families are union-closed. A marker occurs in fractions $1/8$ and $7/8$ respectively. Choose the $28672$ inputs of the first family with $i>0$.
+
+For a cross union formed using index zero in the first family, the label and marker parts are full. There are at most $4096$ such outputs. Otherwise retain all $7\cdot8$ pairs of indices in the count. The ordinary part $Y$ and the ordinary part $M\subseteq Y$ contributed by the second row determine the markers. There are $3^{12}$ such pairs. If the output contains the complement of a chosen input, every marker must occur. Then $M$ meets all triples, so $Y$ misses at most two points. This leaves $1+12+66=79$ possibilities for $Y$ and fixes the markers. The [counts](lean/Frankl/TripleCounts.lean) and [coverage argument](lean/Frankl/MarkerCover.lean) give
+
+$$b=4096+56\cdot3^{12},\qquad r=4096+56\cdot79$$
+
+as upper bounds on all outputs and on outputs covering a complement, respectively.
+
+Take the previous pair on $T\sqcup Z$ times eight copies of this auxiliary pair. Use $U$ times eight copies of the chosen inputs. Covering the input restricts the first factor, while covering its complement restricts every auxiliary factor. The [product argument](lean/Frankl/SignedProduct.lean) leaves too few labeled outputs since
+
+$$2\big(99b^8+99\cdot2^{104}r^8\big)<2^{98}\cdot28672^8.$$
+
+[Frankl.SignedExample.one_bit and finite_labels](lean/Frankl/SignedExample.lean) exclude two labels here and any prescribed finite number on some positive power. The complement choice is for the entire row. [Frankl.SignedExample.unrestricted](lean/Frankl/SignedExample.lean) still gives the required number of cross unions. The first factor has an empty row on the left and each auxiliary factor has one on the right.
+
 ## Remaining implication
+
+The missing implication for the unrestricted bit is $m\le 2|F\vee G|$ for every equal pair. The layer argument would suffice if one could exclude simultaneous defects. The lower-region inequalities apply separately to two different layers. I have no argument combining them with the degree equations on the full families.
 
 For equal sizes and complementary degrees the remaining question is whether at least $m$ distinct cross unions must occur. The two-family inequality is open for general entries. The Boolean trace argument uses both the least member and a full set of independent marks. A three-row chain has a least member but cannot have a bijective trace on a power set. I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $`G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}`$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
@@ -537,6 +644,7 @@ From the repository root with its pinned Lean toolchain and dependencies, run
 ```sh
 lake build Frankl
 sh scripts/run.sh Frankl conjectures/partial/frankl-union-closed/lean/Frankl none
+sh scripts/run.sh Frankl.CommonUnions conjectures/partial/frankl-union-closed/lean/Frankl/Whole none
 ```
 
-The [audit roots](lean/Frankl/Audit.lean) include the equivalence and the necessary conditions. The second command checks the axioms and replays the export with `lake check --from-export` in paranoid mode.
+The [main audit](lean/Frankl/Audit.lean) includes the equivalences and the examples. The [whole-word audit](lean/Frankl/Whole/Audit.lean) covers the matching and layer arguments. Each script invocation checks the axioms and replays the export with `lake check --from-export` in paranoid mode.

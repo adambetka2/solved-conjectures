@@ -549,3 +549,21 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "FiniteGLR"
+srcDir = "conjectures/partial/gromov-lawson-rosenberg/lean"
+roots = ["FiniteGLR"]
+globs = ["FiniteGLR", "FiniteGLR.+"]
+
+[[lean_lib]]
+name = "CliffordTorus"
+srcDir = "conjectures/partial/clifford-torus/lean"
+roots = ["CliffordTorus"]
+globs = ["CliffordTorus", "CliffordTorus.+"]
+
+[[lean_lib]]
+name = "CoverEntropy"
+srcDir = "conjectures/partial/cover-entropy/lean"
+roots = ["CoverEntropy"]
+globs = ["CoverEntropy", "CoverEntropy.+"]

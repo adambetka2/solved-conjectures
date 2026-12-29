@@ -99,6 +99,20 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Weighted crossings.** [`weighted_basis_transfer`](lean/Conway99/WeightedTransfer.lean) gives 27 simultaneous crossings with independent input pairs on any binary basis for [sufficiently small positive rational weights on the remaining triangles](docs/weighted_basis.md). The output space stays the same as for the original transfer.
 
+**Square correspondences.** [`edge_kernel_bound`](lean/Conway99/EdgeKernel.lean) bounds the dimension of the symmetric rational solutions of $AX+XA+X=0$ supported on edges and the diagonal by 13. [`square_dimension`](lean/Conway99/ShiftTrace.lean) forces at least 285 dimensions of solutions supported on nonedges with opposite values on the two diagonals of every square. [`rooted_dimension`](lean/Conway99/SquareCurl.lean) leaves at least 11 dimensions after imposing the [triangle and single-vertex equations](docs/square_correspondence.md).
+
+**Skew edge lifts.** [`lift_codimension` and `no_edge_lift`](lean/Conway99/CyclicLift.lean) show that skew matrices $W$ supported on edges cannot produce all the [square weights satisfying the triangle equations](docs/square_correspondence.md#testing-lifts-from-edge-weights) by restricting $AW-WA$ to nonedges. The subspace they produce within this space has codimension at least 41.
+
+**Local square equations.** [`balanced_dimension`](lean/Conway99/SquareBoundary.lean) gives at least 41 dimensions of rational matrices $X$ with the same opposite signs, $(XA)_{xy}=0$ at every edge and equal entries of $AX+XA+X$ on opposite diagonals. [`residual_columns`](lean/Conway99/LocalColumns.lean) gives, at any fixed vertex $x$, at least 11 dimensions satisfying $AXe_x=3Xe_x$ and separately at least one satisfying $AXe_x=-4Xe_x$. [`balanced_witness`](lean/Conway99/LocalColumns.lean) also gives $L(X)=L(B)$ with $L(X)=AX+XA+X$ and $B$ supported on edges and the diagonal. The column $Xe_x$ may be zero. The [remaining step](docs/square_correspondence.md#a-local-test-for-the-obstruction) is to obtain a contradictory upper bound or another exclusion.
+
+**Upper bounds on the same space.** [`balanced_edge_bound`](lean/Conway99/BoundaryRank.lean) gives an upper bound of 1,399. [`contact_trace`](lean/Conway99/ContactTrace.lean) gives a lower bound of 27,027 on the trace of the square of $PLP$, where $P$ projects onto the space of opposite diagonal signs. [`balanced_contact_bound`](lean/Conway99/RankEnergy.lean) gives the [upper bound of 953](docs/square_correspondence.md#contact-estimate). The bounds are compatible.
+
+**Comparing the dimensions.** Let $m$ and $b$ be the dimensions of the mixed and balanced square spaces respectively, $k$ the edge kernel dimension and $\kappa$ the dimension lost on restricting a skew edge commutator to nonedges, measured on the space of skew edge weights. [SquareSplit](lean/Conway99/SquareSplit.lean) and [SquareExcess](lean/Conway99/SquareExcess.lean) give $m+\kappa\le b+231+k$ and $b+529\le 2m+\kappa$. In particular $m\le307$ would imply $b\le98$. This [conditional bound](docs/square_correspondence.md#relating-the-two-nullities) leaves the bound on $m$ to be shown.
+
+**Three contact steps.** [The cubic trace](lean/Conway99/CubicContact.lean) gives $505\le\operatorname{rank} U$ after the [vertex correction](lean/Conway99/ReducedMoments.lean). With the [edge kernel bound of 12](lean/Conway99/BalancedSurplus.lean), [`balanced_cubic_bound` and `square_cubic_bound`](lean/Conway99/CubicRank.lean) give $43\le b\le893$ and $286\le m\le1124$ for [every graph with the specified parameters](docs/square_correspondence.md#three-contact-steps). Existence remains undecided.
+
+**Fourth moment.** [The energy identity](lean/Conway99/FourthEnergy.lean) and [the overlap estimate](lean/Conway99/ReflectedOverlap.lean) give $\operatorname{tr}U^4\le49\operatorname{tr}U^2-999999/8$. The [rank test](lean/Conway99/FourthRank.lean) gives rank at least 508. [`fourth_bounds`](lean/Conway99/ReflectedOverlap.lean) gives $b\le878+\kappa\le890$ and $m\le1121$. See [the calculation](docs/contact_energy.md).
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
@@ -479,6 +493,12 @@ The scripts in [experiments](experiments/) run outside Lean. They report the fol
 | [MathlibAutomorphisms.lean](lean/Conway99/MathlibAutomorphisms.lean) | The results on automorphisms for Mathlib's `SimpleGraph` and `G ≃g G` |
 | [GridPartition.lean](lean/Conway99/GridPartition.lean) | Induced $K_3\square K_3$ |
 | [Audit.lean](lean/Conway99/Audit.lean) | Restated statements and axiom reports |
+| [TraceMultiplicity.lean](lean/Conway99/TraceMultiplicity.lean), [DartSquares.lean](lean/Conway99/DartSquares.lean), [DartArrival.lean](lean/Conway99/DartArrival.lean), [TriangleArrival.lean](lean/Conway99/TriangleArrival.lean), [EdgeKernel.lean](lean/Conway99/EdgeKernel.lean) | Two-step transport on ordered edges and the edge kernel |
+| [MixedDimension.lean](lean/Conway99/MixedDimension.lean), [DiagonalSigns.lean](lean/Conway99/DiagonalSigns.lean), [ShiftTrace.lean](lean/Conway99/ShiftTrace.lean), [SquareCurl.lean](lean/Conway99/SquareCurl.lean) | Opposite diagonal signs, mixed eigenspaces and triangle equations |
+| [EdgeLift.lean](lean/Conway99/EdgeLift.lean), [CyclicLift.lean](lean/Conway99/CyclicLift.lean) | Skew edge lifts and the dimension of the obstruction |
+| [SquareBoundary.lean](lean/Conway99/SquareBoundary.lean), [LocalColumns.lean](lean/Conway99/LocalColumns.lean) | Local square equations and eigenspace conditions at an arbitrary vertex |
+| [SkewCommutant.lean](lean/Conway99/SkewCommutant.lean), [BoundaryRank.lean](lean/Conway99/BoundaryRank.lean) | Skew edge commutators and the upper bound from edge equations |
+| [SquareImpulse.lean](lean/Conway99/SquareImpulse.lean), [ContactTrace.lean](lean/Conway99/ContactTrace.lean), [VertexAction.lean](lean/Conway99/VertexAction.lean), [ContactRange.lean](lean/Conway99/ContactRange.lean), [RankEnergy.lean](lean/Conway99/RankEnergy.lean) | Contact between square diagonals, vertex contributions and the rank estimate |
 | [ThreeAction.lean](lean/Conway99/ThreeAction.lean) | Powers of an automorphism with $g^3=1$ indexed by $\mathbb Z/3$, and two small lemmas; no search is imported |
 | [InvolutionOrbits.lean](lean/Conway99/InvolutionOrbits.lean) | The orbit matrices of an involution and the signed matrix $S$ with $S^2+S=12I$ |
 | [FlipSolution.lean](lean/Conway99/FlipSolution.lean) | An involution corresponds to a flip-invariant solution of the finite form; the automorphism group is trivial unless such a solution exists |
