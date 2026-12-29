@@ -300,3 +300,10 @@ public import Conway99.SquareExcess
 public import Conway99.BalancedSurplus
 public import Conway99.CubicRank
 public import Conway99.ReflectedOverlap
+public import Conway99.MomentCeiling
+public import Conway99.TurnedRank
+public import Conway99.DoubleRank
+public import Conway99.DimensionTargets
+public import Conway99.DistantRank
+public import Conway99.JointRank
+public import Conway99.SlopeEnergy

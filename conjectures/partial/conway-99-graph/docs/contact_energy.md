@@ -83,3 +83,47 @@ Using $a=88$ and $z=481/2$ yields [rank at least 508](../lean/Conway99/Reflected
 ## Verification
 
 Run `lake build +Conway99.ReflectedOverlap +Conway99.Audit` for the targeted build and axiom lists. Ten statements from this calculation passed an independent blind statement review. Their kernel replay together with the preceding 60 statements succeeded. Their axiom lists contain only the standard axioms.
+
+## Scope of the test
+
+The next question is whether increasing $z$ alone in this particular rank test could certify a two-digit upper bound. Under the same unrestricted hypothesis the proposed ceiling on its right side is $1258a^2$. The approach is to bound $49\operatorname{tr}U^2-\operatorname{tr}U^4$ in the other direction using $(2U^2-49I)^2$ on the image, then use $b\ge43+\kappa$.
+
+The [ceiling](../lean/Conway99/MomentCeiling.lean) follows by taking that trace. For $r=\operatorname{rank} U$,
+$$
+ 2079z\le196\operatorname{tr} U^2-4\operatorname{tr} U^4
+ \le2401r\le2401\cdot1343 .
+$$
+Substituting in the rank test gives
+$$
+ 2772a+(4a-209)\tfrac{43659}2+64449+2079z < 1258a^2
+$$
+throughout $4a\ge209$. Thus the integer lower bound obtained from this inequality can be at most $1258$. The equality $b-\kappa=1386-r$ would then give at best $b-\kappa\le128$. The actual rank can exceed $1258$. This limitation applies to this test with its stated inputs.
+
+All three additional statements passed a blind statement review and the joint kernel replay of 73 statements. Their axiom lists contained only the standard axioms.
+
+## Testing the current limits
+
+Keep the same graph hypotheses and rank test. A sharper ceiling should follow by bounding the second moment above, counting the link contributions at the two common neighbors of a nonedge, then combining the result with [the lower bound of 45](triangle_energy.md) on $b-\kappa$. For the separate [double move](diagonal_moves.md) test the question is how much a sharper second moment alone could buy.
+
+For each link $\Lambda_{xy}$ the two common neighbors of $x,y$ have link degree one and are unlinked to each other. Thus $\langle Ld,\Lambda_{xy}\rangle\ge-4$. Rotating gives $\langle Ld,Ld-2Td\rangle\ge-20$ since $\langle Ld,d\rangle=4$. Consequently [contact_energy_limit and contact_moment_limit](../lean/Conway99/ContactWindow.lean) give
+$$
+ \|Td\|^2\le60,\qquad 43659/2\le u=\operatorname{tr}U^2\le51975/2.
+$$
+Write $r=\operatorname{rank}U$. Taking the trace of $(2U^2-38I)^2$ on the range yields
+$$
+ 2079z\le 196u-4\operatorname{tr}U^4\le44u+1444r\le3079854,
+ \qquad r\le1341.
+$$
+The [coefficient tests](../lean/Conway99/RankLimits.lean) concern the expression
+$$
+ N(t,c,x,z)=2772ct+(4t-c^2-12c-196)x+64449c+2079z .
+$$
+For $c\ge0$, tracing $(2U^2+cU-tI)^2$ gives $N(t,c,u,z)\le t^2 r$. All the following limits hold for every uniform lower bound $z$ on the local loss.
+
+* If $4t\ge209$, then $N(t,1,43659/2,z)<1205t^2$.
+* For every $t$, even with the actual second moment, $N(t,1,u,z)<1245t^2$.
+* If $c\ge0$ and $4t\ge c^2+12c+196$, then $N(t,c,u,z)<1283t^2$.
+
+These cap the rank lower bounds supplied by the specified formulas. In particular the first formula cannot yield $b-\kappa\le150$. For the corresponding raw dimension the [exact target](../lean/Conway99/DimensionTargets.lean) is $r\ge1236+\kappa$. Alternatively $m\le334$ suffices for $b\le150$, as does $\dim\mathrm{periodSpace}\le41$ by the [period identities](../lean/Conway99/BalancedPeriods.lean). Neither sufficient bound has been obtained.
+
+The twelve statements from [the energy limit](../lean/Conway99/ContactWindow.lean) through [the period comparison](../lean/Conway99/DimensionTargets.lean) in the [audit](../lean/Conway99/Audit.lean) passed blind statement review. Their axiom lists contain only the standard axioms. The joint export of 108 roots passed independent kernel replay.

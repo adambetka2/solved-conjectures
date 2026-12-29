@@ -113,6 +113,14 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Fourth moment.** [The energy identity](lean/Conway99/FourthEnergy.lean) and [the overlap estimate](lean/Conway99/ReflectedOverlap.lean) give $\operatorname{tr}U^4\le49\operatorname{tr}U^2-999999/8$. The [rank test](lean/Conway99/FourthRank.lean) gives rank at least 508. [`fourth_bounds`](lean/Conway99/ReflectedOverlap.lean) gives $b\le878+\kappa\le890$ and $m\le1121$. See [the calculation](docs/contact_energy.md).
 
+**Three starting edges.** [The triangle estimate](docs/triangle_energy.md) uses every edge of the starting triangle together with the turns at the destination. [`turned_kernel` and `turned_bounds`](lean/Conway99/TurnedRank.lean) give $k\le11$, $45+\kappa\le b\le878+\kappa\le889$ and $287\le m\le1120$. These bounds remain compatible with existence.
+
+**Moving both endpoints.** The [ordered square count and vertex projection](docs/diagonal_moves.md) give an operator of rank at least 1194 that kills the square space. [`double_bounds`](lean/Conway99/DoubleRank.lean) gives $287\le m\le885$ and $56\le\dim P_c\le654$ for every triangle ordering.
+
+**Disjoint squares.** [The contribution from disjoint squares](docs/disjoint_squares.md) adds at least 106 to the projection estimate. [`distant_rank` and `distant_upper`](lean/Conway99/DistantRank.lean) give $\operatorname{rank}U\ge538$ and $b\le848+\kappa\le859$. The [limits on the moment tests](docs/contact_energy.md#testing-the-current-limits) concern specific rank formulas. They allow larger actual rank.
+
+**Joint trace.** [The correlation between the two moves](docs/joint_trace.md) gives $2\operatorname{tr}(ZT)+\operatorname{tr}(T^2)\le6237$ by [`joint_trace`](lean/Conway99/JointTrace.lean). Combining it with a correction on skew edge matrices gives $m\le865$ by [`slope_upper`](lean/Conway99/SlopeEnergy.lean). With [`edge_gap_bounds`](lean/Conway99/EdgeGap.lean), this leaves $288\le m\le865$ and $47+\kappa\le b\le848+\kappa\le858$.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
