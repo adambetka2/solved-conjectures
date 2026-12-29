@@ -97,6 +97,8 @@ Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vani
 
 **Transfer through a forest.** [`response_basis`](lean/Conway99/ResponseBasis.lean) gives 54 independent input columns on every binary basis. At a common orientation [`crossing_invariance`](lean/Conway99/ForestTransfer.lean) makes the output space independent of all signs in that basis. [Any three selected pairs of outputs are independent](docs/forest_transfer.md).
 
+**Weighted crossings.** [`weighted_basis_transfer`](lean/Conway99/WeightedTransfer.lean) gives 27 simultaneous crossings with independent input pairs on any binary basis for [sufficiently small positive rational weights on the remaining triangles](docs/weighted_basis.md). The output space stays the same as for the original transfer.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and

@@ -272,3 +272,6 @@ public import Conway99.TransferDimension
 public import Conway99.ResponseBasis
 public import Conway99.ForestTransfer
 public import Conway99.TransferSupport
+public import Conway99.PlaneFrame
+public import Conway99.BasisWeights
+public import Conway99.WeightedTransfer

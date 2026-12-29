@@ -70,13 +70,13 @@ lemma component_transfer (s : Finset (Face G)) :
   exact congrFun (congrFun a i) p.2
 
 lemma component_faithful (h : G.IsSRGWith 99 14 1 2) (b : IsBinaryTriangleBasis c U)
-    {w : V → ℚ} (hw : w ∈ eigenspaceF G)
+    {w : V → ℚ} (hw : w ∈ eigenspaceD G)
     (hz : ((c.selection e).componentMatrix f)ᵀ.mulVecLin w = 0) : w = 0 := by
   let T := c.selection e
   have r : (projE G * T.diffMatrix).rank = 54 := (binary_basis_forest h b e).1
   have hwD : w ∈ LinearMap.ker (projE G).mulVecLin := by
     rw [ker_projE_eq_eigenspaceD h]
-    exact (le_sup_right : eigenspaceF G ≤ eigenspaceD G) hw
+    exact hw
   have hwB : w ∈ LinearMap.range T.diffMatrix.mulVecLin := by
     rw [T.range_diffMatrix_eq_ker_componentMatrix_transpose h r f]
     exact hz
@@ -114,7 +114,8 @@ theorem transfer_membership (h : G.IsSRGWith 99 14 1 2) (b : IsBinaryTriangleBas
     exact ⟨transfer_range_le h c U _ hv, v, hv, rfl⟩
   rintro ⟨hv, w, hw, he⟩
   have z : w - v = 0 := component_faithful e f h b
-    ((eigenspaceF G).sub_mem (transfer_range_le h c U _ hw) hv)
+    ((le_sup_right : eigenspaceF G ≤ eigenspaceD G)
+      ((eigenspaceF G).sub_mem (transfer_range_le h c U _ hw) hv))
     (by rw [map_sub, he, sub_self])
   exact sub_eq_zero.mp z ▸ hw
 
@@ -130,7 +131,8 @@ theorem transfer_rank_identity (h : G.IsSRGWith 99 14 1 2) (b : IsBinaryTriangle
     apply Subtype.ext
     apply sub_eq_zero.mp
     apply component_faithful e f h b
-    · exact transfer_range_le h c U _ (Y.sub_mem v.property w.property)
+    · exact (le_sup_right : eigenspaceF G ≤ eigenspaceD G)
+        (transfer_range_le h c U _ (Y.sub_mem v.property w.property))
     · change Z _ = 0
       rw [map_sub, q, sub_self]
   rw [← component_range e f h b s, ← LinearMap.range_domRestrict,
