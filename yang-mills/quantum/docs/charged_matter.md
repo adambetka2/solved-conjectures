@@ -1,6 +1,6 @@
 # Digitization with charged matter
 
-**Status.** Paper-level extensions for review. These statements have not been formalized in Lean. The core results and gate primitives are specified in [weak-coupling digitization](weak_coupling_digitization.md). We distinguish a genuine matrix-valued fixed-length Higgs rotor model from the staggered-fermion model, and state exactly where the volume-independent argument fails for the latter.
+**Status.** Partial Lean formalization verified under [`Digitization`](../lean/Digitization.lean) and type-locked in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean) (target `weak-coupling-digitization`, 14 theorem roots for this note). See [Lean formalization and scope](#lean-formalization-and-scope) below for the exact theorem list, scope breakdown, and unformalized bridges and external circuit primitives. The core results and gate primitives are specified in [weak-coupling digitization](weak_coupling_digitization.md). We distinguish a genuine matrix-valued fixed-length Higgs rotor model from the staggered-fermion model, and state exactly where the volume-independent argument fails for the latter.
 
 ## 1. Fixed-length non-Abelian Higgs Hamiltonian
 
@@ -105,7 +105,23 @@ This yields polylogarithmic inverse-coupling dependence at fixed volume for genu
 
 On any specified sequence of lattices with independent reference continuum predictions, a dimensionful time $t_{\rm phys}$ becomes lattice time $T=t_{\rm phys}/a$ and excitation width $E=a E_{\rm phys}$ in these conventions. In fixed physical volume $M=O(a^{-D})$. For pure gauge or the fixed-length model satisfying its stiffness constraints, and inverse couplings at most polynomial in $a^{-1}$, the global gate bound above gives at most $a^{-(D+1)}$ times polylogarithmic factors for polynomially decaying simulation tolerance. For lattice readouts of polynomially growing norm, further decrease the norm tolerance to compensate. If the exact lattice predictions converge independently, the simulator converges to the same values. This is a digitization error statement along a specified reference sequence. It does not construct an interacting continuum theory or prove a finite physical causal radius, prepare the states, or establish that a finite simulation reproduces our universe.
 
-**Research note.** Adam Betka directed the research; OpenAI ChatGPT (Grace) developed and drafted these paper-level arguments for review. No new Lean verification is asserted.
+## Lean formalization and scope
+
+Part of the `Digitization` library ([`Digitization.lean`](../lean/Digitization.lean), [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean), target `weak-coupling-digitization`). For this note (14 theorem roots):
+
+- **Concrete $SU(N)^{V+M}$ theorems (3):**
+  - [`ChargedMatter.lean`](../lean/Digitization/ChargedMatter.lean): `higgs_physCoreBottom_eq_coreBottom` (equates infima over real `SmoothCoreState` on `HiggsLattice`), `higgs_simultaneous_freezing_large_J` (uniform over $0 < g \le 1$, $\gamma > 0$, $1 \le J \le C_0 g^{-2}$), `higgs_site_deletion_concrete` (uniform over $g, \gamma, J > 0$).
+- **Abstract finite-shell / bounded-operator theorems (8):**
+  - [`ChargedMatter.lean`](../lean/Digitization/ChargedMatter.lean): `HiggsShellSystem.agmon_uniform_bound`, `higgs_site_deletion_small_J` (abstract operator rearrangement paired with the concrete `higgs_site_deletion_concrete`), `higgs_site_markov_band_bound`, `higgs_small_J_dyson_buffer`, `higgs_bond_insertion_readout`.
+  - [`StaggeredFermions.lean`](../lean/Digitization/StaggeredFermions.lean): `staggered_phys_bottom_bounds`, `staggered_simultaneous_freezing`, `staggered_agmon_uniform_bound` (specialization of `ShellSystem.agmon_uniform_bound` with window shifted by $2 B_F$).
+- **Parameter / scaling-algebra theorems (3):**
+  - [`StaggeredFermions.lean`](../lean/Digitization/StaggeredFermions.lean): `staggered_fixed_volume_gate_bound`, `physical_limit_gate_scaling`, `physical_limit_readout_convergence`.
+
+**Unformalized bridges and external hypotheses.** The following remain paper-level or explicit hypotheses: density of `SmoothCoreState` in `MultiLinkState`/$H^1$ and heat-kernel ground positivity on `HiggsLattice`, Peter–Weyl instantiation of `HiggsShellSystem` on $L^2(SU(N)^{V+M})$, operator-level Casimir lower bound $K_x \ge \lambda_1^2/2$ and bond commutator bound $[H, W_{xy}]$ feeding `higgs_site_markov_band_bound` and `higgs_bond_insertion_readout`, concrete construction of the staggered-fermion Hamiltonian $H_g \otimes I + F$ on gauge $\otimes$ Fock space with color-singlet trial state $\Omega_g \otimes \varphi$, and the external circuit/block-encoding primitives of Schmidhuber–Harrow [2], Tong et al. / Rhodes et al. [3], Low–Wiebe, and HHKL feeding `staggered_fixed_volume_gate_bound` and `physical_limit_gate_scaling`.
+
+See [weak-coupling digitization](weak_coupling_digitization.md#lean-formalization-and-scope) for build, axiom, and kernel-check commands.
+
+**Research note.** Adam Betka directed the research; OpenAI ChatGPT (Grace) developed and drafted the paper-level arguments; the partial Lean formalization under [`yang-mills/quantum/lean/Digitization/`](../lean/Digitization/) verifies the 14 theorem statements listed above and locked in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean).
 
 ## References
 

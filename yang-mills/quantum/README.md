@@ -28,6 +28,6 @@
 
 [Wilson Gram bounds](../proofs/wilson-gram/PROOF.md) · [Electric packets](../proofs/electric-packets/PROOF.md) · [Spatial blocking](../proofs/vacuum-blocking/PROOF.md) · [Link energy](../proofs/link-energy/PROOF.md) · [Plaquette variance](../proofs/plaquette-variance/PROOF.md)
 
-**Digitization (paper-level; not Lean verified)**
+**Digitization**
 
-[Weak-coupling digitization](docs/weak_coupling_digitization.md) · [Adaptive compression](docs/adaptive_compression.md) · [Charged matter](docs/charged_matter.md)
+[Weak-coupling digitization](docs/weak_coupling_digitization.md) · [Adaptive compression](docs/adaptive_compression.md) · [Charged matter](docs/charged_matter.md) · [Lean formalization](lean/Digitization.lean) · [Statement audit](lean/Digitization/StatementAudit.lean)

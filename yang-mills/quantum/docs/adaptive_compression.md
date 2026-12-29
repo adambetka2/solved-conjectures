@@ -1,6 +1,6 @@
 # Adaptive gauge compression
 
-**Status.** Paper-level derivations, not verified Lean results. The model, spectral window and time convention are those of [weak-coupling digitization](weak_coupling_digitization.md). This note concerns memory of embedded form-Galerkin spaces, not a gate implementation of those spaces. The gate theorem in the companion note uses independent link registers.
+**Status.** Partial Lean formalization verified under [`Digitization`](../lean/Digitization.lean) and type-locked in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean) (target `weak-coupling-digitization`, 26 theorem roots for this note). See [Lean formalization and scope](#lean-formalization-and-scope) below for the exact theorem list, scope breakdown, and unformalized geometric/PDE bridges. The model, spectral window and time convention are those of [weak-coupling digitization](weak_coupling_digitization.md). This note concerns memory of embedded form-Galerkin spaces, not a gate implementation of those spaces. The gate theorem in the companion note uses independent link registers.
 
 ## 1. Fixed geometry and topology
 
@@ -145,7 +145,26 @@ with the corresponding finite expression, by two vector norm bounds and Cauchy�
 
 The local/winding separation in periodic two-dimensional gauge theories and coupling-adapted bases are already developed by Fontana, Miranda-Riaza and Celi [1]. Froland, Grabowska and Li [2] demonstrate mixed-basis dynamics for two open $SU(2)$ plaquettes; D'Andrea, Grabowska and Bauer [3] develop the corresponding $SU(3)$ basis and high-accuracy numerical one-plaquette weak-coupling energies. D'Andrea's dissertation [4] gives a constant weak-coupling resource result for a single $SU(3)$ plaquette and explicitly leaves the general multi-plaquette property unproved. Jakobs et al. [5] also demonstrate constant-cost weak coupling for a single $SU(2)$ plaquette by partitioning. Li et al. [6] analyze a different noncompact Hamiltonian with a spatial approximation. Boundary fusion and partial gauge fixing are established techniques. The question here is the quantitative entire-window form approximation of the original compact Hamiltonian, with actual crossing interactions and retained boundary actions, not the invention of a gauge-fixed basis or boundary charge decomposition. No publication priority is asserted.
 
-**Research note.** Adam Betka directed the research; OpenAI ChatGPT (Grace) developed and drafted these paper-level arguments for review. No new Lean verification is asserted.
+## Lean formalization and scope
+
+Part of the `Digitization` library ([`Digitization.lean`](../lean/Digitization.lean), [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean), target `weak-coupling-digitization`). For this note (26 theorem roots):
+
+- **Concrete $SU(N)$ / $SU(N)^M$ / $U(N)$ theorems (10):**
+  - [`AlmostCommuting.lean`](../lean/Digitization/AlmostCommuting.lean): `almost_commuting_unitary_approx`, `almost_commuting_sun_approx`.
+  - [`GaugeCoordinates.lean`](../lean/Digitization/GaugeCoordinates.lean): `chordTransform_measurePreserving`, `chord_relator_frob_sq_bound`, `winding_commutator_frob_bound`, `energy_sq_ibp_identity` (exact product-Haar IBP identity for `SmoothIBPData`, inhabited by the nontrivial Wilson-deficit witness `smoothIBPData_nonvacuity` in `StatementAudit.lean`), `simultaneous_sun_diagonalize`, `quartic_region_commutator_bound` (along with the single-plaquette Lie derivative helper `wilson_axis_deriv_sq_le` under the unit Frobenius basis `sunLieBasis`).
+  - [`BoundaryGluing.lean`](../lean/Digitization/BoundaryGluing.lean): `boundary_patch_rank_lower`, `sun_poly_restriction_dim_le`.
+- **Abstract operator / measure-space / finite-sum theorems (10):**
+  - [`GaugeCoordinates.lean`](../lean/Digitization/GaugeCoordinates.lean): `wilson_grad_sq_le_potential` (volume-independent bounded-incidence Cauchy–Schwarz aggregation taking the single-plaquette bound `(dV)^2 ≤ (2/N) V` as hypothesis), `curvature_cutoff_tail_bounds`, `orbit_weighted_form_approx` ($L^2$ weighted partition-of-unity bound), `periodic_rank_obstruction`.
+  - [`BoundaryGluing.lean`](../lean/Digitization/BoundaryGluing.lean): `crossing_plaquette_weighted_proj`, `weighted_translation_commutator_norm`, `annular_first_moment_bound`, `clipped_observable_error`, `enlarged_window_tail_bound`, `two_time_readout_approx`.
+- **Parameter / scaling-algebra / combinatorics theorems (6):**
+  - [`GaugeCoordinates.lean`](../lean/Digitization/GaugeCoordinates.lean): `periodic_orbit_covering_count`, `quartic_slice_grid_count`.
+  - [`BoundaryGluing.lean`](../lean/Digitization/BoundaryGluing.lean): `patch_boundary_frame_count`, `total_boundary_frames_identity`, `boundary_patch_rank_upper`, `glued_global_qubit_bound`.
+
+**Unformalized bridges.** The following geometric, PDE, and harmonic-analysis steps remain paper-level: product Bochner identity ($\mathrm{Ric} \ge 0$) bounding $\|g^2 \operatorname{Hess} u\|_{L^2}$, boundedness of $KV$ and cutoff derivative/Hessian bounds, explicit spanning-tree coordinate change and $O(\ell^2)$ cubical chord relators, square-root Haar Jacobian chart compensation, singular-quotient orbit-tube doubling / reciprocal denominator $1/S$ / normal-coordinate affine Poincaré and gradient/weighted summation, the regular conjugation slice and disjoint bump-packet Rayleigh min-max feeding `periodic_rank_obstruction`, scaled-ball Dirichlet Laplacian cutoffs, concrete $SU(N)$ Fejér-like kernel $J_m(U)$ bounds feeding `annular_first_moment_bound`, and concrete commutator bounds $[H_g, B_p]$, $[H_g, T_e]$ feeding the readout bounds.
+
+See [weak-coupling digitization](weak_coupling_digitization.md#lean-formalization-and-scope) for build, axiom, and kernel-check commands.
+
+**Research note.** Adam Betka directed the research; OpenAI ChatGPT (Grace) developed and drafted the paper-level arguments; the partial Lean formalization under [`yang-mills/quantum/lean/Digitization/`](../lean/Digitization/) verifies the 26 theorem statements listed above and locked in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean).
 
 [1] [arXiv:2409.04441](https://arxiv.org/abs/2409.04441).
 

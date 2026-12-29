@@ -1,6 +1,6 @@
 # Weak-coupling digitization of compact gauge fields
 
-**Status.** Paper-level derivations for review. The statements below have not been formalized in Lean and do not count as verified results under the repository's working rules. The starting point is the verified [single-link energy inequality](../../proofs/link-energy/PROOF.md). The continuum limit, state preparation and circuit implementation are separate problems.
+**Status.** Partial Lean formalization verified under [`Digitization`](../lean/Digitization.lean) and type-locked in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean) (target `weak-coupling-digitization`, 71 theorem roots across all three notes; 31 theorem roots for this note). See [Lean formalization and scope](#lean-formalization-and-scope) below for the exact theorem list, separation between concrete $SU(N)^M$ results and abstract finite-shell / bounded-operator / scaling results, and unformalized bridges and external circuit primitives. The starting point is the verified [single-link energy inequality](../../proofs/link-energy/PROOF.md). The continuum limit, state preparation and circuit implementation are separate problems.
 
 ## Hamiltonian and error criteria
 
@@ -237,7 +237,37 @@ Schmidhuber and Harrow [6, Theorem 7.15 and Appendix E.2] already simulate arbit
 
 The cited comparisons were checked against the statements and proof sections, not merely titles. No assertion of exhaustive literature coverage or publication priority is made. Neither (8) nor (9) proves a coupling-independent physical-time causal radius after $a\to0$: if $t_{\rm phys}$ is fixed, lattice time is $t_{\rm phys}/a$. The leading dependence on the spatial refinement and initial-state preparation remains. See [adaptive compression](adaptive_compression.md) and [charged matter](charged_matter.md) for separate extensions.
 
-**Research note.** Adam Betka directed the research; OpenAI ChatGPT (Grace) developed and drafted these paper-level arguments for review. No new Lean verification is asserted.
+## Lean formalization and scope
+
+The `Digitization` library ([`Digitization.lean`](../lean/Digitization.lean), registered as target `weak-coupling-digitization` in [`scripts/targets.parquet`](../../../scripts/targets.parquet)) formalizes 71 theorem roots across the three notes (21 concrete $SU(N)$/$SU(N)^M$/$U(N)$ theorems, 36 abstract finite-shell/bounded-operator/measure-space/graph theorems, and 14 parameter/scaling-algebra/combinatorics theorems), together with four nontrivial non-vacuity witnesses (`unitSquare_nonvacuity`, `shellSystem_nonvacuity`, `higgsShellSystem_nonvacuity`, `smoothIBPData_nonvacuity`) in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean). All 71 roots compile with no `sorry`, depend only on the standard Lean axioms `{propext, Classical.choice, Quot.sound}`, pass independent kernel checking on the `leanexport` output (`leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`), and passed an independent Rule 5.2 quantifier-by-quantifier statement audit.
+
+For this note (31 theorem roots):
+
+- **Concrete $SU(N)$ / $SU(N)^M$ theorems (8):**
+  - [`MultiLinkForm.lean`](../lean/Digitization/MultiLinkForm.lean): `simultaneous_freezing_uniform`, `complex_simultaneous_freezing_uniform`, `weak_coupling_simultaneous_freezing`, `ground_energy_linear_volume`.
+  - [`GaugeGround.lean`](../lean/Digitization/GaugeGround.lean): `gaugeAverage_energy_le`, `physBottom_eq_coreBottom` (equates infima over real `SmoothCoreState`; density of `SmoothCoreState` in `MultiLinkState`/$H^1$ and closed-form ground uniqueness/positivity are not formalized).
+  - [`HardWall.lean`](../lean/Digitization/HardWall.lean): `peter_weyl_dim_bound`, `single_link_rank_lower_bound` (Haar cap volume bound; the cap-retention inequality is taken as hypothesis).
+- **Abstract finite-shell / bounded-operator / graph theorems (18):**
+  - [`AgmonWeight.lean`](../lean/Digitization/AgmonWeight.lean): `ShellSystem.agmon_uniform_bound`, `ShellSystem.joint_electric_tail`, `ShellSystem.single_link_moment_and_excess_tail` (bounds $\|(T_e - R^2) P_{\mathrm{exc}} \varphi\|$ on the shell excess projection $P_{\mathrm{exc}}$, dominating $(T_e - R^2)_+ \varphi$, with $R \ge 0$ for the $F(g(R-g)_+)$ bound and $R \ge 2$ for the $F(gR)$ bound), `card_connected_clusters_le`, `connected_cluster_union_bound`.
+  - [`HardWall.lean`](../lean/Digitization/HardWall.lean): `form_projection_optimality`, `hard_wall_form_error`, `hard_wall_duhamel_error`.
+  - [`LocalPrediction.lean`](../lean/Digitization/LocalPrediction.lean): `dressed_operator_locality`, `heisenberg_support_cancel`, `lieb_robinson_gronwall`, `weak_duhamel_local_comparison`.
+  - [`MagneticFastForward.lean`](../lean/Digitization/MagneticFastForward.lean): `cap_before_sampling_duhamel`, `generator_perturbation_duhamel`, `buffered_full_grid_taylor_agreement`, `full_register_operator_error`, `block_propagator_factorization`, `decoding_closeness_bound`.
+- **Parameter / scaling-algebra theorems (5):**
+  - [`HardWall.lean`](../lean/Digitization/HardWall.lean): `sufficient_cutoff_radius`.
+  - [`LocalPrediction.lean`](../lean/Digitization/LocalPrediction.lean): `local_patch_qubit_budget`, `causal_radius_choice_general`, `causal_radius_choice_gaussian`.
+  - [`MagneticFastForward.lean`](../lean/Digitization/MagneticFastForward.lean): `magnetic_fast_forwarding_gate_bound`.
+
+**Unformalized bridges and external hypotheses.** The following remain paper-level or explicit hypotheses: density of `SmoothCoreState` in `MultiLinkState` and $H^1$, heat-kernel positivity improvement / Feynman–Kac / compact resolvent, Peter–Weyl instantiation of `ShellSystem` on unbounded $L^2(SU(N)^M)$ (including tensor-product Casimir shell-shift `V_band` and unbounded-domain differentiation in `weak_duhamel_local_comparison`), operator-level finite-range commutator Duhamel feeding `lieb_robinson_gronwall`, staple Haar averaging feeding `single_link_rank_lower_bound`, and the external circuit primitives of Schmidhuber–Harrow [6] (exact QFT isometry, quadrature, arithmetic), Low–Wiebe [7], and Haah–Hastings–Kothari–Low [8] feeding `magnetic_fast_forwarding_gate_bound`.
+
+**Verification commands:**
+
+```sh
+lake build Digitization
+lake env lean --root=yang-mills/quantum/lean -DwarningAsError=true yang-mills/quantum/lean/Digitization/StatementAudit.lean
+./scripts/verify.sh weak-coupling-digitization
+```
+
+**Research note.** Adam Betka directed the research; OpenAI ChatGPT (Grace) developed and drafted the paper-level arguments; the partial Lean formalization under [`yang-mills/quantum/lean/Digitization/`](../lean/Digitization/) verifies the 71 theorem statements listed across the three notes and locked in [`StatementAudit.lean`](../lean/Digitization/StatementAudit.lean).
 
 ## References
 
