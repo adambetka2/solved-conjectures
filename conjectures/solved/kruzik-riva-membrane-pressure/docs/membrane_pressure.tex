@@ -47,7 +47,7 @@ Here $c_1,c_2>0$, the last bound holds for every $\delta>0$, and $p\ge3$. The pr
  V_\pi(F)=W(F)+\pi\det F,\qquad
  f_\pi(A)=\inf_a V_\pi(A\mid a),\qquad q_\pi=\Q f_\pi .
 \]
-Here $\Q f$ is the greatest quasiconvex minorant of $f$. In the membrane scaling the limit energy on a bounded Lipschitz domain $S\subset\R^2$ is
+Here $\Q f$ is the greatest quasiconvex minorant of $f$, using Lipschitz tests of zero trace. Section~\ref{wells} relates this convention to \cite{PR}. In the membrane scaling the limit energy on a bounded Lipschitz domain $S\subset\R^2$ is
 \begin{equation}\label{energy}
  E_\pi(y)=\int_S q_\pi(\nabla y)\,\md x,\qquad y\in W^{1,p}(S;\R^3).
 \end{equation}
@@ -87,10 +87,10 @@ Indeed, on $|F_1|\ge b$ the ratio $(V_t-m_t)/(1+|F|)$ tends to infinity at infin
 \begin{equation}\label{twopoints}
  (q_t-q_s)(A_s)>m_t-m_s\ \ge\ (q_t-q_s)(A_t).
 \end{equation}
-The affine map $y_s(x)=A_s x$ minimizes $E_s$, whereas $E_t(y_s)>E_t(y_t)$ for $y_t(x)=A_t x$. Both maps belong to $W^{1,3}(S;\R^3)$.
+The affine map $y_s(x)=A_s x$ minimizes $E_s$, whereas $E_t(y_s)>E_t(y_t)$ for $y_t(x)=A_t x$. Both maps belong to $W^{1,3}(S;\R^3)$. This uses the pointwise minimum as a lower bound for \emph{every} weak gradient. The argument only needs that the relaxation dominates continuous convex minorants and is bounded above by the reduced density.
 \end{proof}
 
-The formal passage in \cite[(2.4)]{KR} keeps the convex column term unchanged while relaxing the area term separately. This gives a lower bound. For equality one would need a single sequence of gradients minimizing both contributions. Already at $A=0$ the proposed value $2\sqrt\pi$ for $\pi\ge0$ lies below the constant minorant $2\sqrt{1+\pi}$. The comparison \eqref{twopoints} rules out \emph{every} choice of the constant, including a correction to the proposed value.
+The formal passage in \cite[(2.4)]{KR} keeps the convex column term unchanged while relaxing the area term separately. For $\pi\ge0$ this gives a lower bound since the scalar term $d^{-1}+\pi d$ is at least $2\sqrt\pi$, and the remaining in-plane column term is convex. The separate bounds need not be simultaneously sharp. Already at $A=0$ the proposed value $2\sqrt\pi$ for $\pi\ge0$ lies below the constant minorant $2\sqrt{1+\pi}$. The comparison \eqref{twopoints} rules out \emph{every} choice of the constant, including a correction to the proposed value.
 
 \section{What can be read from the bulk wells?}\label{wells}
 
@@ -107,9 +107,19 @@ for every Lipschitz $\varphi$ vanishing on the boundary. Define
  H_p(K)=\{A:h(A)\le\max_K h\ \text{for all }h\in\mathcal H_p\}.
 \]
 
-We recall why $q_\pi\in\mathcal H_p$ here. After adding a constant, $V_\pi$ is nonnegative and bounds $\alpha|F|^p$ from below. If $|A_1\times A_2|\ge\delta$, choosing the unit normal for $a$ gives $f_\pi(A)\le C'_\delta(1+|A|^p)$. Hence the growth condition (6) of Anza Hafsa and Mandallena \cite{AH} holds for this reduced density. By \cite[Propositions A.3 and A.5]{AHapp}, as applied in \cite[Section 2.3]{AH}, its quasiconvex envelope is finite, continuous and of $p$-growth. Subtracting the constant restores $q_\pi$. In particular $q_\pi$ is rank-one convex. To see the last assertion, test on fine parallel stripes with the two prescribed gradients in the desired proportions. For endpoints $A+(1-\theta)b\otimes n$ and $A-\theta b\otimes n$ with $|n|=1$, take $k^{-1}b\,w(kx\cdot n)$, where $w$ is periodic of period one with successive slopes $1-\theta,-\theta$ on intervals of lengths $\theta,1-\theta$. Multiply by a cutoff equal to one outside a boundary strip of width $k^{-1/2}$ with derivative bounded by $C\sqrt k$. The gradients are uniformly bounded, the strip contributes $o(1)$ and averaging the stripes gives the desired inequality.
+We recall why $q_\pi\in\mathcal H_p$ here. After adding a constant, $V_\pi$ is nonnegative and bounds $\alpha|F|^p$ from below. If $|A_1\times A_2|\ge\delta$, choosing the unit normal for $a$ gives $f_\pi(A)\le C'_\delta(1+|A|^p)$. Hence the growth condition (6) of Anza Hafsa and Mandallena \cite{AH} holds for this reduced density. By \cite[Propositions A.3 and A.5]{AHapp}, as applied in \cite[Section 2.3]{AH}, its quasiconvex envelope is finite, continuous and of $p$-growth. Subtracting the constant restores $q_\pi$. The coercive bound also gives a constant lower minorant, so $q_\pi\in\mathcal H_p$.
 
-The separate $C^1_c$ cell formula in \cite{PR} differs from $q_\pi$. If $\operatorname{rank}A<2$, each test leaves a boundary strip with $f_\pi(A)=+\infty$, whereas $q_\pi(A)$ is finite. Theorem~\ref{short} uses only full-rank affine gradients.
+\subsection*{Two test classes and the cell infimum}
+The minorant definition in \cite{PR} uses Borel real functions bounded on compact sets, with the quasiconvexity inequality tested only on $C^1_c$ maps. We verify that its supremum is $q_\pi$. Let $h$ be such a minorant. First $h$ is rank-one convex, even before continuity is known. For endpoints
+$A+(1-\theta)b\otimes n$ and $A-\theta b\otimes n$ with $|n|=1$, take a periodic scalar sawtooth $w$ of period one with successive slopes $1-\theta,-\theta$ in proportions $\theta,1-\theta$. Smooth it periodically at radius $\eta$ and use
+\[
+  \varphi_k(x)=k^{-1}\chi_k(x)b\,w_\eta(k x\cdot n).
+\]
+Here $\chi_k$ is a smooth compact cutoff equal to one outside a boundary strip of width $k^{-1/2}$ and $|\nabla\chi_k|\le C\sqrt k$. All gradients lie in a fixed ball. Off the strip and the smoothed corners they attain the exact two increments. The strip has vanishing area, and by integration along lines parallel to $n$ the corners occupy at most $O(\eta)+O(1/k)$ of the square. The two constant regions have areas $\theta$ and $1-\theta$ up to $O(\eta)+o_k(1)$. Local boundedness suffices to pass first $k\to\infty$ and then $\eta\downarrow0$.
+
+Convexity in each matrix entry now implies local Lipschitz continuity. On a smaller box bound one-dimensional slopes by the oscillation on a larger box divided by the margin, then change entries one at a time. For a Lipschitz test of zero trace, extend by zero, contract its support about the center and mollify inside the square. The gradients converge in $L^1$ with a common bound, so the inequality passes to the limit. Thus $h\le q_\pi$ (one can first replace $h$ by $\max(h,m_\pi)$). Conversely $q_\pi$ itself passes all the compact tests. In particular it is rank-one convex.
+
+The infimum of the cell integrals of $f_\pi$ over $C^1_c$ tests in \cite{PR} is a different object. For $\operatorname{rank}A<2$ such a test leaves a boundary strip with $f_\pi(A)=+\infty$, while $q_\pi(A)$ is finite. The inequalities used in Theorem~\ref{short} apply to this infimum too, by Jensen's inequality and the zero test. This argument makes no identification of the two cell values at full rank.
 
 \begin{theorem}\label{hull}
 For every material satisfying \eqref{hyp},
@@ -143,14 +153,13 @@ Here $\preceq$ denotes the order of quadratic forms.
 Testing with $B\mapsto |Bv|^2$ gives one inclusion. For the reverse inclusion take a singular value decomposition $AG^{-1/2}=U_0\operatorname{diag}(\sigma_1,\sigma_2)R$, where $U_0^TU_0=\Id_2$, $R$ is orthogonal and $0\le\sigma_i\le1$. Replace each $\sigma_i$ in turn by $+1$ and $-1$ with weights $(1+\sigma_i)/2$ and $(1-\sigma_i)/2$. Each split has rank-one difference, also after right multiplication by $G^{1/2}$. All four terminal matrices have metric $G$. Apply rank-one convexity twice.
 \end{proof}
 
-In \eqref{model} every orthonormal two-frame extends to a rotation. Thus $K_\pi$ consists of all frames of metric $r_\pi^2\Id_2$. We obtain
+For $G=\Id_2$ this description of the zero set is classical, see Chaudhuri and M\"uller \cite[(17)]{CM}. Right multiplication reduces a single prescribed metric to that case. In \eqref{model} every orthonormal two-frame extends to a rotation. Thus $K_\pi$ consists of all frames of metric $r_\pi^2\Id_2$. We obtain
 \begin{equation}\label{minball}
  \argmin E_\pi=\{y\in W^{1,3}(S;\R^3):
       \|\nabla y\|_{\op}\le r_\pi\ \text{a.e.}\}.
 \end{equation}
 These sets shrink strictly with pressure. Every constant map belongs to all of them.
 
-\newpage
 \begin{proposition}\label{negative}
 If $p>3$, every material in \eqref{hyp} has different free minimizers at zero and at all sufficiently large negative pressures.
 \end{proposition}
@@ -219,7 +228,7 @@ For the first summand write $v=x^{3/4},w=y^{3/4}$. Multiplying its Hessian on bo
 whose determinant is $2vw(v-w)^2$. In the integral the denominator is positive and concave, by the concavity of the square root of the determinant applied with off-diagonal entry $\sqrt u\,z$, followed by another square root. The function $(z,l)\mapsto z^2/l$ is convex and decreasing in $l>0$. This proves convexity of \eqref{split}. Together with the strict convexity of $g(T)$ it proves the assertion about $\Phi_\pi$.
 
 \subsection*{Relaxation}
-We include the argument for the metric formula of Pipkin and Le Dret--Raoult \cite{Pipkin,LR}, since $f_\pi$ is infinite at deficient rank. The minimum in \eqref{formula} exists. Bounded energy bounds the lengths of all three columns by coercivity, and keeps $d$ away from zero by \eqref{model}. Hence $T$ stays away from zero too. Feasibility follows by taking a sufficiently large multiple of $\Id_2$. Strict convexity gives uniqueness.
+The metric minimization principle is due to Pipkin and Le Dret--Raoult \cite{Pipkin,LR}. We give the argument for this density since $f_\pi$ is infinite at deficient rank. The material-specific steps are the convexity check, especially at negative pressure, and the sharp bounds on the pressure derivative below. The minimum in \eqref{formula} exists. Bounded energy bounds the lengths of all three columns by coercivity, and keeps $d$ away from zero by \eqref{model}. Hence $T$ stays away from zero too. Feasibility follows by taking a sufficiently large multiple of $\Id_2$. Strict convexity gives uniqueness.
 
 The right side of \eqref{formula} is convex in $A$. Indeed, if $G_i\succeq A_i^TA_i$, then $\theta G_1+(1-\theta)G_2$ is feasible at $\theta A_1+(1-\theta)A_2$ since the extra quadratic term is $\theta(1-\theta)(A_1-A_2)^T(A_1-A_2)\succeq0$. The value is a minorant of $f_\pi$, hence at most $q_\pi$. Conversely, for any feasible $G$ the two splittings in Lemma~\ref{fold} give
 \[
@@ -228,7 +237,7 @@ The right side of \eqref{formula} is convex in $A$. Indeed, if $G_i\succeq A_i^T
 This proves \eqref{formula} for every rank.
 
 \subsection*{The pressure derivative}
-Fix $A$ and let $G$ be the optimal metric at pressure $\pi$. Write $D_\pi(A)=d_\pi(\sqrt{\det G})$. The optimizer depends continuously on pressure. Indeed the preceding compactness bounds are uniform on compact subintervals of $(-1,\infty)$, and any subsequential limit minimizes the limiting objective. Uniqueness identifies the limit. Using the pair $(G,d)$ optimal at each pressure as a competitor at the other gives, for $u>\pi$,
+Fix $A$ and let $G$ be the optimal metric at pressure $\pi$. Write $D_\pi(A)=d_\pi(\sqrt{\det G})$. The optimizer depends continuously on pressure at fixed $A$. Indeed the preceding compactness bounds are uniform on compact subintervals of $(-1,\infty)$, and any subsequential limit minimizes the limiting objective. Uniqueness identifies the limit. Using the pair $(G,d)$ optimal at each pressure as a competitor at the other gives, for $u>\pi$,
 \[
  D_u(A)\le\frac{q_u(A)-q_\pi(A)}{u-\pi}\le D_\pi(A).
 \]
@@ -254,7 +263,7 @@ Consequently $k=a_*^2/T\le1$, which proves the bound by \eqref{stationary}. Equa
 \subsection*{Sharp endpoints}
 Integrating \eqref{D} from $s$ to $t$ gives the left endpoint of \eqref{osc}. Since $r_\pi$ is decreasing and $D_\pi$ is continuous in pressure, equality holds precisely on the ball of radius $r_t$. For $\pi>0$, \eqref{stationary} gives the strict upper bound $D_\pi(A)<\pi^{-1/2}$. Integration gives the strict upper endpoint for $s\ge0$, also when $s=0$ by integrability.
 
-To see sharpness, take $A=\lambda U$. Every feasible metric satisfies $T\ge\lambda^2$. Thus $k\to0$ for fixed $\pi>0$ and $k\to-\pi$ for fixed $\pi<0$ as $\lambda\to\infty$. It follows that $D_\pi(\lambda U)\to\pi^{-1/2}$ at positive pressure and tends to infinity at negative pressure. Dominated convergence for $s\ge0$, and Fatou's lemma on a subinterval of negative pressures for $s<0$, give both suprema. Continuity along the ray supplies every intermediate value. This proves Theorem~\ref{range}.\qed
+To see sharpness, take $A=\lambda U$. Every feasible metric satisfies $T\ge\lambda^2$. Thus $k\to0$ for fixed $\pi>0$ and $k\to-\pi$ for fixed $\pi<0$ as $\lambda\to\infty$. It follows that $D_\pi(\lambda U)\to\pi^{-1/2}$ at positive pressure and tends to infinity at negative pressure. Dominated convergence for $s\ge0$, and Fatou's lemma on a subinterval of negative pressures for $s<0$, give both suprema. Continuity of $q_t-q_s$ along the ray, which starts at zero gradient, supplies every intermediate value. This proves Theorem~\ref{range}.\qed
 
 \section{Isotropic materials and the reference well}\label{iso}
 
@@ -313,7 +322,6 @@ on $d>0$, with infinite value otherwise. The first and third terms bound $c(|A|^
 
 Write $q_\pi^{(j)}$ for the corresponding envelopes. The minimum of $(1+\pi)d+d^{-1}-2$ is $v_\pi=2\sqrt{1+\pi}-2$ at $d_\pi=(1+\pi)^{-1/2}$. For $\pi\ge0$ this is realized with any orthonormal frame and third column of length $d_\pi$ along its normal. Conversely equality in the bulk requires $G=\Id_2$. Thus both materials have the same unit ball of minimizing gradients for every $\pi\ge0$.
 
-\newpage
 Define the convex function
 \[
  L(A)=\min_{H\succeq A^TA}|H-\Id_2|^2
@@ -341,13 +349,16 @@ Kru\v z\'ik and Riva \cite{KR} posed the problem. Neon \cite{PR} gave the cubic 
 
 \href{https://adambetka.com/}{Adam Betka} requested a paper proof and identified the question of scope. OpenAI GPT-6 (Codex) examined the sources, developed the arguments and prepared this draft. It has not been independently refereed.
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \bibitem{AHapp} O. Anza Hafsa and J.-P. Mandallena,
 \href{https://arxiv.org/pdf/math/0504169}{The nonlinear membrane energy: variational derivation under the constraint $\det\nabla u\ne0$},
 arXiv:math/0504169v2 (2006), Appendix A.
 \bibitem{AH} O. Anza Hafsa and J.-P. Mandallena,
 \href{https://arxiv.org/pdf/math/0507310}{The nonlinear membrane energy: variational derivation under the constraint $\det\nabla u>0$},
 Bull. Sci. Math. \textbf{132} (2008), 272--291. Numbering follows the linked preprint.
+\bibitem{CM} N. Chaudhuri and S. M\"uller,
+\href{https://doi.org/10.1137/04061581X}{Scaling of the energy for thin martensitic films}, SIAM J. Math. Anal. \textbf{38} (2006), 468--477.
+\href{https://cvgmt.sns.it/document/670/}{Preprint} (2004), p.~5, (17).
 \bibitem{KR} M. Kru\v z\'ik and F. Riva,
 \href{https://doi.org/10.1007/s00332-026-10254-y}{The effects of pressure loads in the dimension reduction of elasticity models},
 J. Nonlinear Sci. \textbf{36} (2026), article 37.

@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,mathtools,microtype,tikz}
-\usepackage[a4paper,textwidth=149mm,textheight=230mm,headsep=6mm]{geometry}
+\usepackage[a4paper,textwidth=149mm,textheight=232mm,headsep=6mm]{geometry}
 \definecolor{ink}{RGB}{17,70,97}
 \definecolor{rust}{RGB}{165,69,32}
 \usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
@@ -35,7 +35,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-Uniform positive hydrostatic pressure can buckle a laterally clamped disk whose two constituents are isotropic. With shear modulus one, first Lam\'e parameter zero in a core of radius $a$ and $L$ outside, the flat limiting stress has a compressive hoop component precisely when $L>4$ and $a^2<(L-4)/(3L)$. We derive the instability threshold and its quartic energy law from three-dimensional elasticity. As the compressive band disappears, we determine the leading constants for the critical load and angular frequency by a Dirichlet Airy problem. In the membrane regime we compute the relaxed annulus and the limiting matrix of slope fluctuations for every almost minimizer. The derivation uses a joint $\Gamma$-limit which retains the strain through the thickness and permits concentration at the clamp.
+In the von K\'arm\'an limit a laterally clamped composite disk has a finite positive critical pressure precisely when its flat stress at unit load has a compressive region. For a unit disk with shear modulus one, first Lam\'e parameter zero in a core of radius $a$ and $L>0$ outside, this occurs exactly when $L>4$ and $a^2<(L-4)/(3L)$. We derive the limiting problem from nonlinear elasticity and determine the energy gain just above onset. As the compressive band disappears, the tensile core imposes a Dirichlet condition on the limiting Airy profile. The leading constants agree with those for an annulus clamped at its inner edge. In the membrane regime we determine the relaxed annulus and the limiting second moment of the deviations of the two in-plane columns for every almost minimizer. Compactness permits concentration at the rim.
 \end{abstract}
 \maketitle
 
@@ -58,13 +58,13 @@ on symmetric strains, with $0<a<1$, $L>0$. Put $\gam=\lim\eps/(\eps+h^2)$.
 \begin{equation}\label{condition}
  L>4,\qquad a^2<\frac{L-4}{3L}.
 \end{equation}
-Below and at this value every limiting minimizer is flat. Above it every limiting minimizer has a nonzero transverse displacement.
-\item Fix $L>4$. As $a$ increases to the critical radius, write $\delta$ for the magnitude of the negative hoop stress just outside the core at unit load in the flat solution. The critical load grows as $\delta^{-4}$ and the angular frequency at onset as $\delta^{-3/2}$. Theorem~\ref{airy} gives both constants.
+Below and at this value every limiting minimizer is flat ($v=0$). Above it every limiting minimizer has a nonzero transverse displacement.
+\item Fix $L>4$ and $0<\gam<1$. As $a$ increases to the critical radius, write $\delta$ for the magnitude of the negative hoop stress just outside the core at unit load in the flat solution. The critical load grows as $\delta^{-4}$ and the angular frequency at onset as $\delta^{-3/2}$. Theorem~\ref{airy} gives both constants.
 \item For $\gam=1$, under \eqref{condition}, every positive $s$ gives a nonzero metric defect confined to a uniquely determined ring $a<|x|<b$. Its direction is circumferential. The limiting transverse displacement vanishes. Theorem~\ref{annulus} gives $b$ and the defect density.
 \end{enumerate}
 \end{theorem}
 
-In (2) we first take the thin-plate limit and then vary the core radius. Part (3) specifies a second moment of the gradients. It leaves the wavelength of individual wrinkles undetermined.
+In (2) we first take the thin-plate limit and then vary the core radius. This is a threshold for global minimizers of the limiting functional. We make no assertion about bifurcation loads of equilibria at a fixed thickness. Part (3) identifies a second moment of all three components of the in-plane derivatives. Corollary~\ref{transverse} specifies when it measures transverse slopes alone. It leaves individual wavelengths undetermined.
 
 \begin{figure}[ht]
 \centering
@@ -97,9 +97,13 @@ In (2) we first take the thin-plate limit and then vary the core radius. Part (3
 \end{figure}
 
 \subsection*{Relation to previous work}
-The determinant term is the live load of Kru\v z\'ik and Riva \cite{KR}. Their conjecture (2.1) concerns free membranes at fixed pressure. The counterexample in \cite{Neon} concerns that question. Here the rim is fixed and the pressure vanishes with the strain scale. The resulting constraint changes both the stress and the admissible oscillations.
+Kru\v z\'ik and Riva \cite[(1.29a)]{KR} already obtained the pressure term for a homogeneous isotropic plate. Giang and Riva \cite{GR} treat shells. The free membrane conjecture \cite[(2.1)]{KR} and its counterexample \cite{Neon} concern fixed pressure. Here the rim is fixed and the pressure vanishes with the strain scale.
 
-Friesecke, James and M\"uller \cite{FJM} derived the hierarchy of plate models. Conti, Maggi and M\"uller \cite{CMM} established the relaxed F\"oppl limit for clamped films. We use their geometric framework. Tobasco \cite{Tob} used matrix-valued defect measures to describe wrinkling of shallow shells. The distinction between linear onset and a relaxed zone is familiar in the Lam\'e problem \cite{CB,Dav,Mar}. In our problem the core is elastic, the outer edge is fixed and a single hydrostatic load generates the stress. The tensile core sets the boundary condition in the spectral limit.
+We use the plate hierarchy of Friesecke, James and M\"uller \cite{FJM}. At $\gam=1$ the clamped displacement space, the sign condition on the boundary and relaxation by a positive measure are due to Conti, Maggi and M\"uller \cite[Theorem 1]{CMM}. Tobasco \cite{Tob} studied defect measures in shallow shells. For a dual stress formulation of convexified F\"oppl theory see Bo{\l}botowski \cite{Bol}. We retain the polar strain through the thickness and the total metric correction on the closed domain as simultaneous variables, with a weighted determinant load.
+
+There are close precedents for the instability. Coman and Bassom \cite{CB,Err,CB2} analyzed singular onset at an annular edge. Coman \cite{WKB} and Coman and Liu \cite{Bi} studied localization at a bonded interface in stretched bi-annular plates. Pezzulla et al.~\cite{Pez} studied swelling mismatch in a disk and annulus. Morimoto et al.~\cite{Shrink} considered partial shrinkage of a free annulus, and Pamulaparthi Venkata et al.~\cite{Grad} varied elastic moduli in membranes under edge tractions. Here the two preferred contractions follow from one scalar volume load. The core fills the hole and transmits both displacement and traction. Section~\ref{edge} compares the constants directly with \cite{ZAMP,Liu}.
+
+The tension-field annulus and the distinction between onset and relaxation are classical \cite{Dav,Tay,BK,PCMI}. Marziani \cite{Mar} studies the next order and the distribution of frequencies. Our question at leading order is how the core and clamp select the annulus and whether its metric correction is forced even without imposing symmetry on the sequences.
 
 \section{The joint limit}\label{joint}
 
@@ -135,7 +139,7 @@ Thus $\gam=1$ includes $\eps=h^\alpha$ for $0<\alpha<2$, and $\gam=0$ includes $
  D_h&=\frac1{2\eps}\left\langle(\nabla_x y-U)^T(\nabla_x y-U)\right\rangle\dd x .
  \label{vars}
 \end{align}
-In particular $D_h$ includes in-plane as well as transverse derivatives. We use strong $L^1(S)$ convergence of $u_h$, strong $L^2(S)$ convergence of $v_h$, weak $L^2(\Omega)$ convergence of $H_h$ and weak-* convergence of the matrix measures $D_h$ on $\ov S$. The last choice retains any mass approaching the boundary.
+In particular $D_h$ includes in-plane as well as transverse derivatives. A matrix measure here and below is a finite Radon measure. All limits refer to $h\downarrow0$. We set $J_h=+\infty$ outside the admissible class and use the recorded variables only at finite energy. We use strong $L^1(S)$ convergence of $u_h$, strong $L^2(S)$ convergence of $v_h$, weak $L^2(\Omega)$ convergence of $H_h$ and weak-* convergence of the matrix measures $D_h$ on $\ov S$. The last choice retains any mass approaching the boundary.
 
 We write $Eu=\sym\nabla u$ distributionally, and extend fields on $S$ by zero when marked with a tilde. The space $\BD$ consists of integrable maps whose symmetric derivatives are finite measures. The order $\succeq$ on symmetric matrix measures is tested against every constant vector and every nonnegative continuous scalar function.
 
@@ -175,7 +179,7 @@ Since $p\ge3$, the terms of degree two and three in \eqref{3d} are bounded in ab
 In particular these bounds require only an upper energy bound. On $|\eps H_h|\le\sqrt\eps$ use \eqref{expansion}. The truncated strains have the same weak limit since the omitted sets shrink in measure. Positivity on the omitted sets and weak lower semicontinuity prove the lower bound in \eqref{lim}. Equality forces convergence of the truncated quadratic norms and vanishing omitted elastic energy. Uniform ellipticity and \eqref{coerc} then give strong convergence on the entire domain.
 
 \subsection*{Kinematics and compactness}
-Extend $y$ by $(x,ht)$ outside the lateral boundary. The first distributional derivatives of the displacement have no boundary measure. Set $Z_h=\nabla_x y-U$ and $U_h(x,t)=(y'(x,t)-x)/\eps$. The exact identity
+Extend $y$ by $(x,ht)$ outside the lateral boundary. The displacement has zero lateral trace, so its extension by zero is Sobolev. No singular term occurs in its first derivatives. Set $Z_h=\nabla_x y-U$ and $U_h(x,t)=(y'(x,t)-x)/\eps$. The exact identity
 \begin{equation}\label{kin}
  E_x U_h+\frac{Z_h^TZ_h}{2\eps}
  =H_h'+\frac{\eps}{2}(H_h^2)'
@@ -191,7 +195,7 @@ We detail the rotation estimate used below. On the extended plate there are rota
  \norm{F_h-R_h}_2+\norm{R_h-T_h}_2+
  h\norm{\nabla T_h}_2\le C\eps,\qquad \norm{T_h}_\infty\le C .
 \end{equation}
-Apply geometric rigidity \cite[Theorem 5]{FJM} in physical coordinates to each cube and each pair of neighboring cubes. Comparing both rotations to the rotation of the pair bounds the sum of $h^2|R_i-R_j|^2$ over neighbors by $C\eps^2$ after division by the thickness. Convolution on scale $h$ gives the two estimates for $T_h$ by translation and the zero integral of the differentiated kernel. The clamp permits this construction across the edge.
+Apply geometric rigidity \cite[Theorem 5]{FJM} in physical coordinates to each cube and each pair of neighboring cubes. Comparing both rotations to the rotation of the pair bounds the sum of $h^2|R_i-R_j|^2$ over neighbors by $C\eps^2$ after division by the thickness. Convolution at radius $h$ gives the two estimates for $T_h$ by translation and the zero integral of the differentiated kernel. Indeed a translation of length at most $h$ crosses at most two grid lines almost everywhere. Integrating the squared difference across them gives at most a constant times the same sum over neighbors. The clamp permits this construction across the edge.
 
 The third column of a rotation is the cross product of its first two columns. Thus $\norm{R_h-\Id_3}_2\le C\sqrt\eps$. Poincar\'e applied to $T_h-\Id_3$ also gives the bound $C\eps/h$. Combining them yields
 \begin{equation}\label{smallrot}
@@ -245,12 +249,12 @@ It satisfies the clamp and $F_h\to\Id_3$ uniformly, so the determinant is positi
 \[
  Eu+\tfrac{\gam}{2}\nabla v\sot\nabla v-\lam t\nabla^2v .
 \]
-Indeed the term quadratic in $h\nabla n_h$ is $O(h^2d_h^2/\eps)=O(\eps)$ after division. The two shear entries tend to $w'/2$ by normality, and the last diagonal entry tends to $w_3$. The square root expansion gives the same limits for $H_h$. The averaged displacement errors are $O(h)$ in $u_h$ and $O(h\eps/d_h)$ in $v_h$. The measures converge to $\tfrac\gam2\nabla v\sot\nabla v\dd x$ for this fixed pair. The uniform expansion \eqref{expansion} gives convergence of energies. Choosing the smooth approximations and then $h$ diagonally proves Theorem~\ref{limit}.\qed
+Indeed the term quadratic in $h\nabla n_h$ is $O(h^2d_h^2/\eps)=O(\eps)$ after division. The two shear entries tend to $w'/2$ by normality, and the last diagonal entry tends to $w_3$. The square root expansion gives the same limits for $H_h$. The averaged displacement errors are $O(h)$ in $u_h$ and $O(h\eps/d_h)$ in $v_h$. The measures converge to $\tfrac\gam2\nabla v\sot\nabla v\dd x$ for this fixed pair. The uniform expansion \eqref{expansion} gives convergence of energies. For each smooth pair the target upper block is the one just computed. As the pair varies these blocks converge strongly in $L^2$ by \eqref{smooth} or the strong $H^1\times H^2$ approximation, and the corresponding measures have bounded mass. One can therefore diagonalize using the strong norms and a countable dense set in $C(\ov S)$. This proves Theorem~\ref{limit}.\qed
 
 By compactness, recovery and the lower bound, the infima converge. In particular every sequence with $J_h-\inf J_h\to0$ has only minimizing limit points, and every minimizing state is obtained this way.
 
 \begin{corollary}\label{transverse}
-If $\eps=o(h)$, the in-plane rows of $Z_h$ contribute $o(1)$ in mass to $D_h$. In particular, when $h^2\ll\eps\ll h$, $D$ is the weak-* limit of the averaged transverse slope products divided by $2\eps$.
+For sequences of bounded energy, if $\eps=o(h)$ the in-plane rows of $Z_h$ contribute $o(1)$ in mass to $D_h$. In particular, when $h^2\ll\eps\ll h$, $D$ is the weak-* limit of the averaged transverse slope products divided by $2\eps$.
 \end{corollary}
 \begin{proof}
 The two-dimensional interpolation inequality on the extended plate gives
@@ -283,7 +287,7 @@ Since $v$ may be zero, the admissible upper blocks for minimization form the con
 \]
 in symmetric $L^2(S)$. This cone is closed. Indeed the mass of the nonnegative difference is bounded by its total trace $\int_S\tr B$, giving compactness of $\wt u$ as above. Its positive dual is $\mathcal T$. Testing with nonnegative fields and with both signs of compactly supported symmetrized gradients proves necessity. For sufficiency dilate inward and convolve as in \eqref{smooth}. For each resulting pair $Eu_j\preceq B_j$, one has $\int\sigma:B_j\ge\int\sigma:Eu_j=0$. Pass to the strong $L^2$ limit. This argument avoids pairing a merely square-integrable stress with a singular measure.
 
-Minimize the strictly convex coercive quadratic functional \eqref{lim} over $H$ with $H'=B(x)\in\mathcal K$. The variational inequality says $G=\C H_*+P\Id_3$ pairs nonnegatively with this cone and pairs to zero with $H_*$. Free transverse variations give $G=\iota G'$ and $\sigma_*=G'\in\mathcal T_I$. For every other $\sigma\in\mathcal T_I$ subtract the nonnegative pairing $\int_\Omega\iota\sigma:H$ from \eqref{lim} and minimize the resulting quadratic over all $H$. This gives the lower bound in \eqref{dualformula}, with equality at the indicated pair by orthogonality. Strict convexity gives uniqueness and Theorem~\ref{limit} gives the convergence and attainability assertions.
+Minimize the strictly convex coercive quadratic functional \eqref{lim} over $H$ with $H'=B(x)\in\mathcal K$. The variational inequality says $G=\C H_*+P\Id_3$ pairs nonnegatively with this cone and pairs to zero with $H_*$. Free transverse variations give $G=\iota G'$ and $\sigma_*=G'\in\mathcal T_I$. For each $\sigma\in\mathcal T_I$ and feasible $H$ one has $\int_\Omega\iota\sigma:H=\int_S\langle\sigma\rangle:B\ge0$. Subtract this pairing from \eqref{lim} and minimize the resulting quadratic over unrestricted symmetric $H$. This gives the lower bound in \eqref{dualformula}, with equality at the indicated pair by orthogonality. Strict convexity gives uniqueness and Theorem~\ref{limit} gives the convergence and attainability assertions.
 \end{proof}
 
 When $\C$ and $P$ are independent of $t$, Jensen's inequality makes $\sigma_*$ independent of $t$ too. If they are constant in space as well, a second Jensen inequality reduces the primal problem to minimizing the bulk quadratic over constant strains with $H'\succeq0$, since $\int_S B=D(\ov S)$. Conversely any such constant is feasible with $u=v=0$. Thus $D(\ov S)=|S|H_*'$ for every limiting minimizer. If $H_*'$ has a null direction $n$, then $Dn=0$ and $\partial_n\wt v=0$. From the measure identity $\partial_n(\wt u\cdot n)=0$ and then $\partial_n\wt u=0$. Compact support implies $u=v=0$ and $D=H_*'\dd x$. Without a null direction the distribution can vary. For example, on a unit disk with $H_*'=c\Id_2$, $c>0$, one may also take $u=cx$ and $v=0$. Then $D=c\,\nu\sot\nu\dd\mathcal H^1$ on the rim, where $\nu$ is the outward normal.
@@ -336,9 +340,9 @@ Substituting $u=su_0+\gam w$ in \eqref{bending} and minimizing over $w$ gives th
 \begin{equation}\label{post}
  \tfrac12(1-\gam)\mathcal A(v)-\tfrac12s\gam\mathcal B(v)+\gam^2\mathcal F(v).
 \end{equation}
-It attains its minimum. Indeed approximate $\sigma^0$ in $L^2$ by a bounded field. The error in $\mathcal B$ is at most an arbitrarily small multiple of $\mathcal A$ by Sobolev embedding. The bounded part is controlled by \eqref{quartic}. Coercivity follows, and $H^2_0$ embeds compactly in $W^{1,4}$.
+It attains its minimum. Indeed approximate $\sigma^0$ in $L^2$ by a bounded field. The error in $\mathcal B$ is at most an arbitrarily small multiple of $\mathcal A$ by Sobolev embedding. For the bounded part use $\|\sigma_{\rm b}\|_\infty\norm{\nabla v}_2^2$ and \eqref{quartic}. Absorbing the two terms leaves a bound from below by $(1-\gam)\mathcal A(v)/4-C_s$. Thus minimizing sequences are bounded in $H^2_0$, which embeds compactly in $W^{1,4}$.
 
-If the stress fails to be positive semidefinite on a set of positive measure, some direction $n$ and smooth compactly supported $\eta$ satisfy $\int\eta^2 n^T\sigma^0 n<0$, by density and localization. Testing with $k^{-1}\eta\sin(k n\cdot x)$ gives $\mathcal B>0$ for large $k$ by averaging. Coercivity of $\mathcal A$ and compactness give $\beta>0$ and compactness of its normalized minimizing set in $H^2_0$, since convergence of quadratic norms upgrades weak convergence. This gives $F_*>0$ by \eqref{quartic}. Formula \eqref{post} proves the criterion by testing small amplitudes.
+If the stress fails to be positive semidefinite on a set of positive measure, some direction $n$ and smooth compactly supported $\eta$ satisfy $\int\eta^2 n^T\sigma^0 n<0$, by density and localization. Testing with $k^{-1}\eta\sin(k n\cdot x)$ gives $\mathcal B>0$ for large $k$ by averaging. Coercivity of $\mathcal A$ and compactness give $\beta>0$ and compactness of its normalized minimizing set in $H^2_0$, since convergence of quadratic norms upgrades weak convergence. This gives $F_*>0$ by \eqref{quartic}. For $\mathcal B\le0$ every nonzero displacement $v$ costs energy. For $\mathcal B>0$ the quadratic part of \eqref{post} is bounded below by $\gam(s_c-s)\mathcal B/2$. The strict quartic bound gives uniqueness even at equality. Above $s_c$ a small multiple of a minimizing direction lowers the energy.
 
 For $\mathcal B(z)=1$ minimize \eqref{post} on $v=r z$. The gain below the flat energy is
 \[
@@ -354,7 +358,13 @@ For Theorem~\ref{summary} elimination in \eqref{plane} gives, with the local val
  Q_s(B)=|B|^2+\frac{\ell}{2}(\tr B)^2+s\tau\tr B-\frac{s^2}{2(2+L)},
  \qquad \ell=\frac{2L}{2+L},\qquad \tau=\frac{2}{2+L}.
 \end{equation}
-Indeed shear vanishes and $H_{33}=-(L\tr B+s)/(2+L)$. For a homogeneous disk under unit load, $u_0=0$ and $\sigma^0=\tau\Id_2$ is tensile. For the composite, use the outer values of $\ell,\tau$ below and set
+Indeed shear vanishes and $H_{33}=-(L\tr B+s)/(2+L)$. Completing the square gives an exact comparison with differential shrinkage,
+\begin{equation*}
+ Q_s(B)=Q_0\left(B+\frac{s}{2+3L}\Id_2\right)-\frac{3s^2}{2(2+3L)} .
+\end{equation*}
+Thus the two preferred planar strains are $-s\Id_2/2$ and $-s\Id_2/(2+3L)$. These coefficients are fixed by the same material parameters as the stiffnesses. This equivalence holds for the reduced quadratic energy.
+
+For a homogeneous disk under unit load, $u_0=0$ and $\sigma^0=\tau\Id_2$ is tensile. For the composite, use the outer values of $\ell,\tau$ below and set
 \[
  k=1+\ell=3-2\tau,\qquad
  p_a=\frac{1-\tau}{4a^{-2}+2(k-1)} .
@@ -374,7 +384,11 @@ The core stress is the scalar $1+2p_a(1-a^{-2})$ times the identity. In the oute
 \end{equation}
 To verify these formulas insert the radial strains $f',f/r$ in \eqref{isotropic}. We have $(r R_a)'=S_a$, and $R_a(a)$ equals the core stress. Hence the stress is in equilibrium distributionally, including at the interface. Continuity of $f$ and $f(1)=0$ give the clamp. Strict convexity of the planar problem proves \eqref{flat} without assuming radial symmetry of a minimizer.
 
-The radial stress is positive. The hoop stress in the outer layer increases with $r$, and
+The radial stress is positive. The hoop stress in the outer layer increases with $r$. Substitution gives
+\[
+ S_a(a)=\frac{4-L+3La^2}{2(2+L+La^2)} .
+\]
+Consequently
 \begin{equation}\label{testdisk}
  S_a(a)<0\quad\Longleftrightarrow\quad
  3\tau+(k-\tau)a^2<1
@@ -420,13 +434,13 @@ Take $D$ as in \eqref{ring} at $s=1$ and $B\dd x=Eu\dd x+D$. There is no boundar
  B_{rr}=\frac C{Kr}-c,\qquad
  B_{\theta\theta}=-\frac{\ell C/r+2\tau}{4k}.
 \]
-For the second identity, $r B_{\theta\theta}-f_*$ vanishes at $b$ for the displayed expression and has derivative $-C/(Kr)$. These components give $\sigma_{rr}=C/r$ and $\sigma_{\theta\theta}=0$. The core stress is $(C/a)\Id_2$. Outside $b$ the stresses are \eqref{radial} with $p_a$ replaced by $p$. At $b$ the hoop stress is zero and the radial stress equals $C/b$. Thus $\sigma$ is tensile, its normal traction is continuous at both interfaces and $\divg\sigma=0$. Finally $\sigma:D=0$ almost everywhere and $\int\sigma:Eu=0$, proving optimality. Scaling gives all positive loads.
+For the second identity, $r B_{\theta\theta}-f_*$ vanishes at $b$ for the displayed expression and has derivative $-C/(Kr)$. These components give $\sigma_{rr}=C/r$ and $\sigma_{\theta\theta}=0$. The core stress is $(C/a)\Id_2$. Outside $b$ the stresses are \eqref{radial} with $p_a$ replaced by $p$. At $b$, $2p(b^{-2}-k)=\tau$, so the hoop stress is zero and the radial stress equals $C/b$. Thus $\sigma$ is tensile, its normal traction is continuous at both interfaces and $\divg\sigma=0$. Finally $\sigma:D=0$ almost everywhere and $\int\sigma:Eu=0$, proving optimality. Scaling gives all positive loads.
 
 We prove uniqueness among all limiting states, including singular measures. Strict convexity fixes $B$. For any other optimal triple $(u,v,D)$, the radial component of $D$ vanishes. To justify this even at an interface, extend the stress slightly beyond the disk by the outer formula. It remains divergence free and positive semidefinite. Its smooth mollifications $\sigma_j$ satisfy
 \[
  \int_{\ov S}\sigma_j:\dd D=\int_S \sigma_j:B\dd x\longrightarrow0
 \]
-by the whole-plane equation \eqref{weakclass} and equilibrium. The stress is uniformly positive definite near the origin and dominates a fixed positive multiple of $e_r\sot e_r$ elsewhere. On compact sets away from zero the mollified radial projectors converge uniformly, so $D$ has no mass at zero and $De_r=0$ throughout the punctured closed disk.
+by the whole-plane equation \eqref{weakclass} and equilibrium. The stress is uniformly positive definite near the origin and dominates a fixed positive multiple of $e_r\sot e_r$ elsewhere. In a smaller core the same positive lower bound holds for every sufficiently fine mollification. Thus $D$ vanishes there. On a closed annulus away from zero the mollified radial projectors converge uniformly. Positivity and the vanishing pairing give $\int e_r^T\dd D\,e_r=0$ on each such annulus, including the outer rim. The density of $D$ with respect to $\tr D$ is positive semidefinite, so zero radial quadratic form implies $De_r=0$ as a vector measure.
 
 Now $\partial_r v=0$ and the trace gives $v=0$. The difference $w$ between the zero-extended displacement and the proposed one satisfies $(Ew)e_r=0$ on the punctured plane. In polar coordinates this gives first $\partial_r w_r=0$, then $\partial_r(w_\theta/r)=0$, since $w_r=0$ by compact support. These are distributional identities on annuli and hold across the rim. Thus $w=0$, and the measure identity fixes $D$. The same argument applies to the tensile flat solution. Compactness gives convergence of the entire sequence.
 \end{proof}
@@ -448,7 +462,7 @@ In $S'_{a_c}$ the derivative is in $r$. In particular $R_*,g>0$ and $\delta\down
    \int_0^\infty(|\phi'|^2+x\phi^2)\dd x,\qquad
  c_*=\zeta R_*^{1/3} g^{2/3}.
 \end{equation}
-The weighted term gives tightness, so the minimum exists and is positive. Its Euler equation is $-\phi''+x\phi=\zeta\phi$, with $\phi(0)=0$. The normalized first eigenfunction is unique up to sign by uniqueness of the initial value problem.
+The weighted term gives tightness, so the minimum exists and is positive. Its Euler equation is $-\phi''+x\phi=\zeta\phi$, with $\phi(0)=0$. The normalized first eigenfunction is unique up to sign by uniqueness of the initial value problem. Replacing it by its absolute value preserves the minimum. A nonnegative minimizer cannot have an interior zero, as its derivative would vanish there too. After translation it gives the decaying Airy solution $\operatorname{Ai}(x-\zeta)$ up to scale. Indeed it tends to zero by $H^1$ integrability, and the decaying solution is unique up to scale by the constant Wronskian (or convexity on the positive half-line). Hence $-\zeta$ is the largest zero of $\operatorname{Ai}$.
 
 \begin{theorem}\label{airy}
 Let $\beta_a$ be the minimum quotient of Theorem~\ref{critical} in the composite disk. For any angular frequency $m_a$ present in a minimizing eigenfunction,
@@ -458,7 +472,7 @@ Let $\beta_a$ be the minimum quotient of Theorem~\ref{critical} in the composite
  \lim_{a\uparrow a_c}\frac{\delta^{3/2}m_a}{a}
    =\left(\frac{4c_*}{3}\right)^{3/2}.
 \end{equation}
-Here $m_a$ is the nonnegative integer frequency, with sine and cosine counted together. The radial profiles on the scale $(r-a)/\delta$ converge in $L^2$, up to normalization and sign, to a dilation of the first eigenfunction in \eqref{airyval}, extended by zero to the negative half-line.
+Here $m_a$ is the nonnegative integer frequency, with sine and cosine counted together. For each nonzero real sine or cosine component the radial profiles on the scale $(r-a)/\delta$ converge in $L^2$, up to normalization and sign, to a dilation of the first eigenfunction in \eqref{airyval}, extended by zero to the negative half-line.
 \end{theorem}
 
 \begin{proof}
@@ -497,33 +511,60 @@ Indeed the $m^2 f/r^2$ term dominates in \eqref{aform}. By rescaling \eqref{airy
 
 \smallskip
 \noindent\emph{Concentration at the interface.}
-For a minimizing mode normalize $\int_0^1 f^2\dd r=1$. The radial stress is bounded below by a uniform positive constant. The same holds for the core hoop stress and for the derivative of the outer hoop stress. Hence \eqref{bform} and $\mathcal B_m>0$ imply $m>0$ and
+The axisymmetric mode has $\mathcal B_0\le0$ by \eqref{bform}. For $m\ge1$ the angular part of the $H^1$ norm gives $\int_0^1 f^2/r\dd r<\infty$, so we may normalize a minimizing component by $\int_0^1 f^2\dd r=1$. The radial stress is bounded below by a uniform positive constant. The same holds for the core hoop stress and for the derivative of the outer hoop stress. Hence \eqref{bform} and $\mathcal B_m>0$ imply $m>0$ and
 \begin{equation}\label{localize}
  \int_0^1 r|f'|^2\dd r\le C m^2\delta,\qquad
  \int_0^a f^2\dd r+\int_a^1(r-a)f^2\dd r\le C\delta .
 \end{equation}
-Indeed, use $S_0(r)\ge-\delta+c(r-a)$ outside the core and $a$ bounded away from zero. Also $\mathcal B_m\le C m^2\delta$. For $m\ge2$, the identity following \eqref{aform} gives $\mathcal A_m\ge c m^4$ and \eqref{upper} yields $m^2\delta^3\le C$. This last bound holds trivially for $m=1$.
+Indeed, use $S_0(r)\ge-\delta+c(r-a)$ outside the core and $a$ bounded away from zero. Also $\mathcal B_m\le C m^2\delta$. For $m\ge2$, use $|Z-Y/m|^2\le2(Z^2+Y^2)$. The identity following \eqref{aform} gives
+\[
+ \mathcal A_m\ge c(m^2-1)^2\int_0^1 f^2 r^{-3}\dd r\ge c' m^4.
+\]
+Combining this with $\mathcal A_m=\beta_a\mathcal B_m\le C\delta^{-4}m^2\delta$ gives $m^2\delta^3\le C$. This last bound holds trivially for $m=1$.
 
 Pass to a subsequence with $\kappa_a\to\kappa\ge0$. The rescaled profiles $\phi_a(x)=\sqrt\delta f(a+\delta x)$, set to zero beyond the rescaled interval, are bounded in $H^1$ on every fixed compact interval by \eqref{localize}. Their negative half-line mass tends to zero, and their mass beyond $x=M>0$ is at most $C/M$. Thus a subsequence converges strongly in $L^2(\R)$ to a unit vector $\phi$, vanishing on $x<0$. Local $H^1$ convergence in the weak sense across zero forces $\phi(0)=0$. On each fixed interval $\int|\phi_a'|^2\le C m^2\delta^3$ with the same $C$ once $r\ge a_c/2$ there. This gives $\phi\in H^1_0(0,\infty)$ and excludes $\kappa=0$, since a constant cannot be a unit vector in $L^2(\R)$.
 
 \smallskip
 \noindent\emph{Lower bound and selection.}
-In \eqref{bform} the positive part of the work is confined to a bounded interval in $x\ge0$. Keeping the negative terms on successively larger compact positive intervals and using weak lower semicontinuity gives
+In \eqref{bform} the positive part of the work is confined to a bounded interval in $x\ge0$. Indeed $S_0(a+\delta x)\ge\delta(-1+c x)$ in the shell. On $[0,M]$, $M>1/c$, both stress coefficients after scaling converge uniformly from the outer side. The $f^2$ term converges by strong $L^2$ convergence, and the negative derivative term is upper semicontinuous. Dropping the nonpositive contributions from the core and $x>M$, then sending $M$ to infinity, gives
 \[
  \limsup\frac{\delta^2}a\mathcal B_m\le b_\kappa(\phi).
 \]
-The scaled bending energies are bounded by \eqref{upper} and $\mathcal B_m\le C m^2\delta$. On each compact subinterval of $x>0$ the three quantities $\delta^{7/2}(X,Y,Z)(a+\delta x)$ are therefore bounded in $L^2$. Their distributional limits are $0,0,-\kappa^2\phi$, respectively. In fact the first is $\delta\phi_a''$, the derivative coefficient in the second is $O(\sqrt\delta)$ and in the third it is $O(\delta^2)$. Convexity of the quadratic form gives
+Here $\int_0^\infty x\phi^2\dd x<\infty$ follows from \eqref{localize} by truncation. The scaled bending energies are bounded by \eqref{upper} and $\mathcal B_m\le C m^2\delta$. On each compact subinterval of $x>0$ the three quantities $\delta^{7/2}(X,Y,Z)(a+\delta x)$ are therefore bounded in $L^2$. Their distributional limits are $0,0,-\kappa^2\phi$, respectively. In fact the first is $\delta\phi_a''$, the derivative coefficient in the second is $O(\sqrt\delta)$ and in the third it is $O(\delta^2)$. Convexity of the quadratic form gives
 \[
  \liminf\frac{\delta^6}a\mathcal A_m\ge K_b\kappa^4\int_0^\infty\phi^2\dd x=K_b\kappa^4.
 \]
 This positive bound and \eqref{upper} force $b_\kappa(\phi)>0$. Dividing yields the reverse of \eqref{upper}. With $y=\kappa^{2/3}$ the quotient is $K_b y^4/(y-c_*)$, uniquely minimized at $4c_*/3$. Its value is the first constant in \eqref{airyconstants}. Equality forces $\phi$ to minimize the rescaled Airy form, so every converging subsequence gives the same profile up to sign. This proves both limits.
 \end{proof}
 
-Thus $s_c=(1-\gam)\beta_a/\gam$. The tensile core imposes a zero value on the Airy profile and leaves its first derivative free. This result concerns onset in the limiting energy. Spectral convergence of three-dimensional equilibria is a separate question.
+Thus $s_c=(1-\gam)\beta_a/\gam$. The vanishing mass in the core enforces zero trace. The compactly supported trials approach the optimum by density in the weighted $H^1$ norm, so no additional derivative condition survives.
+
+\subsection*{Comparison with the annular constants}
+The powers in \eqref{airyconstants} are the near-threshold powers of the Lam\'e problem \cite[Eq.~(17) and preceding text]{Tay}. The leading coefficients also have an exact antecedent. To see it, put
+\[
+ \mu^2=\beta_a/K_b,\qquad N=(\zeta a_c^2R_*/3)^{3/4}.
+\]
+Radial equilibrium gives $g=R_*/a_c$ by \eqref{radial} at $S_{a_c}(a_c)=0$. Hence \eqref{airyconstants} reads
+\begin{equation}\label{matchAiry}
+ m_a^2\sim N\mu^{3/2},\qquad \delta\sim(4N/a_c^2)\mu^{-1/2}.
+\end{equation}
+Here $\mu^2$ is the load multiplier divided by the outer bending coefficient. In particular $K_b$ comes from the coefficient of $Z^2$ in \eqref{aform}.
+
+For the annulus of Coman and Bassom \cite{CB,Err}, use the notation of \cite[p.~877, (35)--(37) and the formulas below]{ZAMP}, also \cite[(3.37)--(3.41)]{Liu}. Its radius ratio is $\eta$ and its radial and hoop stresses are $A\pm B/r^2$, where $A,B$ depend on a displacement ratio $\Lambda$. At the zero of the inner hoop stress, $A=\widehat A_0$ and $B=\eta^2\widehat A_0$. With $\nu$ their Poisson ratio, differentiation of \cite[(35)]{ZAMP} gives
+\[
+ \partial_\Lambda (B/\eta^2-A)
+ =\frac{1-\nu-\eta^2(1+\nu)}{\eta(1-\eta^2)}
+ =\frac{1}{\eta^2 G}
+\]
+in their notation. They give $n_C^2\sim N_0^*\mu^{3/2}$ and $\Lambda_C-\Lambda_0\sim 4N_0^*G\mu^{-1/2}$ with $N_0^*=(2\zeta\eta^2\widehat A_0/3)^{3/4}$. In each problem let $r_0$ denote the critical inner or interface radius, $R_0$ its radial stress at zero hoop stress, and $\Delta$ the compressive depth at the moving onset point. Use $R_0=2\widehat A_0$ and $m=n_C$ in the annulus, $R_0=R_*$ and $m=m_a$ in the disk. With $M=\mu r_0\sqrt{R_0}$ both calculations give exactly
+\[
+ m^2\sim(\zeta/3)^{3/4}M^{3/2},\qquad
+ \Delta/R_0\sim4(\zeta/3)^{3/4} M^{-1/2}.
+\] The agreement concerns the leading local law. The annulus has a prescribed inner edge. Here the interface can move, and the limiting trace and concentration of every minimizing mode follow from the full disk quotient.
 
 \section{Taking the membrane limit first}\label{bridge}
 
-We compare the simultaneous limit at $\gam=1$ with a second procedure. First form the quasiconvex membrane density used in the Kru\v z\'ik--Riva conjecture (2.1), at each fixed load. Then send the load and the strain to zero together. We show that both procedures give the same displacement functional. Only the joint limit also retains the full strain and the slope measure.
+We compare the simultaneous limit at $\gam=1$ with a second procedure. First form the quasiconvex membrane density used in the Kru\v z\'ik--Riva conjecture (2.1), at each fixed load. Then send the load and the strain to zero together. We show that both procedures give the same displacement functional. The joint limit also retains the full strain and the matrix measure $D$.
 
 For this section assume a finite collection of materials, independent of $t$, assigned on measurable subsets of $S$. For each material assume \eqref{coerc}--\eqref{expansion}, extended continuity, $C^2$ regularity near $\SO$, and the upper bound $W(F)\le C_\eta(1+|F|^p)$ if $\det F\ge\eta>0$. No material isotropy is required. Set
 \[
@@ -589,7 +630,12 @@ The value is $\int_S\Psi_{P(x)}(x,N)\dd x$ if $M^s\preceq0$ and $N_+\in L^2$, an
 \end{theorem}
 
 \begin{proof}
-Apply \eqref{supports} pointwise with the spectral projection onto the positive eigenspace of $e(\nabla z)$. The integral of the positive trace divided by $\eps$ is bounded on energy sublevels. As the integral of the full trace is $\tfrac12\int_S|\nabla z-U|^2$ by the clamp, the negative part is controlled too. Thus $\nabla v_\eps$ is bounded in $L^2$ and $E\wt u_\eps$ in measures. The compactness argument after \eqref{kin} applies.
+Apply \eqref{supports} pointwise with the spectral projection onto the positive eigenspace of $e(\nabla z)$. This gives $\int_S\tr(e(\nabla z)_+)\dd x\le C\eps$, since the projection is bounded. The clamp yields
+\[
+ 0\le\tfrac12\int_S|\nabla z-U|^2\dd x=\int_S\tr e(\nabla z)\dd x.
+\]
+Thus $\int_S|e(\nabla z)|\dd x\le2C\eps$ and $\nabla v_\eps$ is bounded in $L^2$. The identity
+$Eu_\eps=e(\nabla z)/\eps-(\nabla z-U)^T(\nabla z-U)/(2\eps)$ bounds $E\wt u_\eps$ in measures because $u_\eps$ has zero trace. The compactness argument after \eqref{kin} applies.
 
 For any continuous positive semidefinite $\sigma$ on $\ov S$, integrate \eqref{supports}, using
 $e(\nabla z)/\eps=Eu_\eps+\tfrac12\nabla v_\eps\sot\nabla v_\eps+
@@ -598,7 +644,7 @@ Weak lower semicontinuity and the zero extensions give the lower bound
 \[
  \int_{\ov S}\sigma:\dd M-\int_S k_{P(x)}(x,\sigma)\dd x .
 \]
-Its supremum is unchanged by allowing bounded measurable positive semidefinite tests. Approximate them in $L^1(\dd x+|M|)$ by continuous fields and project onto the bounded closed convex range of allowed matrices. On a null set carrying $M^s$ the supremum is infinite unless $M^s\preceq0$. Off that set the pointwise supremum is obtained in the limit by choosing the best among increasing finite subsets of a countable dense set containing zero. This proves the integral lower bound. Uniform coercivity gives $\Psi_s(N)\ge c|N_+|^2-C$ for bounded $s$.
+Its supremum is unchanged by allowing bounded measurable positive semidefinite tests. Approximate them in $L^1(\dd x+|M|)$ by continuous fields and project onto the bounded closed convex range of allowed matrices. On a Lebesgue null set carrying $M^s$, choose arbitrarily large multiples of the positive spectral projection of $\dd M^s/\dd|M^s|$. The supremum is infinite unless $M^s\preceq0$, in which case taking the test zero there is optimal. Off that set the pointwise supremum is obtained in the limit by choosing the best among increasing finite subsets of a countable dense set containing zero. This proves the integral lower bound. Uniform coercivity gives $\Psi_s(N)\ge c|N_+|^2-C$ for bounded $s$.
 
 For finite value choose the unique pointwise minimizing $H$ defining $\Psi_{P(x)}(x,N)$. It is measurable by continuity in the finite-dimensional data and bounded by $C(1+|N_+|)$ by testing with $\iota N_+$. With $B=H'$ and $D=\wt B\dd x-E\wt u$, this is exactly an admissible state in \eqref{weakclass}. Conversely averaging in $t$ and using \eqref{weakclass} gives at least the claimed energy. For recovery take the pairs in \eqref{smooth} and let $z=(x+\eps u_j,\sqrt\eps v_j)$ at fixed $j$. Formula \eqref{expq} gives the integral of $\Psi_{P(x)}$ at $Eu_j+\tfrac12\nabla v_j\sot\nabla v_j$. As $j\to\infty$ these arguments tend strongly to $B$ in $L^2$. Continuity and quadratic growth yield convergence of the integrals, whose limit is at most the energy of the chosen $H$. A diagonal choice finishes the proof.
 \end{proof}
@@ -606,18 +652,32 @@ For finite value choose the unique pointwise minimizing $H$ defining $\Psi_{P(x)
 This comparison concerns the pointwise reduced densities and the clamped three-dimensional limit. It does not require a fixed-pressure dimension reduction theorem for discontinuous material coefficients.
 
 \section*{Scope and disclosure}
-The declaration \texttt{not\_kruzikRivaConjecture} and its verification instructions in \cite{Neon} cover the free-membrane counterexample. The clamped results here are paper proofs. No claim of priority is made for the asymptotic exponents. \href{https://adambetka.com/}{Adam Betka} proposed extending the pressure problem and requested this submission to the project. OpenAI GPT-6 (Codex) developed the derivations, examined the references and wrote the manuscript. It has not been independently refereed.
+The declaration \texttt{not\_kruzikRivaConjecture} and its verification instructions in \cite{Neon} cover the free-membrane counterexample. The clamped results here are paper proofs. We claim no priority for interface localization, the tension-field profile or the leading Airy law. The calculations concern a prescribed volume potential and a lateral clamp. \href{https://adambetka.com/}{Adam Betka} proposed extending the pressure problem and requested this submission to the project. OpenAI GPT-6 (Codex) developed the derivations, examined the references and wrote the manuscript. It has not been independently refereed.
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{24}
 \bibitem{AH} O. Anza Hafsa and J.-P. Mandallena,
 \href{https://arxiv.org/pdf/math/0507310}{The nonlinear membrane energy: variational derivation under the constraint $\det\nabla u>0$},
 Bull. Sci. Math. \textbf{132} (2008), 272--291. Numbering follows the linked preprint.
+\bibitem{BK} P. Bella and R. V. Kohn,
+\href{https://doi.org/10.1002/cpa.21471}{Wrinkles as the result of compressive stresses in an annular thin film}, Comm. Pure Appl. Math. \textbf{67} (2014), 693--747.
+\bibitem{PCMI} P. Bella and R. V. Kohn,
+\href{https://math.nyu.edu/~kohn/pcmi/annulus-problem-notes-for-pcmi.pdf}{The annulus problem, using a von Karman membrane model}, PCMI notes (2014), Sections 2 and 5.
+\bibitem{Bol} K. Bo{\l}botowski,
+\href{https://doi.org/10.1007/s00245-024-10143-4}{Optimal design of plane elastic membranes using the convexified F\"oppl's model}, Appl. Math. Optim. \textbf{90} (2024), article 23.
+\bibitem{WKB} C. D. Coman,
+\href{https://doi.org/10.1007/s00707-012-0761-6}{Some applications of the WKB method to the wrinkling of bi-annular plates in tension}, Acta Mech. \textbf{224} (2013), 399--423.
 \bibitem{CB} C. D. Coman and A. P. Bassom,
 \href{https://doi.org/10.1016/j.jmps.2007.01.006}{On the wrinkling of a pre-stressed annular thin film in tension},
 J. Mech. Phys. Solids \textbf{55} (2007), 1601--1617.
 \bibitem{CB2} C. D. Coman and A. P. Bassom,
 \href{https://doi.org/10.1093/qjmam/hbm009}{Singular behaviour in a generalized boundary eigenvalue problem for annular plates in tension},
 Q. J. Mech. Appl. Math. \textbf{60} (2007), 319--336.
+\bibitem{Err} C. D. Coman and A. P. Bassom,
+\href{https://doi.org/10.1016/j.jmps.2012.02.010}{Erratum to the 2007 paper on a pre-stressed annular thin film}, J. Mech. Phys. Solids \textbf{60} (2012), 1240.
+\bibitem{ZAMP} C. D. Coman and X. Liu,
+\href{https://doi.org/10.1007/s00033-012-0237-5}{Semi-analytical approximations for a class of multi-parameter eigenvalue problems related to tensile buckling}, Z. Angew. Math. Phys. \textbf{64} (2013), 863--883.
+\bibitem{Bi} C. D. Coman and X. Liu,
+\href{https://doi.org/10.1177/1081286513493108}{Buckling-resistant thin annular plates in tension}, Math. Mech. Solids \textbf{19} (2014), 925--951.
 \bibitem{CMM} S. Conti, F. Maggi and S. M\"uller,
 \href{https://doi.org/10.1137/050632567}{Rigorous derivation of F\"oppl's theory for clamped elastic membranes leads to relaxation},
 SIAM J. Math. Anal. \textbf{38} (2006), 657--680.
@@ -626,16 +686,28 @@ SIAM J. Math. Anal. \textbf{38} (2006), 657--680.
 \bibitem{FJM} G. Friesecke, R. D. James and S. M\"uller,
 \href{https://doi.org/10.1007/s00205-005-0400-7}{A hierarchy of plate models derived from nonlinear elasticity by Gamma-convergence},
 Arch. Ration. Mech. Anal. \textbf{180} (2006), 183--236.
+\bibitem{GR} T. H. Giang and F. Riva,
+\href{https://arxiv.org/abs/2610.06048}{Von K\'arm\'an theories for thin elastic shells subject to pressure}, arXiv:2610.06048 (2026).
 \bibitem{KR} M. Kru\v z\'ik and F. Riva,
 \href{https://doi.org/10.1007/s00332-026-10254-y}{The effects of pressure loads in the dimension reduction of elasticity models},
 J. Nonlinear Sci. \textbf{36} (2026), article 37.
 \bibitem{LR} H. Le Dret and A. Raoult,
 \href{https://www.ljll.fr/ledret/publis/preprints/1995-4.pdf}{Quasiconvex envelopes of stored energy densities that are convex with respect to the strain tensor},
 in \emph{Progress in Partial Differential Equations}, Pitman, 1995, 138--146.
+\bibitem{Liu} X. Liu,
+\href{https://theses.gla.ac.uk/4154/1/2013liuphd.pdf}{On some eigenvalue problems for elastic instabilities in tension}, Ph.D. thesis, University of Glasgow, February 2013, Chapters 3--4.
 \bibitem{Mar} R. Marziani,
 \href{https://arxiv.org/abs/2605.19598}{Wrinkling in the Lam\'e problem: a $\Gamma$-convergence approach}, arXiv:2605.19598 (2026).
+\bibitem{Shrink} T. Morimoto, F. Ashida and T. Tomita,
+\href{https://doi.org/10.1016/j.ijmecsci.2020.105610}{Elastic buckling of a free-standing annulus subjected to partial shrinkage}, Int. J. Mech. Sci. \textbf{177} (2020), 105610.
 \bibitem{Neon} Neon, \href{https://github.com/adambetka2/solved-conjectures/pull/46}{Kru\v z\'ik--Riva membrane conjecture (2.1)}, \href{https://github.com/adambetka2/solved-conjectures}{solved-conjectures}, pull request 46,
 \href{https://github.com/adambetka2/solved-conjectures/blob/2a4f38a2599471ad99a795688095794829966e37/conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md}{revision 2a4f38a} (2026).
+\bibitem{Grad} S. Pamulaparthi Venkata, V. Balbi, M. Destrade, D. Accoto and G. Zurlo,
+\href{https://arxiv.org/abs/2506.04148}{Programmable wrinkling for functionally-graded auxetic circular membranes}, Extreme Mech. Lett. \textbf{63} (2023), 102045.
+\bibitem{Pez} M. Pezzulla, S. A. Shillig, P. Nardinocchi and D. P. Holmes,
+\href{https://arxiv.org/abs/1504.03010}{Morphing of geometric composites via residual swelling}, arXiv:1504.03010 (2015).
+\bibitem{Tay} M. Taylor, B. Davidovitch, Z. Qiu and K. Bertoldi,
+\href{https://arxiv.org/abs/1411.6823}{A comparative analysis of numerical approaches to the mechanics of elastic sheets}, J. Mech. Phys. Solids \textbf{79} (2015), 92--107.
 \bibitem{Tob} I. Tobasco,
 \href{https://arxiv.org/abs/1906.02153}{Curvature-driven wrinkling of thin elastic shells}, arXiv:1906.02153 (2019).
 \end{thebibliography}

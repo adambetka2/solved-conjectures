@@ -1,15 +1,15 @@
 # Kružík–Riva 2.1. Hydrostatic pressure loads in nonlinear elastic membranes
 
-**Disproof of Conjecture (2.1) (also Eq. (0.1)) and of pressure-independence of membrane minimizers.** In the 3D-to-2D membrane dimension reduction under constant hydrostatic pressure loads $\pi \in \mathbb{R}$, the quasiconvexified reduced energy density $\mathcal{Q}(W^\pi)_0$ does not differ from the pressureless density $\mathcal{Q}W_0$ by an additive constant, and the minimizers of the limiting membrane energy strictly depend on $\pi$. This holds for both the quasiconvex envelope $\mathcal{Q}$ (supremum of quasiconvex minorants) and the cell-formula envelope $\mathcal{Q}_{\mathrm{cell}}$ (infimum over $C^1_c((0,1)^2;\mathbb{R}^3)$ test maps), on Kružík and Riva's own Section 2.1 test density $W_{\mathrm{KR}}$ for every $\pi > -1$ with $\pi \neq 0$, on an explicit smooth, isotropic, frame-indifferent, stress-free, linearly determinant-controlled $p = 4$ density $W_{\mathrm{iso},4}$ for every $\pi \in \mathbb{R} \setminus \{0\}$, and for a general class of separable compressible hyperelastic densities via a thermodynamic Gibbs-potential gap theorem.
+**Disproof of Kružík–Riva Conjecture (2.1), also numbered (0.1).** The conjecture requires an additive constant in the relaxed density for every admissible material and pressure. Neon's counterexamples also change the free minimizers. For the cubic material of Section 2.1 the comparisons with zero pressure hold for $\pi>-1$, $\pi\ne0$, extending beyond the paper's sufficient lower bound for $p=3$. For the smooth isotropic material with $p=4$ they hold for every nonzero pressure. The general separable theorem below concerns the additive constant under additional hypotheses at positive pressure.
 
 [Kružík & Riva, *Journal of Nonlinear Science* 36, 37 (2026), pp. 4, 7, 10–11, 15–16](https://library.utia.cas.cz/separaty/2026/MTR/kruzik-0648729.pdf) ([DOI 10.1007/s00332-026-10254-y](https://doi.org/10.1007/s00332-026-10254-y) · [arXiv:2504.15864v2](https://arxiv.org/abs/2504.15864)) · [Locked statement](docs/statement.md) · [Definitions](lean/MembranePressure/Statement.lean) · [Source audit](docs/source_audit.md) · [Literature](docs/literature.md)
 
 ## Paper results
 
-These two manuscripts give paper proofs. The Lean declarations below cover the original counterexamples. The additional results have not been formalized or independently refereed.
+The Lean declarations below cover the original counterexamples. Both manuscripts contain additional paper proofs without independent refereeing or formal verification. The [literature comparison](docs/literature.md#what-the-papers-add) distinguishes prior results and the remaining claims.
 
 - [Hydrostatic pressure in nonlinear membranes and the Kružík–Riva conjecture (2.1)](docs/membrane_pressure.pdf) · [LaTeX](docs/membrane_pressure.tex). Theorem 1.1 gives a two-gradient disproof. For the cubic material, equation (7) identifies all free minimizers and Theorem 3.1 computes the relaxed energy and the exact range of every pressure difference. At $\pi>0$ the proposed shift $2\sqrt\pi$ is an unattained supremum. The compactly supported cell tests below give infinite energy at deficient rank, where the quasiconvex envelope is finite.
-- [Hydrostatic buckling of a clamped composite disk](docs/clamped_pressure.pdf) · [LaTeX](docs/clamped_pressure.tex). Theorem 2.1 derives a joint thin-plate and small-pressure limit. For a disk of radius one with shear modulus one, first Lamé parameter zero inside radius $a$ and $L$ outside, the limiting flat state has a finite positive buckling threshold at $0<\gamma<1$ exactly when $L>4$ and $a^2<(L-4)/(3L)$. Here $\gamma=\lim\varepsilon/(\varepsilon+h^2)$, $h$ is the thickness and $\varepsilon$ is the strain scale. Theorems 5.1 and 6.1 give the relaxed ring and the onset asymptotics in their respective regimes. Theorem 7.2 compares the two orders of taking limits on displacements.
+- [Hydrostatic buckling of a clamped composite disk](docs/clamped_pressure.pdf) · [LaTeX](docs/clamped_pressure.tex). Theorem 2.1 derives a joint thin-plate and small-pressure limit. For a disk of radius one with shear modulus one, first Lamé parameter zero inside radius $a$ and $L$ outside, the limiting flat state has a finite positive buckling threshold at $0<\gamma<1$ exactly when $L>4$ and $a^2<(L-4)/(3L)$. Here $\gamma=\lim\varepsilon/(\varepsilon+h^2)$, $h$ is the thickness and $\varepsilon$ is the strain scale. Theorems 5.1 and 6.1 give the relaxed ring and the onset asymptotics in their respective regimes. The onset powers and both dimensionless leading coefficients agree with earlier annular work. Section 6 explains the match and derives the zero trace from an elastic core. At $\gamma=1$ the determined measure includes in-plane deviations. Corollary 2.2 isolates transverse slopes for $\varepsilon=o(h)$. Theorem 7.2 compares the joint limit on displacements with the small-pressure limit of the pointwise reduced densities.
 
 From this directory, rebuild both manuscripts with `latexmk -pdf -cd docs/membrane_pressure.tex docs/clamped_pressure.tex`.
 
@@ -35,30 +35,30 @@ $$
 
 and hence that minimizers of $\mathcal{E}^\pi_{\mathrm{mem}}$ are independent of $\pi$.
 
-In Lean, [Quasiconvexity.lean](lean/MembranePressure/Quasiconvexity.lean) defines Morrey quasiconvexity (`IsQuasiconvex`) on $Q = (0,1)^2$ against $C^1_c(Q; \mathbb{R}^3)$ test maps (`IsTestMap`), together with both standard envelope definitions from Dacorogna (2008):
+In Lean, [Quasiconvexity.lean](lean/MembranePressure/Quasiconvexity.lean) defines Morrey quasiconvexity (`IsQuasiconvex`) on $Q = (0,1)^2$ against $C^1_c(Q; \mathbb{R}^3)$ test maps (`IsTestMap`) and defines two operations.
 
 - `quasiconvexEnvelope f ξ`: $\sup\{ g(\xi) \mid g : \mathbb{R}^{3\times 2} \to \mathbb{R}\text{ quasiconvex},\; g \le f \}$;
 - `quasiconvexCellEnvelope f ξ`: $\inf_{\varphi \in C^1_c(Q;\mathbb{R}^3)} \int_Q f(\xi + \nabla\varphi(x))\,dx$.
 
-Every refutation and minimizer-dependence theorem is proved simultaneously for both envelopes (`quasiconvexEnvelope` and `quasiconvexCellEnvelope`).
+The first operation agrees here with the quasiconvex envelope used in (1.21). Section 2 of the [membrane paper](docs/membrane_pressure.pdf) justifies the change of test class. The second operation is an auxiliary upper bound. At deficient rank its value is infinite because every compactly supported perturbation leaves an untouched strip. The counterexamples apply to both by separate bounds. The affine optimality argument uses a pointwise lower bound valid for arbitrary gradient fields, including weak gradients.
 
 ## Proof
 
 The mechanism separating compressible membranes ($\alpha = 0$) from Kirchhoff bending ($\alpha \in [1,2)$) is that Kirchhoff bending constrains limiting deformations to be isometries ($\nabla' y^T \nabla' y = I$, freezing the area element $|\partial_1 y \wedge \partial_2 y| = 1$), whereas membranes allow arbitrary in-plane stretch.
 
-1. **Universal thermodynamic pressure-shift gap** ([ThermodynamicGap.lean](lean/MembranePressure/ThermodynamicGap.lean)). Consider any separable compressible density $W(F) = A(F_1, F_2) + B(F_3) + \Phi(\det F)$ on $\det F > 0$ ($+\infty$ otherwise), where $A : \mathbb{R}^{3\times 2} \to \mathbb{R}$ is continuous and convex, $B \ge 0$ is continuous at $0$ with $B(0) = 0$, and the elastic contribution has a strictly increasing minimal determinant profile $e(d) = \min_{\det F = d}(A(F_1,F_2) + B(F_3))$. Define the bulk and pure-volumetric Gibbs minima
+1. **Separable thermodynamic pressure-shift gap** ([ThermodynamicGap.lean](lean/MembranePressure/ThermodynamicGap.lean)). Consider any separable compressible density $W(F) = A(F_1, F_2) + B(F_3) + \Phi(\det F)$ on $\det F > 0$ ($+\infty$ otherwise), where $A : \mathbb{R}^{3\times 2} \to \mathbb{R}$ is continuous and convex, $B \ge 0$ is continuous at $0$ with $B(0) = 0$, and the elastic contribution has a strictly increasing attained determinant profile $e(d) = \min_{\det F = d}(A(F_1,F_2) + B(F_3))$. Define the bulk and pure-volumetric Gibbs minima
 
    $$
    m(\pi) := \inf_{d>0}\bigl(e(d) + \Phi(d) + \pi d\bigr), \qquad v(\pi) := \inf_{d>0}\bigl(\Phi(d) + \pi d\bigr).
    $$
 
-   For $\pi > 0$, trichotomy between minimizers $d_0$ of $e + \Phi$ and $d_v$ of $\Phi(d) + \pi d$ (together with Fermat's theorem $\Phi'(d_0) = -\pi < 0$ when $d_0 = d_v$) gives the strict gap
+   For a fixed $\pi>0$ assume that $\Phi$ and $e(d)+\Phi(d)+\pi d$ are bounded below on $d>0$, that $d_0$ and $d_v$ below exist there and that $\Phi$ is differentiable at $d_v$. Comparison of the minimizers $d_0$ of $e + \Phi$ and $d_v$ of $\Phi(d) + \pi d$ (together with Fermat's theorem $\Phi'(d_0) = -\pi < 0$ when $d_0 = d_v$) gives the strict gap
 
    $$
    m(\pi) - m(0) < v(\pi) - v(0)
    $$
 
-   (`bulkGibbs_sub_lt_volGibbs_sub_of_pos`, with the dual strict inequality for $\pi < 0$ in `volGibbs_sub_lt_bulkGibbs_sub_of_neg`). Evaluating at an almost-minimizing bulk matrix $F_0$ bounds any putative constant shift $c$ above by $c \le m(\pi) - m(0) + \varepsilon$. On the other hand, at large flat stretches $\xi_\lambda = \operatorname{diag}(\lambda, \lambda, 0)$ with third column $a_\lambda = (0, 0, d_1/\lambda^2) \to 0$, we have $\det(\xi_\lambda \mid a_\lambda) = d_1$ and $B(a_\lambda) \to 0$, while the continuous convex minorant $A(\zeta) + v(\pi) \le (W^\pi)_0(\zeta)$ passes through quasiconvexification (`le_quasiconvexEnvelope_of_convexOn`) to force $c \ge v(\pi) - v(0) - \varepsilon$. This yields a contradiction for every $\pi > 0$ (`not_const_shift_of_separable_pos`).
+   (`bulkGibbs_sub_lt_volGibbs_sub_of_pos`, with a separate negative-pressure inequality under its own hypotheses in `volGibbs_sub_lt_bulkGibbs_sub_of_neg`). Evaluating at an almost-minimizing bulk matrix $F_0$ bounds any putative constant shift $c$ above by $c \le m(\pi) - m(0) + \varepsilon$. On the other hand, at large flat stretches $\xi_\lambda = \operatorname{diag}(\lambda, \lambda, 0)$ with third column $a_\lambda = (0, 0, d_1/\lambda^2) \to 0$, we have $\det(\xi_\lambda \mid a_\lambda) = d_1$ and $B(a_\lambda) \to 0$, while the continuous convex minorant $A(\zeta) + v(\pi) \le (W^\pi)_0(\zeta)$ passes through quasiconvexification (`le_quasiconvexEnvelope_of_convexOn`) to force $c \ge v(\pi) - v(0) - \varepsilon$. This yields a contradiction for each such $\pi > 0$ (`not_const_shift_of_separable_pos`).
 
 2. **Refutation on Kružík–Riva's Section 2.1 density** ([KruzikRivaModel.lean](lean/MembranePressure/KruzikRivaModel.lean)). Take the exact $p = 3$ density proposed in Section 2.1 of Kružík–Riva (2026, p. 15):
 
@@ -98,7 +98,7 @@ The namespace is `MembranePressure`. All files are imported by the [root module]
 | `isQuasiconvex_of_convexOn` | [Quasiconvexity.lean](lean/MembranePressure/Quasiconvexity.lean) | Every continuous convex function on $\mathbb{R}^{3\times 2}$ is Morrey quasiconvex. |
 | `quasiconvexEnvelope_le_quasiconvexCellEnvelope` | [Quasiconvexity.lean](lean/MembranePressure/Quasiconvexity.lean) | $\mathcal{Q}f(\xi) \le \mathcal{Q}_{\mathrm{cell}}f(\xi)$ for all $f : \mathbb{R}^{3\times 2} \to [-\infty,+\infty]$ and $\xi$. |
 | `bulkGibbs_sub_lt_volGibbs_sub_of_pos` | [ThermodynamicGap.lean](lean/MembranePressure/ThermodynamicGap.lean) | $m(\pi) - m(0) < v(\pi) - v(0)$ for $\pi > 0$ under strictly increasing $e$ and smooth $\Phi$. |
-| `volGibbs_sub_lt_bulkGibbs_sub_of_neg` | [ThermodynamicGap.lean](lean/MembranePressure/ThermodynamicGap.lean) | $v(\pi) - v(0) < m(\pi) - m(0)$ for $\pi < 0$ (dual gap). |
+| `volGibbs_sub_lt_bulkGibbs_sub_of_neg` | [ThermodynamicGap.lean](lean/MembranePressure/ThermodynamicGap.lean) | $v(\pi) - v(0) < m(\pi) - m(0)$ for $\pi < 0$ if $e$ increases strictly, $m(\pi),v(0)$ are attained, $\Phi$ is differentiable at the chosen minimizer of $v(0)$ and $v(\pi),m(0)$ are finite. |
 | `not_const_shift_of_separable_pos` | [ThermodynamicGap.lean](lean/MembranePressure/ThermodynamicGap.lean) | Refutes both `KruzikRivaConjectureFor` and `KruzikRivaCellConjectureFor` for separable compressible densities at $\pi > 0$. |
 | `kruzikRiva_membraneHypotheses` | [KruzikRivaModel.lean](lean/MembranePressure/KruzikRivaModel.lean) | `MembraneHypotheses kruzikRivaDensity 3 (1 / (3 * Real.sqrt 3)) 1`. |
 | `kruzikRiva_formal_formula_false` | [KruzikRivaModel.lean](lean/MembranePressure/KruzikRivaModel.lean) | $2\sqrt{\pi} < \mathcal{Q}(W^\pi_{\mathrm{KR}})_0(0)$ for all $\pi \ge 0$. |
