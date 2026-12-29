@@ -8,6 +8,7 @@ import Frankl.BalancedPowers
 import Frankl.CubeBound
 import Frankl.UnionEntropy
 import Frankl.Cancellation
+import Frankl.PairedTraces
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -130,3 +131,23 @@ import Frankl.Cancellation
 #print axioms Frankl.moebius_product
 #print axioms Frankl.MoebiusGap.defect
 #print axioms Frankl.MoebiusGap.cancellation
+#print axioms Frankl.Blocks.lower
+#print axioms Frankl.Blocks.mass
+#print axioms Frankl.Blocks.size
+#print axioms Frankl.Blocks.exterior
+#print axioms Frankl.Blocks.fixed
+#print axioms Frankl.minimal_tight
+#print axioms Frankl.MinimalTight.half
+#print axioms Frankl.Counterexample.tight_witness
+#print axioms Frankl.EqualSections.split
+#print axioms Frankl.MinimalTight.intersects
+#print axioms Frankl.MinimalTight.variation
+#print axioms Frankl.MinimalTight.base_large
+#print axioms Frankl.MinimalTight.upper_large
+#print axioms Frankl.MinimalTight.signs
+#print axioms Frankl.growth_matching
+#print axioms Frankl.growth_degree
+#print axioms Frankl.MinimalTight.growth
+#print axioms Frankl.ForcesGrowth.private_hits
+#print axioms Frankl.EqualSections.witness
+#print axioms Frankl.MinimalTight.traces

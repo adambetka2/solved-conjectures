@@ -266,6 +266,48 @@ Compress $D$ into a downset. The test $X\subseteq Y$ is invariant under compress
 
 The product gap alone does not distinguish counterexamples. On the chain $\varnothing,\{a\},\{a,b\}$ the values of $C_1$ are $1/3,3/2,2$. Hence $\prod_Y m C_1(Y)=27<36=\prod_Y k_Y^2$, yet $b$ occurs in just one member.
 
+## A smallest tight family and its two sections
+
+Here the minimization changes. As in [Long, p. 1](https://hexagonmath.org/pdf/2612.06957v1#page=1), call a family tight if all degrees are at most half its size and it is union-closed. We require a nonempty family and allow $\{\varnothing\}$. A [block cube](lean/Frankl/BlockCube.lean) contains the empty set, is balanced on its ground, and has $r$ disjoint nonempty members covering the ground and exactly $2^r$ members in total. In a union-closed family these are exactly the unions of subcollections of the $r$ blocks. Repeated columns are allowed.
+
+[Frankl.Counterexample.tight_witness](lean/Frankl/MinimalTight.lean) shows that a counterexample gives a **strictly smaller** tight family $F$ of minimum cardinality among tight families which are not block cubes on the same ambient type. [Frankl.MinimalTight.half](lean/Frankl/MinimalTight.lean) shows that such an $F$ has a point of degree exactly $|F|/2$. In particular $|F|=2a$ is even. For if all degrees were strictly below half, deleting a minimum-size row would give a smaller tight family missing the empty set.
+
+For **each** such point $x$, put $G=\{A\in F:x\notin A\}$ and $U=\{A\in F:x\in A\}$. By [Frankl.MinimalTight.signs](lean/Frankl/SectionSigns.lean) there are distinct points $i,j$, both different from $x$, with
+
+$$d_G(i)>a/2,\qquad d_U(j)>a/2.$$
+
+Consequently $d_U(i)<a/2$ and $d_G(j)<a/2$. With a uniform row of $F$, the covariances of the bit at $x$ with the bits at $i,j$ have opposite signs. The Lean upper section retains $x$. Erasing it is injective there and preserves the other degrees.
+
+### Disjoint blocks in one section
+
+More generally take any [partition](lean/Frankl/EqualSections.lean) of $F$ into union-closed $G,U$ of equal size such that $A\cup B\in U$ for $A\in U$ and $B\in G$. [Frankl.MinimalTight.intersects](lean/Frankl/SectionCube.lean) shows that each row of $U$ meets $\bigcup G$. Otherwise joining the disjoint row to $G$ gives all of $U$, and $G$ is tight. By minimality $G$ is a block cube, so adjoining one further block would give a block cube for $F$.
+
+[Frankl.MinimalTight.upper_large](lean/Frankl/SectionSigns.lean) applies whenever $W\supseteq\bigcup G$ and the rows of $U$ all agree outside $W$. Some point of $W$ has degree above $a/2$ in $U$. Indeed, projection onto $W$ preserves cardinality. A tight projection would contain the empty set by minimality, contrary to the intersection requirement. For the split at $x$ take $W=(\bigcup F)\setminus\{x\}$.
+
+[Frankl.MinimalTight.base_large](lean/Frankl/SectionSigns.lean) gives the point of $G$ above $a/2$. If $G$ were tight it would be a block cube by minimality. Then $U$ is closed under adjoining each of its $r$ disjoint blocks and every point of the blocks occurs in at most half of $U$. The following size bound forces all of $U$ to agree outside the blocks, contradicting the preceding result with $W=\bigcup G$.
+
+In fact let $T$ be any $r$ pairwise disjoint nonempty blocks and let $U$ be any nonempty family closed under adjoining each of them. Assume $2d_U(i)\le |U|$ for each $i\in\bigcup T$. [Frankl.Blocks.exterior and Frankl.Blocks.fixed](lean/Frankl/BlockSize.lean) show that some choice of the exterior $A\setminus\bigcup T$ occurs at least $2^r$ times in $U$. If $|U|\le 2^r$ it is constant.
+
+To see this, encode each $A$ by the [set of nonempty missing parts](lean/Frankl/MissingParts.lean) $C\setminus A$ of the blocks $C\in T$. Their average number is at least $r/2$, by picking one point per block. Choose a nonempty exterior class with average at least this large. Within the class the encoding is injective, and the encodings form a downset since adjoining a block deletes just its missing part. The average in a downset of size $b$ is at most $(\log_2 b)/2$.
+
+### Forced growth and traces
+
+For the same partition let $P\subseteq G$ consist of all $A$ such that
+
+$$\forall R\in U\ \exists B\in G,\qquad A\subsetneq B\subseteq A\cup R.$$
+
+[Frankl.growth_matching and Frankl.growth_degree](lean/Frankl/GrowthRows.lean) give $d_G(i)\le d_U(i)+d_P(i)$ for every $i$. They need only union closure of $G$ and absorption by $U$. For $A\notin P$ in $G$ choose a row $R$ failing the test. Then $A$ is the largest member of $G$ inside $A\cup R$. Thus these choices inject $G\setminus P$ into $U$, preserving each occurrence. By [Frankl.MinimalTight.growth](lean/Frankl/GrowthRows.lean) some $i$ satisfies
+
+$$0<2d_G(i)-a\le d_P(i).$$
+
+For every $A\in P$, [Frankl.EqualSections.witness](lean/Frankl/PairedTraces.lean) gives a set $W\subseteq(\bigcup G)\setminus A$ with $|W|\ge 2$ meeting every row of $U$. For **each** nonempty $B\subseteq W$ there are $L\in G$ and $R\in U$ with
+
+$$A\subseteq L\subseteq R,\qquad W\cap L=W\cap R=B.$$
+
+Take an inclusion-minimal set outside $A$ hitting all strict extensions in $G$. Forced growth makes it hit all of $U$. Shrink it to an inclusion-minimal set $W$ hitting $U$. [Frankl.ForcesGrowth.private_hits](lean/Frankl/PrivatePoints.lean) supplies a singleton trace for each point of $W$ in both $U$ and the strict extensions in $G$. A singleton hitting set for $U$ in $\bigcup G$ would have degree greater than $a$ in $F$. Unions give the paired rows. In the split at $x$, the traces on $W\cup\{x\}$ therefore omit precisely $\{x\}$, even when restricted to rows containing $A$. [Frankl.MinimalTight.traces](lean/Frankl/PairedTraces.lean) lets us take $A$ through a point above half in $G$.
+
+I have not excluded these equal sections. The two opposite degree imbalances and the missing singleton trace are simultaneous requirements.
+
 ## Remaining implication
 
 I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.

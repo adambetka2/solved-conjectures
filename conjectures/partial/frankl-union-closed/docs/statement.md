@@ -21,3 +21,11 @@ Working in the complementary intersection-closed system, put $D\wedge Z=\{A\cap 
 $$\log_2 |D\wedge Z|\ \ge\ \tfrac12\log_2|D|+\mathbb E|A\cap W|+H(R\cap W)-|W|.$$
 
 Use a compression of the masks to count distinct projections. Compress $D$ only outside $W$ and control its sections using disjoint intervals as in [Bruhn and Schaudt, Lemmas 27–29](https://arxiv.org/pdf/1309.3297#page=23). Count each section with a squared shadow size, using half coverage of the remaining coordinates to bound the sum. This is an auxiliary target. An arbitrary counterexample need not have an independent family of fair bits on a chosen set of coordinates.
+
+## Equal sections
+
+Call a nonempty union-closed family tight if all degrees are at most half the family size. A block cube contains the empty set, is balanced on its ground and contains a collection of pairwise disjoint nonempty members covering the ground, with the family size equal to two to the power of the collection size. By closure these are all unions of subcollections.
+
+Select a smallest tight family which is not a block cube, if one exists. Prove that the family has a point of degree exactly half and that at any such point each of the two sections contains a point of degree strictly above half its own size. The sections are obtained by fixing the point to be absent or present, omitting it afterwards. The two points above half must be different. The intended comparison also asks what follows for ordered compressions of the two complementary sections. This uses the notion of tightness in [Long](https://hexagonmath.org/pdf/2612.06957v1#page=1). A counterexample to the original conjecture supplies a tight family which is not a block cube.
+
+If one section is a block cube, the other is closed under adjoining each of its blocks. Encode the parts missing from the blocks, keeping the exterior fixed. These encodings form a downset. Use the upper bound on the average size of a member of a downset to constrain how many different exteriors can occur.

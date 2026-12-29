@@ -53,3 +53,13 @@ public import Frankl.MeetCost
 public import Frankl.PrincipalSize
 public import Frankl.MoebiusGap
 public import Frankl.Cancellation
+public import Frankl.BlockCube
+public import Frankl.MissingParts
+public import Frankl.BlockSize
+public import Frankl.MinimalTight
+public import Frankl.EqualSections
+public import Frankl.SectionCube
+public import Frankl.SectionSigns
+public import Frankl.GrowthRows
+public import Frankl.PrivatePoints
+public import Frankl.PairedTraces
