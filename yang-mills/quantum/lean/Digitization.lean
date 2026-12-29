@@ -10,3 +10,6 @@ public import Digitization.AlmostCommuting
 public import Digitization.GaugeCoordinates
 public import Digitization.BoundaryPacking
 public import Digitization.ChargedMatter
+public import Digitization.CoreEquivalence
+public import Digitization.ConcreteShellSystem
+public import Digitization.OperatorLiebRobinson

@@ -10,6 +10,7 @@ open scoped BigOperators InnerProductSpace Matrix Matrix.Norms.Frobenius
 open MeasureTheory Set Finset Real Topology Filter Matrix
 open YMMassGap.SUNRigidity
 open YMMassGap.QuantumRigidity.SUNHamiltonianForm
+open YMMassGap.QuantumRigidity.SUNPlaquetteComm
 open Digitization.MultiLinkForm
 open Digitization.GaugeGround
 open Digitization.AgmonWeight
@@ -20,6 +21,9 @@ open Digitization.AlmostCommuting
 open Digitization.GaugeCoordinates
 open Digitization.BoundaryPacking
 open Digitization.ChargedMatter
+open Digitization.CoreEquivalence
+open Digitization.ConcreteShellSystem
+open Digitization.OperatorLiebRobinson
 
 namespace Digitization.StatementAudit
 
@@ -683,5 +687,477 @@ example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSp
     let C1 := sys.C0 + 1
     ∀ φ ∈ Win, ‖W φ‖ ≤ Real.sqrt 2 * Real.exp (2 * α * (E + C1 * (S.card : ℝ))) * ‖φ‖ :=
   sys.agmon_uniform_bound Win E hE hWin_inv hWin_norm S b
+
+example {N : ℕ} [Fact (2 ≤ N)] (lam : Fin N → ℕ)
+    (hanti : Antitone lam) (hlast : lam ⟨N - 1, by have h : 2 ≤ N := Fact.out; omega⟩ = 0) :
+    (lam ⟨0, by have h : 2 ≤ N := Fact.out; omega⟩ : ℝ) ^ 2 / 2 ≤ weylCasimir lam :=
+  weylCasimir_ge_half_sq lam hanti hlast
+
+example {N M : ℕ} [Fact (2 ≤ N)] (f : MultiLinkState N M)
+    (Q1 Q2 : Cfg N M → ℝ) (hQ1 : Continuous Q1) (hQ2 : Continuous Q2) {η : ℝ} (hη : 0 < η) :
+    ∃ R : ℝ, 0 < R ∧
+      |∫ x, mollifyWave R f x ^ 2 ∂cfgHaar N M - multiMass f| ≤ η ∧
+      |∫ x, Q1 x * mollifyWave R f x ^ 2 ∂cfgHaar N M - ∫ x, Q1 x * f.wave x ^ 2 ∂cfgHaar N M| ≤ η ∧
+      |∫ x, Q2 x * mollifyWave R f x ^ 2 ∂cfgHaar N M - ∫ x, Q2 x * f.wave x ^ 2 ∂cfgHaar N M| ≤ η :=
+  mollifyWave_simultaneous_approx f Q1 Q2 hQ1 hQ2 hη
+
+example {N M : ℕ} [Fact (2 ≤ N)] {R : ℝ} (hR : 0 < R) (f : MultiLinkState N M) (e : Fin M) :
+    linkKin e (mollifySmooth R hR f).toMultiLinkState ≤ linkKin e f :=
+  mollifySmooth_linkKin_le hR f e
+
+example {N M P : ℕ} [Fact (2 ≤ N)] (L : PlaquetteModel N M P) {κ J : ℝ}
+    (hκ : 0 ≤ κ) (hJ : 0 ≤ J) :
+    coreBottom L κ J = multiBottom L κ J :=
+  coreBottom_eq_multiBottom L hκ hJ
+
+example {N V M P : ℕ} [Fact (2 ≤ N)] (G : GaugeLattice N V M P) {κ J : ℝ}
+    (hκ : 0 ≤ κ) (hJ : 0 ≤ J) :
+    physBottom G κ J = multiBottom G.model κ J :=
+  physBottom_eq_multiBottom G hκ hJ
+
+example {N V M P : ℕ} [Fact (2 ≤ N)] (G : GaugeLattice N V M P) {κ J : ℝ}
+    (hκ : 0 ≤ κ) (hJ : 0 ≤ J) :
+    physBottom G κ J = complexMultiBottom G.model κ J :=
+  physBottom_eq_complexMultiBottom G hκ hJ
+
+example {N V M P : ℕ} [Fact (2 ≤ N)] (G : HiggsLattice N V M P)
+    {g γ J : ℝ} (hg : 0 < g) (hγ : 0 < γ) (hJ : 0 < J) :
+    G.coreBottom g γ J = G.bottom g γ J :=
+  higgs_coreBottom_eq_bottom G hg hγ hJ
+
+example {N V M P : ℕ} [Fact (2 ≤ N)] (G : HiggsLattice N V M P)
+    {g γ J : ℝ} (hg : 0 < g) (hγ : 0 < γ) (hJ : 0 < J) :
+    G.physCoreBottom g γ J = G.bottom g γ J :=
+  higgs_physCoreBottom_eq_bottom G hg hγ hJ
+
+example {Ω : Type*} [TopologicalSpace Ω]
+    [CompactSpace Ω] [SecondCountableTopology Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] [Measure.IsOpenPosMeasure μ]
+    {K : Ω → Ω → ℝ} (hK_cont : Continuous (fun p : Ω × Ω => K p.1 p.2))
+    (hK_symm : ∀ x y, K x y = K y x) (hK_pos : ∀ x y, 0 < K x y)
+    {lam : ℝ}
+    (hmax : ∀ u : Ω → ℝ, Continuous u →
+      ∫ x, u x * (∫ y, K x y * u y ∂μ) ∂μ ≤ lam * ∫ x, u x ^ 2 ∂μ)
+    {f : Ω → ℝ} (hf_cont : Continuous f) (hf_nz : ∃ x, f x ≠ 0)
+    (hf_eig : ∀ x, ∫ y, K x y * f y ∂μ = lam * f x) :
+    0 < lam ∧
+    ((∀ x, 0 < f x) ∨ (∀ x, f x < 0)) ∧
+    (∀ g : Ω → ℝ, Continuous g → (∀ x, ∫ y, K x y * g y ∂μ = lam * g x) →
+      ∃ c : ℝ, ∀ x, g x = c * f x) ∧
+    (∀ α : Ω ≃ₜ Ω, MeasurePreserving α μ μ →
+      (∀ x y, K (α x) (α y) = K x y) → ∀ x, f (α x) = f x) :=
+  positivity_improving_ground_unique_invariant hK_cont hK_symm hK_pos hmax hf_cont hf_nz hf_eig
+
+example (N : ℕ) [Fact (2 ≤ N)] :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ {V M P d : ℕ} (G : GaugeLattice N V M P) (pid : Fin P) (idx : Fin 4)
+        (e : Fin M), ((G.model.plaq pid).links idx).link = e →
+        G.src e ≠ G.dst e →
+        ∀ (ψ : Cfg N M → ℂ), Continuous ψ →
+        (∀ h x, ψ (gaugeAct G.src G.dst h x) = ψ x) →
+        (∫ x, ‖ψ x‖ ^ 2 ∂cfgHaar N M = 1) →
+        ∀ (φ : Fin d → SUN N → ℂ), (∀ k, Continuous (φ k)) →
+        (∀ k l, ∫ u : SUN N, star (φ k u) * φ l u ∂sunHaar N = if k = l then 1 else 0) →
+        ∀ (A g η δ : ℝ), 0 < A → 0 < g → 0 ≤ δ →
+        0 ≤ η → Real.sqrt δ < η →
+        (∫ x, (G.model.plaq pid).deficit x * ‖ψ x‖ ^ 2 ∂cfgHaar N M ≤
+          δ * (A * g) ^ 2 / (2 * (N : ℝ))) →
+        η ^ 2 ≤ singleLinkProjNormSq e φ ψ →
+        c * (η - Real.sqrt δ) ^ 2 * (A * g)⁻¹ ^ (N ^ 2 - 1) ≤ (d : ℝ) :=
+  concrete_single_link_rank_lower_bound N
+
+example (N : ℕ) [Fact (2 ≤ N)] :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ {V M P d : ℕ} (G : GaugeLattice N V M P) (pid : Fin P) (idx : Fin 4)
+        (e : Fin M), ((G.model.plaq pid).links idx).link = e →
+        G.src e ≠ G.dst e →
+        ∀ (ψ : ComplexMultiState N M),
+        (∀ h x, ψ.re.wave (gaugeAct G.src G.dst h x) = ψ.re.wave x ∧
+          ψ.im.wave (gaugeAct G.src G.dst h x) = ψ.im.wave x) →
+        complexMultiMass ψ = 1 →
+        ∀ (φ : Fin d → SUN N → ℂ), (∀ k, Continuous (φ k)) →
+        (∀ k l, ∫ u : SUN N, star (φ k u) * φ l u ∂sunHaar N = if k = l then 1 else 0) →
+        ∀ (A g η Ewin : ℝ), 0 < A → 0 < g → 0 ≤ Ewin →
+        0 ≤ η → Real.sqrt (2 * (N : ℝ) * Ewin / A ^ 2) < η →
+        complexMultiEnergy G.model (g ^ 2) (g ^ 2)⁻¹ ψ ≤ Ewin →
+        η ^ 2 ≤ singleLinkProjNormSq e φ (fun x => ⟨ψ.re.wave x, ψ.im.wave x⟩) →
+        c * (η - Real.sqrt (2 * (N : ℝ) * Ewin / A ^ 2)) ^ 2 * (A * g)⁻¹ ^ (N ^ 2 - 1) ≤ (d : ℝ) :=
+  concrete_energy_window_rank_lower_bound N
+
+example (N M : ℕ) :
+    (entryPolySubalgebra N M).topologicalClosure = ⊤ :=
+  matrixPoly_dense_continuous N M
+
+example {N B : ℕ} [Fact (2 ≤ N)] {f h : PolySpace N B} {lam mu : ℝ}
+    (hf : polyCasimirLin B f = (lam : ℂ) • f)
+    (hh : polyCasimirLin B h = (mu : ℂ) • h)
+    (g : GenIdx N)
+    (hne : ∫ u : SUN N, star (h.fn u) * (sunGen N g u * f.fn u) ∂sunHaar N ≠ 0) :
+    |Real.sqrt mu - Real.sqrt lam| ≤ Real.sqrt (fundamentalCasimir N) :=
+  casimir_tensor_shift_bound hf hh g hne
+
+example {N M B : ℕ} [Fact (2 ≤ N)] (w : List (SignedLink M)) (hw : (w.map SignedLink.link).Nodup)
+    (supp : Finset (Fin M)) (hsupp : ∀ e, e ∈ w.map SignedLink.link → e ∈ supp)
+    (j j' : Fin M → ℕ) (v : MultiPolySpace N M B) :
+    let W : Cfg N M → ℝ := fun x => 1 - normTrace (wordHol w x)
+    have hW : Continuous W := continuous_const.sub (continuous_normTrace.comp (continuous_wordHol w))
+    multiShellProj j' (multiPotOp W hW (multiShellProj j v)) ≠ 0 →
+      (∀ e ∈ supp, |(j e : ℝ) - (j' e : ℝ)| ≤ (N : ℝ)) ∧ (∀ e ∉ supp, j e = j' e) :=
+  wordDeficit_op_band w hw supp hsupp j j' v
+
+example (N : ℕ) [Fact (2 ≤ N)] :
+    ∃ C_f : ℝ, 0 ≤ C_f ∧
+      ∀ {M P k : ℕ} (L : PlaquetteModel N M P),
+        (∀ e, L.linkDegree e ≤ k) →
+        ∀ (B : ℕ) (g : ℝ), 0 < g → g ≤ 1 →
+          ∃ sys : ShellSystem (MultiPolySpace N M B) M P,
+            sys.g = g ∧ sys.kMax = k ∧ sys.J = N ∧
+            sys.E0 = complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ ∧
+            sys.C0 = C_f * Real.sqrt (1 + (k : ℝ)) :=
+  plaquetteModel_shellSystem N
+
+example (N : ℕ) [Fact (2 ≤ N)] :
+    ∃ C_kin : ℝ, 0 ≤ C_kin ∧
+      ∀ {V M P : ℕ} (G : HiggsLattice N V M P) (B : ℕ) {g γ J C0_J : ℝ},
+        0 < g → g ≤ 1 → 0 < γ → 1 ≤ J → J ≤ C0_J * g⁻¹ ^ 2 → 0 ≤ C0_J →
+        ∃ sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M),
+          sys.Jstep = N ∧ sys.E0 = G.bottom g γ J ∧
+          sys.C0 = 4 * max 1 γ * C_kin +
+            ((G.plaqDeg : ℝ) + C0_J + (G.siteDeg : ℝ)) / (8 * (N : ℝ)) :=
+  higgsLattice_shellSystem N
+
+example (N : ℕ) [Fact (2 ≤ N)] :
+    ∃ C_f : ℝ, 0 ≤ C_f ∧
+      ∀ {M P k : ℕ} (L : PlaquetteModel N M P),
+        (∀ e, L.linkDegree e ≤ k) →
+        ∀ (B : ℕ) (g : ℝ), 0 < g → g ≤ 1 →
+          ∃ sys : ShellSystem (MultiPolySpace N M B) M P,
+            sys.g = g ∧ sys.kMax = k ∧ sys.J = N ∧
+            sys.E0 = complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ ∧
+            sys.C0 = C_f * Real.sqrt (1 + (k : ℝ)) ∧
+            (∀ (Win : Submodule ℂ (MultiPolySpace N M B)) (E : ℝ), 0 ≤ E →
+              (∀ ψ ∈ Win, sys.A ψ ∈ Win) →
+              (∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖) →
+              (∀ (S : Finset (Fin M)) (b : ℝ) (φ : MultiPolySpace N M B), φ ∈ Win →
+                ‖sys.diagWeight (sys.agmonWeight S sys.agmonAlpha b) φ‖ ≤
+                  Real.sqrt 2 * Real.exp (2 * sys.agmonAlpha * (E + (sys.C0 + 1) * (S.card : ℝ))) * ‖φ‖) ∧
+              (∀ (e : Fin M) (R : ℝ), 0 ≤ R → ∀ φ ∈ Win,
+                let α := sys.agmonAlpha
+                let C1 := sys.C0 + 1
+                let K_α := 2 + 12 / α + 576 / α ^ 2
+                let Excess := sys.shells.filter fun j => R < sys.g * ((j e : ℝ) + 1)
+                let P_exc : MultiPolySpace N M B →L[ℂ] MultiPolySpace N M B := ∑ j ∈ Excess, sys.Q j
+                ‖sys.T e φ‖ ≤ Real.sqrt 2 * K_α * Real.exp (2 * α * (E + C1)) * ‖φ‖ ∧
+                ‖(sys.T e - (R ^ 2 : ℂ) • (1 : MultiPolySpace N M B →L[ℂ] MultiPolySpace N M B)) (P_exc φ)‖ ≤
+                  Real.sqrt 2 * K_α *
+                    Real.exp (2 * α * (E + C1) -
+                      (α / 2) * (sys.g ^ 2)⁻¹ * agmonF (sys.g * max (R - sys.g) 0)) * ‖φ‖)) :=
+  plaquetteModel_concrete_agmon_bound N
+
+example (N : ℕ) [Fact (2 ≤ N)] :
+    ∃ C_kin : ℝ, 0 ≤ C_kin ∧
+      ∀ {V M P : ℕ} (G : HiggsLattice N V M P) (B : ℕ) {g γ J C0_J : ℝ},
+        0 < g → g ≤ 1 → 0 < γ → 1 ≤ J → J ≤ C0_J * g⁻¹ ^ 2 → 0 ≤ C0_J →
+        ∃ sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M),
+          sys.Jstep = N ∧ sys.E0 = G.bottom g γ J ∧
+          sys.C0 = 4 * max 1 γ * C_kin +
+            ((G.plaqDeg : ℝ) + C0_J + (G.siteDeg : ℝ)) / (8 * (N : ℝ)) ∧
+          (∀ (Win : Submodule ℂ (MultiPolySpace N (V + M) B)) (E : ℝ), 0 ≤ E →
+            (∀ ψ ∈ Win, sys.A ψ ∈ Win) →
+            (∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖) →
+            ∀ (S : Finset (Fin (V + M))) (b : ℝ) (φ : MultiPolySpace N (V + M) B), φ ∈ Win →
+              let α : ℝ := min (1 / (2 * ((sys.Jstep : ℝ) + 1)))
+                (1 / (8 * ((sys.Jstep : ℝ) + 1) *
+                  Real.sqrt ((sys.C_coup * ((sys.kMax : ℝ) + 1) * ((2 * sys.Jstep + 1 : ℕ) ^ 4 : ℝ)) *
+                    (1 + sys.kUpper * ((sys.Jstep : ℝ) + 1) ^ 2) + 1)))
+              ‖sys.diagWeight (sys.agmonWeight S α b) φ‖ ≤
+                Real.sqrt 2 * Real.exp (2 * α * (E + (sys.C0 + 1) * (S.card : ℝ))) * ‖φ‖) :=
+  higgsLattice_concrete_agmon_bound N
+
+example {N : ℕ} [Fact (2 ≤ N)] :
+    weylCasimir (fun i : Fin N => if i.val = 0 then 1 else 0) = fundamentalCasimir N :=
+  weylCasimir_fundamental
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) {M : ℝ} (hM : 0 ≤ M)
+    (hG_bdd : ∀ r, ‖G r‖ ≤ M) (t s : ℝ) :
+    dysonProp G t s = 1 + ∫ r in s..t, (-Complex.I) • (G r * dysonProp G r s) :=
+  dysonProp_integral_eq G hG hM hG_bdd t s
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) {M : ℝ} (hM : 0 ≤ M)
+    (hG_bdd : ∀ r, ‖G r‖ ≤ M) (t s : ℝ) :
+    HasDerivAt (fun u => dysonProp G u s) ((-Complex.I) • (G t * dysonProp G t s)) t :=
+  dysonProp_hasDerivAt G hG hM hG_bdd t s
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) (hG_sa : ∀ r, IsSelfAdjoint (G r))
+    {M : ℝ} (hM : 0 ≤ M) (hG_bdd : ∀ r, ‖G r‖ ≤ M) (t s : ℝ) (v : H) :
+    ‖dysonProp G t s v‖ = ‖v‖ :=
+  dysonProp_norm_apply G hG hG_sa hM hG_bdd t s v
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) (hG_sa : ∀ r, IsSelfAdjoint (G r))
+    {M : ℝ} (hM : 0 ≤ M) (hG_bdd : ∀ r, ‖G r‖ ≤ M)
+    (W : ℝ → H →L[ℂ] H) (s : ℝ)
+    (hW : ∀ r, HasDerivAt W ((-Complex.I) • (G r * W r)) r) (t : ℝ) :
+    W t = dysonProp G t s * W s :=
+  dysonProp_unique G hG hG_sa hM hG_bdd W s hW t
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) (hG_sa : ∀ r, IsSelfAdjoint (G r))
+    {M : ℝ} (hM : 0 ≤ M) (hG_bdd : ∀ r, ‖G r‖ ≤ M) (t r s : ℝ) :
+    dysonProp G t r * dysonProp G r s = dysonProp G t s :=
+  dysonProp_comp G hG hG_sa hM hG_bdd t r s
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) (hG_sa : ∀ r, IsSelfAdjoint (G r))
+    {M : ℝ} (hM : 0 ≤ M) (hG_bdd : ∀ r, ‖G r‖ ≤ M) (t s : ℝ) :
+    ContinuousLinearMap.adjoint (dysonProp G t s) = dysonProp G s t :=
+  dysonProp_adjoint G hG hG_sa hM hG_bdd t s
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (H0 : H →L[ℂ] H) (hH0 : IsSelfAdjoint H0) (t s : ℝ) :
+    dysonProp (fun _ => H0) t s = NormedSpace.exp ((-Complex.I * ((t - s : ℝ) : ℂ)) • H0) :=
+  dysonProp_const H0 hH0 t s
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (B C : H →L[ℂ] H) (hB : IsSelfAdjoint B) (hC : IsSelfAdjoint C) (t s : ℝ) :
+    let H_I : ℝ → H →L[ℂ] H := fun r =>
+      NormedSpace.exp ((Complex.I * (r : ℂ)) • B) * C *
+        NormedSpace.exp ((-Complex.I * (r : ℂ)) • B)
+    dysonProp H_I t s =
+      NormedSpace.exp ((Complex.I * (t : ℂ)) • B) *
+        NormedSpace.exp ((-Complex.I * ((t - s : ℝ) : ℂ)) • (B + C)) *
+        NormedSpace.exp ((-Complex.I * (s : ℂ)) • B) :=
+  dysonProp_interaction_eq B C hB hC t s
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G) {M : ℝ} (hM : 0 ≤ M)
+    (hG_bdd : ∀ r, ‖G r‖ ≤ M) (t s : ℝ) (m : ℕ)
+    (hm : 2 * Real.exp 1 * (M * |t - s|) ≤ (m : ℝ)) :
+    ‖dysonProp G t s - ∑ n ∈ Finset.range m, dysonTerm G n t s‖ ≤ 2 * (1 / 2 : ℝ) ^ m :=
+  dysonProp_trunc_error G hG hM hG_bdd t s m hm
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G1 G2 : ℝ → H →L[ℂ] H)
+    (hG1 : Continuous G1) (hG1_sa : ∀ r, IsSelfAdjoint (G1 r)) {M1 : ℝ} (hM1 : 0 ≤ M1)
+    (hG1_bdd : ∀ r, ‖G1 r‖ ≤ M1)
+    (hG2 : Continuous G2) (hG2_sa : ∀ r, IsSelfAdjoint (G2 r)) {M2 : ℝ} (hM2 : 0 ≤ M2)
+    (hG2_bdd : ∀ r, ‖G2 r‖ ≤ M2)
+    (t s : ℝ) (hst : s ≤ t) :
+    ‖dysonProp G1 t s - dysonProp G2 t s‖ ≤ ∫ r in s..t, ‖G1 r - G2 r‖ :=
+  dysonProp_diff_duhamel G1 G2 hG1 hG1_sa hM1 hG1_bdd hG2 hG2_sa hM2 hG2_bdd t s hst
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {V : Type*} [Fintype V] [DecidableEq V]
+    (H_term : V → ℝ → H →L[ℂ] H) (J0 : ℝ) (hJ0 : 0 ≤ J0)
+    (hcont : ∀ z, Continuous (H_term z))
+    (hsa : ∀ z r, IsSelfAdjoint (H_term z r))
+    (hbdd : ∀ z r, ‖H_term z r‖ ≤ J0)
+    (adj : V → Finset V) (Δ : ℕ) (hdeg : ∀ y, (adj y).card ≤ Δ)
+    (hoverlap : ∀ y z, z ∉ adj y → ∀ r u, Commute (H_term z r) (H_term y u))
+    (O : H →L[ℂ] H) (X : Finset V) (d : V → ℕ)
+    (hO_comm : ∀ y ∉ X, ∀ u, Commute O (H_term y u))
+    (hX : ∀ y ∈ X, d y = 0)
+    (hstep : ∀ y, ∀ z ∈ adj y, d y ≤ d z + 1)
+    (t s : ℝ) (hst : s ≤ t) :
+    let H_tot : ℝ → H →L[ℂ] H := fun r => ∑ z : V, H_term z r
+    ∀ y : V,
+      ‖heisenbergProp H_tot t s O * H_term y s - H_term y s * heisenbergProp H_tot t s O‖ ≤
+        2 * ‖O‖ * J0 * Real.exp (2 * Real.exp 1 * J0 * (Δ : ℝ) * (t - s) - (d y : ℝ)) :=
+  operator_lieb_robinson_local_term H_term J0 hJ0 hcont hsa hbdd adj Δ hdeg hoverlap O X d hO_comm
+    hX hstep t s hst
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {V : Type*} [Fintype V] [DecidableEq V]
+    (H_term : V → ℝ → H →L[ℂ] H) (J0 : ℝ) (hJ0 : 0 ≤ J0)
+    (hcont : ∀ z, Continuous (H_term z))
+    (hsa : ∀ z r, IsSelfAdjoint (H_term z r))
+    (hbdd : ∀ z r, ‖H_term z r‖ ≤ J0)
+    (adj : V → Finset V) (Δ : ℕ) (hdeg : ∀ y, (adj y).card ≤ Δ)
+    (hoverlap : ∀ y z, z ∉ adj y → ∀ r u, Commute (H_term z r) (H_term y u))
+    (O B : H →L[ℂ] H) (X Y : Finset V) (d : V → ℕ)
+    (hO_comm : ∀ y ∉ X, ∀ u, Commute O (H_term y u))
+    (hB_comm : ∀ z ∉ Y, ∀ r, Commute (H_term z r) B)
+    (hX : ∀ y ∈ X, d y = 0)
+    (hstep : ∀ y, ∀ z ∈ adj y, d y ≤ d z + 1)
+    (t s : ℝ) (hst : s ≤ t) :
+    let H_tot : ℝ → H →L[ℂ] H := fun r => ∑ z : V, H_term z r
+    ‖heisenbergProp H_tot t s O * B - B * heisenbergProp H_tot t s O‖ ≤
+      ‖O * B - B * O‖ +
+        4 * ‖O‖ * ‖B‖ * J0 * (t - s) *
+          ∑ z ∈ Y, Real.exp (2 * Real.exp 1 * J0 * (Δ : ℝ) * (t - s) - (d z : ℝ)) :=
+  operator_lieb_robinson_commutator H_term J0 hJ0 hcont hsa hbdd adj Δ hdeg hoverlap O B X Y d
+    hO_comm hB_comm hX hstep t s hst
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {V : Type*} [Fintype V] [DecidableEq V]
+    (H_term : V → ℝ → H →L[ℂ] H) (J0 : ℝ) (hJ0 : 0 ≤ J0)
+    (hcont : ∀ z, Continuous (H_term z))
+    (hsa : ∀ z r, IsSelfAdjoint (H_term z r))
+    (hbdd : ∀ z r, ‖H_term z r‖ ≤ J0)
+    (adj : V → Finset V) (Δ : ℕ) (hdeg : ∀ y, (adj y).card ≤ Δ)
+    (hoverlap : ∀ y z, z ∉ adj y → ∀ r u, Commute (H_term z r) (H_term y u))
+    (O : H →L[ℂ] H) (X S : Finset V) (d : V → ℕ)
+    (hO_comm : ∀ y ∉ X, ∀ u, Commute O (H_term y u))
+    (hX : ∀ y ∈ X, d y = 0)
+    (hstep : ∀ y, ∀ z ∈ adj y, d y ≤ d z + 1)
+    (t s : ℝ) (hst : s ≤ t) :
+    let H_full : ℝ → H →L[ℂ] H := fun r => ∑ z : V, H_term z r
+    let H_sub : ℝ → H →L[ℂ] H := fun r => ∑ z ∈ S, H_term z r
+    ‖heisenbergProp H_full t s O - heisenbergProp H_sub t s O‖ ≤
+      2 * ‖O‖ * J0 * (t - s) *
+        ∑ z ∈ Sᶜ, Real.exp (2 * Real.exp 1 * J0 * (Δ : ℝ) * (t - s) - (d z : ℝ)) :=
+  operator_lieb_robinson_restriction H_term J0 hJ0 hcont hsa hbdd adj Δ hdeg hoverlap O X S d
+    hO_comm hX hstep t s hst
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {V : Type*} [Fintype V] [DecidableEq V]
+    (H_term : V → ℝ → H →L[ℂ] H) (J0 : ℝ) (hJ0 : 0 ≤ J0)
+    (hcont : ∀ z, Continuous (H_term z))
+    (hsa : ∀ z r, IsSelfAdjoint (H_term z r))
+    (hbdd : ∀ z r, ‖H_term z r‖ ≤ J0)
+    (adj : V → Finset V) (Δ : ℕ) (hdeg : ∀ y, (adj y).card ≤ Δ)
+    (hoverlap : ∀ y z, z ∉ adj y → ∀ r u, Commute (H_term z r) (H_term y u))
+    (A B : Finset V) (dist : V → V → ℕ)
+    (hdist_adj : ∀ y z, z ∈ adj y → dist y z = 0)
+    (hdist_step : ∀ y z w, w ∈ adj z → dist y z ≤ dist y w + 1)
+    (t s : ℝ) (hst : s ≤ t) :
+    let H_AB : ℝ → H →L[ℂ] H := fun r => ∑ z ∈ A ∪ B, H_term z r
+    let H_A : ℝ → H →L[ℂ] H := fun r => ∑ z ∈ A, H_term z r
+    let H_B : ℝ → H →L[ℂ] H := fun r => ∑ z ∈ B, H_term z r
+    let H_int : ℝ → H →L[ℂ] H := fun r => ∑ z ∈ A ∩ B, H_term z r
+    ‖dysonProp H_AB t s - dysonProp H_A t s * dysonProp H_int s t * dysonProp H_B t s‖ ≤
+      2 * J0 ^ 2 * (t - s) ^ 2 *
+        ∑ y ∈ B \ A, ∑ z ∈ A \ B,
+          Real.exp (2 * Real.exp 1 * J0 * (Δ : ℝ) * (t - s) - (dist y z : ℝ)) :=
+  hhkl_overlap_decomposition_error H_term J0 hJ0 hcont hsa hbdd adj Δ hdeg hoverlap A B dist
+    hdist_adj hdist_step t s hst
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {M P : ℕ}
+    (B : Fin P → H →L[ℂ] H) (hB_comm : ∀ p q, Commute (B p) (B q)) (hB_sa : ∀ p, IsSelfAdjoint (B p))
+    (C : Fin M → H →L[ℂ] H) (hC_sa : ∀ e, IsSelfAdjoint (C e))
+    (R : ℝ) (hC_norm : ∀ e, ‖C e‖ ≤ R ^ 2)
+    (inc : Fin M → Finset (Fin P))
+    (hBC_far : ∀ e, ∀ p ∉ inc e, Commute (B p) (C e))
+    (adj : Fin M → Finset (Fin M)) (Δ : ℕ) (hdeg : ∀ e, (adj e).card ≤ Δ)
+    (hdisj : ∀ e e', e' ∉ adj e → Disjoint (inc e) (inc e') ∧ Commute (C e') (C e))
+    (O : H →L[ℂ] H) (incO : Finset (Fin P)) (X : Finset (Fin M)) (d : Fin M → ℕ)
+    (hBO_far : ∀ p ∉ incO, Commute (B p) O)
+    (hOX : ∀ e ∉ X, Disjoint incO (inc e) ∧ Commute O (C e))
+    (hX : ∀ e ∈ X, d e = 0)
+    (hstep : ∀ e, ∀ e' ∈ adj e, d e ≤ d e' + 1)
+    (Λ_r Λ_half : Finset (Fin M)) (hsub : Λ_half ⊆ Λ_r)
+    (t : ℝ) (ht : 0 ≤ t) :
+    let Btot := ∑ p : Fin P, B p
+    let H_r := Btot + ∑ e ∈ Λ_r, C e
+    let H_half := Btot + ∑ e ∈ Λ_half, C e
+    ‖NormedSpace.exp ((Complex.I * (t : ℂ)) • H_r) * O *
+        NormedSpace.exp ((-Complex.I * (t : ℂ)) • H_r) -
+      NormedSpace.exp ((Complex.I * (t : ℂ)) • H_half) * O *
+        NormedSpace.exp ((-Complex.I * (t : ℂ)) • H_half)‖ ≤
+      2 * ‖O‖ * R ^ 2 * t *
+        ∑ e ∈ Λ_r \ Λ_half, Real.exp (2 * Real.exp 1 * R ^ 2 * (Δ : ℝ) * t - (d e : ℝ)) :=
+  interaction_picture_restriction_bound B hB_comm hB_sa C hC_sa R hC_norm inc hBC_far adj Δ hdeg
+    hdisj O incO X d hBO_far hOX hX hstep Λ_r Λ_half hsub t ht
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {M P : ℕ} (sys : ShellSystem H M P) (e : Fin M) {R : ℝ} :
+    ‖cappedKin sys e R‖ ≤ R ^ 2 :=
+  cappedKin_norm_le sys e
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {M P : ℕ} (sys : ShellSystem H M P)
+    (Win : Submodule ℂ H) [FiniteDimensional ℂ Win]
+    (E R : ℝ) (hE : 0 ≤ E) (hR : 0 ≤ R)
+    (hWin_inv : ∀ ψ ∈ Win, sys.A ψ ∈ Win)
+    (hWin_norm : ∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖)
+    (hV_comm : ∀ p q, Commute (sys.V p) (sys.V q))
+    (hTV_far : ∀ e p, e ∉ sys.supp p → Commute (sys.V p) (sys.T e))
+    (hQV_far : ∀ e p, e ∉ sys.supp p → Commute (sys.V p) (excessProj sys e R))
+    (hTT_comm : ∀ e e', Commute (sys.T e) (sys.T e'))
+    (hTQ_comm : ∀ e e', Commute (sys.T e) (excessProj sys e' R))
+    (hQQ_comm : ∀ e e', Commute (excessProj sys e R) (excessProj sys e' R))
+    (adj : Fin M → Finset (Fin M)) (Δ : ℕ) (hdeg : ∀ e, (adj e).card ≤ Δ)
+    (hadj_plaq : ∀ e e', e' ∉ adj e → ∀ p : Fin P, ¬ (e ∈ sys.supp p ∧ e' ∈ sys.supp p))
+    (O : H →L[ℂ] H) (hO_sa : IsSelfAdjoint O) (hO_norm : ‖O‖ ≤ 1)
+    (incO : Finset (Fin P)) (X : Finset (Fin M)) (d : Fin M → ℕ)
+    (hBO_far : ∀ p ∉ incO, Commute (sys.V p) O)
+    (hOX_plaq : ∀ e ∉ X, ∀ p ∈ incO, e ∉ sys.supp p)
+    (hOX_T : ∀ e ∉ X, Commute O (sys.T e))
+    (hOX_Q : ∀ e ∉ X, Commute O (excessProj sys e R))
+    (hX : ∀ e ∈ X, d e = 0)
+    (hstep : ∀ e, ∀ e' ∈ adj e, d e ≤ d e' + 1)
+    (Λ_half Λ_r S_r : Finset (Fin M)) (hsub1 : Λ_half ⊆ Λ_r) (hsub2 : Λ_r ⊆ S_r)
+    (hfar_comm : ∀ e ∉ S_r, Commute (sys.T e) O ∧
+      (∀ p : Fin P, e ∈ sys.supp p → p ∉ incO ∧ ∀ e' ∈ Λ_r, e' ∉ sys.supp p))
+    (hbdry_comm : ∀ e ∈ S_r \ Λ_r, Commute (sys.T e) O ∧
+      (∀ p : Fin P, e ∈ sys.supp p → p ∉ incO ∧ ∀ e' ∈ Λ_half, e' ∉ sys.supp p))
+    (ψ : H) (hψ : ψ ∈ Win) (hψ_norm : ‖ψ‖ = 1) (t : ℝ) (ht : 0 ≤ t) :
+    let H_g : H →L[ℂ] H := ∑ e : Fin M, sys.T e + (sys.g ^ 2)⁻¹ • ∑ p : Fin P, sys.V p
+    let H_r : H →L[ℂ] H := (sys.g ^ 2)⁻¹ • ∑ p : Fin P, sys.V p + ∑ e ∈ Λ_r, cappedKin sys e R
+    let α := sys.agmonAlpha
+    let C1 := sys.C0 + 1
+    let K_α := 2 + 12 / α + 576 / α ^ 2
+    let err_int := Real.sqrt 2 * K_α *
+      Real.exp (2 * α * (E + C1) - (α / 2) * (sys.g ^ 2)⁻¹ * agmonF (sys.g * max (R - sys.g) 0))
+    let err_mom := Real.sqrt 2 * K_α * Real.exp (2 * α * (E + C1))
+    let err_lr := 2 * R ^ 2 * t *
+      ∑ e ∈ Λ_r \ Λ_half, Real.exp (2 * Real.exp 1 * R ^ 2 * (Δ : ℝ) * t - (d e : ℝ))
+    ∀ (hHg_sa : IsSelfAdjoint H_g) (hHr_sa : IsSelfAdjoint H_r),
+      let U_g := boundedUnitaryGroup H_g hHg_sa
+      let U_r := boundedUnitaryGroup H_r hHr_sa
+      |(⟪U_g.U t ψ, O (U_g.U t ψ)⟫_ℂ - ⟪ψ, (U_r.U (-t) * O * U_r.U t) ψ⟫_ℂ).re| ≤
+        2 * t * ((Λ_r.card : ℝ) * err_int + ((S_r \ Λ_r).card : ℝ) * err_mom * err_lr) :=
+  end_to_end_local_prediction sys Win E R hE hR hWin_inv hWin_norm hV_comm hTV_far hQV_far
+    hTT_comm hTQ_comm hQQ_comm adj Δ hdeg hadj_plaq O hO_sa hO_norm incO X d hBO_far hOX_plaq
+    hOX_T hOX_Q hX hstep Λ_half Λ_r S_r hsub1 hsub2 hfar_comm hbdry_comm ψ hψ hψ_norm t ht
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Band : ℕ → Submodule ℂ H)
+    (hBand_mono : ∀ {a b}, a ≤ b → Band a ≤ Band b)
+    (hBand_closed : ∀ k, IsClosed (Band k : Set H))
+    (C B P_L1 : H →L[ℂ] H)
+    (hC_sa : IsSelfAdjoint C)
+    (hC_band : ∀ k, ∀ f ∈ Band k, C f ∈ Band k)
+    (Jstep b0 L1 m : ℕ) (hbuf : b0 + m * Jstep ≤ L1)
+    (hB_band : ∀ k, ∀ f ∈ Band k, B f ∈ Band (k + Jstep))
+    (hP_band : ∀ f ∈ Band L1, P_L1 f = f)
+    (hP_norm : ‖P_L1‖ ≤ 1)
+    (t s : ℝ) (hm : 2 * Real.exp 1 * (‖B‖ * |t - s|) ≤ (m : ℝ))
+    (f : H) (hf : f ∈ Band b0) :
+    let H_I : ℝ → H →L[ℂ] H := fun r =>
+      NormedSpace.exp ((Complex.I * (r : ℂ)) • C) * B *
+        NormedSpace.exp ((-Complex.I * (r : ℂ)) • C)
+    let H_I_hw : ℝ → H →L[ℂ] H := fun r =>
+      NormedSpace.exp ((Complex.I * (r : ℂ)) • C) * (P_L1 * B * P_L1) *
+        NormedSpace.exp ((-Complex.I * (r : ℂ)) • C)
+    (∀ k < m, dysonTerm H_I k t s f = dysonTerm H_I_hw k t s f) ∧
+    ‖dysonProp H_I t s f - dysonProp H_I_hw t s f‖ ≤ 4 * (1 / 2 : ℝ) ^ m * ‖f‖ :=
+  dyson_bandwidth_buffer_agreement Band hBand_mono hBand_closed C B P_L1 hC_sa hC_band Jstep b0 L1 m
+    hbuf hB_band hP_band hP_norm t s hm f hf
+
+example {H1 H2 : Type*} [NormedAddCommGroup H1] [InnerProductSpace ℂ H1] [CompleteSpace H1]
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    (K_ref : ℕ) (A B : H1 →L[ℂ] H2) (Ψ : PiLp 2 (fun _ : Fin K_ref => H1)) :
+    ‖tensorRefOp K_ref A Ψ - tensorRefOp K_ref B Ψ‖ ≤ ‖A - B‖ * ‖Ψ‖ :=
+  purification_channel_error K_ref A B Ψ
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K_ref : ℕ) (P : H →L[ℂ] H) (Ψ : PiLp 2 (fun _ : Fin K_ref => H)) (δ : ℝ)
+    (hloss : ∀ a : Fin K_ref, ‖Ψ.ofLp a - P (Ψ.ofLp a)‖ ^ 2 ≤ δ * ‖Ψ.ofLp a‖ ^ 2) :
+    ‖Ψ - tensorRefOp K_ref P Ψ‖ ^ 2 ≤ δ * ‖Ψ‖ ^ 2 :=
+  purification_projection_loss K_ref P Ψ δ hloss
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (G : ℝ → H →L[ℂ] H) (hG : Continuous G)
+    (hG_sa : ∀ r, IsSelfAdjoint (G r)) {M : ℝ} (hM : 0 ≤ M) (hG_bdd : ∀ r, ‖G r‖ ≤ M)
+    (T : ℝ) (hT : 0 ≤ T) (S m : ℕ) (hS : 1 ≤ S)
+    (hm : 2 * Real.exp 1 * (M * (T / (S : ℝ))) ≤ (m : ℝ)) :
+    ‖dysonProp G T 0 - dysonSegmentProd G m T S S‖ ≤
+      (S : ℝ) * (2 * (1 / 2 : ℝ) ^ m) * (1 + 2 * (1 / 2 : ℝ) ^ m) ^ S :=
+  low_wiebe_dyson_segment_error G hG hG_sa hM hG_bdd T hT S m hS hm
 
 end Digitization.StatementAudit
