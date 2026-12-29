@@ -13,3 +13,11 @@ Project away one coordinate. The fibers have one or two members. Retain their mu
 ## Lean lock
 
 [Frankl.Conjecture](../lean/Frankl/Statement.lean) quantifies over a type and a finset of subsets. Mathlib's `SupClosed` specializes to pairwise union closure. The cardinality on the right counts each containing member once. The statement compiled with `lake build Frankl`. Its SHA-256 at the independent statement audit was `d3d5cc8f788ef8f71805a283f95a5ec9dcdb0cd66dd80301fd42076ad636fa95`. The reviewer saw only the statement, definitions and sources. The empty family and the family consisting solely of the empty set are excluded by the nonempty-member hypothesis. No integrality convention for odd cardinality is needed.
+
+## Projection inequality
+
+Working in the complementary intersection-closed system, put $D\wedge Z=\{A\cap R:A\in D,R\in Z\}$. For a fixed finite coordinate set $W$ and nonempty finite families $D,Z$ of finite sets, take independent uniform $A\in D,R\in Z$. Suppose $D$ is intersection-closed and each coordinate in $(\bigcup D)\setminus W$ occurs in at least half the rows of $Z$. The proposed auxiliary inequality is
+
+$$\log_2 |D\wedge Z|\ \ge\ \tfrac12\log_2|D|+\mathbb E|A\cap W|+H(R\cap W)-|W|.$$
+
+Use a compression of the masks to count distinct projections. Compress $D$ only outside $W$ and control its sections using disjoint intervals as in [Bruhn and Schaudt, Lemmas 27–29](https://arxiv.org/pdf/1309.3297#page=23). Count each section with a squared shadow size, using half coverage of the remaining coordinates to bound the sum. This is an auxiliary target. An arbitrary counterexample need not have an independent family of fair bits on a chosen set of coordinates.

@@ -6,6 +6,7 @@ import Frankl.Forcing
 import Frankl.ClosedBlock
 import Frankl.BalancedPowers
 import Frankl.CubeBound
+import Frankl.UnionEntropy
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -99,3 +100,18 @@ import Frankl.CubeBound
 #print axioms Frankl.Counterexample.cubical
 #print axioms Frankl.Smallest.refutes_cube
 #print axioms Frankl.conjecture_iff_cube
+#print axioms Frankl.Squeeze.contract
+#print axioms Frankl.Squeeze.preserve
+#print axioms Frankl.Squeeze.map
+#print axioms Frankl.shadow_projection
+#print axioms Frankl.log_budget
+#print axioms Frankl.weighted_projection
+#print axioms Frankl.lower_average
+#print axioms Frankl.generator_intervals
+#print axioms Frankl.relative_average
+#print axioms Frankl.cell_lower
+#print axioms Frankl.masks_count
+#print axioms Frankl.masks_upper
+#print axioms Frankl.projection_bound
+#print axioms Frankl.union_entropy
+#print axioms Frankl.Counterexample.entropy

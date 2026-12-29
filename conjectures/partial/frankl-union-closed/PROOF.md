@@ -46,7 +46,7 @@ For a positive integer $r$, suppose $G$ is union-closed, contains the empty set 
 
 Take a nonempty finite list of pairs $a_i\subseteq b_i$ of subsets of a finite set $S$. Write $N$ for its length, $r_x$ and $s_x$ for the numbers of lower and upper endpoints omitting $x$. A point varies if $r_x>s_x$. Define the width $w_i=|b_i\setminus a_i|$. The width $w_{ij}$ of the pair obtained by taking unions of lower endpoints and of upper endpoints satisfies
 
-$\sum_{i,j} w_{ij}=\sum_{x\in S}(r_x^2-s_x^2),\qquad \sum_i w_i=\sum_{x\in S}(r_x-s_x).$
+$$\sum_{i,j} w_{ij}=\sum_{x\in S}(r_x^2-s_x^2),\qquad \sum_i w_i=\sum_{x\in S}(r_x-s_x).$$
 
 [Frankl.square_width and Frankl.expansion](lean/Frankl/Growth.lean) count omissions on ordered pairs. If some width is positive and each varying point occurs in fewer than $N$ of the $2N$ endpoints, the first sum strictly exceeds $N$ times the second.
 
@@ -60,17 +60,17 @@ A **layer** of a union-closed family $F$ is an upward-closed subfamily relative 
 
 Fix a used point $x$, let $G$ be the projection of $F$ erasing $x$, and let $P_i$ be the pair bases within layer $U_i$. For each $i$ there is a layer $J_i$ of $G$ with $|J_i|=|P_i|$ such that $|J_i\setminus S|\le |P_i\setminus S|$ for every layer $S$ of $G$. See [Frankl.raise_layer](lean/Frankl/Raising.lean). By [Frankl.Raised.matching](lean/Frankl/Relocation.lean), for **any** such $J_i$ there is a bijection
 
-$f_i:P_i\setminus J_i\longrightarrow J_i\setminus P_i,\qquad A\subseteq f_i(A).$
+$$f_i:P_i\setminus J_i\longrightarrow J_i\setminus P_i,\qquad A\subseteq f_i(A).$$
 
 For every choice of such layers and bijections [Frankl.Narrow.transfer](lean/Frankl/Forcing.lean) gives some $y$ in the ground of $G$ for which
 
-$N\le 2\left(D(y)+\sum_i|\{A\in P_i\setminus J_i:y\in f_i(A)\setminus A\}|\right).$
+$$N\le 2\left(D(y)+\sum_i|\{A\in P_i\setminus J_i:y\in f_i(A)\setminus A\}|\right).$$
 
 At least one move contributes to this sum. For every moved $A$, put $B=f_i(A)$. Then $B\notin F$ and $B\cup\{x\}\in U_i$. There is a largest $C\in F$ contained in $B$. It belongs to $P_i$ and satisfies $A\subseteq C\subsetneq B$. For some $z\in B\setminus A$, every member of $F$ contained in $B\cup\{x\}$ and containing $z$ also contains $x$. See [Frankl.Layer.destination and Frankl.Relocation.forcing](lean/Frankl/Forcing.lean).
 
 A form independent of the chosen bijections is [Frankl.Narrow.boundary](lean/Frankl/Boundary.lean). For every used $x$ there exists a single $y$ in the projected ground such that for **every** collection of layers $S_i$ of $G$,
 
-$N\le 2\left(D(y)+\sum_i\left(|\{A\in P_i\setminus S_i:y\notin A\}|+d_{S_i\setminus P_i}(y)\right)\right).$
+$$N\le 2\left(D(y)+\sum_i\left(|\{A\in P_i\setminus S_i:y\notin A\}|+d_{S_i\setminus P_i}(y)\right)\right).$$
 
 The first term in each summand counts possible starting rows outside the cut, the second counts possible destinations inside. Any move gaining $y$ must use at least one of the two, since $S_i$ is upward-closed.
 
@@ -82,7 +82,7 @@ One can raise each $P_i$ by moving a row to any empty position above it until th
 
 Work on a finite ground $S=\bigcup F$. Write $F|_W=\{A\cap W:A\in F\}$. Draw an arrow $z\to x$ in $F$ if there are $M\subseteq R$ in $F$ such that $z\in R\setminus M$, $x\in M$, and
 
-$D\in F,\quad D\subseteq R,\quad z\in D\qquad\Longrightarrow\qquad x\in D.$
+$$D\in F,\quad D\subseteq R,\quad z\in D\qquad\Longrightarrow\qquad x\in D.$$
 
 Thus the implication holds below $R$ and $M$ disproves the reverse there. The context $R$ can depend on the arrow. [Frankl.StrictArrow.lift](lean/Frankl/Collision.lean) says that every arrow of $F|_W$ is an arrow of $F$ when $F$ is union-closed.
 
@@ -99,7 +99,7 @@ Thus the implication holds below $R$ and $M$ disproves the reverse there. The co
 
 [Frankl.TraceMinimal.retained](lean/Frankl/Retention.lean) gives one $y\in W$ such that the following holds for **every** collection of subfamilies $K_i\subseteq U_i$. Suppose that for all $A\subseteq B$ in $H$ and all $i$, the number of lifts of $A$ in $K_i$ is at most $m_i(B)$. Then
 
-$\sum_i|\{L\in K_i:y\notin L\}|\le D(y).$
+$$\sum_i|\{L\in K_i:y\notin L\}|\le D(y).$$
 
 Here is a specific choice of $K_i$. Say that $L\in U_i$ is counted if there are $M,R\in F$ satisfying the following conditions.
 
@@ -109,7 +109,7 @@ Here is a specific choice of $K_i$. Say that $L\in U_i$ is counted if there are 
 
 Retain the uncounted rows. Write $b_W(y)$ for the number of counted occurrences missing $y$, counting each $(i,L)$ at most once regardless of how many choices of $M,R,x,z$ it admits. By [Frankl.Layer.retention and Frankl.TraceMinimal.overlaps](lean/Frankl/Overlap.lean), these subfamilies meet the lift bound, and for some $y\in W$,
 
-$N-2D(y)\le b_W(y).$
+$$N-2D(y)\le b_W(y).$$
 
 ### Argument for the count
 
@@ -121,19 +121,19 @@ To prove the assertion for all $K_i$, take at each integer $t$ from $0$ to $|F|-
 
 For a finite family $G$ of finite sets, call $B\subseteq G$ balanced on the ground of $G$ if
 
-$2d_B(x)=|B|\qquad\text{for every }x\in\bigcup G.$
+$$2d_B(x)=|B|\qquad\text{for every }x\in\bigcup G.$$
 
 There is no closure assumption on $B$. Here the universe of ambient types is fixed, and the ambient type within that universe can vary.
 
 [Frankl.conjecture_iff_balanced](lean/Frankl/BalancedPowers.lean) gives an equivalence. Frankl's conjecture fails if and only if there are positive integers $k,c$ such that for every natural number $n$ there is a union-closed family $G$ of at least $n$ distinct finite sets, with nonempty ground, containing such a balanced $B$, and satisfying
 
-$|G|\le c|B|,\qquad 2k d_G(x)+|G|\le k|G|\quad\text{for all }x.$
+$$|G|\le c|B|,\qquad 2k d_G(x)+|G|\le k|G|\quad\text{for all }x.$$
 
 In particular the relative deficit from one half is at least $1/(2k)$ at every point and the fraction occupied by the balanced family is at least $1/c$. The two constants are fixed before $n$ is chosen. See the [definitions](lean/Frankl/Balanced.lean) and [Frankl.Counterexample.sequence](lean/Frankl/BalancedPowers.lean).
 
 [Frankl.conjecture_iff_dense](lean/Frankl/BalancedPowers.lean) gives a second equivalence. Fix **any** natural number $e$. It suffices to prove the half-frequency conclusion for every union-closed $G$ of finite sets with nonempty ground containing a balanced subfamily $B$ as above with
 
-$|G|^e\le |B|^{e+1}.$
+$$|G|^e\le |B|^{e+1}.$$
 
 Indeed choose $n=c^{e+1}$ in the first equivalence. Then $c^e\le |B|$. In the other direction the full conjecture applies to each such $G$. No conjecture about the distribution outside $B$ enters the reduction.
 
@@ -141,17 +141,17 @@ Indeed choose $n=c^{e+1}$ in the first equivalence. Then $c^e\le |B|$. In the ot
 
 Take a finite counterexample $F$, adjoining the empty set if needed. Write $m=|F|$ and $d_x=d_F(x)$. The inequality $2m d_x+m\le m^2$ follows by integrality. The same relative bound holds in the [Cartesian powers](lean/Frankl/Copies.lean) $F^N$ on disjoint coordinates. Each row has two identical copies of every point in the following encoding. Put $r=m!$ and choose
 
-$a_x=r\,\frac{m-2d_x}{m-d_x}\in\{0,\ldots,r\}.$
+$$a_x=r\,\frac{m-2d_x}{m-d_x}\in\{0,\ldots,r\}.$$
 
 The ratios are unchanged in every positive power. Index the modifications by $(j,b)$ for $0\le j<r$ and $b\in\{0,1\}$. In each factor force copy $b$ of $x$ to be present if $j<a_x$. On the separate label set $\{0,\ldots,r\}$ add $\{j\}$ for one value of $b$ and its complement for the other. The [labels](lean/Frankl/Labels.lean) distinguish the modifications. Copy $1-b$ recovers the original row, giving [injectivity](lean/Frankl/Encoding.lean). Each label occurs half the time. For a fixed copy of a point in one factor, the number of occurrences among the $2r m^N$ encoded rows is
 
-$m^{N-1}\big(2r d_x+a_x(m-d_x)\big)=r m^N.$
+$$m^{N-1}\big(2r d_x+a_x(m-d_x)\big)=r m^N.$$
 
 Write $A$ for the duplicated rows with no label, $B_0$ for the encoded rows, and $H$ for all rows of $A$ with the additions from an arbitrary subset of the $2r$ modifications. Then $A\subseteq H$, $B_0\subseteq H$, both $A$ and $H$ are union-closed and $|H|\le 2^{2r}|A|$. The [cover theorem](lean/Frankl/Envelope.lean) gives the balance of $B_0$ on the whole ground of $H$.
 
 Choose another power $T$ of $F$ of size at least $8m\cdot 2^{2r}$, independently of $N$. Put $V=\bigcup T$ and let $P=(\{V\}\times T)\cup(T\times\{V\})$. Work with [products on disjoint coordinates](lean/Frankl/Products.lean). Define
 
-$G=(A\times T\times T)\cup(H\times P),\qquad B=B_0\times\{(V,\varnothing),(\varnothing,V)\}.$
+$$G=(A\times T\times T)\cup(H\times P),\qquad B=B_0\times\{(V,\varnothing),(\varnothing,V)\}.$$
 
 The [two auxiliary blocks](lean/Frankl/Frame.lean) keep $G$ union-closed since $P$ absorbs union with $T\times T$. They extend exact balance to every coordinate. The extra part has size at most $2|H||T|\le |A||T|^2/(4m)$. Even if every extra row contains a particular point, the enlarged family still satisfies the required deficit inequality with $k=2m$. [Frankl.BalancedCover.construct](lean/Frankl/BalancedCover.lean) gives $|G|\le |T|^2|B|$. The size $|G|\ge m^N$ is unbounded while $T$ stays fixed.
 
@@ -161,7 +161,7 @@ This uses product and masking ideas also present in [Peng, Appendix E](https://h
 
 [Frankl.conjecture_iff_cube](lean/Frankl/CubeBound.lean) is an equivalence with the following statement for finite binary codes. Let $S$ be a nonempty finite set, $I$ a finite coordinate set and $f$ any map assigning to each $x\in S$ a distinct subset $f(x)\subseteq I$. Form the family
 
-$\mathcal D=\{\varnothing\}\cup\big\{\{x\in S:P\subseteq f(x)\subseteq Q\}:P,Q\subseteq I\big\}.$
+$$\mathcal D=\{\varnothing\}\cup\big\{\{x\in S:P\subseteq f(x)\subseteq Q\}:P,Q\subseteq I\big\}.$$
 
 Some $x\in S$ belongs to **at most half** the members of $\mathcal D$. Coincident subsets of $S$ count just once. The empty subset counts once even for the zero-dimensional cube. Both ambient types are in the universe of the locked conjecture. The [definitions and forward implication](lean/Frankl/CubeFaces.lean) use the ordinary order interval. An intersection of traces is again a trace or empty, so their complements in $S$ are union-closed.
 
@@ -169,19 +169,70 @@ Some $x\in S$ belongs to **at most half** the members of $\mathcal D$. Coinciden
 
 Take a smallest finite counterexample and adjoin the empty set, obtaining $F$ of size $m$ on $V$. Each used point originally had a pair of rows differing exactly there, so the incidence columns remain distinct. Take $n>0$ blocks. On $S=[n]\times V$ use the coordinate set $I=[n]\times F$ with the code
 
-$f(i,x)=\{(i,A):A\in F,\ x\in A\}.$
+$$f(i,x)=\{(i,A):A\in F,\ x\in A\}.$$
 
 Let $E$ be the family of complements of distinct face traces in $S$, including the complement of the empty trace. All $m^n$ rows of $F^n$ occur in $E$. For the row with sections $A_i$, take $P=\varnothing$ and exclude exactly the coordinates $(i,A_i)$ from $Q$. Conversely if $P=\varnothing$, the complement has in section $i$ the union of the rows $A$ for which $(i,A)\notin Q$. The empty union is allowed. See [Frankl.face_zero and Frankl.copies_subset_excluded](lean/Frankl/BlockCode.lean).
 
 A nonempty $P$ restricts the trace to a single block or makes it empty. Hence [Frankl.excluded_bound](lean/Frankl/CubeBound.lean) gives
 
-$|E\setminus F^n|\le n2^{|V|}.$
+$$|E\setminus F^n|\le n2^{|V|}.$$
 
 Choose $n$ so that $4mn2^{|V|}\le m^n$. The deficit in $F^n$ then survives these extra rows by [Frankl.Margin.enlarge](lean/Frankl/BalancedCover.lean). [Frankl.Counterexample.cubical](lean/Frankl/CubeBound.lean) proves the resulting margin. Now every point is in strictly more than half of $\mathcal D$, contradicting the cube statement.
 
+## Projection entropy and distinct intersections
+
+Define $D\wedge Z=\{A\cap R:A\in D,\ R\in Z\}$. Write $A$ for a uniform row of $D$ and $R$ for a uniform row of $Z$. For entropy use the distribution of the projected row, with each preimage carrying its original mass. The formulas use bits. [The Lean definitions](lean/Frankl/ProjectionBound.lean) use natural logarithms throughout, with the corresponding factors of $\log 2$.
+
+[Frankl.projection_bound](lean/Frankl/ProjectionEntropy.lean) assumes nonempty finite families $D,Z$ of finite sets, $D$ closed under intersections, and
+$2d_Z(i)\ge |Z|$ for each $i\in(\bigcup D)\setminus W$. Here $W$ is any finite set of coordinates. It gives
+
+$$\log_2 |D\wedge Z|\ \ge\ \tfrac12\log_2 |D|+\mathbb E|A\cap W|+H(R\cap W)-|W|.$$
+
+There is no closure assumption on $Z$. Full cubes with $D=Z$ on the same ground attain equality for every $W$ inside the ground.
+
+[Frankl.union_entropy](lean/Frankl/UnionEntropy.lean) applies this to complements. Suppose $F$ is union-closed, $\varnothing\ne G\subseteq F$, $W\subseteq\bigcup F$, and $2d_G(i)\le |G|$ for every $i\in(\bigcup F)\setminus W$. For $X$ uniform on $F$ and $Y$ uniform on $G$,
+
+$$H(Y\cap W)\ \le\ \tfrac12\log_2 |F|+\mathbb E|X\cap W|.$$
+
+In [Frankl.Counterexample.entropy](lean/Frankl/UnionEntropy.lean) take $G=F$ in any counterexample. Every $W$ inside the ground then satisfies this inequality.
+
+### Counting distinct intersections
+
+Write $S(J)=\{U:U\subseteq A\text{ for some }A\in J\}$. To compress a family in one coordinate, erase the coordinate from each row if the smaller row is absent. This preserves cardinality and preserves intersection closure when present. Compressing one argument of $\wedge$ cannot increase the size of the result, by [Frankl.Squeeze.contract](lean/Frankl/Squeeze.lean). If $J,K$ consist of subsets of $W$, compress $K$ on all of $W$ to a downset $K'$. Every member of $S(J)\cap K'$ occurs in $J\wedge K'$. The Harris–Kleitman inequality for these two downsets gives [Frankl.shadow_projection](lean/Frankl/Shadow.lean),
+
+$$|J\wedge K|\ \ge\ |S(J)|\,|K|/2^{|W|}.$$
+
+Now put $T=(\bigcup D)\setminus W$ and compress $D$ on $T$ only. This preserves the distribution on $W$. Write $D'$ for the result. For $b\subseteq T$ put
+
+$$J_b=\{a\subseteq W:b\cup a\in D'\},\qquad p_b=|J_b|,\qquad s_b=|S(J_b)|.$$
+
+These are [intersection-closed sections](lean/Frankl/Cells.lean) decreasing under inclusion of $b$. Write $m=|D|$ and $L(R)=\sum_{b\subseteq T\cap R}s_b$. For a fixed $b$, intersect $J_b$ with the projections onto $W$ of all $R\in Z$ containing $b$. These intersections stay in section $b$ of $D'\wedge Z$. The preceding inequality, summed over $b$, proves [Frankl.masks_count](lean/Frankl/MaskCount.lean),
+
+$$\sum_{R\in Z}\frac{L(R)}{\#\{Q\in Z:Q\cap W=R\cap W\}}\ \le\ 2^{|W|}|D'\wedge Z|.$$
+
+The reciprocal multiplicity counts each projected mask at most once in each section. Taking logarithms by [the log-sum inequality](lean/Frankl/LogSums.lean) yields
+
+$$\mathbb E\log_2 L(R)+H(R\cap W)\ \le\ |W|+\log_2|D'\wedge Z|.$$
+
+### The lower bound
+
+[Frankl.weighted_projection](lean/Frankl/MaskWeights.lean) gives, with $B$ distributed as $p_b/m$,
+
+$$\mathbb E\log_2 L(R)\ \ge\ \mathbb E\log_2 s_B+\tfrac12 H(B).$$
+
+Split at a coordinate of $T$. When present in $R$, the sum of the two branches contributes at least their weighted average log plus the binary entropy of the branch probabilities. When absent, only the lower branch is available, and it dominates the upper one. The coordinate is present at least half the time. Iteration gives the displayed inequality, including zero-mass sections.
+
+For each nonempty intersection-closed family $J$, [Frankl.relative_average](lean/Frankl/RelativeAverage.lean) proves
+
+$$\log_2 |S(J)|\ \ge\ \tfrac12\log_2 |J|+\frac1{|J|}\sum_{a\in J}|a|.$$
+
+Compress $J$ to a downset. The image $f(a)$ of each row lies below $a$. It lies below an original row $c$ only if $a\subseteq c$, since intersection with $c$ preserves each intermediate family. Hence the intervals $[f(a),a]$ are pairwise disjoint inside $S(J)$. The [average size in the downset](lean/Frankl/LowerAverage.lean) is at most $\tfrac12\log_2|J|$ by splitting at one coordinate. Apply log-sum to the interval sizes. This uses Reimer's compression method as surveyed by [Bruhn and Schaudt, pp. 23–24](https://arxiv.org/pdf/1309.3297#page=23). Compare the mark intervals in [Long, Lemma 4](https://hexagonmath.org/pdf/2612.01607v1#page=4).
+
+Apply this to $J_B$ and average. Since $H(B)+\mathbb E\log_2 p_B=\log_2 m$, the lower bound becomes $\mathbb E|A\cap W|+\tfrac12\log_2 m$. The upper bound and compression give the claim.
+
 ## Remaining implication
 
-I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 

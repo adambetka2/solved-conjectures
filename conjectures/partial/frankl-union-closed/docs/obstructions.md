@@ -88,3 +88,17 @@ For each nonempty $R$, sum the entropies of the observations over its $5^n$ enco
 $$\mathbb E_y H(Z\cap y)\ \ge\ \frac{511}{512}\,n\left(\frac65-\frac1{73}\right)>\frac92+\frac{7n}6 > \tfrac12\log_2 |D|,$$
 
 using $5^3<2^7$. The estimate uses the upper bound for the denominator and only the rows with nonempty $R$ for the numerator. The inequality for observations does not follow from the balance and intersection hypotheses.
+
+## Why the first family needs closure
+
+The [projection inequality](../lean/Frankl/ProjectionEntropy.lean) would be false if intersection closure of $D$ were replaced by closure under the prescribed masks in $Z$, even for masks balanced on the entire ground.
+
+Take a positive integer $k\ge 6$. Use $24k$ coordinates $W$ partitioned into $8k$ triples and two auxiliary blocks of $9k$ coordinates each. The masks in $Z$ take any subset of $W$ together with exactly one entire auxiliary block. Every coordinate occurs half the time, and the projected mask on $W$ has entropy $24k$ bits.
+
+Include in $D$ every row with at least two points in each triple and arbitrary choices in both auxiliary blocks. Include also all rows missing an entire auxiliary block, with no restriction on $W$. Every intersection with a mask misses a block. But intersecting two first-kind rows with both blocks full can leave just one point in a triple.
+
+There are $4^{8k}2^{18k}=2^{34k}$ first-kind rows, with average $18k$ points of $W$. The additional rows number at most $2\cdot 2^{33k}$. Thus for a uniform row $A$,
+
+$$\mathbb E|A\cap W|\ge \frac{18k}{1+2^{1-k}} > 17k+\tfrac12\ge \tfrac12\log_2|D|.$$
+
+Since $D\wedge Z\subseteq D$, the proposed extension would give the reverse inequality.
