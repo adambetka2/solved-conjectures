@@ -1,6 +1,7 @@
 module
 
 public import Conway99.CrossingKernels
+public import Conway99.RationalProjector
 public import Conway99.PlaneTransfer
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
@@ -187,5 +188,18 @@ theorem frame_exists (G : _root_.SimpleGraph V) [DecidableRel G.Adj] :
   · exact b.linearIndependent.map' (threeSpace G).subtype (Submodule.ker_subtype _)
   change Submodule.span ℚ (Set.range ((threeSpace G).subtype ∘ b)) = threeSpace G
   rw [Set.range_comp,Submodule.span_image,b.span_eq,Submodule.map_subtype_top]
+
+theorem threeSpace_finrank (h : G.IsSRGWith 99 14 1 2) :
+    Module.finrank ℚ (threeSpace G) = 54 := TriangleForest.finrank_eigenspaceE h
+
+omit [Fintype V] in
+lemma lift_projector (G : _root_.SimpleGraph V) [DecidableRel G.Adj] :
+    (liftThree G).map (Int.castRingHom ℚ) = (77 : ℚ) • TriangleForest.projE G := by
+  ext i j
+  simp only [liftThree, TriangleForest.projE, Matrix.map_apply, Matrix.sub_apply,
+    Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply, constantMatrix,
+    Matrix.of_apply, TriangleForest.onesMatrix, edge, _root_.SimpleGraph.adjMatrix_apply,
+    Int.coe_castRingHom]
+  split_ifs <;> norm_num
 
 end Conway99.Transport
