@@ -42,9 +42,21 @@ $$|G|+\sum_x\min(d_{G\setminus L}(x),\max(d_G(x)-r,0))\le 2r+E_r(G)+|G\setminus 
 
 For a positive integer $r$, suppose $G$ is union-closed, contains the empty set and $|G|=2r+E_r(G)\le |F|$. For each $A\in G$, the members of $G$ contained in $A$ shatter $A\cap T_r(G)$. In fact any removable member contains at most one point of $T_r(G)$, so minimal subsets witnessing individual points can be joined in any combination. See [Frankl.Smallest.independent](lean/Frankl/Incidence.lean). [Frankl.Smallest.odd and Frankl.Smallest.tight](lean/Frankl/Incidence.lean) recover the odd size $2k+1$ and at least three points of degree $k$.
 
+## A square identity for intervals
+
+Take a nonempty finite list of pairs $a_i\subseteq b_i$ of subsets of $S$. Write $N$ for its length, $r_x$ and $s_x$ for the numbers of lower and upper endpoints omitting $x$. A point varies if $r_x>s_x$. Define the width $w_i=|b_i\setminus a_i|$. The width $w_{ij}$ of the pair obtained by taking unions of lower endpoints and of upper endpoints satisfies
+
+$\sum_{i,j} w_{ij}=\sum_{x\in S}(r_x^2-s_x^2),\qquad \sum_i w_i=\sum_{x\in S}(r_x-s_x).$
+
+[Frankl.square_width and Frankl.expansion](lean/Frankl/Growth.lean) count omissions on ordered pairs. If some width is positive and each varying point occurs in fewer than $N$ of the $2N$ endpoints, the first sum strictly exceeds $N$ times the second.
+
+Suppose that each interval $[a_i,b_i]$ lies in a union-closed family $G$ and has the largest possible width $d>0$ among all such intervals in $G$. Then some varying point belongs to at least $N$ endpoints. Indeed, the union of an arbitrary member of each of two intervals ranges over the entire interval $[a_i\cup a_j,b_i\cup b_j]$. Hence $w_{ij}\le d$ for all pairs. See [Frankl.interval_union and Frankl.maximal_intervals](lean/Frankl/Intervals.lean). Repetitions are allowed.
+
+[Frankl.equal_width, Frankl.equal_omissions and Frankl.common_directions](lean/Frankl/Intervals.lean) give the equality conditions under the numerical width hypotheses alone. If every varying point occurs in at most $N$ endpoints, each occurs in exactly $N$ and $w_{ij}=d$ for every pair. If one upper endpoint contains all the others, the sets $b_i\setminus a_i$ coincide.
+
 ## Remaining implication
 
-The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself.
+The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width.
 
 ## Reproduction
 

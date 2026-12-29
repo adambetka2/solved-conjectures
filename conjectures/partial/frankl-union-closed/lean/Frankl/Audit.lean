@@ -1,6 +1,7 @@
 module
 
 import Frankl.Cuts
+import Frankl.Intervals
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -20,3 +21,11 @@ import Frankl.Cuts
 #print axioms Frankl.Smallest.cut
 #print axioms Frankl.Smallest.incomparable
 #print axioms Frankl.Smallest.pair_bound
+#print axioms Frankl.square_width
+#print axioms Frankl.growth
+#print axioms Frankl.expansion
+#print axioms Frankl.endpoints_half
+#print axioms Frankl.maximal_intervals
+#print axioms Frankl.equal_width
+#print axioms Frankl.equal_omissions
+#print axioms Frankl.common_directions

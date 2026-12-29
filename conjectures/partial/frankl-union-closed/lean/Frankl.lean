@@ -8,4 +8,6 @@ public import Frankl.Projection
 public import Frankl.Sections
 public import Frankl.Obstruction
 public import Frankl.Cuts
+public import Frankl.Growth
+public import Frankl.Intervals
 public import Frankl.Audit
