@@ -83,6 +83,8 @@ Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vani
 
 **Short integer eigenvectors.** [`Conway99.Shift.below_marks` and `at_marks`](lean/Conway99/ShortMarks.lean) restrict the integer $-4$ eigenvectors with constant residue modulo nine up to the squared length of the graph marks. [`Sides.contact_limit`](lean/Conway99/NegativeSites.lean) bounds the contacts of negative sites in charge-two fields with entries in $[-1,1]$. See the [statements and checks](docs/short_marks.md).
 
+**Crossing kernels.** [`Conway99.Transport.crossing_span`](lean/Conway99/CrossingSpan.lean) gives the whole rational $3$-eigenspace as the span of the kernels at [singular crossings](docs/crossing_span.md). The sign assignments may vary.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
