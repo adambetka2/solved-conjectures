@@ -31,3 +31,9 @@
 **Digitization**
 
 [Weak-coupling digitization](docs/weak_coupling_digitization.md) · [Lean formalization](lean/Digitization.lean) · [Statement audit](lean/Digitization/StatementAudit.lean)
+
+**Further analytical digitization (paper-level, not Lean-verified)**
+
+[Magnetic concentration](docs/magnetic_concentration.md) · [Local curvature compression](docs/curvature_compression.md) · [Mesoscopic fiber separation](docs/fiber_separation.md) · [Dressed reduction](docs/dressed_reduction.md) · [Euclidean-data simulation](docs/euclidean_simulation.md) · [Physical sources](docs/physical_sources.md) · [Holonomy rigidity](docs/holonomy_rigidity.md)
+
+These notes establish scoped compact-Hamiltonian bounds and general operator constructions, with explicit limitations. The fixed-lattice curvature simulator requires a supplied encoded state; the physical-time simulator requires genuine vacuum data. The joint constant-total-memory, efficient-evolution and constructive-vacuum-preparation theorem at fixed physical scales remains open. None of these notes changes the Lean verification table.
