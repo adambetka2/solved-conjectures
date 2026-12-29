@@ -1610,3 +1610,11 @@ end Conway99.Audit
 #print axioms Conway99.Correspondence.pair_class_bounds
 #print axioms Conway99.Correspondence.pair_witness
 #print axioms Conway99.Correspondence.pair_generation_test
+#print axioms Conway99.Correspondence.observation_identity
+#print axioms Conway99.Correspondence.observation_budget
+#print axioms Conway99.Correspondence.observation_floor
+#print axioms Conway99.Correspondence.observation_threshold
+#print axioms Conway99.Correspondence.pair_threshold
+#print axioms Conway99.Correspondence.rank_threshold
+#print axioms Conway99.Correspondence.reconstruction_failure
+#print axioms Conway99.Correspondence.rigidity_iff_nonexistence

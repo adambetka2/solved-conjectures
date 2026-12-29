@@ -48,8 +48,10 @@ def turnedLoss (G : _root_.SimpleGraph V) [DecidableRel G.Adj] (x y : V) : ℚ :
   ∑ a ∈ G.neighborFinset x, ∑ b ∈ G.neighborFinset y,
     if b ∈ across G a then squareMatches G x y a b else 0
 
-lemma matched_total (h : G.IsSRGWith 99 14 1 2) (q : circuit G x u y v) :
-    2 * (A * (P (A * d * A)) * A) x y ≤ 228 - cornerLoss G x y - turnedLoss G x y := by
+lemma matched_split (h : G.IsSRGWith 99 14 1 2) (q : circuit G x u y v) :
+    2 * (A * (P (A * d * A)) * A) x y ≤
+      170 + (∑ a ∈ N x, ∑ b ∈ N y, squareMatches G u v a b) - cornerLoss G x y -
+        turnedLoss G x y := by
   have m := (mem_across (G := G)).mpr ⟨q.1,q.missing h⟩
   have t := sum_le_sum (s := N x) fun a l => sum_le_sum (s := N y) fun b r =>
     matched_exact (G := G) (u := u) (v := v) (a := a) (b := b) (x := x) (y := y) h q
@@ -60,7 +62,11 @@ lemma matched_total (h : G.IsSRGWith 99 14 1 2) (q : circuit G x u y v) :
   simp only [e,sum_add_distrib,sum_sub_distrib,← mul_sum,across_mass h m,pair_match_far h m] at t
   rw [neighbor_sandwich]
   unfold cornerLoss turnedLoss
-  linarith only [t,square_matches h q]
+  linarith only [t]
+
+lemma matched_total (h : G.IsSRGWith 99 14 1 2) (q : circuit G x u y v) :
+    2 * (A * (P (A * d * A)) * A) x y ≤ 228 - cornerLoss G x y - turnedLoss G x y := by
+  linarith only [matched_split h q,square_matches h q]
 
 lemma corner_total (h : G.IsSRGWith 99 14 1 2) (q : circuit G x u y v) :
     2 - (directions G x y : ℚ) ≤ cornerLoss G x y := by

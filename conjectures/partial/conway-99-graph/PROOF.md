@@ -127,6 +127,8 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Zero columns.** Consider [weights modulo triangle rotations](docs/column_cycles.md). At any vertex, classes with a representative vanishing on its whole column have dimension at least 37 by [`column_class_bounds`](lean/Conway99/ColumnClasses.lean). At any edge $xy$, the dimension $q_{xy}$ of classes represented with both columns zero satisfies $11\le q_{xy}$ and $m\le277+q_{xy}$ by [`pair_class_bounds`](lean/Conway99/PairClasses.lean). A bound $q_{xy}\le3$ at some edge in each graph would give $m\le280$. That bound remains open.
 
+**Observation budget.** For [every linear observation](docs/observation_budget.md) of the square space, the hidden classes and the loss add up to $m-231=67+p-k$ by [`observation_budget`](lean/Conway99/ObservationBudget.lean). A bound $q_{xy}\le10$ at one edge, the corresponding bound for a triangle, or the exclusion of primitive blocks of rank at most 40 would each give $k\ge p+11$, against $k\le10$. By [`rigidity_iff_nonexistence`](lean/Conway99/ObservationBudget.lean) the first of these at some edge of every graph is equivalent to nonexistence. The corresponding vanishing fails in eight graphs with parameters $(243,22,1,2)$.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and

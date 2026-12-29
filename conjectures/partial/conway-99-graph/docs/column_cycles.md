@@ -46,3 +46,36 @@ For every edge [pair_witness](../lean/Conway99/PairClasses.lean) gives a square-
 ## Verification
 
 Run `lake build +Conway99.PairClasses`. The nine one-column and twelve two-column declarations listed in [Audit](../lean/Conway99/Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. Both groups passed blind statement review and default kernel replay via `leanchecker-paranoid --from-export`.
+
+## Research handoff, 29 December
+
+The calculations below are **unchecked proposals**. The verified argument stops at two columns. For a contradiction it suffices to prove $q_{xy}\le10$ somewhere in each hypothetical graph. The stronger target $q_{xy}\le3$ leaves eight dimensions of margin. Another route is to exclude the [forced low ranks](primitive_rank.md). The rank theorem produces a witness, and the missing step is to use the graph equations to exclude it.
+
+### Three columns
+
+For a triangle $T=xyz$ take $Q_T$ to be the classes represented with all three columns zero. Write $c_T$ for the loss in dimension from $M/R$ to $Q_T$. The quantity to bound is $c_T+\dim Q_T$, with target 49 and contradiction threshold 56. Bounding the loss alone cannot settle the problem. The first test should be whether vanishing on $T$ forces the representative to be a rotation, or leaves only a small space modulo rotations.
+
+Let $X,Y,Z$ be the twelve neighbors outside $T$ of $x,y,z$ respectively and $D$ the 60 sites with no neighbor on $T$. A representative $B$ with all three columns zero kills the three wing indicators because $BA=-AB-B$. Its three principal wing blocks vanish by the two-diagonal sign rule. **The cross blocks need not vanish by that rule.** For example $B_{X,Y}$ has zero row and column sums and vanishes on the perfect matching between the wings. A useful next test is to eliminate the wing-to-$D$ blocks from the mixed equation and identify which cross blocks can still occur modulo rotations fixing the three columns. Each far site has two labels in each wing. Each wing identifies the 60 sites with its 60 unordered nonmate pairs. Compare [Zhang's projection on the sixty sites](https://github.com/mxym/math/blob/bf79c228b571440c34d05adfe23fbc7bda78f33e/research/conway-99/progress/2026-12-29-226-triangle60/README.md).
+
+### Estimating the loss
+
+At $x$, the 84 sites are the nonmate pairs of labels in $N(x)$. Join two sites when they form a triangle with a common label. This gives a union of cycles. Write $c_x$ for their number and $c_{x|T}$ for the number avoiding both labels $y,z$. Put opposite values $a_i,-a_i$ on each of the seven matched pairs in $N(x)$. For each cycle sum the values of the labels on its successive links. Let $r_x$ be the rank of these cycle sums as functions of the seven variables. The sums test the seven extra rotations through $x$ after quotienting by the coordinate differences.
+
+For $p_T$ the number of prisms on $T$, the candidate sequential estimate to check is
+$$
+c_T\le (c_x-1-r_x)+(11+c_{y|T})+(11-p_T+c_{z|T}).
+$$
+The second term comes from a graph of 72 sites with 60 pairing edges. The third uses 60 sites with $48+p_T$ pairing edges. In each, a path component costs one coordinate and a cycle costs one more than the vertex count minus the edge count predicts. Check that the retained cycles are exactly those avoiding both excluded labels before applying this formula. Average over orders of $T$. A cycle using $j$ distinct matched pairs survives at $7-j$ choices of the excluded pair.
+
+For the rank term, a cycle with successive label values $v_1,\ldots,v_l$ satisfies
+$$
+\frac4l\left(\sum_i v_i\right)^2\le\sum_i(v_i+v_{i+1})^2 .
+$$
+The right sides sum to $24\sum_{j=1}^7 a_j^2$ since each nonmate pair occurs once. Thus each four-cycle on four distinct axes contributes 4 to a trace bounded by $24r_x$. For a four-cycle with exactly one matched pair among its four labels, test the [nine-vertex obstruction](prism_moments.md#opposite-corners) on $x$, the four labels and the four sites. The proposed set has 17 edges and its two degree-three vertices share $x$. Two matched pairs give a grid, for which the [grid-period lower bound](period_grids.md) is relevant.
+
+### Routes set aside
+
+* The [moment estimates](square_value.md#higher-moments) give no reason to expect the desired crossing from a small improvement of the trace bounds. The table there is a model calculation.
+* [Garland's method for complexes](https://arxiv.org/pdf/2308.00972#page=2) suggests comparing the energy of the 36 squares meeting a triangle with a global estimate. The independent upper estimate on the sum of local energies is missing. Cancellation in one global equation does not control the squares of its partial sums.
+* The [two-point condition for inverse problems on graphs](https://arxiv.org/pdf/2101.10026#page=4) fails with the 36 wing sites as boundary and the full 60-site set as interior. Each boundary vertex has ten neighbors in the interior.
+* [Akiyama's local Gram argument](https://arxiv.org/pdf/2609.08319#page=4) suggests using the negative eigenspace supported on the 72 sites outside two adjacent closed neighborhoods. The dimension expected from removing 25 independent conditions is 19. A small real dimension alone does not give the integral Gram matrix required by that argument.
