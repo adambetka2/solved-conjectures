@@ -549,3 +549,9 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "PearceyString"
+srcDir = "conjectures/solved/pearcey-benjamin-ono-string-equation/lean"
+roots = ["PearceyString"]
+globs = ["PearceyString", "PearceyString.+"]
