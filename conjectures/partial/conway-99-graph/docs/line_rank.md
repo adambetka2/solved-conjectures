@@ -9,6 +9,14 @@ The Gram matrix of the sums of the three negative spectral marks on each triangl
  \operatorname{rank} M+2\dim K=46,\qquad \operatorname{rank} M\ge26.
 ```
 
+## Comparing the public rank bound
+
+The [Wave 20 matrix](https://github.com/YesterdaysLemon/conway-99-research/blob/85e705cc6c2a14d123120c93a847e30aaab1789e/README.md#L1165-L1175) is 21 times the orthogonal projector onto the zero eigenspace of the triangle intersection graph. To compare normalizations, temporarily take the incidence matrix $B$ over the reals. The adjacency matrix of that graph is $BB^t-3I$ and $B^tB=7I+A$. The zero eigenspace is therefore $B\ker(A+4I)$.
+
+On this subspace $3BB^t-BAB^t+J$ acts as $(3+4)(7-4)I=21I$. It vanishes on the image under $B$ of the $3$-eigenspace, on $\ker B^t$, and on constants since $(3-14)\cdot21+231=0$. These subspaces exhaust the triangle space. This identifies the integer matrix before reduction. Modulo three it is exactly $M$ above, and the [Wave 36 reflection](https://github.com/YesterdaysLemon/conway-99-research/blob/85e705cc6c2a14d123120c93a847e30aaab1789e/README.md#L2344-L2355) $2M-21I$ has the same rank.
+
+Thus the [rank-12 case studied in Wave 39](https://github.com/YesterdaysLemon/conway-99-research/blob/85e705cc6c2a14d123120c93a847e30aaab1789e/attempts/wave39-cross-base-rank/README.md) is excluded by `gram_rank`. The assumption [`n3=4158` in that notation](https://github.com/YesterdaysLemon/conway-99-research/blob/85e705cc6c2a14d123120c93a847e30aaab1789e/README.md#L2268) means no prisms. The rank bound leaves that possibility open. The matrix comparison here is a hand calculation. The Lean statements below use $M=J-BAB^t$ directly.
+
 ## Proof
 
 Over $\mathbb F_3$, $E=J-A$ is a symmetric idempotent. It has rank 45. To see the exact rank, form the rational projector $Q$ onto the sum of the constant and negative eigenspaces. It is the [rank 44 projector](triangle_packing.md) plus $J/99$. Then $77Q=33I-11A+2J$ is integral and reduces to $77E$ modulo 3. Reduction cannot raise rank. Applying the same argument to the complementary projectors gives equality. See [RankReduction](../lean/Conway99/RankReduction.lean) and [TernaryPlane](../lean/Conway99/TernaryPlane.lean).

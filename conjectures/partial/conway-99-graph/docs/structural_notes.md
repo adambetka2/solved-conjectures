@@ -1,5 +1,7 @@
 # Structural notes on a putative 99-graph
 
+**Historical notes.** The status statements below refer to the dates of the individual entries. See the [current comparison](literature_status.md#before-starting-work) for later results, especially the order-three exclusion and the prism bounds. The experimental searches are historical records. Current work follows [rule 4.8](../../../../AGENTS.md).
+
 Written on 24 December 2026. Nothing in this file is formalized unless a Lean name is given, and none of it decides existence. Each item says how it was obtained: *hand* (a derivation written out below and not machine-checked), *interpreter* (Lean code run with `#eval`, which is not a proof), *solver* (a SAT solver verdict without a proof certificate), *script* (a Python program in [experiments](../experiments/), which is not a proof), *cited* (a statement of a source listed in [literature_status.md](literature_status.md), not re-proved), or *notes* (recorded during the work session and not re-derived when this file was written; the scripts behind those items were lost when the machine restarted).
 
 Throughout, $G$ is an $\mathrm{srg}(99,14,1,2)$, a *line* is a triangle, $E_3$ and $E_{-4}$ are the eigenspaces of the adjacency matrix, and $\mathbf 1_S$ is the indicator vector of a vertex set $S$.

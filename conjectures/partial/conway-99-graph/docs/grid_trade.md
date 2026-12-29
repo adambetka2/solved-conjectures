@@ -1,5 +1,7 @@
 # Grids and prisms
 
+**Prior work.** [Zhang, 20 December 2026](https://github.com/mxym/math/blob/dbeb57e1a76de9fb370fa9bbc326389211f6bef1/research/conway-99/progress/2026-12-20-crossing-bound-1641/README.md) reports $P\le839$ for the same count, with no symmetry assumption. This is stronger than the local 849 bound below. The external computations have not been verified here. See [the comparison and the zero-prism case](literature_status.md#what-a-prism-bound-can-prove) before working on an endpoint.
+
 The locked target is still [Conway's question 2](https://oeis.org/A248380/a248380.pdf), as in [Adjacency rigidity](adjacency_rigidity.md). Existence remains undecided. For a finite simple graph `G` with `G.IsSRGWith 99 14 1 2`, [GridTrade.lean](../lean/Conway99/GridTrade.lean) proves these statements in `Conway99.Cells`.
 
 * `grid_moment` gives $154836+468g\le12B+272U+204P$.
@@ -7,6 +9,41 @@ The locked target is still [Conway's question 2](https://oeis.org/A248380/a24838
 * `prism_cap` gives $P\le849$.
 
 Here $P$ counts unordered pairs of disjoint triangles with three edges between them, $g$ induced three-by-three rook grids, $U$ squares in no prism, and $B$ ordered bare triples. See [Prism moments](prism_moments.md) for definitions, [Counting prisms by axes](axis_counts.md) for the charts and [Square defects](square_defects.md) for the two charges. There is no symmetry or coverage assumption on the graph.
+
+## Exact range of the three inequalities
+
+The last step of `prism_cap` uses [`prism_balance` and `prism_grid_bound`](../lean/Conway99/PrismBounds.lean) and [`grid_trade`](../lean/Conway99/GridTrade.lean). Forget the graph and retain only their joint restrictions on nonnegative integers $P,g,U$.
+
+```math
+\begin{aligned}
+3P &\le 2079+9g \le 3P+U,\\
+27P+36g+U &\le 24948,\\
+1956P+16U &\le 1641420+396g.
+\end{aligned}
+```
+
+[`Conway99.Cells.prism_range`](../lean/Conway99/GridTrade.lean#L115) proves that such $g,U$ exist **if and only if** $P\le849$. This is an exact limit of these inequalities. It gives no graph realizing the counts.
+
+For the forward implication, adding the last inequality to eleven times the middle one gives $2253P+27U\le1915848$, hence $P\le850$. The case $P=850$ is excluded at the end of this note.
+
+For the converse, given any integer $0\le P\le849$, take
+
+```math
+g=\max\left(0,\left\lceil\frac{P-693}{3}\right\rceil\right),
+\qquad U=2079+9g-3P .
+```
+
+Then $0\le g\le52$ and $U\ge0$. Substitution gives
+
+```math
+\begin{aligned}
+27P+36g+U &= 24P+2079+45g\le24795,\\
+1956P+16U-396g &=1908P+33264-252g\\
+&\le1824P+91476\le1640052 .
+\end{aligned}
+```
+
+At $P=0$ the formula gives $g=0$ and $U=2079$. Accordingly an additional upper bound on $P$ can truncate this interval but cannot remove its lower endpoint. A contradiction needs information discarded by the three inequalities.
 
 ## The local inequality
 
@@ -66,4 +103,17 @@ One extra case is needed. With three singles, either all start at one signed par
 
 Sum, cancel the transfers, and use $\sum o_x=8316+36g-12P$ and $\sum(o_x+s_x)=4U$. This gives `grid_moment`. Using `double_bound` gives `grid_trade`. At $P=850$ the latter forces $g\ge54$. The earlier bounds give $U\ge9g-471$ and $36g+U\le1998$, forcing $g=54$ and $U\ge15$. Then `grid_trade` requires $16U\le204$, which is impossible. Lean combines the three inequalities directly for all $P\ge850$.
 
-Build with `lake build +Conway99.GridTrade` from the repository root. In the Conway directory `uv run --with scipy python experiments/axis_costs.py --write` regenerates the degree certificates. Check dependencies using `#print axioms Conway99.Cells.prism_cap` and similarly for the two inequalities.
+## Verification
+
+The earlier derivation of `grid_trade` uses the degree certificates described above. The scalar statement `prism_range` depends only on arithmetic. Its converse supplies $g,U$ by formula.
+
+```sh
+lake build +Conway99.GridTrade
+lake env lean --stdin <<'LEAN'
+import Conway99.GridTrade
+#print axioms Conway99.Cells.prism_range
+#print axioms Conway99.Cells.prism_cap
+LEAN
+```
+
+Both statements reported only `propext`, `Classical.choice` and `Quot.sound`. The independent kernel check of `prism_range` passed. A reader who had not seen its proof compared all coefficients, quantifiers and inequality directions against the three original statements.

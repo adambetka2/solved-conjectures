@@ -112,10 +112,20 @@ theorem grid_trade (h : G.IsSRGWith 99 14 1 2) :
   have := grid_moment h
   omega
 
-theorem prism_cap (h : G.IsSRGWith 99 14 1 2) : (prismPairs G).card ≤ 849 := by
-  have := grid_trade h
-  have := prism_grid_bound h
-  have := prism_balance h
-  omega
+theorem prism_range (P : ℕ) :
+    (∃ g U : ℕ, (3 * P ≤ 2079 + 9 * g ∧ 2079 + 9 * g ≤ 3 * P + U) ∧
+      27 * P + 36 * g + U ≤ 24948 ∧ 1956 * P + 16 * U ≤ 1641420 + 396 * g) ↔ P ≤ 849 := by
+  constructor
+  · rintro ⟨g, U, ⟨a, b⟩, c, d⟩
+    omega
+  · intro h
+    let g := (P - 691) / 3
+    have hg : g ≤ 52 := by unfold g; omega
+    have hb : 3 * P ≤ 2079 + 9 * g := by unfold g; omega
+    refine ⟨g, 2079 + 9 * g - 3 * P, ⟨hb, ?_⟩, ?_, ?_⟩ <;> omega
+
+theorem prism_cap (h : G.IsSRGWith 99 14 1 2) : (prismPairs G).card ≤ 849 :=
+  (prism_range _).mp ⟨(grids G).card, (uncovered G).card, prism_balance h,
+    prism_grid_bound h, grid_trade h⟩
 
 end Conway99.Cells

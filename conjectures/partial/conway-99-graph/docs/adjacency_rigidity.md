@@ -13,6 +13,8 @@ One possible attack follows the anchoring question in [the structural notes](str
 
 These are partial results. The set of 74 rows can be chosen arbitrarily. The earlier rank argument in the structural notes uses a specially chosen set of 44 rows.
 
+[Buchanan and Codex, 28 December 2026](https://github.com/andrew-buchanan/Conway99/blob/d951b0000eff6ffeb146dd770370ba32f788965d/notes/rows69.html#L179) cite the [original proof here](https://github.com/adambetka2/solved-conjectures/blob/a3953936d241932a4b55cde22dc21c99327ef215/conjectures/partial/conway-99-graph/docs/adjacency_rigidity.md) for the labelled threshold. Their 69-row statement allows two completions related by a transposition of two unobserved vertices. Keep the equivalence relation explicit when comparing the bounds.
+
 ## Separating two rows
 
 Let $S$ consist of exactly the rows on which the graphs $G,H$ differ and put $m=|S|\le25$. Suppose $v\in S$. Write $P,N$ for the sets of neighbors removed and inserted in changing row $v$ from $G$ to $H$. They have the same size $t>0$ and are disjoint subsets of $S$ missing $v$. Let $p(x),n(x)$ count neighbors of $x$ in $P,N$ in $G$. Then $p=n$ outside $S$ by comparing common neighbors with $v$.

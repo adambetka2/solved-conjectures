@@ -26,6 +26,12 @@ The number of closed components of size two equals the number of [induced three-
 ```
 The last inequality and $3P\le2079+9g$ give $\sum_L r_L\le1617$. Thus some $r_L\le6$ or every $r_L=7$. Neither alternative decides the existence problem.
 
+## What the count implies
+
+The identity above also gives $\sum_L r_L\le 2P$. In particular $P\le808$ would give $2P\le1616<7\cdot231$, excluding the all-seven alternative. In fact some $d_L\le6$ in this range, since $\sum_L d_L=2P$. If $P\le115$, some $d_L=0$. These are direct consequences of averaging. Neither gives a contradiction.
+
+For $P=0$ every deletion set is empty. Then $R=H$, $H^2=0$ and $d_L=t_L=r_L=0$ for every triangle, regardless of the rank of $H$. A [smaller prism upper bound](literature_status.md#what-a-prism-bound-can-prove) alone cannot turn this identity into a disproof.
+
 ## Verification
 
 ```sh
