@@ -61,3 +61,25 @@ For each pair of coarse fibres $D,E$, ask what information from the two finer tr
 A stronger test allows two disjoint sets $P,Q\subseteq S$ with $E$ stable under simultaneous removal of $P$ and $D$ stable under simultaneous removal of $Q$. For fixed fine labels send $L\in D,M\in E$ to $(L\setminus Q)\cup(M\setminus P)$. The original union is recovered by adjoining the erasures, which are fixed on these labels. Can the resulting bound $H_D(P)+H_E(Q)$ force an obstruction at every singleton refinement?
 
 For each nonempty $T\subseteq V\setminus W$ compare the number of rows whose whole fibre avoids $T$ with the number whose fibre contains a row whose deletion of $T$ leaves $F$. The first count should be strictly smaller. To see the proposed comparison, let $r(D)=2$ for a fibre avoiding $T$, $1$ for any other fibre stable under removal of $T$, and $0$ otherwise. On each pair of fibres aim to lower-bound twice the mean loss by $r(E)H_D(T)+r(D)H_E(T)$.
+
+## Boolean traces and the product inequality
+
+Suppose $D,E$ are finite union-closed families whose traces on $P,Q$, respectively, give bijections onto the power sets. There is no disjointness assumption on $P,Q$ and each point outside the tracing set can depend on several tracing coordinates. For $X$ uniform in $D$ and $Y$ uniform in $E$, ask for
+
+$$\log_2|D\vee E|\ge\mathbb E|P\setminus Y|+\mathbb E|Q\setminus X|.$$
+
+The price of an individual marked coordinate is its probability of absence from the opposite family. Split at a mark missing from the opposite family. The two products have disjoint supports, so the two half-sized branches can be combined at the cost of one bit. When no such mark exists, an active point in a Boolean trace has frequency at least half. Use a least member to retain every mark outside it.
+
+This would give an obstruction for an arbitrary row cover as in the quadratic form, including overlapping covers. In particular ask if negative energy with all points rare forces a fibre that admits no such trace. In this application each fibre may use a different tracing set.
+
+## A two-family criterion
+
+The proposed equivalence uses arbitrary finite lists, with repetition, of nonempty finite union-closed families of finite sets $A_i$ on a common ground. Put $t=|I|$ and $p_i(x)=d_{A_i}(x)/|A_i|$. The new target is equivalence of the locked conjecture with the following assertion.
+
+$$\left(\forall x,\quad 2\sum_{i\in I}p_i(x)\le t\right)
+\quad\Longrightarrow\quad
+t\sum_{i\in I}\log |A_i|\le \sum_{i,j\in I}\log |A_i\vee A_j|.$$
+
+The right side includes the diagonal. No common ambient family of prescribed size, row representation or ordering of the $A_i$ is assumed. The reverse implication uses the two fibres of a hypothetical counterexample, each repeated according to its cardinality. The forward implication would be a transfer from an arbitrary list satisfying the frequency hypothesis and violating the displayed inequality to an actual finite union-closed counterexample.
+
+[Long, Lemma 2](https://hexagonmath.org/pdf/2612.06645v2#page=2) gives convergence to the list frequencies when $t\ge 2$ and every higher arity through $t$ has a strict loss in the average logarithm for distinct positions. To obtain counterexamples by convergence we first make the mean frequency bounds strict. The proposed extension attaches new coordinates with three possible states, absent, present and free, equally often. Each new coordinate has mean frequency $1/2$. For independent draws the probabilities of a free bit in one draw and in the product of two draws both equal $1/3$. For three or more independent draws before padding the probability that none of the first three forces presence is just $8/27$. Repeat the list, use many auxiliary bits sharing the same state and append the singleton family $\{\varnothing\}$. This makes frequencies strict. Use permutations of the resulting list and bound everything beyond a pair by an upward-closed family requiring the presence of the points forced by the first three distinct entries. Powers of the families make this exceptional contribution smaller than the degree deficits.

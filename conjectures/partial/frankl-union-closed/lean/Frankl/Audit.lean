@@ -13,6 +13,7 @@ import Frankl.PairedTraces
 import Frankl.SectionMarks
 import Frankl.ActiveMass
 import Frankl.LocalDefect
+import Frankl.PairTransfer
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -229,3 +230,47 @@ import Frankl.LocalDefect
 #print axioms Frankl.Refinement.Deepest.local_gap
 #print axioms Frankl.Refinement.unpaired_low
 #print axioms Frankl.Refinement.Deepest.unpaired
+#print axioms Frankl.BooleanTrace.inj
+#print axioms Frankl.BooleanTrace.determine
+#print axioms Frankl.BooleanTrace.least
+#print axioms Frankl.BooleanTrace.split
+#print axioms Frankl.BooleanTrace.fair
+#print axioms Frankl.BooleanTrace.abundant
+#print axioms Frankl.BooleanTrace.price_half
+#print axioms Frankl.shared_price
+#print axioms Frankl.boolean_product
+#print axioms Frankl.weighted_product
+#print axioms Frankl.Mixture.Represents.boolean
+#print axioms Frankl.Mixture.required_block
+#print axioms Frankl.Refinement.required_fibre
+#print axioms Frankl.Refinement.indexed_sum
+#print axioms Frankl.Counterexample.pair
+#print axioms Frankl.PairCriterion.conjecture
+#print axioms Frankl.Phase.pack_frequency
+#print axioms Frankl.Phase.Control.product
+#print axioms Frankl.Phase.Control.power
+#print axioms Frankl.Phase.perm_pairs
+#print axioms Frankl.Phase.perm_triples
+#print axioms Frankl.Phase.pair_gap
+#print axioms Frankl.Phase.triple_gap
+#print axioms Frankl.Phase.Buffered.separate
+#print axioms Frankl.Phase.Control.assembled_closed
+#print axioms Frankl.Phase.assembled_size
+#print axioms Frankl.Phase.assembled_degree
+#print axioms Frankl.Phase.Separated.degree_gap
+#print axioms Frankl.Phase.Separated.counterexample
+#print axioms Frankl.Phase.Buffered.refutes
+#print axioms Frankl.Phase.state_log
+#print axioms Frankl.Phase.state_pair
+#print axioms Frankl.Phase.state_frequency
+#print axioms Frankl.Phase.screen_control
+#print axioms Frankl.Phase.padded_small
+#print axioms Frankl.Phase.padded_log
+#print axioms Frankl.Phase.padded_pair
+#print axioms Frankl.Phase.screen_sum
+#print axioms Frankl.Phase.padded_triple_gap
+#print axioms Frankl.Phase.padded_gap
+#print axioms Frankl.Phase.buffer
+#print axioms Frankl.PairWitness.refutes
+#print axioms Frankl.Conjecture.pair
+#print axioms Frankl.conjecture_iff_pair

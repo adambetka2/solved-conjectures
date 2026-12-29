@@ -428,9 +428,55 @@ If at least half the rows of $F$ avoid $T$, some fibre both meets and avoids $T$
 
 In particular for **each** $x\in V\setminus W$ with $2d_F(x)\le m$, there are rows $A,B$ of the same fibre with $x\notin A$, $x\in B$, and at least one of $A\cup\{x\}$ and $B\setminus\{x\}$ absent from $F$. When more rows avoid $x$ than contain it, insertion cannot pair all avoiding rows. See [Frankl.Refinement.Deepest.local_gap and unpaired](lean/Frankl/LocalDefect.lean). All points outside $W$ satisfy the degree condition in a counterexample. These results leave open the possibility of dependencies between all the remaining points.
 
+## Products of Boolean traces
+
+[Frankl.BooleanTrace](lean/Frankl/BooleanTrace.lean) means that $D$ is union-closed and projection onto $P$ is a bijection from $D$ onto $2^P$. Points outside $P$ can depend on several marks. The empty tracing set works precisely for singleton families. Each mark occurs in half the members. Every point used by $D$ occurs in at least half the members. Indeed, if some row omits it, choose a maximal such row. That row omits some mark, and any row containing this mark must contain the point by maximality and closure.
+
+For two such families $D,E$ marked by $P,Q$, let $X,Y$ be uniform in $D,E$. [Frankl.boolean_product](lean/Frankl/BooleanProduct.lean) gives
+
+$$\log_2 |D\vee E|\ \ge\ \mathbb E |P\setminus Y|+\mathbb E |Q\setminus X|.$$
+
+Suppose first that every mark in $P$ occurs in $E$. Let $B$ be the member of $E$ with empty trace on $Q$. Union with $B$ leaves each member of $E$ unchanged by injectivity of projection, so $B$ is least. The first expectation is at most $|P\setminus B|/2$. Unions with $B$ realize every trace on $P\setminus B$. Thus the first expectation costs at most half the available logarithm. The symmetric argument covers the other term when all its marks occur in $D$. Otherwise split the family with a missing mark at that mark. Both halves admit all the remaining marks. The two products with the other family are disjoint, so the logarithm of their total size in bits is at least one plus the mean of their logarithms. The missing mark contributes exactly one, and the other terms average. This proves the claim by induction.
+
+[Frankl.weighted_product](lean/Frankl/TracePrices.lean) sums this bound for any finite list with nonnegative real weights $w_i$. Every positive-weight entry $D_i$ must admit its own Boolean trace. When $2\sum_i w_i p_i(x)\le\sum_i w_i$ at every point, where $p_i$ is relative frequency, we get
+
+$$\sum_{i,j}w_iw_j\log |D_i\vee D_j|\ \ge\ \Big(\sum_i w_i\Big)\sum_i w_i\log |D_i|.$$
+
+The formal version uses weighted absences, with zero weights contributing zero even for empty entries. If every point of $F$ occurs at most half the time, a negative quadratic form on a row cover forces a positive-weight block with no Boolean trace. Negative energy of a trace partition likewise forces such a fibre. See [Frankl.Mixture.required_block and Frankl.Refinement.required_fibre](lean/Frankl/BooleanCover.lean). Neither implication requires $F$ itself to be closed. For a closed $F$ all its fibres are closed.
+
+## Equivalence with a two-family inequality
+
+[Frankl.conjecture_iff_pair](lean/Frankl/PairTransfer.lean) equates the locked conjecture with [Frankl.PairCriterion](lean/Frankl/PairCriterion.lean). Let $A_i$ be a list of $t$ nonempty finite union-closed families of finite sets on any common ground. Entries may repeat. Set $p_i(x)=d_{A_i}(x)/|A_i|$. Then the assertion to prove is
+
+$$\left(\forall x,\quad 2\sum_i p_i(x)\le t\right)
+\quad\Longrightarrow\quad
+\sum_{i,j}\log |A_i\vee A_j|\ \ge\ t\sum_i\log |A_i|.$$
+
+All ordered pairs, including the diagonal, occur. The empty list gives equality. Equivalently, on drawing two independent uniform entries from a nonempty list, taking their union product cannot lower the expected logarithm of the family size under the frequency hypothesis. The preceding Boolean trace theorem proves this for one class of lists.
+
+**From a counterexample to a strict loss.** Split a finite counterexample $F$ at any used point. Repeat the two fibres $G,H$ according to their respective sizes $g,h$, with $H$ the fibre containing the point. The mean frequencies are those of $F$. The difference of the two sides equals $gh\log(|G\vee H|^2/(gh))$. Since $G\vee H\subseteq H$ and $0<h<g$, the difference is negative. See [Frankl.Counterexample.pair and Frankl.PairCriterion.conjecture](lean/Frankl/TraceWitness.lean).
+
+**From a strict loss to a counterexample.** [Long, Lemmas 2 and 3](https://hexagonmath.org/pdf/2612.06645v2#page=2) use products over permutations, repeated powers and a neutral entry. Lemma 2 requires a strict average loss at every arity from two through the length of the list, sampling distinct positions. Here a separate construction obtains all required control from pairs alone.
+
+Write $L=\sum_i\log |A_i|$ and $M=\sum_{i,j}\log |A_i\vee A_j|$, so $tL-M>0$. Let $T$ contain all original points used. On disjoint new points $V$ take the three families $\{\varnothing\}$, $2^V$, $\{V\}$. In [Frankl.Phase.state_pair](lean/Frankl/StateSums.lean) their mean log size is unchanged by taking two independent entries. Three of the nine ordered pairs leave the new coordinates free. Only eight of the twenty-seven ordered triples avoid forcing all of $V$.
+
+Repeat each original entry $r$ times and take its product with each of the three states. Append one $\{\varnothing\}$. Put $n=rt$, $s=3n+1$, $a=|T|\log 2$, $b=|V|\log 2$. The new mean frequencies are [strictly below half](lean/Frankl/PaddedFrequencies.lean). The new [logarithmic sums](lean/Frankl/PaddedProducts.lean) satisfy
+
+$$L'=3rL+nb,\qquad M'=9r^2M+3n^2b+2L',\qquad sL'-M'=9r^2(tL-M)-r(3L+tb).$$
+
+For each ordered triple take [an upper bound on the possible unions](lean/Frankl/TripleCover.lean) consisting of all subsets of $T\sqcup V$, requiring all of $V$ whenever any of the three states forces it. This family absorbs unions with any subset of the ambient ground. Its log size [summed over all triples](lean/Frankl/TripleSum.lean) is
+
+$$s^3 a+(2n+1)^3 b.$$
+
+Choose $|V|=128|T|+1$ and then $r\ge64$ sufficiently large. The pair difference is positive. The triple sum is [less than $(s-1)(s-2)L'$](lean/Frankl/TripleGap.lean), since $(3n)(3n-1)n-(2n+1)^3>n^3/2$ and $s^3\le64n^3$. These constants only witness that finite choices exist.
+
+[Frankl.Phase.Buffered.separate](lean/Frankl/SymmetricProducts.lean) takes the product over permutations of this list, on disjoint copies of the ground. All resulting entries have the same size $m$. Every distinct pair gives a product of size below $m$. Each triple of distinct indices has a corresponding absorbing family of size below $m$. Indeed the all-triples estimate bounds the sum over distinct triples by nonnegativity. The frequency bound survives averaging.
+
+Raise each entry and each absorbing family to the same Cartesian power $q$. [Take the union](lean/Frankl/Assembly.lean) of the entries, the distinct pair products and the absorbing families for distinct triples. This family is union-closed. Overlaps between entries are contained in pair products. Hence the [errors in counting size and degrees](lean/Frankl/AssemblySize.lean) are bounded by constants depending on $s$ times $(m-1)^q$. At each point the deficit of twice its degree in the sum of the entries is at least $m^{q-1}$, by integrality before taking powers. [Frankl.Phase.Separated.counterexample](lean/Frankl/AssemblyPower.lean) chooses a finite $q$ making all these deficits strict in the assembled family. This proves [Frankl.PairWitness.refutes](lean/Frankl/PairTransfer.lean).
+
 ## Remaining implication
 
-I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+The two-family inequality is open for general entries. The Boolean trace argument uses both the least member and a full set of independent marks, which can fail even in a three-row chain. I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 
