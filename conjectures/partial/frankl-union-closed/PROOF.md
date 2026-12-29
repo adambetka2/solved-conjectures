@@ -44,19 +44,43 @@ For a positive integer $r$, suppose $G$ is union-closed, contains the empty set 
 
 ## A square identity for intervals
 
-Take a nonempty finite list of pairs $a_i\subseteq b_i$ of subsets of $S$. Write $N$ for its length, $r_x$ and $s_x$ for the numbers of lower and upper endpoints omitting $x$. A point varies if $r_x>s_x$. Define the width $w_i=|b_i\setminus a_i|$. The width $w_{ij}$ of the pair obtained by taking unions of lower endpoints and of upper endpoints satisfies
+Take a nonempty finite list of pairs $a_i\subseteq b_i$ of subsets of a finite set $S$. Write $N$ for its length, $r_x$ and $s_x$ for the numbers of lower and upper endpoints omitting $x$. A point varies if $r_x>s_x$. Define the width $w_i=|b_i\setminus a_i|$. The width $w_{ij}$ of the pair obtained by taking unions of lower endpoints and of upper endpoints satisfies
 
 $\sum_{i,j} w_{ij}=\sum_{x\in S}(r_x^2-s_x^2),\qquad \sum_i w_i=\sum_{x\in S}(r_x-s_x).$
 
 [Frankl.square_width and Frankl.expansion](lean/Frankl/Growth.lean) count omissions on ordered pairs. If some width is positive and each varying point occurs in fewer than $N$ of the $2N$ endpoints, the first sum strictly exceeds $N$ times the second.
 
-Suppose that each interval $[a_i,b_i]$ lies in a union-closed family $G$ and has the largest possible width $d>0$ among all such intervals in $G$. Then some varying point belongs to at least $N$ endpoints. Indeed, the union of an arbitrary member of each of two intervals ranges over the entire interval $[a_i\cup a_j,b_i\cup b_j]$. Hence $w_{ij}\le d$ for all pairs. See [Frankl.interval_union and Frankl.maximal_intervals](lean/Frankl/Intervals.lean). Repetitions are allowed.
+Suppose that each interval $[a_i,b_i]$ lies in a finite union-closed family $G$ of finite sets and has the largest possible width $d>0$ among all such intervals in $G$. Then some varying point belongs to at least $N$ endpoints. Indeed, the union of an arbitrary member of each of two intervals ranges over the entire interval $[a_i\cup a_j,b_i\cup b_j]$. Hence $w_{ij}\le d$ for all pairs. See [Frankl.interval_union and Frankl.maximal_intervals](lean/Frankl/Intervals.lean). Repetitions are allowed.
 
-[Frankl.equal_width, Frankl.equal_omissions and Frankl.common_directions](lean/Frankl/Intervals.lean) give the equality conditions under the numerical width hypotheses alone. If every varying point occurs in at most $N$ endpoints, each occurs in exactly $N$ and $w_{ij}=d$ for every pair. If one upper endpoint contains all the others, the sets $b_i\setminus a_i$ coincide.
+[Frankl.equal_width, Frankl.equal_omissions and Frankl.common_directions](lean/Frankl/Intervals.lean) give the equality conditions. Assume $w_i=d$ and $w_{ij}\le d$ for all indices, and assume every varying point occurs in at most $N$ endpoints. Each varying point then occurs in exactly $N$ endpoints and $w_{ij}=d$ for every pair. Under these same assumptions, if one upper endpoint contains all the others, the sets $b_i\setminus a_i$ coincide.
+
+## Moving duplicate rows after projection
+
+A **layer** of a union-closed family $F$ is an upward-closed subfamily relative to $F$. Give a finite indexed collection of layers $U_i$ equal weight per row occurrence. Write $N=\sum_i |U_i|$ and $D(y)=\sum_i d_{U_i}(y)$. If a counterexample exists on a fixed type, there is a union-closed family $F$ with nonempty ground and a collection of layers satisfying $2D(y)<N$ for every $y$, with the ground of $F$ as small as possible among all such choices on this type. The minimum ranges over finite index sets in any type in the same universe as the ambient type. See [Frankl.Counterexample.narrow](lean/Frankl/Layers.lean). This minimization is separate from the minimization of ordinary families above. It uses only the direction from a counterexample to a weighted one.
+
+Fix a used point $x$, let $G$ be the projection of $F$ erasing $x$, and let $P_i$ be the pair bases within layer $U_i$. For each $i$ there is a layer $J_i$ of $G$ with $|J_i|=|P_i|$ such that $|J_i\setminus S|\le |P_i\setminus S|$ for every layer $S$ of $G$. See [Frankl.raise_layer](lean/Frankl/Raising.lean). By [Frankl.Raised.matching](lean/Frankl/Relocation.lean), for **any** such $J_i$ there is a bijection
+
+$f_i:P_i\setminus J_i\longrightarrow J_i\setminus P_i,\qquad A\subseteq f_i(A).$
+
+For every choice of such layers and bijections [Frankl.Narrow.transfer](lean/Frankl/Forcing.lean) gives some $y$ in the ground of $G$ for which
+
+$N\le 2\left(D(y)+\sum_i|\{A\in P_i\setminus J_i:y\in f_i(A)\setminus A\}|\right).$
+
+At least one move contributes to this sum. For every moved $A$, put $B=f_i(A)$. Then $B\notin F$ and $B\cup\{x\}\in U_i$. There is a largest $C\in F$ contained in $B$. It belongs to $P_i$ and satisfies $A\subseteq C\subsetneq B$. For some $z\in B\setminus A$, every member of $F$ contained in $B\cup\{x\}$ and containing $z$ also contains $x$. See [Frankl.Layer.destination and Frankl.Relocation.forcing](lean/Frankl/Forcing.lean).
+
+A form independent of the chosen bijections is [Frankl.Narrow.boundary](lean/Frankl/Boundary.lean). For every used $x$ there exists a single $y$ in the projected ground such that for **every** collection of layers $S_i$ of $G$,
+
+$N\le 2\left(D(y)+\sum_i\left(|\{A\in P_i\setminus S_i:y\notin A\}|+d_{S_i\setminus P_i}(y)\right)\right).$
+
+The first term in each summand counts possible starting rows outside the cut, the second counts possible destinations inside. Any move gaining $y$ must use at least one of the two, since $S_i$ is upward-closed.
+
+### Argument
+
+One can raise each $P_i$ by moving a row to any empty position above it until the sum of row sizes is maximal. The number of rows outside any layer never increases. For Hall's condition on the unmatched rows, use as $S$ the upward closure of an arbitrary subset of those rows and cancel the rows common to $P_i$ and $J_i$ inside $S$. The projected copy of $U_i$ is already a layer of $G$ by union closure. Use that copy and $J_i$ as two new layers. Their sizes sum to $|U_i|$. The ground has decreased, so the new layers have a point of frequency at least half. The matching counts exactly how many occurrences of that point were gained. To obtain the local implication, take any point of $B\setminus C$. A row through it contained in $B$ would contradict maximality of $C$.
 
 ## Remaining implication
 
-The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record three limits on the proposed reductions.
+The projection constraints have been derived separately for every direction. They have not yet been shown inconsistent for a single family. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record three limits on the proposed reductions.
 
 ## Reproduction
 

@@ -2,6 +2,7 @@ module
 
 import Frankl.Cuts
 import Frankl.Intervals
+import Frankl.Forcing
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -29,3 +30,12 @@ import Frankl.Intervals
 #print axioms Frankl.equal_width
 #print axioms Frankl.equal_omissions
 #print axioms Frankl.common_directions
+#print axioms Frankl.raise_layer
+#print axioms Frankl.Counterexample.narrow
+#print axioms Frankl.Narrow.split
+#print axioms Frankl.Narrow.boundary
+#print axioms Frankl.Raised.matching
+#print axioms Frankl.Relocation.gain
+#print axioms Frankl.Layer.destination
+#print axioms Frankl.Relocation.forcing
+#print axioms Frankl.Narrow.transfer
