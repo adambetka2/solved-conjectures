@@ -13,7 +13,7 @@ Let $Q$ be a matrix whose columns form a basis of $E$. Put
 ```math
   U_L=Q^tB_L,\qquad w_L=U_LJ_2U_L^t,\qquad C(t)=\sum_L t_Lw_L .
 ```
-A pair $(L,t)$ is a *crossing* if $t_M\in\{1,-1\}$ for every triangle $M\ne L$, $t_L$ is rational with $-1<t_L<1$, and $\det C(t)=0$. The value $t_L=0$ is allowed.
+A pair $(L,t)$ is a *crossing* if $`t_M\in\{1,-1\}`$ for every triangle $M\ne L$, $t_L$ is rational with $-1<t_L<1$, and $\det C(t)=0$. The value $t_L=0$ is allowed.
 
 [crossing_span](../lean/Conway99/CrossingSpan.lean) proves, for every such graph, every ordering of the vertices of each triangle and every $Q$,
 ```math
@@ -49,13 +49,13 @@ If $\rho<0$ then $g>\tfrac12$. Replace the coefficient of $L$ by $t_L=1-1/g$, wh
 
 ## The sum over all signs
 
-There are positive rational numbers $q_s$ with $q_s^2\det C_\varnothing=\det C_s$. They are products of the $|\rho|$ met when the elements of $s$ are added one at a time. They play the role of $|\operatorname{Pf}C_s|$ up to a common factor, and no Pfaffian has to be defined. Positivity gives $q_{s\cup\{L\}}=|\rho|\,q_s$.
+There are positive rational numbers $q_s$ with $q_s^2\det C_\varnothing=\det C_s$. They are products of the $|\rho|$ met when the elements of $s$ are added one at a time. They play the role of $|\operatorname{Pf}C_s|$ up to a common factor, and no Pfaffian has to be defined. Positivity gives $`q_{s\cup\{L\}}=|\rho|\,q_s`$.
 
 For every vector $x$ and every $s$, with $t_L$ the signs belonging to $s$,
 ```math
   x=\sum_L t_L\,C_s^{-1}w_Lx .
 ```
-Multiply by $q_s$ and add over all $s$. For a fixed $L$ join each $s$ not containing $L$ to $s\cup\{L\}$. The two terms add to
+Multiply by $q_s$ and add over all $s$. For a fixed $L$ join each $s$ not containing $L$ to $`s\cup\{L\}`$. The two terms add to
 ```math
   q_s\Bigl(1-\frac{|\rho|}{\rho}\Bigr)C_s^{-1}w_Lx .
 ```

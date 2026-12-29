@@ -1,7 +1,9 @@
 # Frankl's union-closed sets conjecture
 
 For a finite family $F$ of distinct sets containing a nonempty member, suppose $A\cup B\in F$ whenever $A,B\in F$. The target is the existence of an element $x$ with
-$$2\left|\{A\in F:x\in A\}\right|\ge |F|.$$
+```math
+2\left|\{A\in F:x\in A\}\right|\ge |F|.
+```
 The empty set can belong to $F$. No separation assumption is made. The ground type is arbitrary. In particular this covers the finite ground sets of [Bruhn and Schaudt](https://arxiv.org/pdf/1309.3297#page=1). Even with infinite members one can retain a witness to nonemptiness and a distinguishing coordinate for each pair of members.
 
 [ProofAtlas 500](https://www.proofatlas.ai/open-problems/#problem-frankl-union-closed-sets-conjecture) ranks this question 279 and the [Famous 100](https://www.proofatlas.ai/open-problems/famous/#problem-frankl-union-closed-sets-conjecture) ranks it 38 in the editions checked on 29 December 2026. These list the problem as open. The [December resampling argument](https://hexagonmath.org/pdf/2612.01607v1) reports a lower bound above 0.40168. The gap to one half remains. Full power sets attain one half, so a proof determines the optimal universal frequency.
@@ -16,7 +18,7 @@ Project away one coordinate. The fibers have one or two members. Retain their mu
 
 ## Projection inequality
 
-Working in the complementary intersection-closed system, put $D\wedge Z=\{A\cap R:A\in D,R\in Z\}$. For a fixed finite coordinate set $W$ and nonempty finite families $D,Z$ of finite sets, take independent uniform $A\in D,R\in Z$. Suppose $D$ is intersection-closed and each coordinate in $(\bigcup D)\setminus W$ occurs in at least half the rows of $Z$. The proposed auxiliary inequality is
+Working in the complementary intersection-closed system, put $`D\wedge Z=\{A\cap R:A\in D,R\in Z\}`$. For a fixed finite coordinate set $W$ and nonempty finite families $D,Z$ of finite sets, take independent uniform $A\in D,R\in Z$. Suppose $D$ is intersection-closed and each coordinate in $(\bigcup D)\setminus W$ occurs in at least half the rows of $Z$. The proposed auxiliary inequality is
 
 $$\log_2 |D\wedge Z|\ \ge\ \tfrac12\log_2|D|+\mathbb E|A\cap W|+H(R\cap W)-|W|.$$
 
@@ -32,7 +34,7 @@ If one section is a block cube, the other is closed under adjoining each of its 
 
 ## Products of subfamilies
 
-For a fixed nonempty finite union-closed family $F$ of finite sets write $\mathcal B$ for the nonempty union-closed subfamilies of $F$. For $A,B\in\mathcal B$ put $A\vee B=\{a\cup b:a\in A,b\in B\}$ and
+For a fixed nonempty finite union-closed family $F$ of finite sets write $\mathcal B$ for the nonempty union-closed subfamilies of $F$. For $A,B\in\mathcal B$ put $`A\vee B=\{a\cup b:a\in A,b\in B\}`$ and
 
 $$K(A,B)=|A||B|\left(2\log|A\vee B|-\log |A|-\log|B|\right).$$
 
@@ -44,7 +46,7 @@ For any point $i$ varying within some block of positive weight at the minimum, a
 
 ## Simultaneous refinements
 
-For every finite nonempty union-closed family $F$ of $m$ finite sets, and $W\subseteq V=\bigcup F$, write $D_A(W)=\{B\in F:B\cap W=A\cap W\}$. Define
+For every finite nonempty union-closed family $F$ of $m$ finite sets, and $W\subseteq V=\bigcup F$, write $`D_A(W)=\{B\in F:B\cap W=A\cap W\}`$. Define
 
 $$L(W)=\sum_{A\in F}\log|D_A(W)|,\qquad
 M(W)=\sum_{A,B\in F}\log|D_A(W)\vee D_B(W)|,\qquad
@@ -82,11 +84,11 @@ t\sum_{i\in I}\log |A_i|\le \sum_{i,j\in I}\log |A_i\vee A_j|.$$
 
 The right side includes the diagonal. No common ambient family of prescribed size, row representation or ordering of the $A_i$ is assumed. The reverse implication uses the two fibres of a hypothetical counterexample, each repeated according to its cardinality. The forward implication would be a transfer from an arbitrary list satisfying the frequency hypothesis and violating the displayed inequality to an actual finite union-closed counterexample.
 
-[Long, Lemma 2](https://hexagonmath.org/pdf/2612.06645v2#page=2) gives convergence to the list frequencies when $t\ge 2$ and every higher arity through $t$ has a strict loss in the average logarithm for distinct positions. To obtain counterexamples by convergence we first make the mean frequency bounds strict. The proposed extension attaches new coordinates with three possible states, absent, present and free, equally often. Each new coordinate has mean frequency $1/2$. For independent draws the probabilities of a free bit in one draw and in the product of two draws both equal $1/3$. For three or more independent draws before padding the probability that none of the first three forces presence is just $8/27$. Repeat the list, use many auxiliary bits sharing the same state and append the singleton family $\{\varnothing\}$. This makes frequencies strict. Use permutations of the resulting list and bound everything beyond a pair by an upward-closed family requiring the presence of the points forced by the first three distinct entries. Powers of the families make this exceptional contribution smaller than the degree deficits.
+[Long, Lemma 2](https://hexagonmath.org/pdf/2612.06645v2#page=2) gives convergence to the list frequencies when $t\ge 2$ and every higher arity through $t$ has a strict loss in the average logarithm for distinct positions. To obtain counterexamples by convergence we first make the mean frequency bounds strict. The proposed extension attaches new coordinates with three possible states, absent, present and free, equally often. Each new coordinate has mean frequency $1/2$. For independent draws the probabilities of a free bit in one draw and in the product of two draws both equal $1/3$. For three or more independent draws before padding the probability that none of the first three forces presence is just $8/27$. Repeat the list, use many auxiliary bits sharing the same state and append the singleton family $`\{\varnothing\}`$. This makes frequencies strict. Use permutations of the resulting list and bound everything beyond a pair by an upward-closed family requiring the presence of the points forced by the first three distinct entries. Powers of the families make this exceptional contribution smaller than the degree deficits.
 
 ## Equal size and complementary degrees
 
-Write $F\vee G=\{A\cup B:A\in F,B\in G\}$. In the following assertions the two families are finite, nonempty, union-closed and consist of finite sets on a common ground. Neither must contain the empty set. These are proposed equivalents of the locked conjecture.
+Write $`F\vee G=\{A\cup B:A\in F,B\in G\}`$. In the following assertions the two families are finite, nonempty, union-closed and consist of finite sets on a common ground. Neither must contain the empty set. These are proposed equivalents of the locked conjecture.
 
 * Whenever $|G|d_F(x)+|F|d_G(x)\le |F||G|$ at every point, $|F||G|\le |F\vee G|^2$.
 * If in addition $F\vee G\subseteq G$, then $|F|\le |G|$.

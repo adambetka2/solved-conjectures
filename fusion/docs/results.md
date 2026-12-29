@@ -17,11 +17,11 @@ Two variations use the paper's notation.
 
 **One pilot measurement.** In [FinitePilotTarget](../lean/Fusion/Geometry/FinitePilot.lean#L62), $\beta\in[40,50]$ is a dimensionless speed. For eligible rigs, $|\omega|\le1/2$ and a pilot right-end fraction observed within $1/5000$, the prescribed command satisfies $|j|\le1/2$ and $|\omega+j|\le3/16$. For every admitted production record the end fractions obey
 
-$$
+```math
  q_R\le b_*+1/(16\beta),\qquad q_L\le1-b_*+1/(16\beta)
-$$
+```
 
-where $b_*$ is the model baseline. Each fixed command fails a cap for some $\omega=\pm1/2$. The theorem supplies nominal records and bounds on the steady temperature profile. These caps are relative to the chosen baseline. [Physical assumptions](physical_relevance.md) discusses their scale.
+where $`b_*`$ is the model baseline. Each fixed command fails a cap for some $\omega=\pm1/2$. The theorem supplies nominal records and bounds on the steady temperature profile. These caps are relative to the chosen baseline. [Physical assumptions](physical_relevance.md) discusses their scale.
 
 **A scan of four exit measures.** In [ScanRiskTarget](../lean/Fusion/Geometry/ScanRisk.lean#L61) let $V$ be the infimum worst-case residual $|\omega+j|$ with $|j|\le I$ given a complete table for both polarities. Put $K_I(r)=\max(\Omega-I,\min(\Omega,r))$ and $s=\varepsilon a\sqrt\beta+\beta\rho$. Then
 

@@ -19,9 +19,9 @@ For every growing family of finite connected vertex-transitive graphs with unifo
 [LeftRight.lean](../conjectures/partial/vertex-transitive-expander-cutoff/lean/ExpanderCutoff/LeftRight.lean) gives `weakly_symmetric_varentropy_bound` under extra symmetry. For the full problem, use `varentropy_le_local_kl_bihari` in [Parabolic.lean](../conjectures/partial/vertex-transitive-expander-cutoff/lean/ExpanderCutoff/Parabolic.lean). Starting at time 1, the [Fisher bound](../conjectures/partial/vertex-transitive-expander-cutoff/lean/ExpanderCutoff/FisherHarnack.lean) and nonnegative entropy production control the integrated positive drift by O(t) at bounded degree. It enters under a square root. The other term enters linearly.
 
 **First test.** At mixing time t of order log N, seek
-$$
+```math
 \int_1^t \sqrt{\operatorname{Var}_{p_u}(R_u)}\,du=o(t),
-$$
+```
 where R is local relative entropy production under the heat kernel p. Try bounding the integral of the variance by entropy dissipation plus a sublinear error, then use Cauchy–Schwarz. This is a proposed sufficient estimate. Failure would eliminate this route alone. The [path argument](../conjectures/partial/vertex-transitive-expander-cutoff/docs/transitive_cutoff.md) already identifies why disjoint increments and the four-time inequality alone are insufficient. Any proof must use additional structure. The initial bound, asymptotics and sequence-level cutoff implication still need assembly in Lean. A counterexample would require a transitive family violating the actual cutoff criterion.
 
 ## 3. Moore graph of degree 57 · F100

@@ -2,10 +2,10 @@
 
 ## Target fixed 26 December 2026
 
-Use the isotropic four-dimensional Wilson weight on a periodic lattice with group SU(2), product Haar probability on the links and exponent $\beta\sum_p \mathrm{Re}\,\mathrm{Tr}(U_p)/2$, counting each plaquette once. For each $0\le \beta\le 11/5$ and each time unit $a>0$, find $n_0\ge 3$ and $m>0$ such that for every integer $n\ge n_0$ the physical transfer operator on the spatial $n^3$ torus satisfies
-$$
+Use the isotropic four-dimensional Wilson weight on a periodic lattice with group SU(2), product Haar probability on the links and exponent $`\beta\sum_p \mathrm{Re}\,\mathrm{Tr}(U_p)/2`$, counting each plaquette once. For each $0\le \beta\le 11/5$ and each time unit $a>0$, find $n_0\ge 3$ and $m>0$ such that for every integer $n\ge n_0$ the physical transfer operator on the spatial $n^3$ torus satisfies
+```math
 \left\|(T_\beta/\lambda_0)|_{\Omega^\perp}\right\|\le \exp(-a m).
-$$
+```
 Include every momentum and centre sector. The threshold and the mass may depend on $\beta,a$ and must be independent of $n$. The intermediate objective is the same statement on $[0,3/2]$. These endpoints are Adam's requested targets. The quantity being extended is the range of the inverse coupling.
 
 [The Lean statement](../lean/SquareGap/Range/Statement.lean) uses the operator, vacuum, eigenvalue and [gap predicate](../../../lean/MassGap/VolumeGap/Statement.lean) of [the existing theorem](../lean/SquareGap.lean), without changing boundary conditions or selecting a sector. The [operator construction](../../../lean/MassGap/VolumeGap/TransferOperator.lean) uses the real gauge-invariant Hilbert space.
@@ -23,10 +23,10 @@ The [0.841 preprint](https://github.com/SYLforge/yang-mills-spectral-tests/blob/
 ### Estimate for integrating a link
 
 Write $Z(r)$ for the Haar integral of $\exp(r\tau)$ with $\tau$ the normalized trace, $m(r)=(\log Z)'(r)$, and $\psi(s)=\log Z(\sqrt s)$. The [Riccati comparison](../lean/SquareGap/Range/MeanBounds.lean) for $m'=1-m^2-3m/r$ gives
-$$
+```math
 L(s)=\frac{16(s+30)}{s^2+144s+1920}\ \le\ m(\sqrt{s})/\sqrt{s}\ \le\
 U(s)=\frac{s^2+240s+5760}{24(s^2+80s+960)}
-$$
+```
 for $s>0$. Substituting these into $(s f^2+4 f-1)/(4s)$ gives [lower and upper estimates](../lean/SquareGap/Range/Curvature.lean) on $-\psi''(s)$. For a link with external field of length $r$ and plaquette coefficient $b$, its log integral is $\psi(r^2+b^2+2br\tau)$. [Taylor bounds](../lean/SquareGap/Range/TangentBounds.lean) price the deficit from the tangent at $\tau=0$ on both sides by multiples of $\tau^2$.
 
 For the next integration let the first deficit lie between $2l\tau^2$ and $2u\tau^2$. If the new field is bounded by $R$, the [second moment](../lean/SquareGap/Range/LinkSpread.lean) is between $q=L(R^2)$ and $1-3q$. The [cost after the second integration](../lean/SquareGap/Range/LinkBounds.lean) includes $u(1-3q)-l(1-2l)q$ and the new tangent error. Keeping the lower bound on the deficit is important for the subtraction.
@@ -59,7 +59,7 @@ $$
    \langle x_i,x_j R_{ij}\rangle.
 $$
 
-Here $R_{ij}$ is a quaternion including the coupling. The observables $\overline{x_i}x_j$ are invariant under simultaneous left multiplication. For a real linear combination $F$ of their components, the [sampler](../experiments/star_gap.cpp) evaluates $HF$ for $H=\sum_i Q_i$ using the conditional mean of a single quaternion. The [script](../experiments/star_gap.py) estimates the minima of $\langle F,HF\rangle/\mathrm{Var}(F)$ and $\|HF\|^2/\langle F,HF\rangle$ on this span and evaluates both at the fixed action.
+Here $R_{ij}$ is a quaternion including the coupling. The observables $\overline{x_i}x_j$ are invariant under simultaneous left multiplication. For a real linear combination $F$ of their components, the [sampler](../experiments/star_gap.cpp) evaluates $HF$ for $H=\sum_i Q_i$ using the conditional mean of a single quaternion. The [script](../experiments/star_gap.py) estimates the minima of $\langle F,HF\rangle/\mathrm{Var}(F)$ and $`\|HF\|^2/\langle F,HF\rangle`$ on this span and evaluates both at the fixed action.
 
 ```sh
 uv run --no-project --with numpy --with scipy python yang-mills/proofs/square-gap/experiments/star_gap.py --sweeps 200000 --beta .8 1.5 --twist flat random center

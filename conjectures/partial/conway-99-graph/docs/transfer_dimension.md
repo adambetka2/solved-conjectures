@@ -1,15 +1,15 @@
 # Rank of transferred triangle planes
 
 Let $G$ have parameters $(99,14,1,2)$. Order the vertices of each triangle arbitrarily. Choose any set $U$ of at least $27$ triangles and, independently for each $L$, a set $s_L$ of triangles assigned negative signs. Concatenate the paired integral columns from [plane transfer](plane_transfer.md),
-$$
+```math
  Y_U=[Y(s_L,L)]_{L\in U},\qquad C_U=[H(s_L,L)X(s_L,L)]_{L\in U}.
-$$
+```
 [`Corners.transfer_binary_rank`, `Corners.transfer_rational_rank` and `Corners.crossing_rational_rank`](../lean/Conway99/TransferDimension.lean) give
-$$
+```math
  \operatorname{rank}_{\mathbb F_2}(Y_U\bmod2)\ge12,\quad
  \operatorname{rank}_{\mathbb Q}Y_U\ge12,\quad
  \operatorname{rank}_{\mathbb Q}C_U\ge12.
-$$
+```
 This applies in particular to the triangles at a [single orientation with simultaneous crossings](simultaneous_crossings.md). The bound does not require the flips to be pivotal or the source columns to be independent.
 
 ## Proof

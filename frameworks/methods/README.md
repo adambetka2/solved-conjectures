@@ -1,6 +1,6 @@
 # Shared tools and proof methods
 
-We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\Phi_h(f)$. An inverse $L_fR_f=1$ lets us correct metric errors. The complementary operator $1-R_fL_f$ creates infinitesimal motions that keep the metric fixed.
+We use the same local operator throughout. For $`\Phi_h(f)=f^*h`$ we write $L_f=d\Phi_h(f)$. An inverse $L_fR_f=1$ lets us correct metric errors. The complementary operator $1-R_fL_f$ creates infinitesimal motions that keep the metric fixed.
 
 | Problem | Method | Where we use it |
 | --- | --- | --- |

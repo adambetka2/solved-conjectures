@@ -14,7 +14,7 @@ Only the symmetric part of $g$ is seen. Degree one is excluded because it would 
 
 **Unconditional cases.** The retract hypothesis is proved in Lean, so the theorem holds without Docquier–Grauert, for
 
-* $\mathbb C^n$ (`affine`) and every open subset of $\mathbb C^n$, including $(\mathbb C^*)^n$ (`induced_openDomain`, `induced_complexTorus`),
+* $\mathbb C^n$ (`affine`) and every open subset of $\mathbb C^n$, including $`(\mathbb C^*)^n`$ (`induced_openDomain`, `induced_complexTorus`),
 * finite products of retracts (`retract_prod`, `induced_prod`), open subsets of retracts and retracts of retracts (`retract_open_subset`, `retract_trans`),
 * every level set $`\{P=1\}\subset\mathbb C^{n+1}`$ of a holomorphic function $P$ homogeneous of degree $d\ge1$ (`induced_homogLevelSet`), in particular the Fermat hypersurfaces $\sum z_i^d=1$, the complex spheres $\sum z_i^2=1$ and $\mathrm{SL}(m,\mathbb C)$ (`induced_fermatHypersurface`, `induced_complexSphere`, `induced_SL`).
 

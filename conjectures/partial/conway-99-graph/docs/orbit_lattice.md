@@ -14,13 +14,13 @@ Then $N$ is symmetric and integral, $N\mathbf 1=0$ and $N^2=7N$, so $N/7$ is an 
 
 ## The lattice
 
-$N$ is the Gram matrix of nine vectors $n_1,\dots,n_9$ spanning a Euclidean space of dimension $4$; let $\Lambda$ be the lattice they generate. It is integral, and even because all $n_x\cdot n_x$ are even. For $v$ in the dual lattice, $7v=\sum_x (v\cdot n_x)\,n_x\in\Lambda$, so $7\Lambda^*\subseteq\Lambda$ and $\det\Lambda=7^a$ with $0\le a\le4$.
+$N$ is the Gram matrix of nine vectors $n_1,\dots,n_9$ spanning a Euclidean space of dimension $4$; let $\Lambda$ be the lattice they generate. It is integral, and even because all $n_x\cdot n_x$ are even. For $v$ in the dual lattice, $`7v=\sum_x (v\cdot n_x)\,n_x\in\Lambda`$, so $`7\Lambda^*\subseteq\Lambda`$ and $\det\Lambda=7^a$ with $0\le a\le4$.
 
 - (F1) The determinant of an even lattice of rank $4$ is congruent to $0$ or $1$ modulo $4$. Hence $a$ is even.
 - (F2) There is no even unimodular lattice of rank $4$. Hence $a\ne0$.
-- If $a=4$ then $\Lambda=7\Lambda^*$ and every norm in $\Lambda$ is divisible by $7$, but $\Lambda$ contains vectors of norm $2$.
+- If $a=4$ then $`\Lambda=7\Lambda^*`$ and every norm in $\Lambda$ is divisible by $7$, but $\Lambda$ contains vectors of norm $2$.
 
-So $a=2$, and $W=\Lambda/7\Lambda^*$ is a plane over $\mathbb F_7$ on which the inner product of $\Lambda$ induces a non-degenerate symmetric form. Equivalently, $N$ has rank $2$ modulo $7$ and is the Gram matrix modulo $7$ of the images $\bar n_x\in W$.
+So $a=2$, and $`W=\Lambda/7\Lambda^*`$ is a plane over $\mathbb F_7$ on which the inner product of $\Lambda$ induces a non-degenerate symmetric form. Equivalently, $N$ has rank $2$ modulo $7$ and is the Gram matrix modulo $7$ of the images $\bar n_x\in W$.
 
 ## Pigeonhole
 

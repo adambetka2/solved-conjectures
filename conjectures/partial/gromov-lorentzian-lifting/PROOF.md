@@ -2,13 +2,13 @@
 
 Gromov's survey (p. 38, Remark (b)) notes that a linear right inverse of the linearized metric operator gives isometric maps into a split pseudo-Euclidean space by an algebraic formula; here this and the threshold results for item 77 are carried over to targets $\mathbb R^{q_+,q_-}$, including short lifting of Lorentzian metric families as in [arXiv:1311.6203](https://arxiv.org/abs/1311.6203).
 
-Write $s_n=n(n+1)/2$. Let $\mathbb R^{q_+,q_-}$ carry the form $\eta=\sum_{r\le q_+}dy_r^2-\sum_{r>q_+}dy_r^2$ and write $g_X=X^*\eta$ and $L_X=dg_X$. All manifolds are smooth, Hausdorff and second countable. A generic class is a set of maps open and dense in the strong Whitney topology.
+Write $s_n=n(n+1)/2$. Let $\mathbb R^{q_+,q_-}$ carry the form $\eta=\sum_{r\le q_+}dy_r^2-\sum_{r>q_+}dy_r^2$ and write $`g_X=X^*\eta`$ and $L_X=dg_X$. All manifolds are smooth, Hausdorff and second countable. A generic class is a set of maps open and dense in the strong Whitney topology.
 
 **Theorem 1 (algebraic embeddings).** Let $n\ge1$, $q>s_n$ and $M$ an $n$-manifold. There are a generic class $\mathcal U$ of maps $M\to\mathbb R^q$ and operators $R_f$ on symmetric tensors such that for every $f\in\mathcal U$ and every smooth symmetric $2$-tensor $g$ on $M$, of any signature or none,
 ```math
 F=\big(f+v,\;v\big)\colon M\to\mathbb R^{q,q},\qquad v=R_f\big(g-g_f\big),
 ```
-is an immersion with $F^*\eta=g$, and $F$ is a proper embedding whenever $f$ is. If $M$ admits a proper embedding into $\mathbb R^q$, then $\mathcal U$ contains one. For $n\ge3$ a proper embedding $M\to\mathbb R^q$ always exists, so every $g$ is induced by a proper embedding into $\mathbb R^{q,q}$. In particular every smooth spacetime metric on a $4$-manifold is induced by a proper embedding into $\mathbb R^{11,11}$.
+is an immersion with $`F^*\eta=g`$, and $F$ is a proper embedding whenever $f$ is. If $M$ admits a proper embedding into $\mathbb R^q$, then $\mathcal U$ contains one. For $n\ge3$ a proper embedding $M\to\mathbb R^q$ always exists, so every $g$ is induced by a proper embedding into $\mathbb R^{q,q}$. In particular every smooth spacetime metric on a $4$-manifold is induced by a proper embedding into $\mathbb R^{11,11}$.
 
 **Theorem 2 (thresholds).** Let $n\ge1$ and $q=q_++q_-$.
 

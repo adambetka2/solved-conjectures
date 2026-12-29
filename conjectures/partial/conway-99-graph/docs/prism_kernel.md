@@ -5,25 +5,25 @@ Work with a finite simple graph with parameters $(99,14,1,2)$ and a triangle $L$
 Join two distinct partners when an edge of the graph runs between them. A partner is saturated if each of its vertices has a neighbor on another partner. A connected component is closed if all its partners are saturated. Write $d_L=|D|$, $t_L$ for the number of closed components and $r_L=\operatorname{rank}(R^2)$.
 
 [`PrismRank.square_rank_add_components`](../lean/Conway99/PrismKernel.lean) gives
-$$
+```math
 r_L+\max(t_L-1,0)=d_L.
-$$
+```
 This computes the rank of the **square** after deletion. The [rank of $R$ itself](../lean/Conway99/PrismDeletion.lean) equals $\operatorname{rank}S$ for every $L$.
 
 ## Proof
 
 1. [Rank reduction](../lean/Conway99/RankDeficit.lean). Write $K=\ker X$. The identities $H^2=0$ and $H^\top=H$ give $R^2=-XX^\top$. With the usual dot product, $\operatorname{im}X^\top=K^\perp$. Restriction of $X$ to this space gives $d_L-r_L=\dim K+\dim(K\cap K^\perp)$. Since the retained rows have full row-space dimension and $B^\top BS=3S$ over $\mathbb F_7$, $c\in K$ iff $SB_D^\top c=0$.
-2. [Geometry](../lean/Conway99/PartnerGeometry.lean). The partners are pairwise disjoint and $d_L\le12$. Each vertex on a partner has a unique neighbor in $L$, and its only possible neighbor on another partner is the third vertex of the resulting edge's triangle. Each closed component $C$ has even size, by the matching of these third vertices over a fixed vertex of $L$. Write $U$ for the union of the partners in $C$. The integral sum of squares in `partnerUnion_moment_sq` vanishes here because $U$ induces a cubic graph. In particular every vertex outside $L$ with no neighbor on $L$ has exactly $|C|/2$ neighbors in $U$, and $S\mathbf 1_U=3|C|\,S\mathbf 1_L$ modulo seven.
+2. [Geometry](../lean/Conway99/PartnerGeometry.lean). The partners are pairwise disjoint and $d_L\le12$. Each vertex on a partner has a unique neighbor in $L$, and its only possible neighbor on another partner is the third vertex of the resulting edge's triangle. Each closed component $C$ has even size, by the matching of these third vertices over a fixed vertex of $L$. Write $U$ for the union of the partners in $C$. The integral sum of squares in `partnerUnion_moment_sq` vanishes here because $U$ induces a cubic graph. In particular every vertex outside $L$ with no neighbor on $L$ has exactly $|C|/2$ neighbors in $U$, and $`S\mathbf 1_U=3|C|\,S\mathbf 1_L`$ modulo seven.
 3. [Kernel](../lean/Conway99/PrismKernel.lean). Evaluating $SB_D^\top c$ on the root and its partners forces $c$ to vanish off the closed components, to take a constant value $\alpha_C$ on each closed component, and to satisfy $\sum_C|C|\alpha_C=0$. The identity in step 2 proves sufficiency. Each nonempty component size and each nonempty sum of these sizes is even and at most 12, hence invertible modulo seven. The weighted zero-sum subspace therefore has dimension $\max(t_L-1,0)$ and is nondegenerate for the restricted dot product.
 
 ## Global counts
 
 The number of closed components of size two equals the number of [induced three-by-three grids](../lean/Conway99/GridRecognition.lean) through $L$. Each grid contains six lines. If $P$ counts prisms, $g$ counts grids, and $u_L$ counts unsaturated partners, then
-$$
+```math
 \sum_L r_L+\sum_L\max(t_L-1,0)=2P,\qquad
 6P+\sum_L u_L\le4\sum_L r_L+12g,\qquad
 \sum_L r_L+6g\le2P+231 .
-$$
+```
 The last inequality and $3P\le2079+9g$ give $\sum_L r_L\le1617$. Thus some $r_L\le6$ or every $r_L=7$. Neither alternative decides the existence problem.
 
 ## Verification

@@ -31,17 +31,27 @@ Item 8 is a statement at a single point. The global decomposition problem for ge
 Gromov singles out $a=1$, $b=2$ on closed surfaces in [question 58, p. 50](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=50). The [earlier decomposition on p. 32](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=32) uses positive coefficients. Question 56 uses squares and footnote 44 discusses strictly positive coefficients. Question 57 writes $w$ without an explicit sign restriction.
 
 **Theorem** (`Wave3.Mixed.Surface.one_weight`). On the closed hyperbolic surface constructed in [Gromov 55](../../solved/gromov-55-elliptic-surfaces-bolza/PROOF.md), there are no smooth real functions $w,h,f,u$ with $w\ge 0$ satisfying
-$$g=w\,dh\otimes dh+df\otimes df+du\otimes du.$$
+```math
+g=w\,dh\otimes dh+df\otimes df+du\otimes du.
+```
 This excludes positive coefficients and smooth squares. Thus $2a+b=4>3$ fails to suffice in this convention even when $a+b=3$. The theorem also forces every signed representation there to use both signs. The existence question with sign-changing weights, the general classification and the asymptotic margin remain open here.
 
-**Proof.** Lift to the Poincaré disk with coordinates $(x,y)$, scale $s=(1-x^2-y^2)/2$ and metric $s^{-2}(dx^2+dy^2)$. For $v\in\{h,f,u\}$ write $X_v=s v_x$, $Y_v=s v_y$. For each $i=x,y$ put
-$$T_i=\sum_v w_v s(\partial_iX_v)Y_v,\qquad (w_h,w_f,w_u)=(w,1,1).$$
+**Proof.** Lift to the Poincaré disk with coordinates $(x,y)$, scale $s=(1-x^2-y^2)/2$ and metric $s^{-2}(dx^2+dy^2)$. For $`v\in\{h,f,u\}`$ write $X_v=s v_x$, $Y_v=s v_y$. For each $i=x,y$ put
+```math
+T_i=\sum_v w_v s(\partial_iX_v)Y_v,\qquad (w_h,w_f,w_u)=(w,1,1).
+```
 The three metric equations and $s\partial_yX_v=s\partial_xY_v-yX_v+xY_v$ give
-$$T_x=-y+\tfrac12s w_y X_h^2-s w_xX_hY_h,\qquad T_y=x-\tfrac12s w_xY_h^2.$$
+```math
+T_x=-y+\tfrac12s w_y X_h^2-s w_xX_hY_h,\qquad T_y=x-\tfrac12s w_xY_h^2.
+```
 At a local maximum of $h$, $X_h=Y_h=0$. Differentiating gives
-$$s^2\sum_v w_v\det D(X_v,Y_v)=-1.$$
+```math
+s^2\sum_v w_v\det D(X_v,Y_v)=-1.
+```
 The ordinary pairs $(X_f,X_u)$ and $(Y_f,Y_u)$ are orthonormal. Their derivatives are respectively perpendicular to them by the metric equations at this point, so all cross products of a derivative of the first pair with a derivative of the second have zero inner product. The ordinary determinant contributions cancel, leaving
-$$s^4 w\det D^2h=-1.$$
+```math
+s^4 w\det D^2h=-1.
+```
 The Hessian at the maximum is negative semidefinite, so $w<0$. At a maximum of $f$ the determinant equation is $w(X_hY_u-Y_hX_u)^2=1$, forcing $w>0$. Compactness supplies both maxima. The projection of the disk onto the surface is smooth and onto with the stated pullback metric (`sign_constraint`, `opposite_signs`).
 
 ## Proof of the jet and inverse statements
@@ -77,7 +87,7 @@ We take all their partial derivatives with each derivative index below $k=(s+1)n
 
 **Choice of gradients.** Fix a coordinate $l$. Choose the $U_i$ so that every $n$ are independent and, for each subset $J$ with $|J|<n$ and $a+|J|\le s$, the $a$ squares $U_i^2$ and the $|J|$ forms $e_l\otimes U_i+U_i\otimes e_l$ for $i\in J$ are independent. For one $J$ take distinct coordinate vectors away from $l$ on $J$, then complete by squares outside the span. Finitely many nonzero polynomial minors can be made nonzero simultaneously. (`general_position`)
 
-**Recovering the value.** Take a point of maximal rank with all weight values positive. To make the matrix linear in its parameters we allow a common scalar multiplying the algebraic rows, then normalize it to one. At any maximal rank point with nonzero weight values, take a kernel element with $E(0)\ne0$. All variations of the parameters applied to this element must be in the range of the matrix. The ordinary potentials can produce arbitrary ordinary outputs by the existing second-order triangular argument. Weight variations independently give arbitrary divergence rows except on $J=\{i:E(0)U_i=0\}$. (`variations`)
+**Recovering the value.** Take a point of maximal rank with all weight values positive. To make the matrix linear in its parameters we allow a common scalar multiplying the algebraic rows, then normalize it to one. At any maximal rank point with nonzero weight values, take a kernel element with $E(0)\ne0$. All variations of the parameters applied to this element must be in the range of the matrix. The ordinary potentials can produce arbitrary ordinary outputs by the existing second-order triangular argument. Weight variations independently give arbitrary divergence rows except on $`J=\{i:E(0)U_i=0\}`$. (`variations`)
 
 This exceptional set has $|J|<n$ by the spanning condition. If $|J|\ge s-a$, the squares together with the mixed forms for $s-a$ of those indices span all symmetric forms and annihilate $E(0)$, a contradiction. Thus the independence condition applies to $J$. First fit all the algebraic rows. To correct divergence at derivative index $\alpha$ on $J$, vary the stress at $\alpha+e_l$, keeping its contractions with all squares zero. The resulting corrections at $\alpha$ are the mixed contractions times nonzero weights. Ordering by total degree, then by $\alpha_l$, preserves earlier values. This fits all remaining rows. The matrix would be onto, contrary to the dimension inequality. Hence $E(0)$ is recovered from the outputs. (`Position.recover`, `projected`, `kernel_at_rank`)
 

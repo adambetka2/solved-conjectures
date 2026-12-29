@@ -13,9 +13,9 @@ There is a specific limitation to combining the two results. [Gromov.Controlled.
 ## Counting links
 
 Each square $xuyv$ contributes one link from the triangle of $xu$ to the triangle of $vy$ and another for the other two sides. There are 12 squares through any edge and 36 links incident to a triangle. Retain multiplicities. An ordered circuit chooses one of four starting vertices and one of two directions. Thus each link has four ordered representatives. The Lean quantity is the ordered sum
-$$
+```math
 L(P)=\sum_{xuyv}(P_{xu}-P_{vy})^2 .
-$$
+```
 For an indicator of a triangle selection, this equals four times the number of crossing links. For a cyclic orientation, $P_{ij}=1$ when the edge points from $i$ to $j$ and zero otherwise. Then $L(P)$ equals four times the number of links whose two directions disagree in parallel order. For the skew sign matrix $2P-A$, the squared commutator norm is four times that for $P$.
 
 [square_energy](../lean/Conway99/SquareEnergy.lean) is named `Conway99.Transport.square_energy` in Lean. Suppose $P$ has integer entries, is zero off edges and has equal entries on the three successive directed edges of each oriented triangle. No condition compares the two senses of travel. Put $K=AP-PA$ and $R=\sum_{ij}K_{ij}^2$. Then $R=L(P)$.
@@ -25,17 +25,17 @@ Indeed $K$ vanishes on edges and on the diagonal. On a circuit put $p=P_{xu}-P_{
 ## Nonconstant vertex counts
 
 For an unsigned selection write $d_i=\sum_jP_{ij}$. Each $d_i$ is even. Also $3\mid\sum_i d_i$ by counting triangles. [TriangleTrace](../lean/Conway99/TriangleTrace.lean) uses $\operatorname{tr} P^3=\sum_i d_i$ and reduces modulo three. On an edge $xu$ compare the selections on $xv$ and $uy$ along its 12 squares. The sums on the two lists are $d_x-2P_{xu}$ and $d_u-2P_{xu}$. Hence
-$$
+```math
  \sum_{xu} A_{xu}|d_x-d_u|\le L(P).
-$$
+```
 The sum is over ordered pairs. [EdgeVariation](../lean/Conway99/EdgeVariation.lean) proves this and the cut bounds. For a vertex cut of smaller size $s$, the number of edges crossing is at least 14, 26 or 36 for $s=1$, $s=2$ or $3\le s\le49$, respectively. Use simplicity for $s\le8$ and the [internal edge bound](../lean/Conway99/SignedTransport.lean) for the rest.
 
 By [summing thresholds](../lean/Conway99/LoadLevels.lean), $R<144$ implies $\max d-\min d<6$. A spread of two forces the two populations to be divisible by three. Their boundary would cost at least $4\cdot36$. At spread four the two lower sets at heights $\min d$ and $\min d+2$ each have size 1 or 98, since otherwise the total cost is at least $4(14+26)$. Their sizes sum to a multiple of three. They must therefore be 1 and 98. [load_pair](../lean/Conway99/LoadPair.lean) leaves only $d=c\mathbf1+2f$ with $f=e_a-e_b$ for distinct $a,b$.
 
 The two exceptional vertices can be excluded without assuming where the other triangles are. Set $\delta=A_{ab}$ and $\phi=Af-(2-\delta)f$. The entries at $a,b$ are $-2,2$ and all others lie between $-1$ and $1$. On a nonedge the absolute difference of entries is at most two except possibly between $a$ and $b$. For integral $z$ we have $2|z|\le2z^2$ and $4|z|\le2z^2+2$. [PairPotential](../lean/Conway99/PairPotential.lean) bounds the exception by summing $2f_i^2 f_j^2$ over all ordered pairs. Skew symmetry gives
-$$
+```math
 2\phi^t K\mathbf1=\sum_{ij}(\phi_i-\phi_j)K_{ij}\le 2R+8.
-$$
+```
 But $K\mathbf1=2(A-14I)f$ and $A^2=12I-A+2J$. Thus [pair_current](../lean/Conway99/TransportBound.lean) gives $\phi^t K\mathbf1=160+8\delta$, forcing $R\ge156$.
 
 ## Constant vertex counts and cyclic orientations
@@ -55,21 +55,21 @@ The row sums form a vector with eigenvalue $-15$, so the maximum absolute entry 
 Suppose $R\le140$. Let $S$ be the set of nonzero rows and $m=|S|\le70$. Each row $w$ is supported in $S$, has sum zero, and $Aw$ vanishes outside $S$. For a row of least positive support size $r$, each target of the row has at most $m-r-1$ neighbors in $S$. Its other neighbors each see an opposite-sign target, and each such target covers at most two of them. Applying this to both signs gives $m\ge15$. See [RowCoverage](../lean/Conway99/RowCoverage.lean).
 
 For a set $T$ of $t$ vertices write $d_T=A\mathbf1_T$ and $e_T=\mathbf1_T^td_T$. Then
-$$
+```math
  \sum d_T=14t,\qquad \sum d_T^2=12t+2t^2-e_T .
-$$
+```
 No vertex outside $S$ sees exactly one point of a row support. Thus $m\ge16t-2t^2$ by summing $2d_T-d_T^2$. If $T\subseteq S$ and no outside vertex sees one or two points, summing $3d_T-d_T^2$ gives
-$$
+```math
  2m\ge30t-2t^2+e_T,\qquad 2m\ge32t-2t^2-e_T .
-$$
+```
 The second bound uses $3d_T-d_T^2\le2d_T$ on $T$. For support size three the hypothesis holds since a zero sum of two nonzero entries would leave the third entry zero.
 
 For a row with entries $0,\pm1$ and $j$ of each sign, let $p,n$ be the numbers of neighbors in the two sign sets. The expression $3p+3n-p^2-n^2-4pn$ is at most two, is nonpositive outside $S$ and is at most $2(p+n)$ on the support. Combining these estimates with the moments gives $4m\ge124j-24j^2$. [SupportMoments](../lean/Conway99/SupportMoments.lean) and [SmallRows](../lean/Conway99/SmallRows.lean) imply that for $m\le37$ each nonzero row has squared norm two or at least eight, and for $m\le17$ at least ten.
 
 Let $u$ count rows of squared norm two and let $H$ be the union of their target pairs, with $k=|H|$. In each pair the two exterior neighborhoods coincide. Thus each target has at least 12 neighbors in $S$. Transposition preserves squared entries, so the rows in $H$ contribute at least $2u$. Counting the remaining rows gives
-$$
+```math
   R\ge 4m-2u,\qquad R\ge 4(m-k),\qquad R\ge 2(m-k)+2u .
-$$
+```
 In particular $m\le k+35$ and $3m\le k+140$.
 
 [TargetBounds](../lean/Conway99/TargetBounds.lean) and [TargetPairs](../lean/Conway99/TargetPairs.lean) imply $k\le2$ or $(k,m)=(3,38)$. The estimates used are as follows.

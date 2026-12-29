@@ -13,7 +13,7 @@ Then there is a set $\mathcal U$ of smooth maps $M\to N$, open and dense in the 
 ```
 in every pair of charts. $\qquad$(`arbitrary_atlas`)
 
-On the same kind of set the metric pullback $f\mapsto f^*h$ is also locally open and has short parametric lifts. (`arbitrary_openness`) Both statements hold with smooth isometries in place of analytic ones. (`smooth_action`, `smooth_openness`) Neither manifold needs to be compact, and no freeness, properness or discreteness of the isometric action is used. The case of general smooth metrics without local analyticity is not covered.
+On the same kind of set the metric pullback $`f\mapsto f^*h`$ is also locally open and has short parametric lifts. (`arbitrary_openness`) Both statements hold with smooth isometries in place of analytic ones. (`smooth_action`, `smooth_openness`) Neither manifold needs to be compact, and no freeness, properness or discreteness of the isometric action is used. The case of general smooth metrics without local analyticity is not covered.
 
 ## Proof
 

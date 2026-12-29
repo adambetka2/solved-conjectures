@@ -30,7 +30,9 @@ The lemma `disc_smoothing` supplies a valuation $v$ for which the series ring ma
 
 Use an integral projection onto the gradients of $Q$ at $\psi u$. The complementary directions are tangent by the core construction. The bracket vanishes on the projected gradients since $[Q,Q]\subseteq Q$. With $t=v(\psi(c))$, the estimate `bracket_bound` gives
 
-$$t\,v(\psi u([x,y]))\le\max(v(\psi u(x)),v(\psi u(y))).$$
+```math
+t\,v(\psi u([x,y]))\le\max(v(\psi u(x)),v(\psi u(y))).
+```
 
 The cleared relation gives $v(\psi u(f))\le t^m$. Take an ultrafilter tending to infinite precision. The elements with value eventually bounded by $t^d$ for each fixed $d$ form a prime closed under the bracket, contained in $P$ and containing both $Q$ and $f$. This contradicts maximality. This is `accessible_position` in [ClosedLimit](../lean/Gromov/CurvedNonlinear/Tools/ClosedLimit.lean).
 

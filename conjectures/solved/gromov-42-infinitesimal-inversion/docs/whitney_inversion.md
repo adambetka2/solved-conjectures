@@ -8,10 +8,10 @@ Take arbitrary natural numbers $n,q$ with $q>n(n+1)/2$, Hausdorff second-countab
 * finite jet orders $a,b$ and for each chart pair $c,d$ an open jet domain and a smooth rule on it, linear in the tensor jet, defined on all relevant jets of maps in $U$,
 
 such that for all $f\in U$ and all smooth symmetric covariant two-tensors $g$ on $M$ there is a smooth vector field $V$ along $f$ given by those rules. For every $c,d$ and every $x$ in their common coordinate domain, put $F=d\circ f\circ c^{-1}$ and $Z=V_d\circ c^{-1}$. For every $i,j$,
-$$
+```math
 \left.\frac{d}{dt}\right|_{t=0}
 \left[(F+t Z)^* h_d\right]_{ij}(x)=g_c(x)_{ij}.
-$$
+```
 The derivative is `HasDerivAt` at zero for the indicated real function. The coordinate line need only remain in the target chart near $t=0$ at the point under consideration.
 
 ## Mapping-space topology

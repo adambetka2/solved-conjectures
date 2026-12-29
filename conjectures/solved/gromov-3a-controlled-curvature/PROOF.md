@@ -8,10 +8,10 @@
 
 Write $s_m=m(m+1)/2$ and $b_m=\sqrt{3m/(m+2)}$. At $N\ge s_m+1$, §3.A asks to approximate each smooth strictly short map from a compact Riemannian $m$-manifold to a complete Riemannian $N$-manifold by smooth isometric immersions $f_\delta$ at distance at most $\delta$ with
 
-$$
+```math
 \limsup_{\delta\downarrow 0}\delta\,\mathrm{curv}(f_\delta)
    \le b_m+\Delta(m,N).
-$$
+```
 
 At $N\ge s_m+m$ the same maps can, according to §3.A, be chosen $m$-subfree. The example uses equality $20=s_5+5$. The local exponential hypersurfaces in §3 are read as embedded germs for the given source metric.
 
@@ -20,18 +20,18 @@ The obstruction leaves open existence of ordinary smooth isometric immersions of
 ## Proof
 
 On $\mathbb R^5$ write coordinates $(x,y,z)$ with $x,y\in\mathbb R^2$. Take
-$$
+```math
 g=|dx|^2+|dy|^2+(dz+y\cdot dx)^2.
-$$
+```
 For $a,b\in\mathbb Z^2$, $c\in\mathbb Z$, put $\sigma=(-1)^{a_1}$. The maps
-$$
+```math
 (x,y,z)\longmapsto (x+a,\ \sigma y+b,\ \sigma z+c-b\cdot x)
-$$
+```
 form a group of affine isometries. Its quotient $X$ is compact and smooth. There is an orientation reversing glide. See [the action](lean/ControlledCurvature/GlideAction.lean), [compactness and separation](lean/ControlledCurvature/CompactQuotient.lean) and [the metric atlas](lean/ControlledCurvature/QuotientAtlas.lean).
 
 1. Lift $f$ to the cover. Form the determinant $D$ of its five first derivatives and fifteen symmetric second derivatives in an adapted frame. Freeness implies $D\ne0$. Under a glide with negative sign, three first-order slots and six second-order slots change sign. Hence $D$ changes sign. See [the determinant](lean/ControlledCurvature/JetOrientation.lean) and [its transformation](lean/ControlledCurvature/JetDescent.lean).
 2. Keep only the following [necessary condition](lean/ControlledCurvature/FreeLayers.lean). Depth zero requires freeness. At positive depth, off some local exponential hypersurface centered at the point, all sufficiently near points must have the previous depth. Allow any finite depth at each point. Applied to $D$, the recursion guarantees a point where $D\ne0$, hence both signs.
-3. Consider the frontier of the closure of $\{D>0\}$. If nonempty, it contains a smooth hypersurface patch which, at every point of the patch, contains an exponential hypersurface germ centered there. The proof uses the two connected sides of a [local slice chart](lean/ControlledCurvature/SliceCoordinates.lean), [the boundary lemma](lean/ControlledCurvature/SignBoundary.lean) and [induction on depth](lean/ControlledCurvature/SubfreeBoundary.lean).
+3. Consider the frontier of the closure of $`\{D>0\}`$. If nonempty, it contains a smooth hypersurface patch which, at every point of the patch, contains an exponential hypersurface germ centered there. The proof uses the two connected sides of a [local slice chart](lean/ControlledCurvature/SliceCoordinates.lean), [the boundary lemma](lean/ControlledCurvature/SignBoundary.lean) and [induction on depth](lean/ControlledCurvature/SubfreeBoundary.lean).
 4. The metric $g$ admits no such patch. Horizontal geodesics have explicit quadratic central coordinate. Comparing them at displaced centers first forces the tangent planes to be horizontal, then contradicts the nonzero skew form of the horizontal distribution. See [the calculation](docs/geometric_obstruction.md) and [the local contradiction](lean/ControlledCurvature/ContactHypersurfaces.lean).
 
 Thus no such map exists. The positive definite source metric makes the constant map strictly short. Even one required approximant would contradict step 4.
@@ -58,7 +58,7 @@ The separate [coefficient calculation](docs/curvature_bounds.md) explains why al
 
 ## Relation to Gromov 42
 
-[Theorem 42](../gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) supplies the generic set. [The window estimate](lean/ControlledCurvature/MetricWindows.lean) converts jet proximity to distance control. For every $\delta>0$ a generic map $f$ is within $\delta/2$ of zero. Every smooth symmetric tensor in a suitable window about $f^*h$ is the pullback by a generic map within $\delta$ of zero. For positive definite tensors these maps are immersions. The window depends on $f$ and $\delta$. There is no conclusion that the prescribed $g$ belongs to that window. The geometric proof uses the [metric and jet definitions](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean), the [pullback](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Statement.lean) and [Riemannian tensors](../../partial/gromov-local-embeddings/lean/Gromov/LocalDecomp/Decomp75.lean).
+[Theorem 42](../gromov-42-infinitesimal-inversion/lean/Gromov/CurvedNonlinear/InfinitesimalInversion.lean) supplies the generic set. [The window estimate](lean/ControlledCurvature/MetricWindows.lean) converts jet proximity to distance control. For every $\delta>0$ a generic map $f$ is within $\delta/2$ of zero. Every smooth symmetric tensor in a suitable window about $`f^*h`$ is the pullback by a generic map within $\delta$ of zero. For positive definite tensors these maps are immersions. The window depends on $f$ and $\delta$. There is no conclusion that the prescribed $g$ belongs to that window. The geometric proof uses the [metric and jet definitions](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean), the [pullback](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Statement.lean) and [Riemannian tensors](../../partial/gromov-local-embeddings/lean/Gromov/LocalDecomp/Decomp75.lean).
 
 ## Verification
 

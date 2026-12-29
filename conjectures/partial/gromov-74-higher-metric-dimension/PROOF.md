@@ -1,13 +1,17 @@
 # Target dimension for higher isometric jets
 
 [Gromov, question 74](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=67) asks for the minimum target dimension of higher-order isometric maps as a function of regularity. For smooth maps, the threshold for an open set of finite jets of the quotient forms is
-$$Q(n,m)=\sum_{j=1}^m\binom{n+2j-1}{2j}.$$
+```math
+Q(n,m)=\sum_{j=1}^m\binom{n+2j-1}{2j}.
+```
 This holds for every $n,m\ge1$. The theorem concerns derivatives at one point. Realizing every prescribed field on a neighborhood or a manifold, with the regularities in the source, remains a separate problem.
 
 ## Quotient forms in the source
 
 For an open $O\subset\mathbb R^n$, $f:O\to\mathbb R^q$, take all positive order derivatives through order $j-1$ and let $P_{j-1}$ project orthogonally onto their span. The order $j$ data are
-$$H_j=\mathrm{Sym}\,\langle (I-P_{j-1})D^jf,(I-P_{j-1})D^jf\rangle,$$
+```math
+H_j=\mathrm{Sym}\,\langle (I-P_{j-1})D^jf,(I-P_{j-1})D^jf\rangle,
+```
 with the average over all permutations of the $2j$ indices. These are the pushforwards to the graded quotients in the Euclidean case. At $j=2$ the tensor uses normal acceleration. Fix $x\in O$ and take all partial derivatives of these data at $x$ with each coordinate of the multi-index below $k$.
 
 **Theorem** (`quotient_threshold`). Among smooth maps with graded coefficients smooth at $x$, the image has nonempty interior for every $k$ if $q\ge Q(n,m)$. For $k>(q+1)nm$ the converse holds. Both statements also hold with all distinct positive-order derivative vectors through order $m$ required to be linearly independent at $x$. In fact, for $k>2(m-1)$ every map realizing an interior point must already have this independence (`forced_rank`).

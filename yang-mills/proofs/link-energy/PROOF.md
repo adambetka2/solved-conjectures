@@ -34,7 +34,7 @@ p_R(U)=\max\{0,1-\|U-I\|_F^2/R^2\}^2.
 t(sU)+t(sU^{-1})-2t(s)
 =-\frac1N\operatorname{Re}\operatorname{tr}\big(s(U-I)(U-I)^*\big).
 ```
-The absolute value is at most $\|U-I\|_F^2/N$. Translation to $a$ therefore costs at most $JR^2/(2N)$ per plaquette. Taking infima gives
+The absolute value is at most $`\|U-I\|_F^2/N`$. Translation to $a$ therefore costs at most $JR^2/(2N)$ per plaquette. Taking infima gives
 ```math
 E_0-E_F\le\frac{\kappa C'_N}{R^2}+\frac{JkR^2}{2N}.
 ```

@@ -26,13 +26,13 @@ $$
 
 The map from physical coordinates $(x,y)$ to the transport rectangle $[-R,R]\times[-Q,Q]$ is
 
-$$
+```math
 \begin{aligned}
  X_0&=x+my+A+mZ-u,&Y_0&=y-mx+mA-Z+u,\\
  z&=X_0+Y_0,&d_k(z)&=(\sin(kz)/k-z)/2,\\
  X&=X_0+d_k(z),&Y&=Y_0+d_k(z).
 \end{aligned}
-$$
+```
 
 Use the branch $\cos(kz)>0$. The field label is $\lambda=XY$. With normalization $G_B>0$ the prescribed field is $B=G_B(\partial_y\lambda/D,-\partial_x\lambda/D,\ell)$. On the line $y=L$ write $x=s$, $d_0=A_0+(L+Z_0)m$, $c_0=L+mA_0-Z_0$. Then $X_0=d_0+\chi-u+s$ and $Y_0=c_0-\chi+u-ms$. The label along the source is
 
@@ -44,7 +44,7 @@ Normalize the incident power to one. The law of $s$ is that of $\epsilon b T^p+w
 
 ### Weak balance and collectors
 
-Let $a_0>0$ be a transverse diffusion length, $a=\sqrt D\,a_0$, $\theta=1/(\ell^2 D)$, $\mathcal Z=X\partial_X-Y\partial_Y$ and $D_\pm=\partial_X\pm\partial_Y$. Set
+Let $a_0>0$ be a transverse diffusion length, $`a=\sqrt D\,a_0`$, $\theta=1/(\ell^2 D)$, $\mathcal Z=X\partial_X-Y\partial_Y$ and $D_\pm=\partial_X\pm\partial_Y$. Set
 
 $$
  H^2=1-k^2(X+Y)^2,\quad
@@ -61,9 +61,9 @@ $$
 
 A steady outcome consists of a finite nonnegative measure $\mu$ on the cell and four finite nonnegative face measures $\nu_i$. For every $C^2$ test on the plane require integrability and
 
-$$
+```math
  \sum_i\int f\,d\nu_i=\mathbb E[f(X,Y)]+\int\mathcal L f\,d\mu . \qquad (1)
-$$
+```
 
 The expectation uses the bent source. The constant test gives unit total exit mass. This is an occupation and exit measure formulation of the kind used by [Henrion, Junca and Velasco](https://arxiv.org/abs/2101.06009). The argument uses existence and allows multiple outcomes.
 
@@ -77,19 +77,19 @@ Fix $E\ge0$. For a compatible pair $(\chi,y)$ the decoder obeys $|\widehat\chi(y
 
 Let $g(s)$ be the derivative of the source label at $\chi=u=0$. Define
 
-$$
+```math
  t=-\frac{g(-r_s)+g(r_s)}{2(1+m)},\qquad
  f=\frac{g(-r_s)-g(r_s)}{2(1+m)},\qquad
  I_* = f+\min(E,U-|t|).
-$$
+```
 
 The threshold is signed. If it is negative the criterion below already holds at zero command range. The installed range can also be too small to reach it.
 
 **Theorem ([critical_current](../lean/Fusion/Geometry/CurrentPolicy.lean)).** Under Appendix A and the report assumptions, fix $k$ and $I$. There exist $J,C,h_0>0$ such that for every $0<h\le h_0$ and $0<Ca_0\le h$ a policy with $|u(y)|\le I$ guarantees mass at most $Jh$ in every closed window of half-width $h$ on either collector, for all compatible states, steady outcomes and resolved landings, if and only if
 
-$$
+```math
  \boxed{ I>I_*\quad\text{or}\quad (p>0\ \text{and}\ I=I_*) .} \qquad (2)
-$$
+```
 
 In the feasible case the same policy works at every scale. Otherwise there are $G,C,h_0>0$ and a single report such that each command admits a compatible state for which every permitted outcome at every such scale places at least $G\sqrt h$ in some open window on the positive collector. The window center can depend on the outcome. The state can depend on the command.
 
@@ -113,21 +113,21 @@ Thus $f>0$ and the label has a stationary point on the source precisely when $\l
 
 For example, the [upper estimate](../lean/Fusion/Geometry/Peak.lean) permits
 
-$$
+```math
  J=\begin{cases}
  1024 R a_+/((1+m)vw),&p=0,\ v>0,\\
  128 R a_+/(mbw),&p>0,\ v\ge0.
  \end{cases}
-$$
+```
 
 The first bound deteriorates as the margin closes. Neither constant is asserted optimal. The scale cutoffs $C,h_0$ are existential.
 
 Here is the estimate behind the scale dependence. Put $S_0=R^2+Q^2$, $\mathcal B=(1+\theta S_0)^2S_0$ and $W=[1+((\lambda-q)/d)^2]^{-1}$. For $0<d\le S_0$ and $32\mathcal B a^2\le d^2$, [localized_power](../lean/Fusion/Transport/LocalizedPower.lean) gives
 
-$$
+```math
  \left|\sum_i\int W\,d\nu_i-\mathbb E W\right|
  \le 7\mathcal B (a/d)^2\,\mathbb E W . \qquad (3)
-$$
+```
 
 To see why the error is relative, write $N=X^2+Y^2$ and $P=2S_0-N-k^2N^2$. The bend restriction gives $0\le P\le2S_0$. Since $\mathcal Z\lambda=0$, the parallel part annihilates $W$. The [two pointwise bounds](../lean/Fusion/Transport/HeatWeight.lean) under the scale restriction are
 
@@ -136,15 +136,15 @@ $$
  \qquad |\mathcal L W|\le 7(a/d)^2 NW.
 $$
 
-Test (1) with $PW$. The exit integral is nonnegative and the input is at most $2S_0\mathbb E W$, so $\int NW\,d\mu\le\mathcal B\mathbb E W$. Testing again with $W$ proves (3). An absolute error independent of $\mathbb E W$ could dominate the signal as the window shrinks.
+Test (1) with $PW$. The exit integral is nonnegative and the input is at most $2S_0\mathbb E W$, so $`\int NW\,d\mu\le\mathcal B\mathbb E W`$. Testing again with $W$ proves (3). An absolute error independent of $\mathbb E W$ could dominate the signal as the window shrinks.
 
 With slope bounded away from zero, a band of label width $O(h)$ has preimage length $O(h)$. At a stationary point the length can be of order $\sqrt h$. For $p>0$ the fraction of arm parameters that reach within distance $s'$ of the outer edge is at most $s'/b$ on that arm, since $1-T^p\ge1-T$. This supplies the missing factor at endpoint contact. For $p=0$ one arm retains positive one-sided density there.
 
 Equation (3) alone gives no lower bound for a particular face. The [interior and endpoint estimates](../lean/Fusion/Transport/InteriorStrip.lean) use a smooth label cutoff and a positive lower bound for the share reaching the positive face on the padded source. The error is controlled on the same local mass scale. Finally the registration slope and resolution condition compare each physical window with face bands of width proportional to $h$. These are the inputs to the two bounds above. The linked Lean modules give the full estimates.
 
-**Decision.** Write $z_*=\min(E,U-|t|)$. Use $q=\widehat\chi(y)$ when $E\le U-|t|$, otherwise $q=0$. Choose $u=-I$ if $q+t\ge0$ and $u=I$ otherwise. Then $\lvert u-\chi-t\rvert\ge I-z_*$. The upper bound applies with $v=I-I_*$ whenever (2) holds.
+**Decision.** Write $`z_*=\min(E,U-|t|)`$. Use $q=\widehat\chi(y)$ when $E\le U-|t|$, otherwise $q=0$. Choose $u=-I$ if $q+t\ge0$ and $u=I$ otherwise. Then $`\lvert u-\chi-t\rvert\ge I-z_*`$. The upper bound applies with $`v=I-I_*`$ whenever (2) holds.
 
-Conversely, if $z_*\ge0$, use the common report at $-t$. For each command project $u$ onto $[-z_*,z_*]$ and take that projection as $\chi+t$. If $z_*<0$, use the state nearest $-t$ and a compatible report. In both cases $\lvert u-\chi-t\rvert\le\max(0,I-z_*)$. Failure of (2) permits the lower bound with $v=f-\max(0,I-z_*)$. For small enough $h$, $G\sqrt h>Jh$. Choosing $a_0$ small enough to meet both scale restrictions contradicts any proposed uniform bound, even for policies that vary with resolution. See [focal_sensing](../lean/Fusion/Geometry/OffsetPolicy.lean). ∎
+Conversely, if $`z_*\ge0`$, use the common report at $-t$. For each command project $u$ onto $`[-z_*,z_*]`$ and take that projection as $\chi+t$. If $`z_*<0`$, use the state nearest $-t$ and a compatible report. In both cases $`\lvert u-\chi-t\rvert\le\max(0,I-z_*)`$. Failure of (2) permits the lower bound with $`v=f-\max(0,I-z_*)`$. For small enough $h$, $G\sqrt h>Jh$. Choosing $a_0$ small enough to meet both scale restrictions contradicts any proposed uniform bound, even for policies that vary with resolution. See [focal_sensing](../lean/Fusion/Geometry/OffsetPolicy.lean). ∎
 
 ## 4. One comparison of diagnostics
 
@@ -153,7 +153,7 @@ Consider [four observation experiments](../lean/Fusion/Geometry/CoilLine.lean) w
 | Report | Exact error $E$ |
 |---|---:|
 | Offset itself | $0$ |
-| One field projection along $(1,m)/\sqrt D$ at the origin | $\sqrt D\,\sigma_e$ |
+| One field projection along $(1,m)/\sqrt D$ at the origin | $`\sqrt D\,\sigma_e`$ |
 | Normal component throughout the scan | $\sigma_e/\alpha$ |
 | No observation | $U$ |
 
@@ -161,9 +161,9 @@ The offsets leave the bend phase unchanged. The entire normal trace changes by $
 
 For every $0<m<1$, $L,\ell>0$, source order and nonnegative continuation tolerances, [coil_design](../lean/Fusion/Geometry/CoilHierarchy.lean) constructs configurations with $|t|<U/2$. For $0<\sigma_e\le\alpha U/2$ these satisfy
 
-$$
+```math
  0<I_*^{\rm full}<I_*^{\rm rotated}<I_*^{\rm scan}<I_*^{\rm fixed}<I_{\max}.
-$$
+```
 
 Indeed $1/\alpha>\sqrt D$ and both instrument errors are at most $U/2$. The assertion of existence matters. The inequalities between scalar errors alone do not ensure that the required detector and source fit on the same apparatus. The construction permits $A_0=0$, $Z_0=L(1-m^2)/D$, $c_0=2m^2L/D$, $U=c_0/16$, $b=w=U/2$, and $I_{\max}=4U$. The remaining geometry is chosen to satisfy the clearance conditions for a positive interval of bends. See [CoilDesignTarget](../lean/Fusion/Geometry/CoilDesign.lean).
 
@@ -188,24 +188,24 @@ Put $e=U+I_{\max}+r_s+\Delta$ and $e'=U+I_{\max}+mr_s+\Delta$. For some $l>0$ re
 
 A continuation from $(\sigma R,z_0)$ follows $(\sigma P(v),Y(v))$, $v\ge1$, with $P(1)=R$, $Y(1)=z_0$ and differentiable components satisfying $|vP'-P|\le\delta$, $|vY'+Y|\le\eta$. The first physical contact is on $x=\sigma D_c$ for $1<v\le V_c$, at a height in $[-B_c,B_c]$. For the [clearance test](../lean/Fusion/Geometry/Arrival.lean) define
 
-$$
+```math
 \begin{aligned}
  M&=(R+\delta)V_c+Q,& e_c&=K^2 M^3,& H_c&=Q+e_c,\\
  P_c&=D D_c,& C_c&=F+2mT+(1+m)I_{\max},\\
  L_c&=P_c+C_c+(1+m)H_c,&
  E_c&=C_c+2mH_c+(1+m)K^2L_c^3/3 .
 \end{aligned}
-$$
+```
 
 Require $KM\le1/2$, $E_c<P_c$ and
 
-$$
+```math
 \begin{aligned}
  R+mQ+C_c+(1-m)e_c&<P_c,\\
  P_c+C_c+mQ+(1-m)e_c&\le (R-\delta)V_c+\delta,\\
  mD_c+mF+T+I_{\max}+H_c&\le B_c .
 \end{aligned}
-$$
+```
 
 The landing slab is the interval of radius $H_c$ centered at $m\sigma D_c-mA+Z-u$. Then $a_-=(P_c-E_c)/R$ and $a_+=(P_c+E_c)/R$ bound the registration slope on the landing slab. In particular, every landing is resolved if $(V_c-1)(\delta Q+(R+\delta)\eta)/R\le a_-h/2$. The ideal continuation $P(v)=Rv$, $Y(v)=z_0/v$ has zero registration discrepancy. [physical_arrival](../lean/Fusion/Geometry/FirstReturn.lean) gives first contact and [peak_transfer](../lean/Fusion/Geometry/HotSpot.lean) gives existence for the measures used in the theorem.
 

@@ -6,7 +6,7 @@
 
 ## Deleting several members
 
-Write $d_G(x)$ for the number of members of $G$ containing $x$. Let $T_c(G)=\{x:d_G(x)>c\}$. Define $J_G(T)$ to consist of the members $A$ for which some $x\in A$ has the following property.
+Write $d_G(x)$ for the number of members of $G$ containing $x$. Let $`T_c(G)=\{x:d_G(x)>c\}`$. Define $J_G(T)$ to consist of the members $A$ for which some $x\in A$ has the following property.
 
 $$x\in B,\quad B\in G,\quad B\subseteq A\qquad\Longrightarrow\qquad T\subseteq B.$$
 
@@ -64,13 +64,17 @@ $$f_i:P_i\setminus J_i\longrightarrow J_i\setminus P_i,\qquad A\subseteq f_i(A).
 
 For every choice of such layers and bijections [Frankl.Narrow.transfer](lean/Frankl/Forcing.lean) gives some $y$ in the ground of $G$ for which
 
-$$N\le 2\left(D(y)+\sum_i|\{A\in P_i\setminus J_i:y\in f_i(A)\setminus A\}|\right).$$
+```math
+N\le 2\left(D(y)+\sum_i|\{A\in P_i\setminus J_i:y\in f_i(A)\setminus A\}|\right).
+```
 
-At least one move contributes to this sum. For every moved $A$, put $B=f_i(A)$. Then $B\notin F$ and $B\cup\{x\}\in U_i$. There is a largest $C\in F$ contained in $B$. It belongs to $P_i$ and satisfies $A\subseteq C\subsetneq B$. For some $z\in B\setminus A$, every member of $F$ contained in $B\cup\{x\}$ and containing $z$ also contains $x$. See [Frankl.Layer.destination and Frankl.Relocation.forcing](lean/Frankl/Forcing.lean).
+At least one move contributes to this sum. For every moved $A$, put $B=f_i(A)$. Then $B\notin F$ and $`B\cup\{x\}\in U_i`$. There is a largest $C\in F$ contained in $B$. It belongs to $P_i$ and satisfies $A\subseteq C\subsetneq B$. For some $z\in B\setminus A$, every member of $F$ contained in $`B\cup\{x\}`$ and containing $z$ also contains $x$. See [Frankl.Layer.destination and Frankl.Relocation.forcing](lean/Frankl/Forcing.lean).
 
 A form independent of the chosen bijections is [Frankl.Narrow.boundary](lean/Frankl/Boundary.lean). For every used $x$ there exists a single $y$ in the projected ground such that for **every** collection of layers $S_i$ of $G$,
 
-$$N\le 2\left(D(y)+\sum_i\left(|\{A\in P_i\setminus S_i:y\notin A\}|+d_{S_i\setminus P_i}(y)\right)\right).$$
+```math
+N\le 2\left(D(y)+\sum_i\left(|\{A\in P_i\setminus S_i:y\notin A\}|+d_{S_i\setminus P_i}(y)\right)\right).
+```
 
 The first term in each summand counts possible starting rows outside the cut, the second counts possible destinations inside. Any move gaining $y$ must use at least one of the two, since $S_i$ is upward-closed.
 
@@ -80,7 +84,7 @@ One can raise each $P_i$ by moving a row to any empty position above it until th
 
 ## Implications across arbitrary projections
 
-Work on a finite ground $S=\bigcup F$. Write $F|_W=\{A\cap W:A\in F\}$. Draw an arrow $z\to x$ in $F$ if there are $M\subseteq R$ in $F$ such that $z\in R\setminus M$, $x\in M$, and
+Work on a finite ground $S=\bigcup F$. Write $`F|_W=\{A\cap W:A\in F\}`$. Draw an arrow $z\to x$ in $F$ if there are $M\subseteq R$ in $F$ such that $z\in R\setminus M$, $x\in M$, and
 
 $$D\in F,\quad D\subseteq R,\quad z\in D\qquad\Longrightarrow\qquad x\in D.$$
 
@@ -99,7 +103,9 @@ Thus the implication holds below $R$ and $M$ disproves the reverse there. The co
 
 [Frankl.TraceMinimal.retained](lean/Frankl/Retention.lean) gives one $y\in W$ such that the following holds for **every** collection of subfamilies $K_i\subseteq U_i$. Suppose that for all $A\subseteq B$ in $H$ and all $i$, the number of lifts of $A$ in $K_i$ is at most $m_i(B)$. Then
 
-$$\sum_i|\{L\in K_i:y\notin L\}|\le D(y).$$
+```math
+\sum_i|\{L\in K_i:y\notin L\}|\le D(y).
+```
 
 Here is a specific choice of $K_i$. Say that $L\in U_i$ is counted if there are $M,R\in F$ satisfying the following conditions.
 
@@ -141,17 +147,21 @@ Indeed choose $n=c^{e+1}$ in the first equivalence. Then $c^e\le |B|$. In the ot
 
 Take a finite counterexample $F$, adjoining the empty set if needed. Write $m=|F|$ and $d_x=d_F(x)$. The inequality $2m d_x+m\le m^2$ follows by integrality. The same relative bound holds in the [Cartesian powers](lean/Frankl/Copies.lean) $F^N$ on disjoint coordinates. Each row has two identical copies of every point in the following encoding. Put $r=m!$ and choose
 
-$$a_x=r\,\frac{m-2d_x}{m-d_x}\in\{0,\ldots,r\}.$$
+```math
+a_x=r\,\frac{m-2d_x}{m-d_x}\in\{0,\ldots,r\}.
+```
 
-The ratios are unchanged in every positive power. Index the modifications by $(j,b)$ for $0\le j<r$ and $b\in\{0,1\}$. In each factor force copy $b$ of $x$ to be present if $j<a_x$. On the separate label set $\{0,\ldots,r\}$ add $\{j\}$ for one value of $b$ and its complement for the other. The [labels](lean/Frankl/Labels.lean) distinguish the modifications. Copy $1-b$ recovers the original row, giving [injectivity](lean/Frankl/Encoding.lean). Each label occurs half the time. For a fixed copy of a point in one factor, the number of occurrences among the $2r m^N$ encoded rows is
+The ratios are unchanged in every positive power. Index the modifications by $(j,b)$ for $0\le j<r$ and $`b\in\{0,1\}`$. In each factor force copy $b$ of $x$ to be present if $j<a_x$. On the separate label set $`\{0,\ldots,r\}`$ add $`\{j\}`$ for one value of $b$ and its complement for the other. The [labels](lean/Frankl/Labels.lean) distinguish the modifications. Copy $1-b$ recovers the original row, giving [injectivity](lean/Frankl/Encoding.lean). Each label occurs half the time. For a fixed copy of a point in one factor, the number of occurrences among the $2r m^N$ encoded rows is
 
 $$m^{N-1}\big(2r d_x+a_x(m-d_x)\big)=r m^N.$$
 
 Write $A$ for the duplicated rows with no label, $B_0$ for the encoded rows, and $H$ for all rows of $A$ with the additions from an arbitrary subset of the $2r$ modifications. Then $A\subseteq H$, $B_0\subseteq H$, both $A$ and $H$ are union-closed and $|H|\le 2^{2r}|A|$. The [cover theorem](lean/Frankl/Envelope.lean) gives the balance of $B_0$ on the whole ground of $H$.
 
-Choose another power $T$ of $F$ of size at least $8m\cdot 2^{2r}$, independently of $N$. Put $V=\bigcup T$ and let $P=(\{V\}\times T)\cup(T\times\{V\})$. Work with [products on disjoint coordinates](lean/Frankl/Products.lean). Define
+Choose another power $T$ of $F$ of size at least $8m\cdot 2^{2r}$, independently of $N$. Put $V=\bigcup T$ and let $`P=(\{V\}\times T)\cup(T\times\{V\})`$. Work with [products on disjoint coordinates](lean/Frankl/Products.lean). Define
 
-$$G=(A\times T\times T)\cup(H\times P),\qquad B=B_0\times\{(V,\varnothing),(\varnothing,V)\}.$$
+```math
+G=(A\times T\times T)\cup(H\times P),\qquad B=B_0\times\{(V,\varnothing),(\varnothing,V)\}.
+```
 
 The [two auxiliary blocks](lean/Frankl/Frame.lean) keep $G$ union-closed since $P$ absorbs union with $T\times T$. They extend exact balance to every coordinate. The extra part has size at most $2|H||T|\le |A||T|^2/(4m)$. Even if every extra row contains a particular point, the enlarged family still satisfies the required deficit inequality with $k=2m$. [Frankl.BalancedCover.construct](lean/Frankl/BalancedCover.lean) gives $|G|\le |T|^2|B|$. The size $|G|\ge m^N$ is unbounded while $T$ stays fixed.
 
@@ -161,7 +171,9 @@ This uses product and masking ideas also present in [Peng, Appendix E](https://h
 
 [Frankl.conjecture_iff_cube](lean/Frankl/CubeBound.lean) is an equivalence with the following statement for finite binary codes. Let $S$ be a nonempty finite set, $I$ a finite coordinate set and $f$ any map assigning to each $x\in S$ a distinct subset $f(x)\subseteq I$. Form the family
 
-$$\mathcal D=\{\varnothing\}\cup\big\{\{x\in S:P\subseteq f(x)\subseteq Q\}:P,Q\subseteq I\big\}.$$
+```math
+\mathcal D=\{\varnothing\}\cup\big\{\{x\in S:P\subseteq f(x)\subseteq Q\}:P,Q\subseteq I\big\}.
+```
 
 Some $x\in S$ belongs to **at most half** the members of $\mathcal D$. Coincident subsets of $S$ count just once. The empty subset counts once even for the zero-dimensional cube. Both ambient types are in the universe of the locked conjecture. The [definitions and forward implication](lean/Frankl/CubeFaces.lean) use the ordinary order interval. An intersection of traces is again a trace or empty, so their complements in $S$ are union-closed.
 
@@ -169,7 +181,9 @@ Some $x\in S$ belongs to **at most half** the members of $\mathcal D$. Coinciden
 
 Take a smallest finite counterexample and adjoin the empty set, obtaining $F$ of size $m$ on $V$. Each used point originally had a pair of rows differing exactly there, so the incidence columns remain distinct. Take $n>0$ blocks. On $S=[n]\times V$ use the coordinate set $I=[n]\times F$ with the code
 
-$$f(i,x)=\{(i,A):A\in F,\ x\in A\}.$$
+```math
+f(i,x)=\{(i,A):A\in F,\ x\in A\}.
+```
 
 Let $E$ be the family of complements of distinct face traces in $S$, including the complement of the empty trace. All $m^n$ rows of $F^n$ occur in $E$. For the row with sections $A_i$, take $P=\varnothing$ and exclude exactly the coordinates $(i,A_i)$ from $Q$. Conversely if $P=\varnothing$, the complement has in section $i$ the union of the rows $A$ for which $(i,A)\notin Q$. The empty union is allowed. See [Frankl.face_zero and Frankl.copies_subset_excluded](lean/Frankl/BlockCode.lean).
 
@@ -181,7 +195,7 @@ Choose $n$ so that $4mn2^{|V|}\le m^n$. The deficit in $F^n$ then survives these
 
 ## Projection entropy and distinct intersections
 
-Define $D\wedge Z=\{A\cap R:A\in D,\ R\in Z\}$. Write $A$ for a uniform row of $D$ and $R$ for a uniform row of $Z$. For entropy use the distribution of the projected row, with each preimage carrying its original mass. The formulas use bits. [The Lean definitions](lean/Frankl/ProjectionBound.lean) use natural logarithms throughout, with the corresponding factors of $\log 2$.
+Define $`D\wedge Z=\{A\cap R:A\in D,\ R\in Z\}`$. Write $A$ for a uniform row of $D$ and $R$ for a uniform row of $Z$. For entropy use the distribution of the projected row, with each preimage carrying its original mass. The formulas use bits. [The Lean definitions](lean/Frankl/ProjectionBound.lean) use natural logarithms throughout, with the corresponding factors of $\log 2$.
 
 [Frankl.projection_bound](lean/Frankl/ProjectionEntropy.lean) assumes nonempty finite families $D,Z$ of finite sets, $D$ closed under intersections, and
 $2d_Z(i)\ge |Z|$ for each $i\in(\bigcup D)\setminus W$. Here $W$ is any finite set of coordinates. It gives
@@ -198,17 +212,23 @@ In [Frankl.Counterexample.entropy](lean/Frankl/UnionEntropy.lean) take $G=F$ in 
 
 ### Counting distinct intersections
 
-Write $S(J)=\{U:U\subseteq A\text{ for some }A\in J\}$. To compress a family in one coordinate, erase the coordinate from each row if the smaller row is absent. This preserves cardinality and preserves intersection closure when present. Compressing one argument of $\wedge$ cannot increase the size of the result, by [Frankl.Squeeze.contract](lean/Frankl/Squeeze.lean). If $J,K$ consist of subsets of $W$, compress $K$ on all of $W$ to a downset $K'$. Every member of $S(J)\cap K'$ occurs in $J\wedge K'$. The Harris–Kleitman inequality for these two downsets gives [Frankl.shadow_projection](lean/Frankl/Shadow.lean),
+Write $`S(J)=\{U:U\subseteq A\text{ for some }A\in J\}`$. To compress a family in one coordinate, erase the coordinate from each row if the smaller row is absent. This preserves cardinality and preserves intersection closure when present. Compressing one argument of $\wedge$ cannot increase the size of the result, by [Frankl.Squeeze.contract](lean/Frankl/Squeeze.lean). If $J,K$ consist of subsets of $W$, compress $K$ on all of $W$ to a downset $K'$. Every member of $S(J)\cap K'$ occurs in $J\wedge K'$. The Harris–Kleitman inequality for these two downsets gives [Frankl.shadow_projection](lean/Frankl/Shadow.lean),
 
-$$|J\wedge K|\ \ge\ |S(J)|\,|K|/2^{|W|}.$$
+```math
+|J\wedge K|\ \ge\ |S(J)|\,|K|/2^{|W|}.
+```
 
 Now put $T=(\bigcup D)\setminus W$ and compress $D$ on $T$ only. This preserves the distribution on $W$. Write $D'$ for the result. For $b\subseteq T$ put
 
-$$J_b=\{a\subseteq W:b\cup a\in D'\},\qquad p_b=|J_b|,\qquad s_b=|S(J_b)|.$$
+```math
+J_b=\{a\subseteq W:b\cup a\in D'\},\qquad p_b=|J_b|,\qquad s_b=|S(J_b)|.
+```
 
 These are [intersection-closed sections](lean/Frankl/Cells.lean) decreasing under inclusion of $b$. Write $m=|D|$ and $L(R)=\sum_{b\subseteq T\cap R}s_b$. For a fixed $b$, intersect $J_b$ with the projections onto $W$ of all $R\in Z$ containing $b$. These intersections stay in section $b$ of $D'\wedge Z$. The preceding inequality, summed over $b$, proves [Frankl.masks_count](lean/Frankl/MaskCount.lean),
 
-$$\sum_{R\in Z}\frac{L(R)}{\#\{Q\in Z:Q\cap W=R\cap W\}}\ \le\ 2^{|W|}|D'\wedge Z|.$$
+```math
+\sum_{R\in Z}\frac{L(R)}{\#\{Q\in Z:Q\cap W=R\cap W\}}\ \le\ 2^{|W|}|D'\wedge Z|.
+```
 
 The reciprocal multiplicity counts each projected mask at most once in each section. Taking logarithms by [the log-sum inequality](lean/Frankl/LogSums.lean) yields
 
@@ -232,7 +252,7 @@ Apply this to $J_B$ and average. Since $H(B)+\mathbb E\log_2 p_B=\log_2 m$, the 
 
 ## A determinant bound on inclusion intervals
 
-Let $D$ be a finite intersection-closed family of finite sets, $m=|D|$, and $k_Y=|\{X\in D:X\subseteq Y\}|$. Use the Möbius function $\mu$ of $D$ ordered by inclusion. For arbitrary positive real weights $w$ on $D$ put
+Let $D$ be a finite intersection-closed family of finite sets, $m=|D|$, and $`k_Y=|\{X\in D:X\subseteq Y\}|`$. Use the Möbius function $\mu$ of $D$ ordered by inclusion. For arbitrary positive real weights $w$ on $D$ put
 
 $$M_w(Y,Z)=\sum_{X\in D:\ X\cap Y=Z} w(X),\qquad C_w(Y)=\sum_{Z\in D:\ Z\subseteq Y}\frac{\mu(Z,Y)^2}{M_w(Y,Z)}.$$
 
@@ -260,19 +280,21 @@ Take $f_Y(Z)=\mu(Z,Y)/M_w(Y,Z)$ on the lower interval and zero elsewhere. Multip
 
 For the other end, [Frankl.principal_size](lean/Frankl/PrincipalSize.lean) applies to any nonempty family $D$ stable under intersection with each member of another family $G$. If each point of $\bigcup D$ occurs in at least $a$ members of $G$, then
 
-$$a\log |D|\le\sum_{Y\in G}\log |\{X\in D:X\subseteq Y\}|.$$
+```math
+a\log |D|\le\sum_{Y\in G}\log |\{X\in D:X\subseteq Y\}|.
+```
 
 Compress $D$ into a downset. The test $X\subseteq Y$ is invariant under compression for each such mask $Y$. Apply [Frankl.weighted_projection_rate](lean/Frankl/MaskWeights.lean) with both tables equal to the indicator of the compressed family. For the counterexample take $G=D$ and $a=(m+1)/2$.
 
-The product gap alone does not distinguish counterexamples. On the chain $\varnothing,\{a\},\{a,b\}$ the values of $C_1$ are $1/3,3/2,2$. Hence $\prod_Y m C_1(Y)=27<36=\prod_Y k_Y^2$, yet $b$ occurs in just one member.
+The product gap alone does not distinguish counterexamples. On the chain $`\varnothing,\{a\},\{a,b\}`$ the values of $C_1$ are $1/3,3/2,2$. Hence $\prod_Y m C_1(Y)=27<36=\prod_Y k_Y^2$, yet $b$ occurs in just one member.
 
 ## A smallest tight family and its two sections
 
-Here the minimization changes. As in [Long, p. 1](https://hexagonmath.org/pdf/2612.06957v1#page=1), call a family tight if all degrees are at most half its size and it is union-closed. We require a nonempty family and allow $\{\varnothing\}$. A [block cube](lean/Frankl/BlockCube.lean) contains the empty set, is balanced on its ground, and has $r$ disjoint nonempty members covering the ground and exactly $2^r$ members in total. In a union-closed family these are exactly the unions of subcollections of the $r$ blocks. Repeated columns are allowed.
+Here the minimization changes. As in [Long, p. 1](https://hexagonmath.org/pdf/2612.06957v1#page=1), call a family tight if all degrees are at most half its size and it is union-closed. We require a nonempty family and allow $`\{\varnothing\}`$. A [block cube](lean/Frankl/BlockCube.lean) contains the empty set, is balanced on its ground, and has $r$ disjoint nonempty members covering the ground and exactly $2^r$ members in total. In a union-closed family these are exactly the unions of subcollections of the $r$ blocks. Repeated columns are allowed.
 
 [Frankl.Counterexample.tight_witness](lean/Frankl/MinimalTight.lean) shows that a counterexample gives a **strictly smaller** tight family $F$ of minimum cardinality among tight families which are not block cubes on the same ambient type. [Frankl.MinimalTight.half](lean/Frankl/MinimalTight.lean) shows that such an $F$ has a point of degree exactly $|F|/2$. In particular $|F|=2a$ is even. For if all degrees were strictly below half, deleting a minimum-size row would give a smaller tight family missing the empty set.
 
-For **each** such point $x$, put $G=\{A\in F:x\notin A\}$ and $U=\{A\in F:x\in A\}$. By [Frankl.MinimalTight.signs](lean/Frankl/SectionSigns.lean) there are distinct points $i,j$, both different from $x$, with
+For **each** such point $x$, put $`G=\{A\in F:x\notin A\}`$ and $`U=\{A\in F:x\in A\}`$. By [Frankl.MinimalTight.signs](lean/Frankl/SectionSigns.lean) there are distinct points $i,j$, both different from $x$, with
 
 $$d_G(i)>a/2,\qquad d_U(j)>a/2.$$
 
@@ -282,7 +304,7 @@ Consequently $d_U(i)<a/2$ and $d_G(j)<a/2$. With a uniform row of $F$, the covar
 
 More generally take any [partition](lean/Frankl/EqualSections.lean) of $F$ into union-closed $G,U$ of equal size such that $A\cup B\in U$ for $A\in U$ and $B\in G$. [Frankl.MinimalTight.intersects](lean/Frankl/SectionCube.lean) shows that each row of $U$ meets $\bigcup G$. Otherwise joining the disjoint row to $G$ gives all of $U$, and $G$ is tight. By minimality $G$ is a block cube, so adjoining one further block would give a block cube for $F$.
 
-[Frankl.MinimalTight.upper_large](lean/Frankl/SectionSigns.lean) applies whenever $W\supseteq\bigcup G$ and the rows of $U$ all agree outside $W$. Some point of $W$ has degree above $a/2$ in $U$. Indeed, projection onto $W$ preserves cardinality. A tight projection would contain the empty set by minimality, contrary to the intersection requirement. For the split at $x$ take $W=(\bigcup F)\setminus\{x\}$.
+[Frankl.MinimalTight.upper_large](lean/Frankl/SectionSigns.lean) applies whenever $W\supseteq\bigcup G$ and the rows of $U$ all agree outside $W$. Some point of $W$ has degree above $a/2$ in $U$. Indeed, projection onto $W$ preserves cardinality. A tight projection would contain the empty set by minimality, contrary to the intersection requirement. For the split at $x$ take $`W=(\bigcup F)\setminus\{x\}`$.
 
 [Frankl.MinimalTight.base_large](lean/Frankl/SectionSigns.lean) gives the point of $G$ above $a/2$. If $G$ were tight it would be a block cube by minimality. Then $U$ is closed under adjoining each of its $r$ disjoint blocks and every point of the blocks occurs in at most half of $U$. The following size bound forces all of $U$ to agree outside the blocks, contradicting the preceding result with $W=\bigcup G$.
 
@@ -304,13 +326,13 @@ For every $A\in P$, [Frankl.EqualSections.witness](lean/Frankl/PairedTraces.lean
 
 $$A\subseteq L\subseteq R,\qquad W\cap L=W\cap R=B.$$
 
-Take an inclusion-minimal set outside $A$ hitting all strict extensions in $G$. Forced growth makes it hit all of $U$. Shrink it to an inclusion-minimal set $W$ hitting $U$. [Frankl.ForcesGrowth.private_hits](lean/Frankl/PrivatePoints.lean) supplies a singleton trace for each point of $W$ in both $U$ and the strict extensions in $G$. A singleton hitting set for $U$ in $\bigcup G$ would have degree greater than $a$ in $F$. Unions give the paired rows. In the split at $x$, the traces on $W\cup\{x\}$ therefore omit precisely $\{x\}$, even when restricted to rows containing $A$. [Frankl.MinimalTight.traces](lean/Frankl/PairedTraces.lean) lets us take $A$ through a point above half in $G$.
+Take an inclusion-minimal set outside $A$ hitting all strict extensions in $G$. Forced growth makes it hit all of $U$. Shrink it to an inclusion-minimal set $W$ hitting $U$. [Frankl.ForcesGrowth.private_hits](lean/Frankl/PrivatePoints.lean) supplies a singleton trace for each point of $W$ in both $U$ and the strict extensions in $G$. A singleton hitting set for $U$ in $\bigcup G$ would have degree greater than $a$ in $F$. Unions give the paired rows. In the split at $x$, the traces on $`W\cup\{x\}`$ therefore omit precisely $`\{x\}`$, even when restricted to rows containing $A$. [Frankl.MinimalTight.traces](lean/Frankl/PairedTraces.lean) lets us take $A$ through a point above half in $G$.
 
 I have not excluded these equal sections. The two opposite degree imbalances and the missing singleton trace are simultaneous requirements.
 
 ### Simultaneous compression of the sections
 
-For an equal partition as above put $V=\bigcup F$, $D=\{V\setminus A:A\in G\}$ and $E=\{V\setminus R:R\in U\}$. Write $G_i$ for the rows of $G$ through $i$ and $N_i(K)$ for the number of $T\in K$ disjoint from at least one row of $G_i$.
+For an equal partition as above put $V=\bigcup F$, $`D=\{V\setminus A:A\in G\}`$ and $`E=\{V\setminus R:R\in U\}`$. Write $G_i$ for the rows of $G$ through $i$ and $N_i(K)$ for the number of $T\in K$ disjoint from at least one row of $G_i$.
 
 [Frankl.EqualSections.comparison](lean/Frankl/SectionMarks.lean) gives, for $i\in V$, any compression $K$ of $D$ and any compression $J$ of $E$,
 
@@ -331,11 +353,13 @@ The strict inequality $N_i(J\setminus K)<N_i(K\setminus J)$ gives both witnesses
 
 Take a finite union-closed family $F$ of finite sets, $m=|F|$. The blocks $\mathcal B$ are **all** its nonempty union-closed subfamilies. Assign a nonnegative real weight $w_A$ to each block, with
 
-$$\sum_{A\in\mathcal B:\,a\in A}w_A=1\quad(a\in F).$$
+```math
+\sum_{A\in\mathcal B:\,a\in A}w_A=1\quad(a\in F).
+```
 
 The blocks can overlap. Then $\sum_A|A|w_A=m$ and $\sum_Aw_A d_A(i)=d_F(i)$ for every point $i$, by [Frankl.Mixture.Represents.total and Frankl.Mixture.Represents.degree](lean/Frankl/MixtureMass.lean). The Lean definition bounds all coefficients by one, automatic on blocks by these row equations. Coefficients outside $\mathcal B$ never enter the sums and can be set to zero.
 
-For $A\vee B=\{a\cup b:a\in A,\ b\in B\}$, define
+For $`A\vee B=\{a\cup b:a\in A,\ b\in B\}`$, define
 
 $$K(A,B)=|A||B|\left(2\log |A\vee B|-\log |A|-\log|B|\right),\qquad Q(v,w)=\sum_{A,B\in\mathcal B} v_A w_B K(A,B).$$
 
@@ -379,7 +403,7 @@ The occurrence count in the left inequality weights only rows through $i$ within
 
 ## Simultaneous refinements of a trace
 
-For a nonempty union-closed family $F$ of $m$ finite sets write $V=\bigcup F$. Fix $W\subseteq V$. The fibre containing $A$ is $D_A=\{B\in F:B\cap W=A\cap W\}$. Independent uniform rows of $F$ give probability $|D|/m$ to a fibre $D$. Use natural logarithms. Put
+For a nonempty union-closed family $F$ of $m$ finite sets write $V=\bigcup F$. Fix $W\subseteq V$. The fibre containing $A$ is $`D_A=\{B\in F:B\cap W=A\cap W\}`$. Independent uniform rows of $F$ give probability $|D|/m$ to a fibre $D$. Use natural logarithms. Put
 
 $$L(W)=\sum_{A\in F}\log|D_A|,\quad M(W)=\sum_{A,B\in F}\log|D_A\vee D_B|,\quad \Phi(W)=M(W)-mL(W).$$
 
@@ -401,9 +425,11 @@ $$b(D,E;S)=\mathbb E\left[\log|D\vee E|-\log|D[A,S]\vee E[B,S]|\right].$$
 
 For coincident coarse fibres that pair of traces is constant. Here closure puts the whole product of the two finer fibres inside the finer fibre containing $A\cup B$. Thus for the minimizing $W$ and every strict refinement as above, [Frankl.Refinement.Deepest.mask](lean/Frankl/VisibleLoss.lean) gives
 
-$$2\sum_{A,B\in F} h_{D_A}(A,S\setminus\bigcup D_B)
+```math
+2\sum_{A,B\in F} h_{D_A}(A,S\setminus\bigcup D_B)
 +\sum_{\substack{A,B\in F\\ A\cap W=B\cap W}} h_{D_A}(A\cup B,S)
-<m\big(L(W)-L(S)\big).$$
+<m\big(L(W)-L(S)\big).
+```
 
 The second sum is at least $L(W)-L(S)$ by its diagonal.
 
@@ -421,12 +447,14 @@ $$r(E)H_D(T)+r(D)H_E(T)\le 2 b(D,E;T).$$
 
 For example when $E$ avoids $T$ the second entropy is zero and $E$ clears $T$. See [Frankl.Refinement.charges](lean/Frankl/EraseCost.lean). Sum with the fibre probabilities and apply strict increase at $W\cup T$. Since $L(W)>L(W\cup T)$, it follows that $\sum_A r(D_A)<m$. Equivalently [Frankl.Refinement.Deepest.imbalance](lean/Frankl/EraseBalance.lean) gives
 
-$$|\{A\in F:\text{every row of }D_A\text{ avoids }T\}|<
-|\{A\in F:D_A\text{ fails to clear }T\}|.$$
+```math
+|\{A\in F:\text{every row of }D_A\text{ avoids }T\}|<
+|\{A\in F:D_A\text{ fails to clear }T\}|.
+```
 
 If at least half the rows of $F$ avoid $T$, some fibre both meets and avoids $T$ on different rows and either fails to clear $T$ or has strictly more avoiding rows than meeting rows. Otherwise $r(D)|D|$ would dominate twice the number of avoiding rows on every fibre.
 
-In particular for **each** $x\in V\setminus W$ with $2d_F(x)\le m$, there are rows $A,B$ of the same fibre with $x\notin A$, $x\in B$, and at least one of $A\cup\{x\}$ and $B\setminus\{x\}$ absent from $F$. When more rows avoid $x$ than contain it, insertion cannot pair all avoiding rows. See [Frankl.Refinement.Deepest.local_gap and unpaired](lean/Frankl/LocalDefect.lean). All points outside $W$ satisfy the degree condition in a counterexample. These results leave open the possibility of dependencies between all the remaining points.
+In particular for **each** $x\in V\setminus W$ with $2d_F(x)\le m$, there are rows $A,B$ of the same fibre with $x\notin A$, $x\in B$, and at least one of $`A\cup\{x\}`$ and $`B\setminus\{x\}`$ absent from $F$. When more rows avoid $x$ than contain it, insertion cannot pair all avoiding rows. See [Frankl.Refinement.Deepest.local_gap and unpaired](lean/Frankl/LocalDefect.lean). All points outside $W$ satisfy the degree condition in a counterexample. These results leave open the possibility of dependencies between all the remaining points.
 
 ## Products of Boolean traces
 
@@ -458,9 +486,9 @@ All ordered pairs, including the diagonal, occur. The empty list gives equality.
 
 **From a strict loss to a counterexample.** [Long, Lemmas 2 and 3](https://hexagonmath.org/pdf/2612.06645v2#page=2) use products over permutations, repeated powers and a neutral entry. Lemma 2 requires a strict average loss at every arity from two through the length of the list, sampling distinct positions. Here a separate construction obtains all required control from pairs alone.
 
-Write $L=\sum_i\log |A_i|$ and $M=\sum_{i,j}\log |A_i\vee A_j|$, so $tL-M>0$. Let $T$ contain all original points used. On disjoint new points $V$ take the three families $\{\varnothing\}$, $2^V$, $\{V\}$. In [Frankl.Phase.state_pair](lean/Frankl/StateSums.lean) their mean log size is unchanged by taking two independent entries. Three of the nine ordered pairs leave the new coordinates free. Only eight of the twenty-seven ordered triples avoid forcing all of $V$.
+Write $L=\sum_i\log |A_i|$ and $M=\sum_{i,j}\log |A_i\vee A_j|$, so $tL-M>0$. Let $T$ contain all original points used. On disjoint new points $V$ take the three families $`\{\varnothing\}`$, $2^V$, $`\{V\}`$. In [Frankl.Phase.state_pair](lean/Frankl/StateSums.lean) their mean log size is unchanged by taking two independent entries. Three of the nine ordered pairs leave the new coordinates free. Only eight of the twenty-seven ordered triples avoid forcing all of $V$.
 
-Repeat each original entry $r$ times and take its product with each of the three states. Append one $\{\varnothing\}$. Put $n=rt$, $s=3n+1$, $a=|T|\log 2$, $b=|V|\log 2$. The new mean frequencies are [strictly below half](lean/Frankl/PaddedFrequencies.lean). The new [logarithmic sums](lean/Frankl/PaddedProducts.lean) satisfy
+Repeat each original entry $r$ times and take its product with each of the three states. Append one $`\{\varnothing\}`$. Put $n=rt$, $s=3n+1$, $a=|T|\log 2$, $b=|V|\log 2$. The new mean frequencies are [strictly below half](lean/Frankl/PaddedFrequencies.lean). The new [logarithmic sums](lean/Frankl/PaddedProducts.lean) satisfy
 
 $$L'=3rL+nb,\qquad M'=9r^2M+3n^2b+2L',\qquad sL'-M'=9r^2(tL-M)-r(3L+tb).$$
 
@@ -492,7 +520,7 @@ Put $k=m!$. For each point choose $0\le a_x\le k$ satisfying
 
 $$a_x(m-d_F(x))=k(m-d_F(x)-d_G(x)).$$
 
-If the first bracket vanishes take zero. Otherwise it divides $k$. Choose $b_x$ by interchanging $F,G$. The same choices work for every positive Cartesian power in each copy. Use the same label $i\in\{0,\ldots,k-1\}$ across **all** copies in a row of a power. Replace each original coordinate in the row by two identical bits. In the first family force the first of the two bits to one whenever $i<a_x$, leaving its twin untouched. In the second do this on the opposite bit using $b_x$.
+If the first bracket vanishes take zero. Otherwise it divides $k$. Choose $b_x$ by interchanging $F,G$. The same choices work for every positive Cartesian power in each copy. Use the same label $`i\in\{0,\ldots,k-1\}`$ across **all** copies in a row of a power. Replace each original coordinate in the row by two identical bits. In the first family force the first of the two bits to one whenever $i<a_x$, leaving its twin untouched. In the second do this on the opposite bit using $b_x$.
 
 For $0\le j<k$, add a label coordinate $j$ in the first family when $i\le j$ and in the second when $i+j+1<k$. The [two chains of labels](lean/Frankl/TwinLabels.lean) are decreasing in $i$. They recover the index and have respective column counts $j+1$ and $k-j-1$. The untouched bits recover the row. Unions take the smaller label and the union of the original rows. Thus [both families are closed](lean/Frankl/TwinFamilies.lean), each with $km^q$ rows for power $q$. By the [degree formulas](lean/Frankl/TwinCounts.lean) the two counts add to $km^q$ at each used point.
 
@@ -500,7 +528,7 @@ Each cross union is determined by the two labels and the original union. Hence t
 
 ## Remaining implication
 
-For equal sizes and complementary degrees the remaining question is whether at least $m$ distinct cross unions must occur. The two-family inequality is open for general entries. The Boolean trace argument uses both the least member and a full set of independent marks. A three-row chain has a least member but cannot have a bijective trace on a power set. I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+For equal sizes and complementary degrees the remaining question is whether at least $m$ distinct cross unions must occur. The two-family inequality is open for general entries. The Boolean trace argument uses both the least member and a full set of independent marks. A three-row chain has a least member but cannot have a bijective trace on a power set. I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $`G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}`$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 

@@ -2,11 +2,11 @@
 
 [Gromov, question 78](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) asks for approximation of continuous tuples by $C^r$ maps inducing equal metrics. For equality of pullback tensors the threshold is sharp. For positive definite pullbacks there are sufficient and excluded ranges. The classification is incomplete. An obstruction on one compact cube also rules out universal approximation with a prescribed positive continuous error on the whole manifold.
 
-**Maps allowing a degenerate common tensor.** Fix $n,q\ge 1$, $k\ge 2$, and a positive integer $r$ or $r=\infty$. On every nonempty Hausdorff second-countable smooth boundaryless $n$-manifold the following approximation property holds exactly when $q\ge n$. Given continuous $f_1,\ldots,f_k$ into $\mathbb R^q$, a compact subset $K$ and $\varepsilon>0$, there exist global $C^r$ maps $g_a$ with identical Euclidean pullbacks everywhere and $\|g_a-f_a\|<\varepsilon$ on $K$. Here “on every” is inside the equivalence. The obstruction uses $\mathbb R^n$. See [the statement and source notes](docs/equal_pullbacks.md) and [the Lean proof](lean/Gromov/EqualMetrics/MapThreshold.lean).
+**Maps allowing a degenerate common tensor.** Fix $n,q\ge 1$, $k\ge 2$, and a positive integer $r$ or $r=\infty$. On every nonempty Hausdorff second-countable smooth boundaryless $n$-manifold the following approximation property holds exactly when $q\ge n$. Given continuous $f_1,\ldots,f_k$ into $\mathbb R^q$, a compact subset $K$ and $\varepsilon>0$, there exist global $C^r$ maps $g_a$ with identical Euclidean pullbacks everywhere and $`\|g_a-f_a\|<\varepsilon`$ on $K$. Here “on every” is inside the equivalence. The obstruction uses $\mathbb R^n$. See [the statement and source notes](docs/equal_pullbacks.md) and [the Lean proof](lean/Gromov/EqualMetrics/MapThreshold.lean).
 
 **Immersions in the range $q\ge 2n$.** For the same manifolds and any positive finite number of maps, including one, $q\ge 2n$ suffices for global smooth immersions with the same positive definite pullback and the same approximation requirement. The proof uses the [immersion statement](docs/common_immersions.md) and its [Lean implementation](lean/Gromov/EqualMetrics/ImmersionRange.lean). This leaves $n<q<2n$ outside this sufficient range.
 
-**Fine approximation.** Both conclusions above hold with $\|g_a(x)-f_a(x)\|_\infty<\varepsilon(x)$ at every $x\in M$ for any continuous $\varepsilon:M\to(0,\infty)$. This allows unbounded data and errors tending to zero at infinity. See [the precise statements](docs/fine_approximation.md) and [the Lean proof](lean/Gromov/EqualMetrics/FineThreshold.lean).
+**Fine approximation.** Both conclusions above hold with $`\|g_a(x)-f_a(x)\|_\infty<\varepsilon(x)`$ at every $x\in M$ for any continuous $\varepsilon:M\to(0,\infty)$. This allows unbounded data and errors tending to zero at infinity. See [the precise statements](docs/fine_approximation.md) and [the Lean proof](lean/Gromov/EqualMetrics/FineThreshold.lean).
 
 **Codimension one, positive definite case.** For every $n\ge3$ some $\varepsilon>0$ rules out simultaneous uniform approximation of $x\mapsto(x,0)$ and $x\mapsto 0$ on $[-1,1]^n$ by global $C^2$ immersions $F,G:\mathbb R^n\to\mathbb R^{n+1}$ with equal induced metrics. The second version uses the smooth pair predicate requiring injectivity of the combined differential. See [the targets](lean/Gromov/EqualMetrics/NormalTarget.lean) and [the proof](lean/Gromov/EqualMetrics/Hypersurface.lean) (`Gromov.EqualMetrics.Normal.hypersurface`, `Gromov.EqualMetrics.Normal.smooth_obstruction`).
 
@@ -39,13 +39,13 @@ Theorem 4 alone does not exclude approximation in the immersion question.
 ### Codimension one
 
 Write $N_F,N_G$ for the oriented unit normals. For the common metric, write $G=dG(y)+bN_G$ with $y$ tangent to the source. The two orthogonal identifications of the tangent frames send $N_G$ to $sN_F$ for $s=\pm1$. Form the translations
-$$
+```math
 T_s=F-dF(y)-sbN_F.
-$$
+```
 Both stay close to the inclusion since $|T_s-F|=|G|$. Write $A,B$ for the scalar second fundamental forms of $F,G$. For a fixed output vector $e=dF(v)+rN_F$ at a point, differentiation gives
-$$
+```math
 \langle e,dT_s(u)\rangle=(A-sB)(u,sbv-ry).
-$$
+```
 Here the tangential parts of the two Hessians agree in their respective frames, as follows by differentiating the metric identity. See [NormalShift](lean/Gromov/EqualMetrics/NormalShift.lean), `Pair.row`.
 
 Put $P_a=(A-B)(\cdot,a)$ and $Q_a=(A+B)(\cdot,a)$. The paired Gauss identity gives $P_a\wedge Q_b+Q_a\wedge P_b=0$. The [$C^2$ calculation](lean/Gromov/EqualMetrics/MetricGauss.lean) uses symmetry of a second derivative at one point after subtracting the base values from one pair of first derivatives. This requires only continuity of the second derivatives of the immersions.
@@ -69,28 +69,28 @@ On the surface, if the Gauss map has rank at most one everywhere, choose a regul
 Move a vertex $a$ to $b$ by keeping the old map $f$ where $|b-f(x)|\le |a-x|$. Elsewhere in its star, follow the ray from $a$ through $x$ to an equality point $y$ and map the segment linearly to $[b,f(y)]$. Two choices of $y$ give the same answer by equality in the triangle inequality. Cones over the old equality pieces preserve distances by polarization. This adapts the extension construction discussed by [Petrunin and Yashinski](https://anton-petrunin.github.io/papers/pdp-maps/pdp-minimum.pdf). On a boundary face opposite $a$, a neighboring vertex $c$ satisfies $|x-a|^2-|x-c|^2=1$. Thus if all adjacent vertex images lie within $1/(2D)$ of $b$, where $D$ bounds the diameter, the boundary stays fixed. Make small moves in sequence towards the same small multiple of each required coordinate projection. The resulting errors on unit cubes are uniformly bounded. (`Ray.unique`, `Tiled.move`, `Cube.guard`, `realize`, `grid_fold`)
 
 *Smoothing.* Choose neighborhoods of centers $z_i$ in the grid so that any piece meeting a neighborhood contains its center. Use one smooth partition of unity subordinate to their preimages. For each folded map $F$, average the images $F(z_i)$ with these weights. At each point all active centers lie together in a distance-preserving piece for each map. For two vectors $c,d$ of directional derivatives of the partition, the sums of both vectors vanish. Thus
-$$
+```math
 -2\left\langle \sum_i c_i F(z_i),\sum_j d_j F(z_j)\right\rangle
 =\sum_{i,j}c_i d_j\,|F(z_i)-F(z_j)|^2
-$$
+```
 is independent of the chosen map. The final common rescaling makes all three errors smaller in total than $\varepsilon$. (`zero_moment`, `blend_metric`, `smooth_tiles`, `sufficient`)
 
-*Necessity.* For $q<n$, two maps can give the $q+1$ coordinate functions of an identity map on a unit ball in $\mathbb R^{q+1}$. Equal pullbacks force equal differential kernels, so the combined approximation $H$ has deficient rank everywhere. Its image has measure zero. But a $1/4$ approximation covers the open ball of radius $1/4$. For each $y$ therein apply Borsuk–Ulam on the max-norm sphere to $(x,t)\mapsto(1+t)(H(x)-y)$. Antipodal equality forces $\|x\|<1$, hence $|t|=1$ and one of the two images is $y$. (`ball_image`, `derivative_detects`, `common_kernel`, `obstruction`, `map_threshold`, `pair_threshold`)
+*Necessity.* For $q<n$, two maps can give the $q+1$ coordinate functions of an identity map on a unit ball in $\mathbb R^{q+1}$. Equal pullbacks force equal differential kernels, so the combined approximation $H$ has deficient rank everywhere. Its image has measure zero. But a $1/4$ approximation covers the open ball of radius $1/4$. For each $y$ therein apply Borsuk–Ulam on the max-norm sphere to $(x,t)\mapsto(1+t)(H(x)-y)$. Antipodal equality forces $`\|x\|<1`$, hence $|t|=1$ and one of the two images is $y$. (`ball_image`, `derivative_detects`, `common_kernel`, `obstruction`, `map_threshold`, `pair_threshold`)
 
 ### Immersions in the range $q\ge 2n$
 
 **Projection.** Use the grid in the product of the target spaces with one extra real coordinate. Write $h$ for the smooth scaled data, $b$ for a shift and $w=h(x)+b$. The shift can vary in an open set while all values of $w$ lie in a compact set avoiding simultaneous half-integers in $q+1$ coordinates. Let $\delta$ be the $(q+1)$-st smallest distance of a coordinate of $w$ to a half-integer. Round continuously, interpolating linearly across strips of half-width $\delta$. This gives a point $y=Z(w)$ of the $q$-skeleton. For some $q+1$ coordinates $i$ and integers $m_i$,
-$$
+```math
 w_i = m_i + \tfrac12 + 2\delta\,(y_i-m_i-\tfrac12).
-$$
+```
 All $q+1$ equations hold even for ties. Outside the compact window one can bound the width from below to get a globally continuous $Z$. (`snap_affine`, `radial_incidence`, `radial_window`)
 
 **Common centers.** Use the grid folds for the $k$ outputs. Call a center compatible at $y$ when it belongs to every compact piece containing $y$, for all the folds. Compatibility with a fixed center is open in $y$. For each of the finitely many possible intersections of pieces, select pairs of points $(u_i,v_i)$ in that intersection whose differences span its direction space. Add pairs with $u_i=v_i$ for a finite cover by small neighborhoods. Choose weights $r_i$ making a smooth partition over the window with active $u_i$ compatible and within unit distance of $y$. Choose smooth nonnegative $\beta_i$ positive precisely when both endpoints are compatible. (`finite_chords`, `rich_sample`, `scheme_exists`)
 
 **Variations.** Take any auxiliary smooth immersion $\tau$ into a finite-dimensional Euclidean space, supplied by the existing open dense regular locus. For linear functionals $A_i$, use the source combination
-$$
+```math
 Q(x)=\sum_i r_i(w)u_i+\sum_i \beta_i(w) A_i(1,\tau(x))(v_i-u_i).
-$$
+```
 For each output replace the centers by their folded images, then rescale. The coefficient sum before scaling is one. Nonnegative smooth functions have derivative zero at their zeros. Thus the active derivative terms use compatible endpoints, and the distance identity for maps applies to the signed weights. This gives the same metric as the scaled $Q$. For zero perturbation the approximation is strict. It persists on an open set of joint parameters $(b,A)$ by compactness. (`Scheme.slope_live`, `Scheme.weight_profile`, `Scheme.output_metric`, `Scheme.open_error`)
 
 **Rank.** Work in a countable covering by charts. For a rank defect pick $\ell$ with $D_\ell Q=0$ and some component $\ell_a=1$. At this point $y=u_j+z$ for a selected center and $z$ in a space $L$ of dimension $d$ spanned by active chords. Use the auxiliary variables $x,\ell,z,\delta$ of total dimension $2n+d+1$. Impose the $q+1$ grid equations, the normalization of $\ell$ and the vanishing of the orthogonal projection of $D_\ell Q$ to $L$. These $q+d+2$ scalar equations have surjective joint differential. The shift and $\ell_a$ supply the first $q+2$. For the remaining $d$ vary the functionals on the active chords. Each $D_\ell[\beta_i(1,\tau)]$ is nonzero, since vanishing of its first coordinate would force $D_\ell\beta_i=0$ and then its other coordinates give $\beta_iD_\ell\tau\ne0$. (`Scheme.column_live`, `Scheme.tests_onto`)
@@ -99,7 +99,7 @@ For $q\ge 2n$ the regular zero sets project to sets of Hausdorff dimension at mo
 
 ### Fine approximation on noncompact manifolds
 
-**Grid and target.** Use one coordinate $o$ and one coordinate $(a,i)$ for every output component. Set $d_o=0$, $d_{a,i}=f_a^i/c$ with a fixed small $c>0$. Choose a common height $H=10+4\|d\|_\infty+R/\varepsilon$ for a constant $R$ depending only on the grid dimensions. Smooth each $(H+d_j)^2$ to within one. A shift of norm less than one leaves an error at most two. Apply radial rounding to the unit grid and change the spacing by linearly interpolating the map $m\mapsto\sqrt m$ on positive integers. Each visited box has all edge lengths between $1/(10H)$ and $1/H$. At a vertex $v$ in physical coordinates the prescribed output is $c(v_{a,i}-v_o)$. Subtracting the common coordinate cancels the height. The bound for any convex average from a common piece is $R/H<\varepsilon$. (`data_exists`, `Offset.cell`, `Weights.estimate`)
+**Grid and target.** Use one coordinate $o$ and one coordinate $(a,i)$ for every output component. Set $d_o=0$, $d_{a,i}=f_a^i/c$ with a fixed small $c>0$. Choose a common height $`H=10+4\|d\|_\infty+R/\varepsilon`$ for a constant $R$ depending only on the grid dimensions. Smooth each $(H+d_j)^2$ to within one. A shift of norm less than one leaves an error at most two. Apply radial rounding to the unit grid and change the spacing by linearly interpolating the map $m\mapsto\sqrt m$ on positive integers. Each visited box has all edge lengths between $1/(10H)$ and $1/H$. At a vertex $v$ in physical coordinates the prescribed output is $c(v_{a,i}-v_o)$. Subtracting the common coordinate cancels the height. The bound for any convex average from a common piece is $R/H<\varepsilon$. (`data_exists`, `Offset.cell`, `Weights.estimate`)
 
 **Compatibility on the infinite grid.** Each vertex moves toward its target at a finite list of times, with the time step chosen using its finitely many incident boxes. Each box therefore requires a finite list. On a shared face, the adjustment depends only on the previous map restricted to that face and on the move at a vertex of the face. Moves at all other vertices leave it fixed. Sorting the union of two lists proves agreement on intersections and gives a single map for every member of the tuple. (`Run.localize`, `scheduled_global`)
 
@@ -109,7 +109,7 @@ For $q\ge 2n$ the regular zero sets project to sets of Hausdorff dimension at mo
 
 ### Theorem 1
 
-**Step 1. Linear form of the equation.** Put $u=(f_1+f_2)/2$ and $v=(f_1-f_2)/2$. Then $f_1^*e-f_2^*e=2L_u(v)$ with
+**Step 1. Linear form of the equation.** Put $u=(f_1+f_2)/2$ and $v=(f_1-f_2)/2$. Then $`f_1^*e-f_2^*e=2L_u(v)`$ with
 ```math
 L_u(v)_{ij}=\partial_iu\cdot\partial_jv+\partial_ju\cdot\partial_iv ,
 ```
@@ -125,7 +125,7 @@ Theorem 1 also gives approximation on $[0,1]^n$ under the stronger assumption $q
 
 ### Theorems 2 to 4
 
-**Step 5. $q=n$.** If $(f_1,f_2)$ is an immersion and $f_1^*e=f_2^*e$, then $f_1^*e$ is positive definite, so $f_1$ and $f_2$ are local diffeomorphisms and $f_2\circ f_1^{-1}$ is locally a Euclidean isometry, hence affine. Connectedness makes the affine map global. Pairs far from congruent cannot be approximated. $\qquad\blacksquare$ (`local_euclid_isometry_affine`, `equal_metric_immersion_obstruction_at_n`)
+**Step 5. $q=n$.** If $(f_1,f_2)$ is an immersion and $`f_1^*e=f_2^*e`$, then $`f_1^*e`$ is positive definite, so $f_1$ and $f_2$ are local diffeomorphisms and $f_2\circ f_1^{-1}$ is locally a Euclidean isometry, hence affine. Connectedness makes the affine map global. Pairs far from congruent cannot be approximated. $\qquad\blacksquare$ (`local_euclid_isometry_affine`, `equal_metric_immersion_obstruction_at_n`)
 
 **Step 6. Dimension one.** Take smooth steps $B_\sigma$ from $0$ to $1$, one for each sign pattern $`\sigma\in\{\pm1\}^m`$, whose derivatives have disjoint supports. On each short interval the $a$-th function moves by $\sigma_a$ times a common amount through the step $B_\sigma$, with the patterns chosen to follow the targets. At each point at most one step moves, so all derivatives have the same absolute value. $\qquad\blacksquare$ (`exists_disjoint_step_pair`, `gromov78_dim1_non_immersion`, `exists_disjoint_steps`, `gromov78_dim1_tuples_circle`, `gromov78_dim1_tuples_non_immersion`)
 

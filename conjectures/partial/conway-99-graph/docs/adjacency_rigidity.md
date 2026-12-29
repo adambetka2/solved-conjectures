@@ -18,14 +18,14 @@ These are partial results. The set of 74 rows can be chosen arbitrarily. The ear
 Let $S$ consist of exactly the rows on which the graphs $G,H$ differ and put $m=|S|\le25$. Suppose $v\in S$. Write $P,N$ for the sets of neighbors removed and inserted in changing row $v$ from $G$ to $H$. They have the same size $t>0$ and are disjoint subsets of $S$ missing $v$. Let $p(x),n(x)$ count neighbors of $x$ in $P,N$ in $G$. Then $p=n$ outside $S$ by comparing common neighbors with $v$.
 
 For subsets $X,Y$ let $e(X,Y)$ count ordered adjacencies from $X$ to $Y$ in $G$, and $d_X$ count neighbors in $X$. Double counting gives
-$$
+```math
 \sum_x d_X(x)=14|X|,\qquad
 \sum_x d_X(x)d_Y(x)=12|X\cap Y|+2|X||Y|-e(X,Y).
-$$
+```
 The integer expression $3p+3n-p^2-n^2-4pn$ is at most two, at most zero outside $S$, and equals $3t-t^2$ at $v$. Summing gives
-$$
+```math
 2m\ge 60t-12t^2+(t-1)(t-2)+e(P,P)+e(N,N)+4e(P,N).
-$$
+```
 This excludes $2\le t\le4$. At $t=1$ the two singleton vertices must be nonadjacent, so $p=n=0$ at both. Removing these two vertices from the counting set would still require at least 24 others. Thus $t\ge5$ ([AdjacencyRigidity.lean](../lean/Conway99/AdjacencyRigidity.lean), `row_change`).
 
 In particular $11\le m\le25$. If every vertex of $S$ has internal degree at least six, summing $(d_S-2)^2\ge16\mathbf1_S$ and using $e(S,S)\ge6m$ gives $2m^2-66m+396\ge0$, impossible throughout this interval. Choose $v$ of internal degree five. Then $t=5$ and $P,N$ are its full internal neighborhoods in $G,H$.
@@ -33,19 +33,19 @@ In particular $11\le m\le25$. If every vertex of $S$ has internal degree at leas
 ## The five-neighbor case
 
 Use a prime for counts in $H$. Write $U=P\cup N$, $u=p+n$, $a=e(S,P)$, $b=\sum_{x\notin S}p(x)(p(x)-1)$, $i=e(P,P)$, $j=e'(N,N)$ and $d=e(N,N)$. Then $b,i,j$ are even, $b,d\ge0$, and $e(S,N)=e'(S,N)=a\ge25$. Comparing common neighbors with $v$ inside $S$ gives
-$$
+```math
 p+\mathbf1_P=d'_N+\mathbf1_N\le2\qquad(x\in S\setminus\{v\}).
-$$
+```
 Consequently $e(N,P)=5+j$. On $S$, the pointwise inequality
-$$
+```math
 p^2+\mathbf1_Pp+\mathbf1_N\le2p+\mathbf1_N d'_N+15\mathbf1_{\{v\}}
-$$
+```
 gives $30\le a+j+b$ after summing and inserting the moments. Swapping the graphs gives $30\le a+i+b$.
 
 Finally $\sum_x(u^2+\mathbf1_Uu)=320$. Outside $S$, $u=2p$, so this part contributes $280-4a+4b$. At $v$ the contribution is 25. On $P$ use $u^2+u\ge l u-(2l-6)$ for $l=4,6$, on $N$ use $u^2+u\ge5u-4$, and on the remaining vertices of $S$ use $u^2\ge ru-(r^2-1)/4$ for $r=3,5$. Since $e(P,U)=i+j+5$ and $e(N,U)=j+d+5$, the three choices $(r,l)=(5,4),(5,6),(3,6)$ give
-$$
+```math
 6a+4b-(i+j)\le6m+9,\qquad
 6a+4b+i+j\le6m+19,\qquad
 2a+4b+3i+5j+2d\le2m+33.
-$$
+```
 The first two imply $6(a-25)+4b\le14$. If $a+b\le27$, both $i,j$ are at least four, contradicting the third inequality when $a+b\ge26$, and at least six when $a+b=25$. Otherwise $a=26,b=2$ and the first two force $i+j=5$, impossible. [RowMoments.lean](../lean/Conway99/RowMoments.lean) proves the inequalities and closes the integer system in `row_obstruction`.

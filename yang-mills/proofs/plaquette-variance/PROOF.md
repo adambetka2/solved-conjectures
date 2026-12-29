@@ -36,7 +36,7 @@ The link bound gives $\kappa K_e(f)\le b+Jk$. Choose $t=s/(8(B_N+1))$ and $\vare
 
 ## Round SU(2) normalization
 
-In the quaternion basis a sufficient condition for the same $1/8$ bound on a real state is $3\pi^2(b+Jk)\le\kappa/4096$. Three axis rotations and Cauchy–Schwarz give the [Haar Poincaré inequality](../../lean/MassGap/QuantumRigidity/SU2HaarPath.lean). If $A$ is the average of $f$ in the selected link, then $F=\|f-A\|^2\le3\pi^2K_e(f)$. Replacing $f^2$ by $A^2$ changes either moment by at most $2\sqrt F$. The moments against $A^2$ are $0$ and $(1-F)/4$, which give the bound. ([`strong_form_plaquette_variance`](../../lean/MassGap/QuantumRigidity/SU2PlaquetteVariance.lean#L258))
+In the quaternion basis a sufficient condition for the same $1/8$ bound on a real state is $3\pi^2(b+Jk)\le\kappa/4096$. Three axis rotations and Cauchy–Schwarz give the [Haar Poincaré inequality](../../lean/MassGap/QuantumRigidity/SU2HaarPath.lean). If $A$ is the average of $f$ in the selected link, then $`F=\|f-A\|^2\le3\pi^2K_e(f)`$. Replacing $f^2$ by $A^2$ changes either moment by at most $2\sqrt F$. The moments against $A^2$ are $0$ and $(1-F)/4$, which give the bound. ([`strong_form_plaquette_variance`](../../lean/MassGap/QuantumRigidity/SU2PlaquetteVariance.lean#L258))
 
 ## Plaquette commutator
 

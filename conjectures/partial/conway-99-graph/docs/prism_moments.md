@@ -19,7 +19,7 @@ These results address a step of [Yongxian Zhang's analysis of uncovered squares]
 
 ## One diagonal
 
-Use ordered nonedges $(x,y)$, of which there are $99\cdot84=8316$. Write $C_{xy}=N(x)\cap N(y)=\{a,b\}$. At $x$ mark the third vertices of the triangles through $xa$ and $xb$. These two vertices form $X$. Do the same at $y$ to obtain $Y$. Write $p$ for the number of edges from $X$ to $Y$. Each such edge completes a prism through the diagonal. Conversely each prism contributes twelve ordered diagonals, giving $\sum p=12P$. Every nonedge is a diagonal of exactly one square. The number of ordered pairs with $p=0$ is $4U$.
+Use ordered nonedges $(x,y)$, of which there are $99\cdot84=8316$. Write $`C_{xy}=N(x)\cap N(y)=\{a,b\}`$. At $x$ mark the third vertices of the triangles through $xa$ and $xb$. These two vertices form $X$. Do the same at $y$ to obtain $Y$. Write $p$ for the number of edges from $X$ to $Y$. Each such edge completes a prism through the diagonal. Conversely each prism contributes twelve ordered diagonals, giving $\sum p=12P$. Every nonedge is a diagonal of exactly one square. The number of ordered pairs with $p=0$ is $4U$.
 
 Take as third center any vertex $z$ outside both closed neighborhoods and adjacent to neither $a$ nor $b$. There are 51 choices. The pairwise common-neighbor sets of these three independent centers are disjoint sets of size two. For $i=x,y,z$ let $r_i$ count edges between the two sets whose pairs include $i$. For example, $r_x=|N(z)\cap X|$. Let $s_z$ count the edges from $X$ to $Y$ with both endpoints adjacent to $z$. Define $s_x,s_y$ by cyclic permutations. Write $c=[r_x=r_y=r_z=2]$.
 
@@ -30,36 +30,36 @@ $$
 \sum [r_x=2]\le1,\quad \sum s_z=p.
 $$
 
-For the first identity, over all vertices start with the weight one and subtract the numbers of contacts with $\{x,y\}$ and with $C_{xy}$. Add one on each of $\{x,y\},C_{xy},X,Y$. This gives the indicator of the allowed third centers. Sum this indicator against the number of contacts with $X$ using the common-neighbor counts. For the product inequality, the four pairs in $X\times Y$ have $8-p$ common neighbors with multiplicity, including contributions from $a,b$ which are excluded. The two vertices in $X$ have only one common neighbor other than $x$. Finally the triangle completing any edge from $X$ to $Y$ has its third vertex among the allowed centers.
+For the first identity, over all vertices start with the weight one and subtract the numbers of contacts with $`\{x,y\}`$ and with $C_{xy}$. Add one on each of $`\{x,y\},C_{xy},X,Y`$. This gives the indicator of the allowed third centers. Sum this indicator against the number of contacts with $X$ using the common-neighbor counts. For the product inequality, the four pairs in $X\times Y$ have $8-p$ common neighbors with multiplicity, including contributions from $a,b$ which are excluded. The two vertices in $X$ have only one common neighbor other than $x$. Finally the triangle completing any edge from $X$ to $Y$ has its third vertex among the allowed centers.
 
 ## The triple inequality
 
 Set
-$$
+```math
 K=1-\sum_i r_i+\sum_{i<j}r_i r_j+\sum_i [r_i=2]-\sum_i s_i .
-$$
+```
 
 Pointwise $K\ge4c$. Each $s_i$ is bounded above by each $r_j$. If the three $r_i$ are one, two positive $s_i$ would force an edge to have two common neighbors. These bounds suffice by checking the possible integer values from zero to two in [TriplePenalty.lean](../lean/Conway99/TriplePenalty.lean).
 
 To account for $U$, put $B=r_xr_y+[r_x=2]+[r_y=2]$. At every diagonal $\sum B\le8-p$. At $p=0$, $s_z=c=0$ and the pointwise inequality strengthens to
-$$
+```math
 K-B\ge 1-r_x-r_y-[r_x=r_y=0]r_z .
-$$
+```
 The last term sums to at most 18. Indeed it can use only edges between the unmarked private neighbors of $x$ and $y$. There are $18+p$ such edges, and each has a unique triangle completion. This gives
-$$
+```math
 4\sum c+[p=0]\le 8-p+\sum(K-B).
-$$
+```
 When summed over ordered triples, the last summand can be replaced by $1-3r_x+2r_xr_y+[r_x=2]-3s_z$ by cyclic symmetry. Its sum over $z$ at a fixed diagonal is at most $4-8p$. Altogether
-$$
+```math
 9\sum p+4\sum c+4U\le12\cdot8316.
-$$
+```
 [GridIncidence.lean](../lean/Conway99/GridIncidence.lean) gives $\sum c=36g$. A triple with $c=1$ gives a nine-set of internal degree four, and conversely each of the 36 ordered diagonals in such a set gives exactly one such triple. [GridRecognition.lean](../lean/Conway99/GridRecognition.lean) proves equivalence to an induced copy of the Mathlib box product $K_3\square K_3$. [PrismIncidence.lean](../lean/Conway99/PrismIncidence.lean) gives the factor 12 for actual pairs of triangles. `uncovered_iff` characterizes the four-sets counted by $U$ by noncontainment in every prism.
 
 ## Opposite corners
 
 At fixed $x$, send $y$ to the second common neighbor $w$ of the two marks in $X$. This is an involution on the nonneighbors of $x$. If $p(x,y)=2$ and $p(x,w)>0$, then $w$ sees at least one mark at $y$. It must see both. Otherwise $x,y,w$ and the six points in $C_{xy},X,Y$ have 17 edges. The degree-three vertices $w$ and the remaining mark at $y$ have a shared neighbor of internal degree four.
 
-To see why this is impossible, for a nine-set $S$ with 17 edges put $v=A1_S-3\cdot1_S-\mathbf1$. Then $Av=-4v$, $\sum v=0$ and $\|v\|^2=14$. The total mass of either sign is at most seven, so $|v_i|\le1$. For $N=\{v=-1\}$, let $d_i$ count neighbors of $i$ in $N$. Pointwise $d_i(d_i-1)\ge6(v_i^2+v_i)$, and the sum of the left side is at most 84 by counting common neighbors of pairs in $N$. The right side sums to 84. Thus every zero entry has at most one neighbor in $N$, contradicting the shared neighbor. See [NineMoments.lean](../lean/Conway99/NineMoments.lean).
+To see why this is impossible, for a nine-set $S$ with 17 edges put $v=A1_S-3\cdot1_S-\mathbf1$. Then $Av=-4v$, $\sum v=0$ and $`\|v\|^2=14`$. The total mass of either sign is at most seven, so $|v_i|\le1$. For $`N=\{v=-1\}`$, let $d_i$ count neighbors of $i$ in $N$. Pointwise $d_i(d_i-1)\ge6(v_i^2+v_i)$, and the sum of the left side is at most 84 by counting common neighbors of pairs in $N$. The right side sums to 84. Thus every zero entry has at most one neighbor in $N$, contradicting the shared neighbor. See [NineMoments.lean](../lean/Conway99/NineMoments.lean).
 
 Consequently $p(x,y)+p(x,w)$ is at most two plus the number of closed triples on those two ordered diagonals. Summing and dividing by two gives $12P\le8316+36g$. In the other direction, a diagonal in a grid has two prism directions, giving $8316+36g\le12P+4U$.
 
@@ -71,12 +71,12 @@ In the same namespace [DoubleDirections.lean](../lean/Conway99/DoubleDirections.
 * `square_trade` gives $9P+U\le7676$.
 
 Here is the additional count. Put $F_x=[r_x=2]\min(r_y,r_z)$, with $F_y,F_z$ defined cyclically. The triple inequality strengthens to
-$$
+```math
 F_x+F_y+F_z+[r_x=r_y=r_z=0]\le K+2c .
-$$
+```
 For example, if $r_x=r_z=1$ then $s_y$ and $s_z$ cannot both be positive. The precise implication is `incompatible_sum` in [TripleFork.lean](../lean/Conway99/TripleFork.lean).
 
-Take a diagonal $(x,y)$ with $p=2$. In either order call the two marks at $y$ by $u,v$. These are nonadjacent. The two common-neighbor sets $C_{xu}$ and $C_{xv}$ each consist of one member of $C_{xy}$ and the mark from $X$ on the other side. Thus $(x,u,v)$ is an eligible triple with $r_x=2$. How often can that ordered triple arise? The original $y$ must be a neighbor of $v$ marked at $u$ for the pair $(u,x)$, and must also be a neighbor of $u$ marked at $v$ for $(v,x)$. This gives the bound $\min(r_u,r_v)$. Therefore $\sum F_x\ge2\#\{(x,y):p=2\}=2(12P+4U-8316)$. Summing the pointwise inequality proves the first bound. Combining it with `prism_grid_bound` gives the second. At $P=852$, $24U+B_0\le144$, so $U\le6$.
+Take a diagonal $(x,y)$ with $p=2$. In either order call the two marks at $y$ by $u,v$. These are nonadjacent. The two common-neighbor sets $C_{xu}$ and $C_{xv}$ each consist of one member of $C_{xy}$ and the mark from $X$ on the other side. Thus $(x,u,v)$ is an eligible triple with $r_x=2$. How often can that ordered triple arise? The original $y$ must be a neighbor of $v$ marked at $u$ for the pair $(u,x)$, and must also be a neighbor of $u$ marked at $v$ for $(v,x)$. This gives the bound $\min(r_u,r_v)$. Therefore $`\sum F_x\ge2\#\{(x,y):p=2\}=2(12P+4U-8316)`$. Summing the pointwise inequality proves the first bound. Combining it with `prism_grid_bound` gives the second. At $P=852$, $24U+B_0\le144$, so $U\le6$.
 
 ## Switching at 852 prisms
 

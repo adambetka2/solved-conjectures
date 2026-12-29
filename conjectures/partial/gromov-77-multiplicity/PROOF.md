@@ -2,7 +2,7 @@
 
 [Gromov, question 77](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) asks about uniqueness and multiplicity of maps inducing a given metric. Here the question is how much the derivatives of a map at a point can change while its metric stays fixed and the map stays fixed outside a small neighbourhood.
 
-Write $s=n(n+1)/2$ and $\Phi_h(f)=f^*h$. All manifolds are smooth, without boundary, Hausdorff and second countable. "Typically" means on a set of immersions $M\to\mathbb R^q$ that is open and dense among immersions in the strong Whitney topology.
+Write $s=n(n+1)/2$ and $`\Phi_h(f)=f^*h`$. All manifolds are smooth, without boundary, Hausdorff and second countable. "Typically" means on a set of immersions $M\to\mathbb R^q$ that is open and dense among immersions in the strong Whitney topology.
 
 Localized bendings. Fix charts, a point $p$ and a closed set $D$ with $p$ in its interior. Let $L=d\Phi_h(f)$. For $k\ge1$ let $m_k$ be the dimension of the span of the arrays $(\partial^\alpha V(p))_{0\le\alpha_i<k}$ over all smooth fields $V$ along $f$ with $LV=0$ and $V=0$ outside $D$. The truncation is rectangular, $k^n$ entries per component.
 

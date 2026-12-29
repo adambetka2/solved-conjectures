@@ -16,11 +16,11 @@ Let $M$ be the adapter's symbol matrix, $\varphi$ the generic evaluation into $L
 For any finite commuting family of rational derivations take the Taylor series at $\varphi$ of every row of $M$, multiply by every monomial, and restrict the coefficients to a finite set $E$ of multi-indices. Let $A_E$ be their $L$-linear span. Scale each coefficient of degree $d$ by $t^d$ and take [saturated reduction](saturated_reduction.md), denoted by $S$. The result is eventually a fixed space $B_E$. Here “eventually” means for every nonzero $t\in sV$ for some nonzero $s\in V$. The threshold can depend on the derivations and $E$.
 
 The spaces restrict onto each other under degree cutoffs. For $0\in E$ they are proper. At every cutoff the dimension of the projected space equals that of the corresponding projection of $A_E$. For constant coefficients one has
-$$
+```math
 \operatorname{row}(\bar\varphi M)\ \subsetneq\
 \pi_0 B_E=S(\operatorname{row}(\varphi M)),\qquad
 \dim_l \pi_0 B_E-\operatorname{rank}(\bar\varphi M)=k-k_0 .
-$$
+```
 Thus the independent new rows occur at degree zero compared with direct specialization. The rank equals the generic rank. This last distinction prevents repeatedly counting the same gain.
 
 ## Why the limits agree
@@ -34,9 +34,9 @@ Thus the independent new rows occur at degree zero compared with direct speciali
 Write $N(x,y)=(0,x)$ for multiplication by the first-order parameter. The proposed scaling uses weights $d_i$ and $d_i+2$. For a finite relation space $A$ satisfying $NA=A\cap\ker N$, `scaled_shift` proves that exactness survives sufficiently small scales under this additional condition. Whenever the horizontal part of a relation vanishes in degrees below $m$, one can keep its horizontal part and choose a vertical part vanishing at every $i$ with $d_i+2\le m$.
 
 [ShiftLoss](../lean/Gromov/CurvedNonlinear/Remaining/ShiftLoss.lean) shows why the extra work is needed. Take $m>2$, $n\ge 2m$, and two arrays $x,y$ of length $n$ indexed from zero. Impose
-$$
+```math
 x_i=0,\qquad y_i=x_{i+m}\quad(0\le i<m).
-$$
+```
 These are the coefficient conditions suggested by the truncated relation $z^m+\hbar$ with $\hbar^2=0$. Lean works directly with the arrays. The space is exact before scaling (`relation_exact`). After scaling every integral pair satisfies $x'_m=t^{m-2}y'_0$, so $x'_m$ has zero residue at any nonzero scale with zero residue. The pure vertical vector at $m$ survives. It belongs to the kernel and cannot belong to the image (`relation_loss`). The example concerns the scaling step only.
 
 ## Remaining proof obligations

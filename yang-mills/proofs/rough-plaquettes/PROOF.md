@@ -39,7 +39,7 @@ K_\varphi(s)=e^{\beta s\cos\varphi}\,\mathrm{shc}\bigl(\beta\sin\varphi\sqrt{1-s
 ```
 so $K_0(s)=e^{\beta s}$. For an assignment $\alpha$ of angles to plaquettes let $`Z(\alpha)=\int\prod_pK_{\alpha(p)}(\tau_p)`$, so $Z(0)$ is the partition function.
 
-**Step 1. Turning a plaquette.** Let $k_\varphi$ be a group element with $\tfrac12\mathrm{tr}\,k_\varphi=\cos\varphi$. Averaging over its conjugacy class gives
+**Step 1. Turning a plaquette.** Let $k_\varphi$ be a group element with $`\tfrac12\mathrm{tr}\,k_\varphi=\cos\varphi`$. Averaging over its conjugacy class gives
 ```math
 \int_{SU(2)}\exp\bigl(\beta\tfrac12\mathrm{tr}(hk_\varphi h^{-1}W)\bigr)\,dh=K_\varphi\bigl(\tfrac12\mathrm{tr}W\bigr).
 ```
@@ -57,7 +57,7 @@ where $\alpha^+$ and $\alpha^-$ copy one side of $\alpha$ to the other and are 0
 ```math
 \Bigl\langle\prod_{p\in A}e^{-\beta\tau_p}K_{\alpha(p)}(\tau_p)\Bigr\rangle_\beta\le1 .
 ```
-With $\varphi=\pi$ each factor is $e^{-2\beta\tau_p}$, which is at least $e^{2\beta(\eta-1)}$ when $\tau_p\le1-\eta$. With $\cos\varphi=1-\eta$ each factor is, on the same event, at least its value at $\tau_p=1-\eta$, which is $`e^{-\beta\eta(1-\eta)}\mathrm{shc}(\beta\eta(2-\eta))`$. The bound $e^y\le(1+2y)\,\mathrm{shc}(y)$ gives the rate in Theorem 1. For $\eta>2$ the event is empty. (`wilson4D_class_moment`, `class_min`, `classRate_le`, `wilson4D_rough_of_factor`)
+With $\varphi=\pi$ each factor is $e^{-2\beta\tau_p}$, which is at least $e^{2\beta(\eta-1)}$ when $\tau_p\le1-\eta$. With $\cos\varphi=1-\eta$ each factor is, on the same event, at least its value at $\tau_p=1-\eta$, which is $`e^{-\beta\eta(1-\eta)}\mathrm{shc}(\beta\eta(2-\eta))`$. The bound $`e^y\le(1+2y)\,\mathrm{shc}(y)`$ gives the rate in Theorem 1. For $\eta>2$ the event is empty. (`wilson4D_class_moment`, `class_min`, `classRate_le`, `wilson4D_rough_of_factor`)
 
 **Step 5. Thresholds.** The first line of the table is $e^{-\beta}\le\tfrac1{10}$. The others use finitely many terms of the series $\mathrm{shc}(y)=\sum_ky^{2k}/(2k+1)!$ and rational bounds for the exponential. (`shc_ge_series`, `roughRate_thresholds`)
 
@@ -85,11 +85,11 @@ For $\eta=\tfrac32$ this is at most $10^{-|A|}$ when $\beta\ge77$ (`wilson4D_blo
 \mathbb P\bigl(1-\tfrac12\mathop{\mathrm{tr}}V_P\ge\eta\ \text{ for all }P\in A\bigr)\le\bigl(7^{4^n}e^{-\beta\eta/(2\cdot6^n)}\bigr)^{|A|}.
 ```
 
-The constants do not depend on $L$. They get worse with every step: for $\eta=\tfrac32$ the bound is below 1 for $\beta>\tfrac43\,24^n\log7$, which is about 62, 1495 and 35900 for $n=1,2,3$. For a given β it is useful only for about $`\log\beta/\log24`$ steps. The step keeps the fine links on the lines through the coarse sites and adds noise. It does not average over parallel lines, and the blocked field is not claimed to have a Wilson measure.
+The constants do not depend on $L$. They get worse with every step: for $\eta=\tfrac32$ the bound is below 1 for $`\beta>\tfrac43\,24^n\log7`$, which is about 62, 1495 and 35900 for $n=1,2,3$. For a given β it is useful only for about $`\log\beta/\log24`$ steps. The step keeps the fine links on the lines through the coarse sites and adds noise. It does not average over parallel lines, and the blocked field is not claimed to have a Wilson measure.
 
 **Step 8. Moments.** In Step 3 let $k_\varphi$ have density $e^{\alpha\frac12\mathrm{tr}k}/c_0(\alpha)$. The average of $K_\varphi(s)$ is $c_0(R)/c_0(\alpha)$ with $R^2=\alpha^2+\beta^2+2\alpha\beta s$, because the sum of the vector $\alpha\cdot1$ and a vector of length β has length $R$. Now $R\ge\beta+\alpha s$, $c_0(r)e^{-r}$ decreases and $c_0(r)e^{-r}r^{3/2}$ increases in $r$. Together these give $`e^{(\beta-\alpha)(1-s)}\le(\frac{\alpha+\beta}\alpha)^{3/2}e^{-\beta s}c_0(R)/c_0(\alpha)`$. (`c0_scaling`, `integral_pull_class`, `exp_defect_le`, `wilson4D_pull_moment`)
 
-**Step 9. One block step.** Let $\rho(g)=\sqrt{1-\tfrac12\mathrm{tr}\,g}$. It satisfies $\rho(gh)\le\rho(g)+\rho(h)$ and does not change under conjugation. The loop of the $B_c$ around a coarse plaquette is a product of conjugates of the four fine plaquettes inside, so
+**Step 9. One block step.** Let $`\rho(g)=\sqrt{1-\tfrac12\mathrm{tr}\,g}`$. It satisfies $\rho(gh)\le\rho(g)+\rho(h)$ and does not change under conjugation. The loop of the $B_c$ around a coarse plaquette is a product of conjugates of the four fine plaquettes inside, so
 ```math
 1-\tfrac12\mathop{\mathrm{tr}}V_P\le12\sum_{c\in\partial P}\bigl(1-\tfrac12\mathop{\mathrm{tr}}V_c^{-1}B_c\bigr)+6\sum_{p\subset P}(1-\tau_p).
 ```
@@ -109,7 +109,7 @@ We found no earlier statement of $Z(\alpha)\le Z(0)$ for arbitrary angles on arb
 
 ## What this gives the weak-coupling program
 
-The tool [`mean_decay`](../../lean/MassGap/WeakCoupling/RoughSpots.lean) of the [weak-coupling step](../weak-coupling-step/) assumes $P(A\subseteq B)\le\varepsilon^{|A|}$ for the set $B$ of rough spots. For the plaquettes of the Wilson measure with defect at least $\eta$ this assumption is now a theorem with $\varepsilon=(1+4\beta\eta)e^{-\beta\eta}$ at every β. For the block step the rough spots are those of the coarse field, and Theorem 6 gives $\varepsilon=1458\,e^{-\beta\eta/12}$ for the single line.
+The tool [`mean_decay`](../../lean/MassGap/WeakCoupling/RoughSpots.lean) of the [weak-coupling step](../weak-coupling-step/) assumes $P(A\subseteq B)\le\varepsilon^{|A|}$ for the set $B$ of rough spots. For the plaquettes of the Wilson measure with defect at least $\eta$ this assumption is now a theorem with $\varepsilon=(1+4\beta\eta)e^{-\beta\eta}$ at every β. For the block step the rough spots are those of the coarse field, and Theorem 6 gives $`\varepsilon=1458\,e^{-\beta\eta/12}`$ for the single line.
 
 **Not proved.**
 

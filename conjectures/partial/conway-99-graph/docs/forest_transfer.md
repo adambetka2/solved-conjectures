@@ -13,16 +13,16 @@ Indeed $X$ reduces to the basis $AB_U$ modulo two, where $B_U$ is the matrix of 
 ## One common orientation
 
 Fix one set $s$ of negative triangles for the entire basis. Index $U$ and the 45 [forest components](triangle_forest.md) arbitrarily. Let $Z$ be their component indicator matrix and $W_{\rm out}$ the signed sum of the oriented triangle matrices **outside** $U$. Define
-$$
+```math
   T_s\colon E\longrightarrow\mathbb Q^{45},\qquad T_s x=Z^\top W_{\rm out}x.
-$$
+```
 [`transfer_membership`, `transfer_rank_identity` and `component_nullity`](../lean/Conway99/ForestTransfer.lean) give
-$$
+```math
  \operatorname{im} C=\operatorname{im}Y
    =\{v\in F:Z^\top v\in\operatorname{im} T_s\},\qquad
  \operatorname{rank}Y=\operatorname{rank}T_s,\qquad
  10\le\dim\ker T_s=54-\operatorname{rank} C\le42.
-$$
+```
 Thus changing any or all signs in $U$ preserves the entire output space, by `crossing_invariance`.
 
 To prove this, sum $Y=77W_s X-D_s B_U$ on the components. Each column of $B_U$ sums to zero there. This also removes the contributions of every triangle of $U$ in $W_s$. Hence $Z^\top Y=77Z^\top W_{\rm out}X$. The map $Z^\top$ is injective on $F$, since its kernel is the span of $B_U$ and projection onto $E$ is injective on that span. The formula follows because $X$ spans $E$.

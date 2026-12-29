@@ -6,12 +6,12 @@ Locked on 28 December 2026 before the proof.
 
 [Gromov, Isometric Immersions with Controlled Curvatures, JAMR 1 (2023), pp. 11–12, §3.A](https://jamathr.org/index.php/jamr/article/download/Vol-1Issue-1Paper-1/6455/21699#page=14). The [preprint](https://arxiv.org/pdf/2212.06122) uses the same indices.
 
-Put $s_m=m(m+1)/2$ and $b_m=\sqrt{3m/(m+2)}$. Fix the error function $\Delta$ used in §2.A. For every $m,N$ with $N\ge s_m+1$, every smooth compact Riemannian $X^m$, every complete smooth Riemannian $Y^N$, and every smooth $f_0:X\to Y$ with $g-f_0^*h$ positive definite, choose smooth isometric immersions $f_\delta$ for **all** $\delta>0$ with
+Put $s_m=m(m+1)/2$ and $b_m=\sqrt{3m/(m+2)}$. Fix the error function $\Delta$ used in §2.A. For every $m,N$ with $N\ge s_m+1$, every smooth compact Riemannian $X^m$, every complete smooth Riemannian $Y^N$, and every smooth $f_0:X\to Y$ with $`g-f_0^*h`$ positive definite, choose smooth isometric immersions $f_\delta$ for **all** $\delta>0$ with
 
-$$
+```math
 d_Y(f_\delta(x),f_0(x))\le\delta\quad(x\in X),\qquad
 \limsup_{\delta\downarrow0}\delta\,\mathrm{curv}(f_\delta)\le b_m+\Delta(m,N).
-$$
+```
 
 For $N\ge s_m+m$ the same maps must be $m$-subfree. No continuity of the choice in $\delta$ is required. The asymptotic inequality means that for every positive tolerance, the bound with that tolerance added to the coefficient holds for all sufficiently small positive radii. Curvature uses the target acceleration along unit source geodesics. The image may have self intersections. Manifolds are without boundary as in the unqualified statement. Extended distances allow disconnected targets.
 

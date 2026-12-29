@@ -15,9 +15,9 @@ At each vertex $x$, let $r_x$ count the diagonals from $x$ with no prism directi
 The set `loose` consists of the positive diagonals left over after pairing each negative one with its opposite. Its size $o_x=r_x-s_x$ equals the sum of signs at $x$. A point with no direction is loose precisely when at most one edge reversing a sign is present in its cell. Thus $o_x$ cannot be one. Call a cell with exactly one such edge a single. Write $a\to j$ if this edge preserves the signed parent $a$ and reverses axis $j$. Each single accounts for two loose diagonals. These facts are in [LooseCorners.lean](../lean/Conway99/LooseCorners.lean), [LooseCells.lean](../lean/Conway99/LooseCells.lean) and [SingleCells.lean](../lean/Conway99/SingleCells.lean).
 
 A root $x$ is good if $r_x=0$. Let $B_x$ count the bare triples starting at $x$, and $K_x$ be the sum of `coveredTriples` from $x$. At a good root we have the active cells and maps $I,Q,R$ of the axis count. Let $D$ be the number of active cells and $E_x$ the number of active points $y$ with $QI(y)\ne IQ(y)$. The sector proof loses at most one at each such point, since it used $QI(y)$ only to subtract one contact. Its weight is at most five. In particular [SectorWeights.lean](../lean/Conway99/SectorWeights.lean) gives
-$$
+```math
 6D\le84+5E_x+4B_x .
-$$
+```
 The sum of directions at $x$ is $168-4D\le84+K_x$. Thus $84\le 8B_x+3K_x+10E_x$. At other roots put $E_x=0$ and allow the entire 84 as a loss.
 
 ## Counting the loss at neighbors
@@ -39,10 +39,10 @@ See [CornerCharges.lean](../lean/Conway99/CornerCharges.lean) and [CornerTransfe
 ## Summation
 
 At $a$ let $H$ count the singles. Each of $\sum_x F_a(x)$ and $\sum_x C_a(x)$ is at most $2H\le o_a$. Both vanish for $H\le1$. If $H=2$ and the first is positive, the two singles have the same starting parent and different ending axes, so the second vanishes. Using $o_a\ne1$, [CellCharges.lean](../lean/Conway99/CellCharges.lean) obtains
-$$
+```math
 84[r_a>0]+10\sum_x F_a(x)+9\sum_x C_a(x)
 \le33o_a+48s_a+9L_a .
-$$
+```
 For $o_a\ge6$ the two separate bounds suffice, since $84+19o_a\le33o_a$. For smaller values the cases above apply.
 
 Sum over $a$ and cancel the $L$ terms using the lower bound on $C$. The local loss is at most $33\sum o_a+48\sum s_a=192U-15\sum o_a$. The identities $\sum K_x=36g$ and $\sum o_x=8316+36g-12P$ now give `defect_moment`. Combining this with `double_bound` gives `defect_trade`. At $P\ge851$ the trade forces $g\ge55$, while `prism_grid_bound` forces $g\le54$.

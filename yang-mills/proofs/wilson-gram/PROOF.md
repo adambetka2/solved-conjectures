@@ -23,9 +23,9 @@ q_d K\le A_d\le K,\qquad q_d=(1-\rho_d)^n,
 ```
 where $K$ is the kernel of $T$. (`kernel_sandwich`, `localKernel_expansion`)
 
-**3. Projection.** The pointwise bound gives $\|T-A_d\|\le(1-q_d)\lambda_0$. For $f=\sum_i z_i e_i$, set $h=\sum_i(z_i/\lambda_i)e_i$. Then $Th=f$, $\|h\|\le e^B\|f\|/\lambda_0$ and $(1-P_d)A_d h=0$. Apply Pythagoras and $1-q_d\le n\rho_d$.
+**3. Projection.** The pointwise bound gives $`\|T-A_d\|\le(1-q_d)\lambda_0`$. For $f=\sum_i z_i e_i$, set $h=\sum_i(z_i/\lambda_i)e_i$. Then $Th=f$, $`\|h\|\le e^B\|f\|/\lambda_0`$ and $(1-P_d)A_d h=0$. Apply Pythagoras and $1-q_d\le n\rho_d$.
 
-For frame vectors $W_i$, put $G_{ij}=\langle W_i,W_j\rangle$ and $r_i=\langle W_i,f\rangle$. The [real Gram projection](../../lean/MassGap/QuantumRigidity/RealGram.lean) uses $GHG=G$. The normal equations give $\|P_df\|^2=r^\top H r$ even for singular $G$.
+For frame vectors $W_i$, put $G_{ij}=\langle W_i,W_j\rangle$ and $r_i=\langle W_i,f\rangle$. The [real Gram projection](../../lean/MassGap/QuantumRigidity/RealGram.lean) uses $GHG=G$. The normal equations give $`\|P_df\|^2=r^\top H r`$ even for singular $G$.
 
 ## Trace bounds
 

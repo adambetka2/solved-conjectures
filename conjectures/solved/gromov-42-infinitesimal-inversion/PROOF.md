@@ -7,9 +7,9 @@
 [Gromov, Conjecture 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks for infinitesimal invertibility on an open dense set when the target dimension exceeds the number of symmetric tensor components. The [locked statement](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean) is `Gromov.Curved.Conjecture42`.
 
 Let $n,q$ be natural numbers with $q>s=n(n+1)/2$. Let $M^n,N^q$ be nonempty Hausdorff second-countable smooth manifolds without boundary and $h$ a smooth nondegenerate symmetric covariant two-tensor on $N$, of any signature. There is a strong Whitney open dense set $U\subset C^\infty(M,N)$ and a differential operator $\mathcal R$ of finite order in each argument, smooth in the map jet and linear in the tensor jet, such that for every $f\in U$ and every smooth symmetric covariant two-tensor $g$ on $M$,
-$$
+```math
 V=\mathcal R(f,g)\in\Gamma(f^*TN),\qquad D_f(f\mapsto f^*h)[V]=g .
-$$
+```
 
 The [case definition](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/SurfaceManifold.lean) fixes $n,q$ and quantifies over both manifolds and the metric. The original conjecture in Lean takes $n>0$. The all-dimensions theorem also covers $n=0$, when the zero operator on all smooth maps suffices. The [Whitney formulation](docs/whitney_inversion.md) allows empty manifolds as well.
 
@@ -51,19 +51,19 @@ Assume $n>0$. We first explain what a failure would imply for the universal adjo
 
 ### 1. Universal multipliers
 
-Write $\Phi(f)=f^*h$, $U_i=\partial_i f$, $H_{ij}=\partial_i\partial_j f+\Gamma(f)(U_i,U_j)$ and $w=h(f)V$ in coordinates. The connection is Levi-Civita. Then
-$$
+Write $`\Phi(f)=f^*h`$, $U_i=\partial_i f$, $H_{ij}=\partial_i\partial_j f+\Gamma(f)(U_i,U_j)$ and $w=h(f)V$ in coordinates. The connection is Levi-Civita. Then
+```math
 D\Phi_f[V]_{ij}=\partial_i(U_j\cdot w)+\partial_j(U_i\cdot w)-2H_{ij}\cdot w .
-$$
+```
 In particular this incorporates the variation of $h(f)$ with $f$. After pairing with a symmetric tensor density $y$ and removing a common factor $-2$, the formal adjoint has rows
-$$
+```math
 E_r(y)=\sum_{i,j}\big(H^r_{ij}y_{ij}+U^r_j\partial_i y_{ij}\big),\qquad 1\le r\le q.
-$$
+```
 
 Use the [real polynomial ring](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/ConormalAmbient.lean) $R$ in all formal map jets and all target connection jets. The commuting horizontal derivations $D_i$ shift the map jets and act on connection jets by the chain rule. In the free row module indexed by a symmetric slot and a derivative multi-index, $L_i$ differentiates coefficients and shifts the derivative of the unknown. Let $W_0$ be the span over $R$ of all prolongations of the $E_r$, including the original rows. For any prolongation-stable submodule $W$ let
-$$
+```math
 A(W)=\{a\in R: a e_\sigma\in W\ \text{for every value row }e_\sigma\},\qquad I=A(W_0).
-$$
+```
 Here $e_\sigma$ is the row reading the value in the symmetric slot $\sigma$, with derivative order zero. The [row and multiplier definitions](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) use unordered pairs for the slots and sum over ordered $i,j$.
 
 The required algebraic assertion is
@@ -79,10 +79,10 @@ where the $t_j$ are **positive-order map-jet variables**. We prove the triangula
 
 Here is why it suffices. By [`Ambient.finite_of`](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/ConormalCodimension.lean) there are finitely many multipliers and finitely many tests covering their common zero locus. Otherwise an ultrafilter limit of counterexample primes to the finite lists contradicts the assertion, since each test is a finite collection of membership and nonmembership conditions. Sum the squares of the chosen multipliers to get one multiplier $b$. Over the reals it has exactly that common zero locus.
 
-Let $E$ denote the operator with rows $E_r$. The identities expressing $b e_\sigma$ in terms of prolonged rows give a differential operator $B$ with $BE=b\,\mathrm{id}$. Pair symmetric tensors using the sum over ordered $i,j$, so an off-diagonal slot has weight two. With the corresponding formal adjoints, $E^\dagger B^\dagger=b\,\mathrm{id}$ and $D\Phi_f[V]=-2 E^\dagger w$. Hence on $b\ne0$ take
-$$
+Let $E$ denote the operator with rows $E_r$. The identities expressing $b e_\sigma$ in terms of prolonged rows give a differential operator $B$ with $`BE=b\,\mathrm{id}`$. Pair symmetric tensors using the sum over ordered $i,j$, so an off-diagonal slot has weight two. With the corresponding formal adjoints, $`E^\dagger B^\dagger=b\,\mathrm{id}`$ and $D\Phi_f[V]=-2 E^\dagger w$. Hence on $b\ne0$ take
+```math
 w=-\tfrac12 B^\dagger(g/b),\qquad V=h(f)^{-1}w .
-$$
+```
 Division precedes application of $B^\dagger$, so the formula differentiates the reciprocal when necessary. Raising the target index is smooth by nondegeneracy. All identities use finitely many jets, yielding common finite orders. See the [adjoint](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/UniformAdjoint.lean), [formula](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/UniformFormula.lean) and [solver](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/UniformSolver.lean).
 
 A test has codimension $n+1$ in the map-jet directions even with the connection prescribed. Indeed the selected variations fix the map value, hence fix the substituted target connection jets at that point. Finite-dimensional perturbations realizing the jets make such regular zero sets avoidable on an $n$-dimensional domain. [`Conormal.of_tests`](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/UniformManifold.lean) applies this density argument and passes to manifolds. Locally finite compact chart pieces give Whitney openness and allow the perturbations for density. Local inverses are applied to a partition of the **input** tensor, so differentiating the sum of the resulting vector fields recovers the sum of the inputs.
@@ -90,14 +90,14 @@ A test has codimension $n+1$ in the map-jet directions even with the connection 
 ### 2. A forbidden ray
 
 Suppose now that $P\supseteq I$ is prime and fails the triangular test. On $R[\zeta_1,\ldots,\zeta_n]$ use the bracket
-$$
+```math
 \{F,G\}=\sum_i (\partial_{\zeta_i} F\,D_i G-\partial_{\zeta_i} G\,D_i F).
-$$
+```
 A prime is involutive if the bracket of any two of its elements belongs to it. For $c,d\in R^q$ with $\sum_r c_r U^r_j=0$ identically for each $j$, form the row on symmetric arrays
-$$
+```math
 y\longmapsto
 \sum_{r,i,j}\left(c_r H^r_{ij}+d_r U^r_j\zeta_i\right)y_{ij}.
-$$
+```
 The [normal minors](../../partial/gromov-42-curved-targets/lean/Gromov/Curved/ConormalMinor.lean) are the determinants of $s$ such rows. The relations on $c$ are imposed in $R$ before any specialization.
 
 **Exclusion.** No involutive prime containing all those minors can vanish on the entire ray $\lambda\xi$, $\xi\ne0$, over any field point $p:R\to K$ with $\ker p\subseteq P$. This is [`no_cone_below`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Tools/PhaseExclusion.lean).
@@ -121,9 +121,9 @@ Let $K=\operatorname{Frac}(R/Q)$ with its induced derivations. Take the associat
 Consequently all sufficiently high monomials kill the graded module. Lifting and eliminating their leading terms gives a [finite-dimensional row quotient](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Tools/FiniteRows.lean) also for the extension of $W$. At least one value row is outside $W$, since otherwise $1\in A(W)\subseteq P$. As $Q$ is now stable, [`stable_case`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Tools/SimpleSystem.lean) says that the annihilator of each nonzero class modulo $W$ is exactly $Q$. The quotient is therefore torsion-free over $R/Q$ and the chosen value row survives passage to $K$. This is the contraction used in [`positive_frame`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Tools/RowFrame.lean).
 
 Choosing a basis of the quotient over $K$ yields a map $Y$ from rows to $K^d$, $d>0$, linear over the coefficient map $p:R\to K$, with
-$$
+```math
 Y(W)=0,\qquad Y(L_i w)=D_i Y(w)+ A_iY(w).
-$$
+```
 Indeed, on this quotient the difference between prolongation and coordinatewise differentiation is $K$-linear by the product rule, giving $A_i$. The vectors $y_u$ given by all words of prolongations on value rows span $K^d$ because each single derivative row arises from such a word.
 
 ### 4. A valuation detecting this system
@@ -139,24 +139,26 @@ The differential core of $P$ is one of these stable primes, so it contains $f$. 
 The [weighted frame argument](../../partial/gromov-42-smooth-targets/docs/weighted_frame.md) supplies a basis and a scale $t$ with $0<|t|<1$. In this basis all the columns $Z_u=t^{|u|}y_u$ are integral, some are the standard axes, and at least one of length $N\ge d$ has a unit entry. To obtain the scale, choose $N$ so words shorter than $N$ already span. Maximize $|t|\le1$ subject to the length-$N$ columns being integral in a basis of shorter weighted columns. The inequalities for each basis have positive exponents $N-|u|$, hence attained thresholds. A maximal determinant basis makes the short columns integral as well. If the threshold is less than one, some length-$N$ inequality is tight.
 
 In the new frame put $B_i=t A_i$. The recurrence
-$$Z_{iu}=tD_iZ_u+B_i Z_u-|u|(D_i t)Z_u$$
+```math
+Z_{iu}=tD_iZ_u+B_i Z_u-|u|(D_i t)Z_u
+```
 at the short axes shows the $B_i$ are integral. It then bounds every column. If $|t|=1$, the unscaled coordinates violate Step 4 because some are units. Thus the threshold is indeed less than one.
 
 Write a bar for reduction in an algebraic closure of the residue field and $\delta_i$ for the descended derivations. Then $z_u=\overline{Z_u}$ and $C_i=\overline{B_i}$ satisfy $z_{iu}=C_i z_u$. Commuting prolongations yield flatness, and with $a_i=D_i t/t$ it says
-$$
+```math
 [B_i,B_j]=t O_{ij},\quad O_{ij}=D_jB_i-a_jB_i-D_iB_j+a_iB_j.
-$$
+```
 Hence the $C_i$ commute. The surviving product of length at least $d$ produces a common left eigenvector $v\ne0$, $vC_i=\xi_i v$, with $\xi\ne0$. Indeed either some factor acts invertibly on the current invariant image, or each step decreases dimension and the product vanishes.
 
 To control derivatives of the eigenvalues, expand $[B_i^{m+1},B_j]$, multiply by $B_j^b$, take the trace and cancel the nonzero factor $t$ before reducing. After reduction the $m+1$ summands agree, so
-$$
+```math
 \operatorname{tr}(C_i^m C_j^b\overline{O_{ij}})=0 .
-$$
+```
 This holds with the powers replaced by arbitrary polynomials in the respective matrices. Take the product $E$ of the two spectral projectors for $\xi_i,\xi_j$. It fixes $v$ on the left. Differentiating $E^2=E$ shows $\operatorname{tr}((\delta E)X)=0$ for every $X$ commuting with $E$. Since $E(C_i-\xi_i I)$ is nilpotent, differentiation gives $\operatorname{tr}(E\delta C_i)=(\delta\xi_i)\operatorname{tr} E$. The trace of the nonzero idempotent is nonzero in characteristic zero. The trace identity for $E$ therefore implies
-$$
+```math
 \delta_i \xi_j-\delta_j \xi_i
 =\overline{a_i}\xi_j-\overline{a_j}\xi_i .
-$$
+```
 
 Pairing $v$ with the empty-word columns gives a nonzero symmetric array $y$, since otherwise $v$ would kill all the columns, including the axes. Apply $Y$ to the adjoint rows. Multiplication by $t$ and reduction give the first-order equations at $\xi$. For the combinations with $c$ in Step 2 the first-order terms cancel exactly, so reduce those combinations **without** multiplying by $t$. Thus $y$ kills every row used in the normal minors for every multiple of $\xi$.
 
@@ -164,7 +166,7 @@ The prime ideal of this ray is involutive by the displayed Frobenius identity. I
 
 ## Consequences
 
-Write $\Phi_h(f)=f^*h$ and keep the metric $h$ fixed. The [proof of item 42](#proof) gives a differential right inverse of $D\Phi_h$ at generic maps when $q>s$. In $N$, each sufficiently small perturbation of the induced tensor is realized by a nearby map. In the tangent bundle $TN$ with the complete lift metric, we can fix the base map and realize every smooth symmetric two-tensor.
+Write $`\Phi_h(f)=f^*h`$ and keep the metric $h$ fixed. The [proof of item 42](#proof) gives a differential right inverse of $D\Phi_h$ at generic maps when $q>s$. In $N$, each sufficiently small perturbation of the induced tensor is realized by a nearby map. In the tangent bundle $TN$ with the complete lift metric, we can fix the base map and realize every smooth symmetric two-tensor.
 
 ### Generic immersions
 
@@ -202,7 +204,7 @@ The obstruction uses [Euclidean space](../../../frameworks/methods/lean/Gromov/U
 
 For $q>s$ and nonempty $M,N$, [`Gromov.CurvedNonlinear.deformations`](lean/Gromov/CurvedNonlinear/Deformations.lean) supplies a generic family $U$ with all of the following properties in addition to inversion and immersion.
 
-* **Local openness.** Given $f\in U$ and a neighborhood of $f$, every smooth symmetric tensor sufficiently close to $f^*h$ is $(f')^*h$ for some $f'$ in that neighborhood and in $U$.
+* **Local openness.** Given $f\in U$ and a neighborhood of $f$, every smooth symmetric tensor sufficiently close to $`f^*h`$ is $`(f')^*h`$ for some $f'$ in that neighborhood and in $U$.
 * **Short relative lifting.** Start with a global family in $U$ over a compact Hausdorff parameter space, all inducing the same tensor $g$. Let a local deformation on an open set $O$ start at the restriction of this family and preserve $g$. For each compact $K\subseteq O$, a global deformation matches it near $K$ for a uniform positive time. The global deformation stays in $U$, is unchanged outside a compact subset of $O$ and preserves stationary parameters. See [`CurvedLifts`](../../partial/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Statement.lean). [Conjecture 21](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=16) requires continuation over a full homotopy with changing metric through free maps.
 * **Splicing.** For each compact $K$ in an open set $O$, choose an open $W$ and a compact $D$ with $K\subseteq W\subseteq D\subseteq O$. These work for every smooth symmetric $g$. Given a local solution of $D\Phi_h(f)[V]=g$ on $O$ and a global solution with the same right-hand side, there is a global solution agreeing with the first on $W$ and with the second outside $D$. See [`Splice`](../../../frameworks/methods/lean/Gromov/Bendings/Repair.lean).
 * **Dimension law.** Fix charts, a point $p$ and a closed set $D$ with $p$ in its interior. For each $k\ge 1$ let $m_k$ be the dimension of the span of arrays of derivatives at $p$ indexed by $0\le\alpha_i<k$, over global smooth fields $V$ along $f$ with $D\Phi_h(f)[V]=0$ and $V=0$ off $D$. Then
@@ -242,9 +244,9 @@ This comparison combines the sharp threshold with the independent Euclidean theo
 
 Let $q>s$ and suppose $M,N$ are nonempty. For any smooth nondegenerate symmetric $h$ on $N$, [`Gromov.Curved.bundle_realization`](lean/Gromov/CurvedNonlinear/BundleRealization.lean) gives one smooth nondegenerate symmetric section $h^C$ on $TN$ of signature $(q,q)$ and one nonempty generic set $U$ of base maps. Fix **any** $f\in U$ before choosing $g$. For every smooth symmetric bilinear section $g$ on $M$ there is a smooth immersion $F$ with
 
-$$
+```math
 F \colon M\longrightarrow TN,\qquad \pi\circ F=f,\qquad F^*h^C=g .
-$$
+```
 
 This includes degenerate tensors and $g=0$. The projection identity implies that $dF$ is injective because $df$ is injective. The target has dimension $2q$.
 
@@ -252,26 +254,26 @@ This includes degenerate tensors and $g=0$. The projection identity implies that
 
 In the coordinates $(y,v)$ induced from $N$ the [complete lift, Hristov p. 78](https://dergipark.org.tr/en/download/article-file/774624#page=1) has matrix
 
-$$
+```math
 h^C_{(y,v)}=
 \begin{pmatrix}
 Dh_y[v] & h_y \\
 h_y & 0
 \end{pmatrix}.
-$$
+```
 
 Differentiating the change-of-coordinates identity for $h$ gives the transition law for this matrix. On a vector $(u,w)$ put $p=h_yw+\tfrac12 Dh_y[v]u$ in coordinates. The linear map $(u,w)\mapsto(p+u/2,p-u/2)$ takes the pairing to the difference of two Euclidean pairings. Nondegeneracy of $h_y$ makes this map invertible. See [`lifted_transition` and `lifted_signature`](lean/Gromov/CurvedNonlinear/LiftMetric.lean).
 
 Writing $F=(X,Z)$ in a chart gives
 
-$$
+```math
 \begin{aligned}
 (F^*h^C)(u,w)
 &= Dh_X[Z]\big(dX\,u,dX\,w\big)\\
 &\quad+h_X(dZ\,u,dX\,w)+h_X(dX\,u,dZ\,w)\\
 &=D\Phi_h(f)[V]\big(u,w\big),
 \end{aligned}
-$$
+```
 
 where $X,Z$ represent $f,V$. Choosing $V$ by the differential right inverse makes the last expression $g(u,w)$, with no smallness requirement.
 

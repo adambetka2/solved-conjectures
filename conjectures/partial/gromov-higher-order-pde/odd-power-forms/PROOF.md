@@ -4,7 +4,7 @@
 
 Let $S_k=\binom{n+k-1}{k}$ and $`w=(S_p+S_{p-1})\,p`$.
 
-**Theorem.** Let $n\ge1$ and let $p\ge3$ be odd. There are a smooth map $H\colon\mathbb R^n\times\mathop{\mathrm{Sym}}\nolimits^p(\mathbb R^n)^*\to\mathbb R^w$, affine in the second variable, and a linear map $B\colon\mathbb R^w\to\mathbb R^n$ with $B(H(x,c))=x$, such that for every smooth field $c$ of symmetric $p$-forms on $\mathbb R^n$ the map
+**Theorem.** Let $n\ge1$ and let $p\ge3$ be odd. There are a smooth map $`H\colon\mathbb R^n\times\mathop{\mathrm{Sym}}\nolimits^p(\mathbb R^n)^*\to\mathbb R^w`$, affine in the second variable, and a linear map $B\colon\mathbb R^w\to\mathbb R^n$ with $B(H(x,c))=x$, such that for every smooth field $c$ of symmetric $p$-forms on $\mathbb R^n$ the map
 ```math
 f_c(x)=H\big(x,c(x)\big)
 ```
