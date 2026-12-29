@@ -549,3 +549,9 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "ClampedPlate"
+srcDir = "conjectures/solved/clamped-plate-rectangles/lean"
+roots = ["ClampedPlate"]
+globs = ["ClampedPlate", "ClampedPlate.+"]
