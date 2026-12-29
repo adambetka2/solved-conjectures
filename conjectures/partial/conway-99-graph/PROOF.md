@@ -95,6 +95,8 @@ Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vani
 
 **Prism partners.** [`PrismRank.square_rank_add_components`](lean/Conway99/PrismKernel.lean) computes the rank of the square of the residual triangle Gram matrix over $\mathbb F_7$ from the [closed components of the partner graph](docs/prism_kernel.md).
 
+**Transfer through a forest.** [`response_basis`](lean/Conway99/ResponseBasis.lean) gives 54 independent input columns on every binary basis. At a common orientation [`crossing_invariance`](lean/Conway99/ForestTransfer.lean) makes the output space independent of all signs in that basis. [Any three selected pairs of outputs are independent](docs/forest_transfer.md).
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and

@@ -399,9 +399,10 @@ theorem Corners.transfer_rational_rank (c : Corners G) (h : G.IsSRGWith 99 14 1 
     12 ≤ ((c.transferBlock U orient).map (Int.castRingHom ℚ)).rank :=
   (c.transfer_binary_rank h U hU orient).trans (rank_zmod_le_rank_rat (p := 2) _)
 
-theorem Corners.crossing_rational_rank (c : Corners G) (h : G.IsSRGWith 99 14 1 2)
-    (U : Finset (Face G)) (hU : 27 ≤ U.card) (orient : Face G → Finset (Face G)) :
-    12 ≤ ((c.crossingBlock U orient).map (Int.castRingHom ℚ)).rank := by
+theorem Corners.crossing_range_eq (c : Corners G) (h : G.IsSRGWith 99 14 1 2)
+    (U : Finset (Face G)) (orient : Face G → Finset (Face G)) :
+    LinearMap.range ((c.crossingBlock U orient).map (Int.castRingHom ℚ)).mulVecLin =
+      LinearMap.range ((c.transferBlock U orient).map (Int.castRingHom ℚ)).mulVecLin := by
   let YQ := (c.transferBlock U orient).map (Int.castRingHom ℚ)
   let CQ := (c.crossingBlock U orient).map (Int.castRingHom ℚ)
   let Dinv : Matrix (U × Fin 2) (U × Fin 2) ℚ :=
@@ -420,10 +421,23 @@ theorem Corners.crossing_rational_rank (c : Corners G) (h : G.IsSRGWith 99 14 1 
       Int.cast_ne_zero.mpr (odd_nonzero (c.odd_pivot h (orient p.1.val) p.1.val))
     field_simp
     linarith
-  have hle : YQ.rank ≤ CQ.rank := by
-    rw [hmul]
-    exact Matrix.rank_mul_le_left CQ Dinv
-  exact (c.transfer_rational_rank h U hU orient).trans hle
+  have hd : Function.Surjective Dinv.mulVecLin := by
+    intro w
+    refine ⟨fun p => ((c.turn (orient p.1.val) p.1.val : ℚ) / 77) * w p, ?_⟩
+    funext p
+    have hne : (c.turn (orient p.1.val) p.1.val : ℚ) ≠ 0 :=
+      Int.cast_ne_zero.mpr (odd_nonzero (c.odd_pivot h (orient p.1.val) p.1.val))
+    rw [mulVecLin_apply, mulVec_diagonal]
+    field_simp
+  change LinearMap.range CQ.mulVecLin = LinearMap.range YQ.mulVecLin
+  rw [hmul, mulVecLin_mul,
+    LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr hd)]
+
+theorem Corners.crossing_rational_rank (c : Corners G) (h : G.IsSRGWith 99 14 1 2)
+    (U : Finset (Face G)) (hU : 27 ≤ U.card) (orient : Face G → Finset (Face G)) :
+    12 ≤ ((c.crossingBlock U orient).map (Int.castRingHom ℚ)).rank := by
+  rw [← finrank_range_mulVecLin, c.crossing_range_eq h, finrank_range_mulVecLin]
+  exact c.transfer_rational_rank h U hU orient
 
 end RankLower
 

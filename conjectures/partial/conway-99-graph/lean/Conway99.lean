@@ -269,3 +269,6 @@ public import Conway99.MathlibLattice
 public import Conway99.SignedLattice
 public import Conway99.BasisForest
 public import Conway99.TransferDimension
+public import Conway99.ResponseBasis
+public import Conway99.ForestTransfer
+public import Conway99.TransferSupport
