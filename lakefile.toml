@@ -567,3 +567,9 @@ name = "CoverEntropy"
 srcDir = "conjectures/partial/cover-entropy/lean"
 roots = ["CoverEntropy"]
 globs = ["CoverEntropy", "CoverEntropy.+"]
+
+[[lean_lib]]
+name = "HigherMetrics"
+srcDir = "conjectures/partial/gromov-73-74-higher-isometric/lean"
+roots = ["HigherMetrics"]
+globs = ["HigherMetrics", "HigherMetrics.+"]
