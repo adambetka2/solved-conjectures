@@ -91,6 +91,8 @@ Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vani
 
 **Binary triangle bases.** [`binary_basis_parity_theorem`](lean/Conway99/BinaryBases.lean) gives an odd number of paired bases of the binary adjacency image through any triangle. The [pair inclusion count](docs/binary_bases.md) is even exactly for disjoint triangles joined by at least two edges. [`binary_basis_forest`](lean/Conway99/BasisForest.lean) gives full projected rank and $k\equiv1\pmod4$ in the forest identity for every binary basis.
 
+**Transferred planes.** [`Corners.transfer_rational_rank`](lean/Conway99/TransferDimension.lean) gives rank at least 12 for the transferred columns of any 27 distinct triangles, even with [independent orientation choices](docs/transfer_dimension.md).
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and

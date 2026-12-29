@@ -265,3 +265,4 @@ public import Conway99.EigenspaceForms
 public import Conway99.MathlibLattice
 public import Conway99.SignedLattice
 public import Conway99.BasisForest
+public import Conway99.TransferDimension

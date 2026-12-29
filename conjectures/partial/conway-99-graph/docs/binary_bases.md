@@ -22,7 +22,7 @@ For an ordered set of paired differences $D$ from a binary basis, $\det(D^T R D)
 
 ## Forests through a triangle or pair
 
-Use the notation of [triangle forests](triangle_forest.md). For **every** binary basis $U$, every choice of orderings and every bijection from $\mathrm{Fin}\,27$ onto $U$, [`binary_basis_forest`](../lean/Conway99/BasisForest.lean) gives a selection with $\operatorname{rank}(PD)=54$ and $\det(D^T(A_{\mathbb Z}+4I)D)$ odd. Its two-edge graph is a forest with $45$ odd components, at least $18$ of them isolated. For every indexing of the components,
+Write $D$ for the matrix of paired differences, denoted $B$ in [triangle forests](triangle_forest.md), and $P$ for the orthogonal projector onto the rational $3$-eigenspace. For **every** binary basis $U$, every choice of orderings and every bijection from $\mathrm{Fin}\,27$ onto $U$, [`binary_basis_forest`](../lean/Conway99/BasisForest.lean) gives a selection with $\operatorname{rank}(PD)=54$ and $\det(D^T(A_{\mathbb Z}+4I)D)$ odd. Its two-edge graph is a forest with $45$ odd components, at least $18$ of them isolated. For every indexing of the components,
 $
   \det M=121k,\qquad
   \det(D^T(A_{\mathbb Z}+4I)D)=11\cdot7^{10}k,\qquad
