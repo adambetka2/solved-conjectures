@@ -59,19 +59,6 @@ lemma exists_square_det_ne_zero {K : Type*} [Field K] {α β : Type*} [Fintype �
   rw [Matrix.det_mul, hdet, zero_mul, Matrix.det_one] at h1
   exact zero_ne_one h1
 
-lemma rank_eq_card_of_det_ne_zero {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
-    {S : Matrix n n K} (hdet : S.det ≠ 0) : S.rank = Fintype.card n := by
-  have hinj : Function.Injective S.mulVecLin := by
-    intro x y hxy
-    have hsub : S.mulVec (x - y) = 0 := by
-      rw [mulVec_sub, sub_eq_zero]
-      exact hxy
-    have hadj := congrArg (S.adjugate *ᵥ ·) hsub
-    rw [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, mulVec_zero] at hadj
-    have h0 : x - y = 0 := (smul_eq_zero.mp hadj).resolve_left hdet
-    exact sub_eq_zero.mp h0
-  rw [← Matrix.finrank_range_mulVecLin, LinearMap.finrank_range_of_inj hinj, Module.finrank_pi]
-
 theorem rank_zmod_le_rank_rat {p : ℕ} [Fact p.Prime] {α β : Type*} [Fintype α] [Fintype β]
     (M : Matrix α β ℤ) :
     (M.map (Int.castRingHom (ZMod p))).rank ≤ (M.map (Int.castRingHom ℚ)).rank := by
@@ -91,7 +78,7 @@ theorem rank_zmod_le_rank_rat {p : ℕ} [Fact p.Prime] {α β : Type*} [Fintype 
     rw [hm, ← RingHom.map_det]
     exact Int.cast_ne_zero.mpr hdetZ
   have hsub : (Mℚ.submatrix f g).rank = r := by
-    rw [rank_eq_card_of_det_ne_zero hdetQ, Fintype.card_fin]
+    rw [Matrix.rank_of_det_ne_zero hdetQ, Fintype.card_fin]
   rw [← hsub]
   exact Matrix.rank_submatrix_le Mℚ f g
 

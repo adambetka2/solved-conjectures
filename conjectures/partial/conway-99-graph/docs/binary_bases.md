@@ -23,11 +23,11 @@ For an ordered set of paired differences $D$ from a binary basis, $\det(D^T R D)
 ## Forests through a triangle or pair
 
 Write $D$ for the matrix of paired differences, denoted $B$ in [triangle forests](triangle_forest.md), and $P$ for the orthogonal projector onto the rational $3$-eigenspace. For **every** binary basis $U$, every choice of orderings and every bijection from $\mathrm{Fin}\,27$ onto $U$, [`binary_basis_forest`](../lean/Conway99/BasisForest.lean) gives a selection with $\operatorname{rank}(PD)=54$ and $\det(D^T(A_{\mathbb Z}+4I)D)$ odd. Its two-edge graph is a forest with $45$ odd components, at least $18$ of them isolated. For every indexing of the components,
-$
+$$
   \det M=121k,\qquad
   \det(D^T(A_{\mathbb Z}+4I)D)=11\cdot7^{10}k,\qquad
   k>0,\quad k\equiv1\pmod4.
-$
+$$
 
 The rational projected columns are the earlier basis after reindexing. Modulo two the edge Gram matrix becomes the binary Gram matrix up to the same permutation of rows and columns. Its determinant is one, forcing the odd branch of the forest congruence. [`forest_through_face` and `forest_through_pair`](../lean/Conway99/BasisForest.lean) yield such a forest through any prescribed triangle or any two distinct unlinked triangles. They impose no condition on which flips are pivotal at an orientation.
 
