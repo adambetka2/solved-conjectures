@@ -549,3 +549,9 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "ConservationLaws"
+srcDir = "conjectures/partial/arsie-lorenzoni-moro-conservation-laws/lean"
+roots = ["ConservationLaws"]
+globs = ["ConservationLaws", "ConservationLaws.+"]
