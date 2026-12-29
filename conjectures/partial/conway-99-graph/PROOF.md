@@ -93,6 +93,8 @@ Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vani
 
 **Transferred planes.** [`Corners.transfer_rational_rank`](lean/Conway99/TransferDimension.lean) gives rank at least 12 for the transferred columns of any 27 distinct triangles, even with [independent orientation choices](docs/transfer_dimension.md).
 
+**Prism partners.** [`PrismRank.square_rank_add_components`](lean/Conway99/PrismKernel.lean) computes the rank of the square of the residual triangle Gram matrix over $\mathbb F_7$ from the [closed components of the partner graph](docs/prism_kernel.md).
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
