@@ -40,3 +40,31 @@ Each coordinate is present before complementation in $2560+512+4+1=3077$ rows. T
 | Number of columns | 30 | 3 | 6 | 6 | 6 | 6 | 2 |
 
 Thus $h=640$. At $t=189$, the set $T$ of points of projected degree greater than $g-h+t=6532$ is $A_a\setminus\{f\}$. Only 135 rows contain $T$. To count them before complementation keep only rows avoiding $T$. There are 64 choices in the interval indexed by $bc$, since two of its free coordinates are forbidden. There are seven nonempty rows from each of the ten triples avoiding $a$, and the empty row. Hence even the number of rows containing $T$ falls below $t$. This invalidates an unconditional use of the sufficient criterion. All original degrees here exceed half, so the example does not address the strict hypotheses of [Smallest.cut](../lean/Frankl/Cuts.lean).
+
+## Intersections of several rows
+
+For a family of distinct sets on a finite ground, write $d(I)$ and $e(I)$ for the numbers of rows containing and disjoint from $I$. Put
+
+$$D_k=\sum_{X_1,\ldots,X_k\in F}\big(d(X_1\cap\cdots\cap X_k)-e(X_1\cap\cdots\cap X_k)\big).$$
+
+For a union-closed family, $D_1\ge 0$ by adjoining the first row to each row disjoint from it. Nonnegativity for arbitrarily large $k$ for each fixed family would suffice to prove Frankl's conjecture. Indeed, identify equal nonempty columns and drop unused points. If every degree is below half, let $g$ be the largest degree and $v$ a point attaining it. At least $g^k-(n-1)(g-1)^k$ tuples intersect in $\{v\}$, where $n$ is the number of points. Each singleton contributes at most $-1$. At most $\binom{n}{2}(g-1)^k$ tuples intersect in two or more points. Their individual contributions are at most $|F|$. The empty intersection contributes zero.
+
+The stronger assertion $D_k\ge 0$ for every family fails for each fixed $k\ge 3$. Take four labels and $t$ copies of each ordered pair $(r,s)$ of distinct labels. For each label $a$ take the entire interval of rows that contain every coordinate with $s=a$, omit all those with $r=a$, and are free on the rest. Take the union closure of these four intervals and adjoin the empty row.
+
+There are ten intervals of width $6t$ covering the nonempty rows. Besides the original four, the six two-label unions have all coordinates with $s$ in the label pair compulsory and the rest free. This follows by taking the union of the lower and upper endpoints respectively. Unions using additional labels are already covered by these intervals. Different one-label intervals are disjoint, and each is disjoint from every two-label interval. For example, a two-label interval requires some coordinate whose first index is the one-label index. Two distinct two-label intervals intersect in at most $2^{3t}$ rows.
+
+Count the signed contributions on ordered $(k+1)$-tuples with $I=X_1\cap\cdots\cap X_k$ and last row $Y$. A positive contribution requires $\varnothing\ne I\subseteq Y$. All rows must be nonempty. Assign one of the ten intervals to each position. If the first $k$ positions include all four one-label intervals, then $I$ is empty. Otherwise take a label $r$ whose one-label interval is absent. Choose $s\ne r$ outside the one or two labels of the last interval. In each copy of $(r,s)$, independent uniform choices from the assigned intervals have probability at least $2^{-(k+1)}$ to put this coordinate in $I$ and omit it from $Y$. Copies are independent. With $M=2^{6t}$ the total positive contribution is therefore at most
+
+$$10^{k+1} M^{k+1} (1-2^{-(k+1)})^t.$$
+
+For a lower bound on the negative contribution, fix a list of the first $k$ intervals using exactly three distinct one-label intervals and take the fourth for $Y$. Then $I\cap Y=\varnothing$. For $r$ the omitted label and any $s\ne r$, each copy of $(r,s)$ has probability at least $2^{-k}$ to be in $I$. These choices give at least $M^{k+1}(1-(1-2^{-k})^t)$ negative contributions. Hence $D_k<0$ for large $t$ depending on $k$. The family itself has each frequency tending to $13/20$ by counting the ten intervals and bounding their overlaps. This argument leaves open a bound for $k$ growing with the ground or the family.
+
+## Charging only new points
+
+For a point $v$, pair off the rows $A,A\cup\{v\}$ whenever possible, where $v\notin A$. Call an unpaired omission a deficit and an unpaired occurrence a credit. One way to prove the conjecture would be to choose weights $w_v\ge 0$ summing to one and pay each deficit $(X,v)$ of weight $w_v$ from credits $(Y,j)$ of capacity $w_j$. The following restriction fails even with divisible payments and arbitrary supersets. Require $X\cup\{v\}\subseteq Y$ and $j\in Y\setminus X$. [Long's charging proof for linear systems](https://hexagonmath.org/pdf/2612.01186v1#page=2) uses new points in minimal extensions under a sufficient condition on the generators.
+
+Take a simple 4-regular graph with no triangles or quadrilaterals. For example take two copies of $\mathbb Z/13$ and join a left vertex $a$ to each right vertex $a+d$ for $d\in\{0,1,3,9\}$. The twelve nonzero ordered differences are distinct. Use the edges as points and take all unions of vertex stars, including the empty union.
+
+Fix an edge $v=ab$. The two stars minus $v$ form disjoint triples $P,Q$. Keep every edge outside $\{v\}\cup P\cup Q$ present. With $v$ absent, every subset of $P\cup Q$ is possible. Take the stars at distance at least two from $\{a,b\}$, then the stars of the desired neighbours. No two of the six neighbours are adjacent, by the cycle restrictions. With $v$ present the possible subsets are exactly those containing $P$ or $Q$.
+
+Thus there are $7^2=49$ deficits at $v$ in this section. Any allowed payment must stay in the section. The edge $v$ never gives an unpaired credit there. Only points of the unique complete triple can give credits, when the other triple is incomplete. Each of the six neighbours can therefore give at most seven credits. Summing over $v$, a point belongs to six such triples. The total capacity available is at most $42\sum_j w_j$, whereas the debt is $49\sum_v w_v$. This disproves the restriction. Payments using points already present, or applying a different pairing, are outside this calculation.
