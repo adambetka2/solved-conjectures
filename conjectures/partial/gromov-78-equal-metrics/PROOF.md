@@ -4,7 +4,7 @@
 
 **Maps allowing a degenerate common tensor.** Fix $n,q\ge 1$, $k\ge 2$, and a positive integer $r$ or $r=\infty$. On every nonempty Hausdorff second-countable smooth boundaryless $n$-manifold the following approximation property holds exactly when $q\ge n$. Given continuous $f_1,\ldots,f_k$ into $\mathbb R^q$, a compact subset $K$ and $\varepsilon>0$, there exist global $C^r$ maps $g_a$ with identical Euclidean pullbacks everywhere and $`\|g_a-f_a\|<\varepsilon`$ on $K$. Here “on every” is inside the equivalence. The obstruction uses $\mathbb R^n$. See [the statement and source notes](docs/equal_pullbacks.md) and [the Lean proof](lean/Gromov/EqualMetrics/MapThreshold.lean).
 
-**Immersions in the range $q\ge 2n$.** For the same manifolds and any positive finite number of maps, including one, $q\ge 2n$ suffices for global smooth immersions with the same positive definite pullback and the same approximation requirement. The proof uses the [immersion statement](docs/common_immersions.md) and its [Lean implementation](lean/Gromov/EqualMetrics/ImmersionRange.lean). This leaves $n<q<2n$ outside this sufficient range.
+**Immersions in the range $q\ge 2n$.** For the same manifolds and any positive finite number of maps, including one, $q\ge 2n$ suffices for global smooth immersions with the same positive definite pullback and the same approximation requirement. The proof uses the [immersion statement](docs/common_immersions.md) and its [Lean implementation](lean/Gromov/EqualMetrics/ImmersionRange.lean). This leaves $n< q<2n$ outside this sufficient range.
 
 **Fine approximation.** Both conclusions above hold with $`\|g_a(x)-f_a(x)\|_\infty<\varepsilon(x)`$ at every $x\in M$ for any continuous $\varepsilon:M\to(0,\infty)$. This allows unbounded data and errors tending to zero at infinity. See [the precise statements](docs/fine_approximation.md) and [the Lean proof](lean/Gromov/EqualMetrics/FineThreshold.lean).
 
@@ -14,9 +14,9 @@ Consequently universal approximation by immersions fails for $n\ge3$, $q=n+1$, e
 
 **Higher codimension.** Write $q=n+p$. If $n>p(p+2)$, universal smooth approximation by equal-metric immersions fails for every $k\ge2$. On the closed unit cube, the first $n$ coordinates of $F$ cannot approximate the identity arbitrarily well while $G$ approximates zero. The other coordinates of $F$ are unrestricted. See [the statements](lean/Gromov/EqualMetrics/RadicalTarget.lean), [the cube proof](lean/Gromov/EqualMetrics/RadicalGraph.lean) and [the tuple proof](lean/Gromov/EqualMetrics/RadicalTuples.lean) (`radical_exclusion` and `radical_tuples` in `Gromov.EqualMetrics.Normal`).
 
-**Surface test.** At $(n,q)=(2,3)$ any such smooth pair within the tolerance of [`surface_curvature`](lean/Gromov/EqualMetrics/SurfaceCurvature.lean) must have a point inside the square where the Gauss map of $G$ has rank two. For every $0\le p<n$, the same approximation problem fails under either of two extra restrictions. [`piece_exclusion`](lean/Gromov/EqualMetrics/RigidPieces.lean) treats $C^1$ pairs related pointwise by a finite list of rigid motions. [`jet_exclusion`](lean/Gromov/EqualMetrics/JetAgreement.lean) treats smooth equal-metric pairs whose first and second derivatives match under one orthogonal map at each point, allowed to vary with the point.
+**Surface test.** At $(n,q)=(2,3)$ any such smooth pair within the tolerance of [`surface_curvature`](lean/Gromov/EqualMetrics/SurfaceCurvature.lean) must have a point inside the square where the Gauss map of $G$ has rank two. For every $0\le p< n$, the same approximation problem fails under either of two extra restrictions. [`piece_exclusion`](lean/Gromov/EqualMetrics/RigidPieces.lean) treats $C^1$ pairs related pointwise by a finite list of rigid motions. [`jet_exclusion`](lean/Gromov/EqualMetrics/JetAgreement.lean) treats smooth equal-metric pairs whose first and second derivatives match under one orthogonal map at each point, allowed to vary with the point.
 
-**Remaining smooth cases.** The unrestricted positive definite problem remains open here for $(n,q)=(2,3)$ and for $p\ge2$ with $p<n\le p(p+2)$. The higher-codimension proof uses smoothness. It does not settle the corresponding finite regularity questions.
+**Remaining smooth cases.** The unrestricted positive definite problem remains open here for $(n,q)=(2,3)$ and for $p\ge2$ with $p< n\le p(p+2)$. The higher-codimension proof uses smoothness. It does not settle the corresponding finite regularity questions.
 
 Write $s_n=n(n+1)/2$ and $T^n=\mathbb R^n/\mathbb Z^n$. A pair $(f_1,f_2)$ has equal metrics if and only if the map $(f_1,f_2)\colon M\to\mathbb R^{q,q}$ is isotropic for the split form $|y_1|^2-|y_2|^2$.
 
@@ -26,7 +26,7 @@ Write $s_n=n(n+1)/2$ and $T^n=\mathbb R^n/\mathbb Z^n$. A pair $(f_1,f_2)$ has e
 
 **Theorem 3 (dimension one without immersion).** For $n=q=1$, smooth $m$-tuples with $|f_1'|=\dots=|f_m'|$ are $C^0$-dense on compact subsets of $\mathbb R$ and among $1$-periodic functions.
 
-**Theorem 4 (rigidity below $s_n$).** Let $q<s_n$ and $M$ connected. For a generic smooth $f_1\colon M\to\mathbb R^q$, every smooth $f_2$ with the same induced metric is $Of_1+c$ with $O$ orthogonal.
+**Theorem 4 (rigidity below $s_n$).** Let $q< s_n$ and $M$ connected. For a generic smooth $f_1\colon M\to\mathbb R^q$, every smooth $f_2$ with the same induced metric is $Of_1+c$ with $O$ orthogonal.
 
 **Theorem 5 (isotropic maps).** If $q_++q_-\le s_n+n$, no isotropic immersion of an open set of $\mathbb R^n$ into $\mathbb R^{q_+,q_-}$ admits a prolonged differential right inverse of the linearized metric operator. In particular equal-metric pairs are never infinitesimally invertible when $s_n<2q\le s_n+n$. At $(n,q_+,q_-)=(2,3,3)$, just above the band, there is an isotropic immersion with an explicit first-order smooth right inverse.
 
@@ -75,7 +75,7 @@ Move a vertex $a$ to $b$ by keeping the old map $f$ where $|b-f(x)|\le |a-x|$. E
 ```
 is independent of the chosen map. The final common rescaling makes all three errors smaller in total than $\varepsilon$. (`zero_moment`, `blend_metric`, `smooth_tiles`, `sufficient`)
 
-*Necessity.* For $q<n$, two maps can give the $q+1$ coordinate functions of an identity map on a unit ball in $\mathbb R^{q+1}$. Equal pullbacks force equal differential kernels, so the combined approximation $H$ has deficient rank everywhere. Its image has measure zero. But a $1/4$ approximation covers the open ball of radius $1/4$. For each $y$ therein apply Borsuk–Ulam on the max-norm sphere to $(x,t)\mapsto(1+t)(H(x)-y)$. Antipodal equality forces $`\|x\|<1`$, hence $|t|=1$ and one of the two images is $y$. (`ball_image`, `derivative_detects`, `common_kernel`, `obstruction`, `map_threshold`, `pair_threshold`)
+*Necessity.* For $q< n$, two maps can give the $q+1$ coordinate functions of an identity map on a unit ball in $\mathbb R^{q+1}$. Equal pullbacks force equal differential kernels, so the combined approximation $H$ has deficient rank everywhere. Its image has measure zero. But a $1/4$ approximation covers the open ball of radius $1/4$. For each $y$ therein apply Borsuk–Ulam on the max-norm sphere to $(x,t)\mapsto(1+t)(H(x)-y)$. Antipodal equality forces $`\|x\|<1`$, hence $|t|=1$ and one of the two images is $y$. (`ball_image`, `derivative_detects`, `common_kernel`, `obstruction`, `map_threshold`, `pair_threshold`)
 
 ### Immersions in the range $q\ge 2n$
 

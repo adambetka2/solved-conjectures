@@ -2,13 +2,13 @@
 
 [Gromov, item 76](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) asks whether generic smooth maps into a space of dimension below $s=n(n+1)/2$ are locally rigid; here rigidity means local uniqueness up to Euclidean motions.
 
-**Theorem.** Let $n\ge1$, $q<s=n(n+1)/2$, and let $M$ be a nonempty Hausdorff second-countable smooth $n$-manifold without boundary. There is a set $\mathcal U$ of smooth immersions $M\to\mathbb R^q$ that is open and dense in the strong Whitney topology relative to immersions (`RelativeGeneric`), such that for every $X\in\mathcal U$, every open $V\subseteq M$ and every $Y\colon M\to\mathbb R^q$ that is smooth on $V$ with
+**Theorem.** Let $n\ge1$, $q< s=n(n+1)/2$, and let $M$ be a nonempty Hausdorff second-countable smooth $n$-manifold without boundary. There is a set $\mathcal U$ of smooth immersions $M\to\mathbb R^q$ that is open and dense in the strong Whitney topology relative to immersions (`RelativeGeneric`), such that for every $X\in\mathcal U$, every open $V\subseteq M$ and every $Y\colon M\to\mathbb R^q$ that is smooth on $V$ with
 ```math
 (dY)^{\mathsf T}dY=(dX)^{\mathsf T}dX\quad\text{on }V,
 ```
 each point of $V$ has a neighbourhood on which $Y=BX+c$ with $B^{\mathsf T}B=I$. (`cartan`)
 
-Only $X$ is generic; there is no smallness assumption on $Y$, and $B$ may reverse orientation. The metric is compared in the same parametrization, without changes of source coordinates. For $q<n$ there are no immersions, so the statement has content for $n\le q<s$. It does not classify infinitesimal motions.
+Only $X$ is generic; there is no smallness assumption on $Y$, and $B$ may reverse orientation. The metric is compared in the same parametrization, without changes of source coordinates. For $q< n$ there are no immersions, so the statement has content for $n\le q< s$. It does not classify infinitesimal motions.
 
 ## Proof
 
@@ -18,7 +18,7 @@ Z_i=U_i\cdot dX-U'_i\cdot dY
 ```
 satisfies $T_iZ_j+T_jZ_i=2(H_{ij}\cdot dX-H'_{ij}\cdot dY)$. (`first_identity`, `second_identity`)
 
-**Step 2. One matrix for all first and second derivatives.** Give $dX,dY$ weight one and $Z$ weight zero. Let $M$ be the matrix of the $n+s$ rows $U_i$, $H_{ij}$ ($i\le j$) and $P_\xi w=(0,\xi_iw_j+\xi_jw_i)$ for a nonzero rational covector $\xi$. A relation in $[M,P_\xi]$ with a nonzero coefficient on $M$ would absorb an arbitrary variation of one column into at most $q+n<n+s$ columns, and $P_\xi$ is injective; so these columns are independent. (`initial_inj`) There are $2q+n$ entries and $q$ independent derivative chains, so the rank comparison of the [general theory](../../../frameworks/methods/lean/Gromov/TheoryResult/Comparison.lean) gives, for every column $y$ of $(U',H')$,
+**Step 2. One matrix for all first and second derivatives.** Give $dX,dY$ weight one and $Z$ weight zero. Let $M$ be the matrix of the $n+s$ rows $U_i$, $H_{ij}$ ($i\le j$) and $P_\xi w=(0,\xi_iw_j+\xi_jw_i)$ for a nonzero rational covector $\xi$. A relation in $[M,P_\xi]$ with a nonzero coefficient on $M$ would absorb an arbitrary variation of one column into at most $q+n< n+s$ columns, and $P_\xi$ is injective; so these columns are independent. (`initial_inj`) There are $2q+n$ entries and $q$ independent derivative chains, so the rank comparison of the [general theory](../../../frameworks/methods/lean/Gromov/TheoryResult/Comparison.lean) gives, for every column $y$ of $(U',H')$,
 ```math
 y=M z_\xi+P_\xi w_\xi .
 ```
@@ -34,9 +34,9 @@ T_iW_j-H_{ij}\cdot db+(D_ib)\cdot T_j\,dX=0 .
 
 **Step 5. From fields to smooth maps.** On a small convex neighbourhood where $b(X)\ne0$, the corresponding frame $A'$ of $Y$ gives $B=A'A^{-1}$. The tests give $B^{\mathsf T}B=I$ and $`D_iA'=B\,D_iA`$, so $(D_iB)A=0$ and $B$ is constant; the tangent tests then make $Y-BX$ constant. These steps use actual smooth functions and Fréchet derivatives, and no convergence of formal power series. (`match_frame`, `motion`, `patch`, `rigid`)
 
-**Step 6. Genericity.** The immersions with $b(X)\ne0$ at every point form a set that is open in the strong Whitney topology and dense among immersions, by the polynomial genericity result of [curved targets](../gromov-42-curved-targets/); Whitney windows can be refined to stay within immersions. (`immersion_open`, `refine_windows`, `generic`) For $q=0$ the statement is trivial, and for $q>0$ the condition $q<s$ forces $n\ge2$. $\qquad\blacksquare$ (`cartan`)
+**Step 6. Genericity.** The immersions with $b(X)\ne0$ at every point form a set that is open in the strong Whitney topology and dense among immersions, by the polynomial genericity result of [curved targets](../gromov-42-curved-targets/); Whitney windows can be refined to stay within immersions. (`immersion_open`, `refine_windows`, `generic`) For $q=0$ the statement is trivial, and for $q>0$ the condition $q< s$ forces $n\ge2$. $\qquad\blacksquare$ (`cartan`)
 
-**Remark.** For the same class, [continuation](../../../frameworks/methods/lean/Gromov/Unification/Continuation.lean) gives one Euclidean motion on each connected open domain of comparison when $q>0$ (`Gromov.Unification.below`). Classical context is in [Berger, Bryant and Griffiths, pp. 803–804](https://publications.ias.edu/sites/default/files/gausseq.pdf#page=2). [Liu](https://hexagonmath.org/2612.00183v1) proves global generic rigidity of smooth maps $M^n\to\mathbb R^q$ for $1\le q<n(n+1)/2$.
+**Remark.** For the same class, [continuation](../../../frameworks/methods/lean/Gromov/Unification/Continuation.lean) gives one Euclidean motion on each connected open domain of comparison when $q>0$ (`Gromov.Unification.below`). Classical context is in [Berger, Bryant and Griffiths, pp. 803–804](https://publications.ias.edu/sites/default/files/gausseq.pdf#page=2). [Liu](https://hexagonmath.org/2612.00183v1) proves global generic rigidity of smooth maps $M^n\to\mathbb R^q$ for $1\le q< n(n+1)/2$.
 
 ## Lean
 

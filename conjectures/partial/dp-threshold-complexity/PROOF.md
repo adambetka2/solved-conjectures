@@ -28,7 +28,7 @@ Write $G\vee K_1$ for the cone over $G$.
 2. If no finite action sees $g$, then $N(G)\le b(R,g)$ with
 
    $`\displaystyle b(R,g)=\max\Big(3\cdot2^E,\;2^E\cdot E\cdot(2n+1)\cdot\big(1+\textstyle\sum_r\ell_r\big)\Big)+1 .`$
-3. Let $B\colon\mathbb N\to\mathbb N$ be any function with $N_<(G(R,g))\le B(n)$ whenever $N_<(G(R,g))$ is finite. Then, with $`q_*=\max(B(n),b(R,g))`$, some finite action sees $`g`$ if and only if $`P_{\mathrm{DP}}(G,q_*)<P(G,q_*)`$.
+3. Let $B\colon\mathbb N\to\mathbb N$ be any function with $N_<(G(R,g))\le B(n)$ whenever $N_<(G(R,g))$ is finite. Then, with $`q_*=\max(B(n),b(R,g))`$, some finite action sees $`g`$ if and only if $`P_{\mathrm{DP}}(G,q_*)< P(G,q_*)`$.
 4. Let $B$ be any function with $q_{\mathrm{drop}}(G,b(R,g))\le B(n)$ whenever $N_<(G)$ is finite. Then $N(G)<\infty$ if and only if $P_{\mathrm{DP}}(G,q)=P(G,q)$ for all $b(R,g)\le q\le B(n)$.
 
 Parts 3 and 4 are proved for every function $B$. The next theorem is their algorithmic form. Presentations are coded as finite lists of words in letters $(i,\pm)$ with $i\in\mathbb N$, and every pair $(R,g)$ has a code. Computable means computable by a partial recursive function on codes.
@@ -65,17 +65,17 @@ The flat count is at most $q^{c(F)}$. It equals $q^{c(F)}$ for the identity cove
 
 ## Proof of Theorem 2
 
-**Step 1. Finiteness.** The [reduction](../dong-yang-dp-undecidability/) proves that a finite action sees $g$ if and only if $P_{\mathrm{DP}}(G,q)<P(G,q)$ eventually, if and only if $P_{\mathrm{DP}}(G,\cdot)$ is not eventually a polynomial, if and only if $P_{\mathrm{DP}}(G,q)=P(G,q)$ fails infinitely often. (`dong_yang_problem2_reduction`, `eqThreshold_lt_top_iff_not_seeing_gen`, `polyThreshold_lt_top_iff_not_seeing_gen`, `ltThreshold_lt_top_iff_seeing_gen`)
+**Step 1. Finiteness.** The [reduction](../dong-yang-dp-undecidability/) proves that a finite action sees $g$ if and only if $P_{\mathrm{DP}}(G,q)< P(G,q)$ eventually, if and only if $P_{\mathrm{DP}}(G,\cdot)$ is not eventually a polynomial, if and only if $P_{\mathrm{DP}}(G,q)=P(G,q)$ fails infinitely often. (`dong_yang_problem2_reduction`, `eqThreshold_lt_top_iff_not_seeing_gen`, `polyThreshold_lt_top_iff_not_seeing_gen`, `ltThreshold_lt_top_iff_seeing_gen`)
 
 **Step 2. The explicit bound.** Take $q\ge b(R,g)$ and a minimizing cover $\sigma$. If $\sigma$ is not flat, the uniform nonflat exclusion of the reduction applies, since $G$ is $K_4$-free with at most one chordless $4$-cycle, and gives $Z(\sigma)>P(G,q)$ for $q>3\cdot2^E$. If $\sigma$ is flat, it is gauge equivalent to the cover of a permutation action $\rho$ of the extended presentation. The marked generator acts trivially, since no finite action sees $g$. If all generators act trivially, $\sigma$ is the identity cover. Otherwise the branch-2 estimate gives $Z(\sigma)>P(G,q)$ for $q>2^E E(2n+1)(1+\sum_r\ell_r)$. (`dpMin_eq_chrom_of_branch2Bound`, `eqThreshold_branch2_le`)
 
-**Step 3. Deciding by one comparison.** If a finite action sees $g$, then $`N_<(G)\le B(n)\le q_*`$, so $`P_{\mathrm{DP}}(G,q_*)<P(G,q_*)`$. If none does, Step 2 gives equality at $`q_*\ge b(R,g)`$. Part 4 is the same argument with the first drop after $b(R,g)$. Both are instances of a general principle: if a family of graphs splits into graphs with eventual strict separation and graphs with equality beyond an explicit bound, any bound on the separation threshold decides the split by one evaluation. $\qquad\blacksquare$ (`ltThreshold_bound_decides_finAction`, `firstDrop_bound_decides_finAction`, `ltThreshold_bound_decides_of_dichotomy`, `firstDrop_bound_decides_of_dichotomy`)
+**Step 3. Deciding by one comparison.** If a finite action sees $g$, then $`N_<(G)\le B(n)\le q_*`$, so $`P_{\mathrm{DP}}(G,q_*)< P(G,q_*)`$. If none does, Step 2 gives equality at $`q_*\ge b(R,g)`$. Part 4 is the same argument with the first drop after $b(R,g)$. Both are instances of a general principle: if a family of graphs splits into graphs with eventual strict separation and graphs with equality beyond an explicit bound, any bound on the separation threshold decides the split by one evaluation. $\qquad\blacksquare$ (`ltThreshold_bound_decides_finAction`, `firstDrop_bound_decides_finAction`, `ltThreshold_bound_decides_of_dichotomy`, `firstDrop_bound_decides_of_dichotomy`)
 
 ## Proof of Theorem 3
 
 **Step 1. Bounded search.** Write a table of $2(k+1)$ maps of $`\{0,\dots,q-1\}`$ to itself as the base $q$ digits of a number below $q^{2(k+1)q}$. That the maps are permutations and inverse in pairs, that they satisfy the relators, and that the marked one is not the identity are bounded conditions on digits. So the existence of an action on $q$ points that sees $g$ is a primitive recursive relation of the code and $q$. (`table_exists`, `found_iff`, `found_primrec`) Searching over all $q$ gives recursive enumerability. (`visible_re`)
 
-**Step 2. Drops give actions of the same size.** If $q\ge b(R,g)$ and $P_{\mathrm{DP}}(G,q)<P(G,q)$, a minimizing cover is flat by Step 2 of Theorem 2, and its action on $q$ points sees $g$. (`drop_action`)
+**Step 2. Drops give actions of the same size.** If $q\ge b(R,g)$ and $P_{\mathrm{DP}}(G,q)< P(G,q)$, a minimizing cover is flat by Step 2 of Theorem 2, and its action on $q$ points sees $g$. (`drop_action`)
 
 **Step 3. Computable size bounds.** Reduction of words does not increase length and a letter contributes at most $7$ steps to a walk. This gives primitive recursive upper bounds $\hat n\ge n$ and $\hat b\ge b(R,g)$. (`walks_le`, `vertices_le`, `bound_le`, `size_primrec`, `cap_primrec`) Replace $B$ by the monotone $\hat B(m)=\sum_{i\le m}B(i)$. If some finite action sees $g$, then one exists on at most $\hat B(\hat n)+\hat b$ points, and Step 1 decides this. (`search_decides`, `threshold_bound_decides`, `drop_bound_decides`) The third case follows from part 1 of Theorem 2. (`finiteness_decides`)
 

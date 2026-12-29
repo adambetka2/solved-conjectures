@@ -4,7 +4,7 @@ For the [Wilson transfer operator](../lean/MassGap/VolumeGap/TransferOperator.le
 
 ## Criterion
 
-In [`TrialTrace.lean`](../lean/MassGap/VolumeGap/TrialTrace.lean), `YMMassGap.VolumeGap.wilson_transferGap_of_trial` has the following hypotheses. Take $\beta\ge0$, time spacing $a>0$, integers $s\ge3,\ k\ge1$, put $t=ks$ and choose $t<p\le3t$. On the spatial torus of side $p$ take a nonzero real $L^2$ vector $v$ and a number $R>0$ with
+In [`TrialTrace.lean`](../lean/MassGap/VolumeGap/TrialTrace.lean), `YMMassGap.VolumeGap.wilson_transferGap_of_trial` has the following hypotheses. Take $\beta\ge0$, time spacing $a>0$, integers $s\ge3,\ k\ge1$, put $t=ks$ and choose $t< p\le3t$. On the spatial torus of side $p$ take a nonzero real $L^2$ vector $v$ and a number $R>0$ with
 ```math
 R\|v\|^2\le\langle v,T_pv\rangle.
 ```

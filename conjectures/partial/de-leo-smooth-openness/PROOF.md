@@ -34,7 +34,7 @@ If $g_0-\Phi(X)$ is small in $C^k$ and $t_0$ is large, every $u_i$ stays in the 
 
 The series $\sum_i(u_{i+1}-u_i)$ converges in every $C^j$, so its limit $u$ is smooth and small in $C^m$, and $\Phi(X+u)=g_0$. (`limit_smooth`, `small`, `off_outer`, `exact`, `compact_inversion`)
 
-Uniformly for $X$ near a fixed reference map on a compact set $L$, this gives: for every compact $K\subset\mathop{\mathrm{int}}L$ and $r>0$ there is $\varepsilon>0$ such that every smooth symmetric $e$ supported in $K$ with $`\|e\|_{C^{m'}}<\varepsilon`$ is $\Phi(X+u)-\Phi(X)$ for some smooth $u$ supported in $L$ with $`\|u\|_{C^m}<r`$. Here $m'$ is a fixed larger order. (`localized`)
+Uniformly for $X$ near a fixed reference map on a compact set $L$, this gives: for every compact $K\subset\mathop{\mathrm{int}}L$ and $r>0$ there is $\varepsilon>0$ such that every smooth symmetric $e$ supported in $K$ with $`\|e\|_{C^{m'}}<\varepsilon`$ is $\Phi(X+u)-\Phi(X)$ for some smooth $u$ supported in $L$ with $`\|u\|_{C^m}< r`$. Here $m'$ is a fixed larger order. (`localized`)
 
 **Step 5. A coloured refinement.** Refine the cover so that the pieces carry colours $0,\dots,n+1$ and pieces of one colour are disjoint. The colouring compares the partition functions $\rho_i$ multiplied by weights $e^{\sum_b i^b z_b}$ with $z\in\mathbb R^{n+2}$. A Hausdorff-dimension count shows that for generic $z$ no $n+2$ of the weighted functions take one common positive value at one point. (`untie`, `front_cover`, `refine_cover`)
 

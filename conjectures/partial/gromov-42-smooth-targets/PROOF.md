@@ -11,7 +11,7 @@ Throughout, $M$ and $N$ are nonempty smooth Hausdorff second-countable manifolds
 1. the map $`X\mapsto X^*h`$ is locally open: for $X\in U$ and every neighborhood $V$ of $X$ there is a neighborhood $W$ of $`X^*h`$ such that every smooth symmetric tensor $g\in W$ equals $`Y^*h`$ for some $Y\in U\cap V$;
 2. short parametric homotopies lift: for a compact Hausdorff parameter space $P$, a family $X_p\in U$ solving $`X_p^*h=g`$, and a homotopy $H_{t,p}$ solving the equation on an open $V\supset K$ with $K$ compact and $H_{0,p}=X_p$ on $V$, there are $\varepsilon>0$, an open $W$ with $K\subset W\subset V$, a compact $D\subset V$ and a family $Y_{t,p}\in U$ solving $`Y_{t,p}^*h=g`$ on all of $M$ with $Y_{0,p}=X_p$, $Y_{t,p}=X_p$ outside $D$, and $Y_{t,p}=H_{t,p}$ on $W$ for $t\le\varepsilon$. A constant homotopy lifts to the constant family.
 
-**Theorem 2 (dimension pairs).** Put $r=q-s_n$. For every $r>0$ and $0<n<3(r+3)$ the linear and nonlinear conclusions hold. This includes $(11,67)$ at the first positive excess. (`case42_nullity_two`, `nonlinear_case42_nullity_two`)
+**Theorem 2 (dimension pairs).** Put $r=q-s_n$. For every $r>0$ and $0< n<3(r+3)$ the linear and nonlinear conclusions hold. This includes $(11,67)$ at the first positive excess. (`case42_nullity_two`, `nonlinear_case42_nullity_two`)
 
 **Theorem 3 (earlier reduction).** Gromov's statement holds for all $n\ge1$, $q>s_n$ if and only if $\mathrm{Case}(n,q)$ holds for every $r>0$ and $3(r+3)\le n$. The first such pair is $(12,79)$. (`conjecture42_iff_higher_nullity`)
 

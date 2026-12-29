@@ -26,7 +26,7 @@ For $F=p\sum A^{p-1}X$ choose
 ```math
  \mu=-F(x,0)/\lambda,\qquad a=-\frac{F(x,s)-F(x,0)}{p\lambda s}.
 ```
-This takes care of the top moment because $c+p e s=1$. The quotient is a coefficient shift, so the system never has to invert a matrix of deficient rank at $s=0$. Evolve the auxiliary $q_j$ for $2\le j<p$ by substituting the differentiated $(j+1)$st moment to remove $A_{ss}$. The resulting right sides use at most one $s$ derivative. An analytic solution on a common strip containing $|s|\le1$ should give a primitive with derivatives $(1-s^2)^{-1/(2p)}(A+\mu B,B/c)$, followed by $y=\lambda s/\sqrt{1-s^2}$ and a horizontal compression.
+This takes care of the top moment because $c+p e s=1$. The quotient is a coefficient shift, so the system never has to invert a matrix of deficient rank at $s=0$. Evolve the auxiliary $q_j$ for $2\le j< p$ by substituting the differentiated $(j+1)$st moment to remove $A_{ss}$. The resulting right sides use at most one $s$ derivative. An analytic solution on a common strip containing $|s|\le1$ should give a primitive with derivatives $(1-s^2)^{-1/(2p)}(A+\mu B,B/c)$, followed by $y=\lambda s/\sqrt{1-s^2}$ and a horizontal compression.
 
 ## Constraint calculation
 
@@ -38,4 +38,4 @@ Put $D=\partial_x-\mu c\partial_s$, $j+k=p-1$, $G_j=\sum A^jB^k A_s$, and use $W
 ```
 The extra row for $X$ imposes $H_1=0$. Set $DW_j=H_j+(ja+\mu(c'+p e))W_j$. This makes $W_1$ vanish by uniqueness for a homogeneous transport equation.
 
-For $1\le j<p$, the first $p-1$ rows for $X$ give $DT_j=(ja+\mu pe)T_j$, and the scalar correction gives the corresponding homogeneous equation for $T_p-\lambda s$. These conclusions are independent of agreement between $W$ and $q$. In descending order from $j=p-1$ to $1$, the equation $(j+1)\partial_sG_j+k\partial_s q_{j+1}=\partial_s^2 T_{j+1}=0$ now identifies the two transport equations for $q_j$ and $W_j$. At $k=0$ the term with index $j+1$ drops out. The only omitted term $\mu e'T_j$ vanishes. Finally $T_1=q_1=0$ gives $DT_0=\mu pe T_0$.
+For $1\le j< p$, the first $p-1$ rows for $X$ give $DT_j=(ja+\mu pe)T_j$, and the scalar correction gives the corresponding homogeneous equation for $T_p-\lambda s$. These conclusions are independent of agreement between $W$ and $q$. In descending order from $j=p-1$ to $1$, the equation $(j+1)\partial_sG_j+k\partial_s q_{j+1}=\partial_s^2 T_{j+1}=0$ now identifies the two transport equations for $q_j$ and $W_j$. At $k=0$ the term with index $j+1$ drops out. The only omitted term $\mu e'T_j$ vanishes. Finally $T_1=q_1=0$ gives $DT_0=\mu pe T_0$.

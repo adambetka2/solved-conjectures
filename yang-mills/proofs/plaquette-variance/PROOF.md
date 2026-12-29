@@ -32,7 +32,7 @@ For $N=2$ take $P=|z|^2/16$. In both cases $LP=O^2-s$. ([`secondPoisson_lap`](..
 ```math
 \left|\int (LQ)|f|^2\right|\le tB_N+K_e(f)/t.
 ```
-The link bound gives $\kappa K_e(f)\le b+Jk$. Choose $t=s/(8(B_N+1))$ and $\varepsilon_N=ts/8$. Each moment differs from its Haar value by at most $s/4$. The variance is therefore at least $3s/4-(s/4)^2\ge s/2$. For $J>0$ and $J(k+1)\le\kappa\varepsilon_N$, take $b=J$. The Rayleigh infimum supplies a normalized real state with $E(f)<E_0+J$ and hence the same variance bound. (`exists_strong_form_plaquette_fluctuation`)
+The link bound gives $\kappa K_e(f)\le b+Jk$. Choose $t=s/(8(B_N+1))$ and $\varepsilon_N=ts/8$. Each moment differs from its Haar value by at most $s/4$. The variance is therefore at least $3s/4-(s/4)^2\ge s/2$. For $J>0$ and $J(k+1)\le\kappa\varepsilon_N$, take $b=J$. The Rayleigh infimum supplies a normalized real state with $E(f)< E_0+J$ and hence the same variance bound. (`exists_strong_form_plaquette_fluctuation`)
 
 ## Round SU(2) normalization
 

@@ -7,7 +7,7 @@
 Use [Degeneration.Joint](../../gromov-42-curved-targets/lean/Gromov/Curved/Degeneration/Joint.lean) and write $r=q-s_n$. In the namespace `Gromov.CurvedNonlinear.Specialization`, [failure](../lean/Gromov/CurvedNonlinear/Remaining/SymbolJump.lean) gives the following alternative for $n>0$, $q>s_n$ and failure of `Case42 n q`.
 
 * A stationary point has nullity $k\ge2$ with $k(r+k)\le n-1$. This branch is unchanged.
-* A moving point has nullities $0<k_0<k$ with $k(r+k)\le n$. All the original moving conditions hold together with the compatible limits below.
+* A moving point has nullities $0< k_0< k$ with $k(r+k)\le n$. All the original moving conditions hold together with the compatible limits below.
 
 At $12\to79$ the bounds allow stationary $k=2$ and moving $(k_0,k)=(1,2),(1,3),(2,3)$. These are possibilities from the inequalities alone.
 
@@ -35,7 +35,7 @@ Write $N(x,y)=(0,x)$ for multiplication by the first-order parameter. The propos
 
 [ShiftLoss](../lean/Gromov/CurvedNonlinear/Remaining/ShiftLoss.lean) shows why the extra work is needed. Take $m>2$, $n\ge 2m$, and two arrays $x,y$ of length $n$ indexed from zero. Impose
 ```math
-x_i=0,\qquad y_i=x_{i+m}\quad(0\le i<m).
+x_i=0,\qquad y_i=x_{i+m}\quad(0\le i< m).
 ```
 These are the coefficient conditions suggested by the truncated relation $z^m+\hbar$ with $\hbar^2=0$. Lean works directly with the arrays. The space is exact before scaling (`relation_exact`). After scaling every integral pair satisfies $x'_m=t^{m-2}y'_0$, so $x'_m$ has zero residue at any nonzero scale with zero residue. The pure vertical vector at $m$ survives. It belongs to the kernel and cannot belong to the image (`relation_loss`). The example concerns the scaling step only.
 

@@ -36,7 +36,7 @@ For the first identity, over all vertices start with the weight one and subtract
 
 Set
 ```math
-K=1-\sum_i r_i+\sum_{i<j}r_i r_j+\sum_i [r_i=2]-\sum_i s_i .
+K=1-\sum_i r_i+\sum_{i< j}r_i r_j+\sum_i [r_i=2]-\sum_i s_i .
 ```
 
 Pointwise $K\ge4c$. Each $s_i$ is bounded above by each $r_j$. If the three $r_i$ are one, two positive $s_i$ would force an edge to have two common neighbors. These bounds suffice by checking the possible integer values from zero to two in [TriplePenalty.lean](../lean/Conway99/TriplePenalty.lean).

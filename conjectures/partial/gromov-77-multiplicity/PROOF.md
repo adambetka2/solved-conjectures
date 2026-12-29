@@ -4,7 +4,7 @@
 
 Write $s=n(n+1)/2$ and $`\Phi_h(f)=f^*h`$. All manifolds are smooth, without boundary, Hausdorff and second countable. "Typically" means on a set of immersions $M\to\mathbb R^q$ that is open and dense among immersions in the strong Whitney topology.
 
-Localized bendings. Fix charts, a point $p$ and a closed set $D$ with $p$ in its interior. Let $L=d\Phi_h(f)$. For $k\ge1$ let $m_k$ be the dimension of the span of the arrays $(\partial^\alpha V(p))_{0\le\alpha_i<k}$ over all smooth fields $V$ along $f$ with $LV=0$ and $V=0$ outside $D$. The truncation is rectangular, $k^n$ entries per component.
+Localized bendings. Fix charts, a point $p$ and a closed set $D$ with $p$ in its interior. Let $L=d\Phi_h(f)$. For $k\ge1$ let $m_k$ be the dimension of the span of the arrays $(\partial^\alpha V(p))_{0\le\alpha_i< k}$ over all smooth fields $V$ along $f$ with $LV=0$ and $V=0$ outside $D$. The truncation is rectangular, $k^n$ entries per component.
 
 **Theorem 1 (dimension law).** Suppose a set $\mathcal U$ of maps admits a finite-order differential right inverse of $L$ as in [item 42](../gromov-42-curved-targets/), for a smooth target metric $h$ of any signature, and $f\in\mathcal U$. There is $b$, independent of $k$ and $D$, with
 ```math
@@ -14,11 +14,11 @@ For nonempty $M^n,N^q$ and each fixed smooth pseudo-Riemannian metric on $N$, [`
 
 **Theorem 2 (Euclidean dichotomy).** Let $n\ge1$, $q\ne s$, and let $M$ be connected, with more than one point, admitting an immersion into $\mathbb R^q$.
 
-1. If $q<s$, typically every smooth $Y$ inducing the same metric as $X$ on a connected open set is a rigid motion of $X$ there, every infinitesimal bending is an infinitesimal motion, and $m_k=0$ for every closed $D$ with nonempty complement.
+1. If $q< s$, typically every smooth $Y$ inducing the same metric as $X$ on a connected open set is a rigid motion of $X$ there, every infinitesimal bending is an infinitesimal motion, and $m_k=0$ for every closed $D$ with nonempty complement.
 2. If $q>s$, typically $m_k>0$ for some $k$ at every point and every $D$, and the derivatives at $p$ of initial velocities of actual isometric paths supported in $D$ span exactly the bending arrays at every order. Hence they obey the law of Theorem 1.
-3. Typically $m_k$ vanishes if and only if $q<s$, and is typically positive if and only if $q>s$.
+3. Typically $m_k$ vanishes if and only if $q< s$, and is typically positive if and only if $q>s$.
 
-**Theorem 3 (multiplicity).** Under the hypotheses of Theorem 2, typically $X$ is the only realization of its metric up to rigid motion if and only if $q<s$. Typically the following holds if and only if $q>s$: for every nonempty open $O\ne M$ and every $l$, there is a family $u\in[0,1]^l\mapsto Y_u$ with all derivatives jointly continuous in position and parameter, $Y_0=X$, every $Y_u$ in the generic class, $`Y_u^*\delta=X^*\delta`$, all $Y_u$ equal to $X$ outside a common compact subset of $O$, and $Y_v=BY_u+c$ with $B^{\mathsf T}B=I$ only if $u=v$.
+**Theorem 3 (multiplicity).** Under the hypotheses of Theorem 2, typically $X$ is the only realization of its metric up to rigid motion if and only if $q< s$. Typically the following holds if and only if $q>s$: for every nonempty open $O\ne M$ and every $l$, there is a family $u\in[0,1]^l\mapsto Y_u$ with all derivatives jointly continuous in position and parameter, $Y_0=X$, every $Y_u$ in the generic class, $`Y_u^*\delta=X^*\delta`$, all $Y_u$ equal to $X$ outside a common compact subset of $O$, and $Y_v=BY_u+c$ with $B^{\mathsf T}B=I$ only if $u=v$.
 
 **Theorem 4 (equivalences).** Suppose $n,q>0$, $q\ne s$, and $M$ is as in Theorem 2. Each row gives the same answer for the [background class](../../../frameworks/methods/lean/Gromov/Unification/Background.lean) and for the [universal case of item 42](../../solved/gromov-42-infinitesimal-inversion/PROOF.md#multiplicity-away-from-equality). There is no upper bound on $n$.
 

@@ -54,9 +54,9 @@ For the Wilson transfer, the defect is minus the logarithm of the purity of the 
 
 [WilsonTrace](../../lean/MassGap/QuantumRigidity/WilsonTrace.lean) uses the [gauge-averaged Taylor vectors](../../lean/MassGap/QuantumRigidity/WilsonLocalTaylor.lean) multiplied by square roots of their weights. For every $\beta\ge0$, integer $s>0$ and real $u$, `wilson_strict_iff` gives
 ```math
-D_s(Z_K)<u
+D_s(Z_K)< u
 \quad\Longleftrightarrow\quad
-\exists d,\quad \rho_d<1\quad\text{and}\quad U_{s,d}<u.
+\exists d,\quad \rho_d<1\quad\text{and}\quad U_{s,d}< u.
 ```
 The reverse direction follows from the lower estimate. For the forward direction $q_d\to1$ and the strict margin eventually absorbs the error. At equality the limiting value need not be attained at a finite degree.
 
@@ -73,12 +73,12 @@ m=\frac{\log(125/98)}{64s\,a_{\rm time}}.
 
 ## Compact groups
 
-[CompactTrace](../../lean/MassGap/QuantumRigidity/CompactTrace.lean) treats every continuous symmetric strictly positive kernel on a compact Hausdorff space with measurable opens and a probability measure. The theorem `squared_approximation` constructs, for every $0<q<1$, finitely many points $u_i$ and nonnegative weights $w_i$ with
+[CompactTrace](../../lean/MassGap/QuantumRigidity/CompactTrace.lean) treats every continuous symmetric strictly positive kernel on a compact Hausdorff space with measurable opens and a probability measure. The theorem `squared_approximation` constructs, for every $0< q<1$, finitely many points $u_i$ and nonnegative weights $w_i$ with
 ```math
 qK^2(x,y)\le \sum_i w_i^2 K(x,u_i)K(y,u_i)\le K^2(x,y),
 \qquad K^2(x,y)=\int K(x,z)K(z,y)\,d\mu(z).
 ```
-For $q<r<1$, continuity and compactness give a neighborhood of each sample where $rK(x,u_i)K(y,u_i)$ lies between $qK(x,z)K(y,z)$ and $K(x,z)K(y,z)$ simultaneously for all $x,y$. Use a finite subcover and a subordinate partition of unity. The squared weights are $r$ times the integrals of the partition functions. There is no quantitative sample-count claim.
+For $q< r<1$, continuity and compactness give a neighborhood of each sample where $rK(x,u_i)K(y,u_i)$ lies between $qK(x,z)K(y,z)$ and $K(x,z)K(y,z)$ simultaneously for all $x,y$. Use a finite subcover and a subordinate partition of unity. The squared weights are $r$ times the integrals of the partition functions. There is no quantitative sample-count claim.
 
 For a second-countable compact Hausdorff group with an inversion-invariant Borel probability measure positive on nonempty open sets and a [torus action](../../lean/MassGap/Torus/Grid.lean), `box_strict_iff` specializes the strict equivalence to the squared kernel. [Torus.table](../../lean/MassGap/Torus/Box.lean#L88) doubles all lengths. Its side $4t$ and times $t,2t$ therefore refer to actual side $8t$ and times $2t,4t$. For $t\ge3$, a strict certificate below $1/10$ gives pressure at $192t$ of at most $1/2000$ by `box_pressure`.
 

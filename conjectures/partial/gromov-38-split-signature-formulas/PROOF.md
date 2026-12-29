@@ -29,7 +29,7 @@ Differentiating the orthogonality of Step 1 in the direction $V$, and using $`dA
 
 **Step 4. The bound on $q_+$.** If $dA(w,u)=0$ with $w\ne0$, the identity gives $Q_w(g)=-|dC(w,u)|^2\le0$, against positivity. If $w=0$, Step 3 gives $u=0$. Hence $dA$ is injective on $E\times G$ and $n+s\le q_+$. $\qquad\blacksquare$ (`obstruction`)
 
-**Step 5. The quadratic rule.** Write $q(x)$ for the vector of quadratic monomials $x_i^2/2$ and $x_ix_j$, $i<j$, and put
+**Step 5. The quadratic rule.** Write $q(x)$ for the vector of quadratic monomials $x_i^2/2$ and $x_ix_j$, $i< j$, and put
 ```math
 A(x,g)=\tfrac12\big(x+gx,\ q(x)-g\big),\qquad C(x,g)=\tfrac12\big(x-gx,\ q(x)+g\big).
 ```

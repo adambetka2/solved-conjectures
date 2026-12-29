@@ -12,7 +12,7 @@ $$x\in B,\quad B\in G,\quad B\subseteq A\qquad\Longrightarrow\qquad T\subseteq B
 
 For nonempty $T$, the complement $G\setminus J_G(T)$ is exactly the union closure of the members that miss some point of $T$, provided that $G$ is union-closed. See [Frankl.joint_closed and Frankl.joint_minimal](lean/Frankl/Obstruction.lean).
 
-[Frankl.Smallest.obstruction](lean/Frankl/Obstruction.lean) applies to any union-closed $G$ on the same type with $|G|=2r+1+n$, $0<r$, $2r+1<|F|$ and $d_G(x)\le r+n$ for every $x$. There exists an integer $0\le t<n$ with
+[Frankl.Smallest.obstruction](lean/Frankl/Obstruction.lean) applies to any union-closed $G$ on the same type with $|G|=2r+1+n$, $0< r$, $2r+1<|F|$ and $d_G(x)\le r+n$ for every $x$. There exists an integer $0\le t< n$ with
 
 $$|J_G(T_{r+t}(G))|\le t.$$
 
@@ -24,7 +24,7 @@ Fix any used $i$. Erase $i$ and remove duplicate rows to get $G$. Write $P$ for 
 
 $$|G|+|P|=|F|,\qquad d_G(z)+d_P(z)=d_F(z).$$
 
-Write $m=|G|$ and $g=\max_z d_G(z)$. [Frankl.Smallest.cut](lean/Frankl/Cuts.lean) gives nonnegative integers $c<g$ and $t=c+g+1-m$ with the following simultaneous properties for $T=T_c(G)$.
+Write $m=|G|$ and $g=\max_z d_G(z)$. [Frankl.Smallest.cut](lean/Frankl/Cuts.lean) gives nonnegative integers $c< g$ and $t=c+g+1-m$ with the following simultaneous properties for $T=T_c(G)$.
 
 * $|J_G(T)|\le t$.
 * Every $w\in T$ is missing from some member of $P$.
@@ -56,7 +56,7 @@ Suppose that each interval $[a_i,b_i]$ lies in a finite union-closed family $G$ 
 
 ## Moving duplicate rows after projection
 
-A **layer** of a union-closed family $F$ is an upward-closed subfamily relative to $F$. Give a finite indexed collection of layers $U_i$ equal weight per row occurrence. Write $N=\sum_i |U_i|$ and $D(y)=\sum_i d_{U_i}(y)$. If a counterexample exists on a fixed type, there is a union-closed family $F$ with nonempty ground and a collection of layers satisfying $2D(y)<N$ for every $y$, with the ground of $F$ as small as possible among all such choices on this type. The minimum ranges over finite index sets in any type in the same universe as the ambient type. See [Frankl.Counterexample.narrow](lean/Frankl/Layers.lean). This minimization is separate from the minimization of ordinary families above. It uses only the direction from a counterexample to a weighted one.
+A **layer** of a union-closed family $F$ is an upward-closed subfamily relative to $F$. Give a finite indexed collection of layers $U_i$ equal weight per row occurrence. Write $N=\sum_i |U_i|$ and $D(y)=\sum_i d_{U_i}(y)$. If a counterexample exists on a fixed type, there is a union-closed family $F$ with nonempty ground and a collection of layers satisfying $2D(y)< N$ for every $y$, with the ground of $F$ as small as possible among all such choices on this type. The minimum ranges over finite index sets in any type in the same universe as the ambient type. See [Frankl.Counterexample.narrow](lean/Frankl/Layers.lean). This minimization is separate from the minimization of ordinary families above. It uses only the direction from a counterexample to a weighted one.
 
 Fix a used point $x$, let $G$ be the projection of $F$ erasing $x$, and let $P_i$ be the pair bases within layer $U_i$. For each $i$ there is a layer $J_i$ of $G$ with $|J_i|=|P_i|$ such that $|J_i\setminus S|\le |P_i\setminus S|$ for every layer $S$ of $G$. See [Frankl.raise_layer](lean/Frankl/Raising.lean). By [Frankl.Raised.matching](lean/Frankl/Relocation.lean), for **any** such $J_i$ there is a bijection
 
@@ -90,7 +90,7 @@ $$D\in F,\quad D\subseteq R,\quad z\in D\qquad\Longrightarrow\qquad x\in D.$$
 
 Thus the implication holds below $R$ and $M$ disproves the reverse there. The context $R$ can depend on the arrow. [Frankl.StrictArrow.lift](lean/Frankl/Collision.lean) says that every arrow of $F|_W$ is an arrow of $F$ when $F$ is union-closed.
 
-[Frankl.Layered.obstruction](lean/Frankl/Arrows.lean) gives a necessary condition on the **original** family $F$ with a layer distribution satisfying $2D(y)<N$ everywhere, including the uniform case. There is a nonempty $B\subseteq S$ with both properties below.
+[Frankl.Layered.obstruction](lean/Frankl/Arrows.lean) gives a necessary condition on the **original** family $F$ with a layer distribution satisfying $2D(y)< N$ everywhere, including the uniform case. There is a nonempty $B\subseteq S$ with both properties below.
 
 * Every member of $F$ meeting $B$ contains at least three points of $B$.
 * Any two points in $B$ are joined in both directions by directed paths in the arrow graph of $F|_B$. A path of length zero is allowed. In particular every nonempty proper subset of $B$ has an arrow in $F$ from it into the rest of $B$.
@@ -151,7 +151,7 @@ Take a finite counterexample $F$, adjoining the empty set if needed. Write $m=|F
 a_x=r\,\frac{m-2d_x}{m-d_x}\in\{0,\ldots,r\}.
 ```
 
-The ratios are unchanged in every positive power. Index the modifications by $(j,b)$ for $0\le j<r$ and $`b\in\{0,1\}`$. In each factor force copy $b$ of $x$ to be present if $j<a_x$. On the separate label set $`\{0,\ldots,r\}`$ add $`\{j\}`$ for one value of $b$ and its complement for the other. The [labels](lean/Frankl/Labels.lean) distinguish the modifications. Copy $1-b$ recovers the original row, giving [injectivity](lean/Frankl/Encoding.lean). Each label occurs half the time. For a fixed copy of a point in one factor, the number of occurrences among the $2r m^N$ encoded rows is
+The ratios are unchanged in every positive power. Index the modifications by $(j,b)$ for $0\le j< r$ and $`b\in\{0,1\}`$. In each factor force copy $b$ of $x$ to be present if $j< a_x$. On the separate label set $`\{0,\ldots,r\}`$ add $`\{j\}`$ for one value of $b$ and its complement for the other. The [labels](lean/Frankl/Labels.lean) distinguish the modifications. Copy $1-b$ recovers the original row, giving [injectivity](lean/Frankl/Encoding.lean). Each label occurs half the time. For a fixed copy of a point in one factor, the number of occurrences among the $2r m^N$ encoded rows is
 
 $$m^{N-1}\big(2r d_x+a_x(m-d_x)\big)=r m^N.$$
 
@@ -266,7 +266,7 @@ $$\prod_{Y\in D}\left(\sum_{Z\subseteq Y,\ Z\in D}|\mu(Z,Y)|\right)^2
  \le \prod_{Y\in D}m C_1(Y)\le m^m
  < m^{m+1}\le\prod_{Y\in D} k_Y^2.$$
 
-The same inequalities hold if $m>1$ and every point used in $D$ occurs in strictly more than half of $D$. In particular, some $Y$ satisfies both $m C_1(Y)<k_Y^2$ and $\sum_Z|\mu(Z,Y)|<k_Y$. Thus some interval with distinct endpoints has zero integer Möbius value. See [Frankl.MoebiusGap.defect and Frankl.MoebiusGap.cancellation](lean/Frankl/Cancellation.lean). The second inequality at this $Y$ requires the number of zeros below $Y$ to exceed the sum of $|\mu(Z,Y)|-1$ over the nonzero terms below $Y$.
+The same inequalities hold if $m>1$ and every point used in $D$ occurs in strictly more than half of $D$. In particular, some $Y$ satisfies both $m C_1(Y)< k_Y^2$ and $\sum_Z|\mu(Z,Y)|< k_Y$. Thus some interval with distinct endpoints has zero integer Möbius value. See [Frankl.MoebiusGap.defect and Frankl.MoebiusGap.cancellation](lean/Frankl/Cancellation.lean). The second inequality at this $Y$ requires the number of zeros below $Y$ to exceed the sum of $|\mu(Z,Y)|-1$ over the nonzero terms below $Y$.
 
 ### Why the two products differ
 
@@ -298,7 +298,7 @@ For **each** such point $x$, put $`G=\{A\in F:x\notin A\}`$ and $`U=\{A\in F:x\i
 
 $$d_G(i)>a/2,\qquad d_U(j)>a/2.$$
 
-Consequently $d_U(i)<a/2$ and $d_G(j)<a/2$. With a uniform row of $F$, the covariances of the bit at $x$ with the bits at $i,j$ have opposite signs. The Lean upper section retains $x$. Erasing it is injective there and preserves the other degrees.
+Consequently $d_U(i)< a/2$ and $d_G(j)< a/2$. With a uniform row of $F$, the covariances of the bit at $x$ with the bits at $i,j$ have opposite signs. The Lean upper section retains $x$. Erasing it is injective there and preserves the other degrees.
 
 ### Disjoint blocks in one section
 
@@ -347,7 +347,7 @@ Now use the **same list of coordinates**, containing every member of $V$, for bo
 * Some $T\in K\setminus J$ is shattered by $G$, meets every row of $U$ and misses at least one row of $G_i$.
 * Some $S\in J\setminus K$ is shattered by $U$, misses at least one row of $U$ and meets every row of $G_i$.
 
-The strict inequality $N_i(J\setminus K)<N_i(K\setminus J)$ gives both witnesses since $|K|=|J|$. Neither witness has to be the same for different orders.
+The strict inequality $N_i(J\setminus K)< N_i(K\setminus J)$ gives both witnesses since $|K|=|J|$. Neither witness has to be the same for different orders.
 
 ## A quadratic form on subfamilies
 
@@ -377,19 +377,19 @@ $$R(D)\le R(G)+R(H).$$
 
 [Frankl.Mixture.Minimum.split](lean/Frankl/SplitVariation.lean) uses $u=e_G+e_H-e_D$. If additionally $|H|<|G|$ and $G\vee H\subseteq H$, then [Frankl.Mixture.Minimum.split_strict and exclusion](lean/Frankl/SplitExclusion.lean) give
 
-$$R(D)<R(G)+R(H),\qquad w_G=0\ \text{or}\ w_H=0.$$
+$$R(D)< R(G)+R(H),\qquad w_G=0\ \text{or}\ w_H=0.$$
 
 Indeed if both weights were positive the reverse variation would also be feasible. To see the strict sign, write $g=|G|,\ h=|H|,\ c=|G\vee H|$. We have $|G\vee D|=g+c$ and $H\vee D=H$. Thus $Q(u,u)/2=K(G,H)-K(G,D)-K(H,D)$ is at most
 
 $$h^2\log\frac{g+h}{h}-g^2\log\frac{g+h}{g}<0.$$
 
-For the upper bound use $h\log(c/h)\le (g+h)\log((g+c)/(g+h))$ by concavity. Strict negativity follows from $\log(g/h)<g/h-1$ and $\log((g+h)/g)\ge h/(g+h)$. See [Frankl.Mixture.log_mix, log_imbalance and log_curvature](lean/Frankl/LogCurvature.lean).
+For the upper bound use $h\log(c/h)\le (g+h)\log((g+c)/(g+h))$ by concavity. Strict negativity follows from $\log(g/h)< g/h-1$ and $\log((g+h)/g)\ge h/(g+h)$. See [Frankl.Mixture.log_mix, log_imbalance and log_curvature](lean/Frankl/LogCurvature.lean).
 
 ### The mass of blocks using a point
 
-Call $i$ variable if $0<d_D(i)<|D|$ for at least one positive-weight block $D$. [Frankl.Mixture.obstruction](lean/Frankl/ActiveMass.lean) shows that for a counterexample a negative minimizer exists, some point is variable and **every** variable point satisfies
+Call $i$ variable if $0< d_D(i)<|D|$ for at least one positive-weight block $D$. [Frankl.Mixture.obstruction](lean/Frankl/ActiveMass.lean) shows that for a counterexample a negative minimizer exists, some point is variable and **every** variable point satisfies
 
-$$d_F(i)<m/2<\sum_{B\in\mathcal B:\ i\in\bigcup B} |B|w_B.$$
+$$d_F(i)< m/2<\sum_{B\in\mathcal B:\ i\in\bigcup B} |B|w_B.$$
 
 For any minimizer the right inequality holds for every variable point, by [Frankl.Mixture.Minimum.upper](lean/Frankl/ActiveMass.lean). A negative value needs some pair of positive-weight blocks with negative interaction. Both cannot be singletons. Any block with two distinct members has a variable point.
 
@@ -411,7 +411,7 @@ Take an inclusion-maximal minimizer of $\Phi$ among subsets of $V$. Such a $W$ e
 
 For **every** $W\subsetneq S\subseteq V$,
 
-$$0<L(W)-L(S)\le M(W)-M(S)<m\left(L(W)-L(S)\right).$$
+$$0< L(W)-L(S)\le M(W)-M(S)< m\left(L(W)-L(S)\right).$$
 
 The upper bound follows from strict increase of $\Phi$. Every summand of $M$ decreases weakly. Its diagonal gives exactly the difference of the two $L$ values since $D_A\vee D_A=D_A$. See [Frankl.Refinement.Deepest.compare](lean/Frankl/TraceEnergy.lean) and [Frankl.Refinement.critical](lean/Frankl/PointEnergy.lean).
 
@@ -428,7 +428,7 @@ For coincident coarse fibres that pair of traces is constant. Here closure puts 
 ```math
 2\sum_{A,B\in F} h_{D_A}(A,S\setminus\bigcup D_B)
 +\sum_{\substack{A,B\in F\\ A\cap W=B\cap W}} h_{D_A}(A\cup B,S)
-<m\big(L(W)-L(S)\big).
+< m\big(L(W)-L(S)\big).
 ```
 
 The second sum is at least $L(W)-L(S)$ by its diagonal.
@@ -445,7 +445,7 @@ Fix any nonempty $T\subseteq V\setminus W$. Put $r(D)=2$ if all rows of $D$ avoi
 
 $$r(E)H_D(T)+r(D)H_E(T)\le 2 b(D,E;T).$$
 
-For example when $E$ avoids $T$ the second entropy is zero and $E$ clears $T$. See [Frankl.Refinement.charges](lean/Frankl/EraseCost.lean). Sum with the fibre probabilities and apply strict increase at $W\cup T$. Since $L(W)>L(W\cup T)$, it follows that $\sum_A r(D_A)<m$. Equivalently [Frankl.Refinement.Deepest.imbalance](lean/Frankl/EraseBalance.lean) gives
+For example when $E$ avoids $T$ the second entropy is zero and $E$ clears $T$. See [Frankl.Refinement.charges](lean/Frankl/EraseCost.lean). Sum with the fibre probabilities and apply strict increase at $W\cup T$. Since $L(W)>L(W\cup T)$, it follows that $\sum_A r(D_A)< m$. Equivalently [Frankl.Refinement.Deepest.imbalance](lean/Frankl/EraseBalance.lean) gives
 
 ```math
 |\{A\in F:\text{every row of }D_A\text{ avoids }T\}|<
@@ -482,7 +482,7 @@ $$\left(\forall x,\quad 2\sum_i p_i(x)\le t\right)
 
 All ordered pairs, including the diagonal, occur. The empty list gives equality. Equivalently, on drawing two independent uniform entries from a nonempty list, taking their union product cannot lower the expected logarithm of the family size under the frequency hypothesis. The preceding Boolean trace theorem proves this for one class of lists.
 
-**From a counterexample to a strict loss.** Split a finite counterexample $F$ at any used point. Repeat the two fibres $G,H$ according to their respective sizes $g,h$, with $H$ the fibre containing the point. The mean frequencies are those of $F$. The difference of the two sides equals $gh\log(|G\vee H|^2/(gh))$. Since $G\vee H\subseteq H$ and $0<h<g$, the difference is negative. See [Frankl.Counterexample.pair and Frankl.PairCriterion.conjecture](lean/Frankl/TraceWitness.lean).
+**From a counterexample to a strict loss.** Split a finite counterexample $F$ at any used point. Repeat the two fibres $G,H$ according to their respective sizes $g,h$, with $H$ the fibre containing the point. The mean frequencies are those of $F$. The difference of the two sides equals $gh\log(|G\vee H|^2/(gh))$. Since $G\vee H\subseteq H$ and $0< h< g$, the difference is negative. See [Frankl.Counterexample.pair and Frankl.PairCriterion.conjecture](lean/Frankl/TraceWitness.lean).
 
 **From a strict loss to a counterexample.** [Long, Lemmas 2 and 3](https://hexagonmath.org/pdf/2612.06645v2#page=2) use products over permutations, repeated powers and a neutral entry. Lemma 2 requires a strict average loss at every arity from two through the length of the list, sampling distinct positions. Here a separate construction obtains all required control from pairs alone.
 
@@ -514,15 +514,15 @@ These [three criteria](lean/Frankl/CrossCriterion.lean) each quantify over two n
 
 ### Imposing both equalities
 
-Suppose the first criterion fails. Take the two products $F\times G$ and $G\times F$ on the same pair of disjoint grounds. [Frankl.Twin.swap](lean/Frankl/SwappedPair.lean) gives two families of the same size $m$ with degree sums at most $m$ whose union product has size $c<m$. Temporarily rename these products $F,G$.
+Suppose the first criterion fails. Take the two products $F\times G$ and $G\times F$ on the same pair of disjoint grounds. [Frankl.Twin.swap](lean/Frankl/SwappedPair.lean) gives two families of the same size $m$ with degree sums at most $m$ whose union product has size $c< m$. Temporarily rename these products $F,G$.
 
 Put $k=m!$. For each point choose $0\le a_x\le k$ satisfying
 
 $$a_x(m-d_F(x))=k(m-d_F(x)-d_G(x)).$$
 
-If the first bracket vanishes take zero. Otherwise it divides $k$. Choose $b_x$ by interchanging $F,G$. The same choices work for every positive Cartesian power in each copy. Use the same label $`i\in\{0,\ldots,k-1\}`$ across **all** copies in a row of a power. Replace each original coordinate in the row by two identical bits. In the first family force the first of the two bits to one whenever $i<a_x$, leaving its twin untouched. In the second do this on the opposite bit using $b_x$.
+If the first bracket vanishes take zero. Otherwise it divides $k$. Choose $b_x$ by interchanging $F,G$. The same choices work for every positive Cartesian power in each copy. Use the same label $`i\in\{0,\ldots,k-1\}`$ across **all** copies in a row of a power. Replace each original coordinate in the row by two identical bits. In the first family force the first of the two bits to one whenever $i< a_x$, leaving its twin untouched. In the second do this on the opposite bit using $b_x$.
 
-For $0\le j<k$, add a label coordinate $j$ in the first family when $i\le j$ and in the second when $i+j+1<k$. The [two chains of labels](lean/Frankl/TwinLabels.lean) are decreasing in $i$. They recover the index and have respective column counts $j+1$ and $k-j-1$. The untouched bits recover the row. Unions take the smaller label and the union of the original rows. Thus [both families are closed](lean/Frankl/TwinFamilies.lean), each with $km^q$ rows for power $q$. By the [degree formulas](lean/Frankl/TwinCounts.lean) the two counts add to $km^q$ at each used point.
+For $0\le j< k$, add a label coordinate $j$ in the first family when $i\le j$ and in the second when $i+j+1< k$. The [two chains of labels](lean/Frankl/TwinLabels.lean) are decreasing in $i$. They recover the index and have respective column counts $j+1$ and $k-j-1$. The untouched bits recover the row. Unions take the smaller label and the union of the original rows. Thus [both families are closed](lean/Frankl/TwinFamilies.lean), each with $km^q$ rows for power $q$. By the [degree formulas](lean/Frankl/TwinCounts.lean) the two counts add to $km^q$ at each used point.
 
 Each cross union is determined by the two labels and the original union. Hence the number of cross unions is at most $k^2c^q$. [Frankl.Twin.Failure.power_size](lean/Frankl/TwinBalance.lean) takes $q$ large enough to give a strict deficit even after this factor. Thus any failure of the first criterion would violate the third as well.
 

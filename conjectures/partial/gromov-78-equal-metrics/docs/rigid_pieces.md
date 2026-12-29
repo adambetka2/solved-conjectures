@@ -4,7 +4,7 @@ For [question 78](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-co
 
 ## Statement
 
-Take $q=n+p$ with $0\le p<n$. Write $D=[-1,1]^n$ and let $\pi$ denote projection to the first $n$ coordinates. Let $F,G:\mathbb R^n\to\mathbb R^q$ be $C^1$ with $F$ immersive. Suppose that for each $x\in D$, $G(x)=A F(x)+b$ for some member $(A,b)$ of a finite list of Euclidean motions. The choice can vary arbitrarily with $x$. There is an $\varepsilon>0$ depending only on the dimensions such that $`\|\pi F(x)-x\|_\infty<\varepsilon`$ and $`\|G(x)\|_\infty<\varepsilon`$ cannot both hold throughout $D$.
+Take $q=n+p$ with $0\le p< n$. Write $D=[-1,1]^n$ and let $\pi$ denote projection to the first $n$ coordinates. Let $F,G:\mathbb R^n\to\mathbb R^q$ be $C^1$ with $F$ immersive. Suppose that for each $x\in D$, $G(x)=A F(x)+b$ for some member $(A,b)$ of a finite list of Euclidean motions. The choice can vary arbitrarily with $x$. There is an $\varepsilon>0$ depending only on the dimensions such that $`\|\pi F(x)-x\|_\infty<\varepsilon`$ and $`\|G(x)\|_\infty<\varepsilon`$ cannot both hold throughout $D$.
 
 ## Proof
 

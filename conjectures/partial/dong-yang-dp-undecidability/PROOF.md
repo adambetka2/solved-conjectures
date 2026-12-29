@@ -8,7 +8,7 @@ Here $P_{DP}(G,q)$ is the minimum, over all $q$-fold covers of $G$, of the numbe
 
 1. Some finite permutation action of $\Gamma$ moves $g$; equivalently, $g$ has nontrivial image in some finite group.
 2. $P_{DP}(G,q)$ is not eventually a polynomial in $q$.
-3. $P_{DP}(G,q)<P(G,q)$ for all sufficiently large $q$.
+3. $P_{DP}(G,q)< P(G,q)$ for all sufficiently large $q$.
 4. $P_{DP}(G,q)$ is not eventually equal to $P(G,q)$.
 
 If 1 fails, then $P_{DP}(G,q)=P(G,q)$ for all large $q$.

@@ -126,7 +126,7 @@ Nakayama then makes every successive inclusion of $N+\mathfrak m_0^j W$ strict. 
 Either of two upper estimates would exclude the bad containment.
 
 - [`bounded_criterion`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) requires one $b$ such that for every prescribed seed and lower depth one can enlarge the seed and choose a depth above the lower bound with $\Delta\le b$.
-- [`savings_criterion`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) allows growth. For every $b$ find a depth $d$ such that **every** seed has some enlargement $T$ at that same depth with $\Delta_{p,0}(T,d)+b<d$. The depth must be chosen before the seed.
+- [`savings_criterion`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) allows growth. For every $b$ find a depth $d$ such that **every** seed has some enlargement $T$ at that same depth with $\Delta_{p,0}(T,d)+b< d$. The depth must be chosen before the seed.
 
 Both statements are proved equivalent to $I\nsubseteq P$. They give targets for an independent dimension estimate. Using that noncontainment to derive the estimate would provide no new proof.
 

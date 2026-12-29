@@ -1,6 +1,6 @@
 # Two normal choices
 
-This argument studies [Gromov 78, page 69](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) in the positive definite interpretation. The interval under study is $n<q<2n$. Gromov specifically asks about pairs at $q=n+1$. The existing map construction permits zero tangent directions. The [finite pieces diagnostic](rigid_pieces.md) assumes finitely many motions. The fixed target here uses arbitrary immersions.
+This argument studies [Gromov 78, page 69](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) in the positive definite interpretation. The interval under study is $n< q<2n$. Gromov specifically asks about pairs at $q=n+1$. The existing map construction permits zero tangent directions. The [finite pieces diagnostic](rigid_pieces.md) assumes finitely many motions. The fixed target here uses arbitrary immersions.
 
 ## Target
 

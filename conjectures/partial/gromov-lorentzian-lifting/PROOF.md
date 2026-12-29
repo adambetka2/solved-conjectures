@@ -14,7 +14,7 @@ is an immersion with $`F^*\eta=g`$, and $F$ is a proper embedding whenever $f$ i
 
 1. If $q\le s_n$, no finite-order differential right inverse of $L_X$ exists, even on jets at one point.
 2. If $q>s_n$, there is a generic class of maps $M\to\mathbb R^{q_+,q_-}$ with a finite-order differential right inverse of $L_X$, on which the metric operator is locally open (nearby metrics are induced by nearby maps of the class) and which has compact-parameter short lifting.
-3. If $q<s_n$, generic immersions are rigid: any map inducing the same metric on an open set is locally, and on connected open sets globally, of the form $BX+c$ with $B^{\mathsf T}\eta B=\eta$.
+3. If $q< s_n$, generic immersions are rigid: any map inducing the same metric on an open set is locally, and on connected open sets globally, of the form $BX+c$ with $B^{\mathsf T}\eta B=\eta$.
 
 **Theorem 3 (Lorentzian lifting).** Let $n\ge1$, $q_++q_->s_n$ and $p+m=n$. On a generic class with compact-parameter short lifting, the following holds. Let $P$ be compact, $X_a$ ($a\in P$) a continuous family in the class whose metrics have signature $(p,m)$ on an open set $U$, and $g(t,a)$ a family of symmetric tensors, smooth in space and continuous in $(t,a)$, with $g(0,a)=g_{X_a}$ and $g(t,a)=g_{X_a}$ outside a compact $K\subset V\subset U$. Then there are $\varepsilon>0$, a compact $D\subset V$ and a family $Y(t,a)$ in the class with $Y(0,a)=X_a$, $Y=X$ outside $D$, metrics of signature $(p,m)$ on $U$, $g_{Y(t,a)}=g(t,a)$ on $U$ for $t\le\varepsilon$, and $Y(t,a)=X_a$ for all $t$ whenever $g(\cdot,a)$ is constant. The case $n=4$, $\mathbb R^{10,1}$, signature $(3,1)$ is the spacetime case.
 
@@ -38,7 +38,7 @@ With $v=R_f(g-g_f)$ this is $g$. The difference of the two blocks of $F$ is $f$,
 
 **Step 6. Openness and lifting.** A Nash–Moser iteration with the signature inverse solves $g_{X+u}=g_X+e$ for small compactly supported $e$ with tame estimates. Gluing over a cover gives local openness, and a repair argument over compact parameter spaces gives short lifting. (`SetupSig.run`, `compact_inversionSig`, `localizedSig`, `locally_openSig`, `repairSig`, `liftingSig`, `parametric_pseudo_euclidean`)
 
-**Step 7. Rigidity below the threshold.** For $q<s_n$ the polynomial certificate of [Cartan rigidity](../gromov-76-cartan-rigidity/) carries over: a generic immersion has a jet-level certificate that forces every local realization to be a pseudo-orthogonal motion, and connectedness makes the motion global. (`certificateSig`, `rigidAndGlobalSig`, `genericSig`, `cartan76_pseudo_euclidean`)
+**Step 7. Rigidity below the threshold.** For $q< s_n$ the polynomial certificate of [Cartan rigidity](../gromov-76-cartan-rigidity/) carries over: a generic immersion has a jet-level certificate that forces every local realization to be a pseudo-orthogonal motion, and connectedness makes the motion global. (`certificateSig`, `rigidAndGlobalSig`, `genericSig`, `cartan76_pseudo_euclidean`)
 
 **Step 8. Lorentzian lifting.** Lift the metric family on finitely many compact pieces of $K$, as in Step 6. Signature $(p,m)$ is an open condition and the deformation is supported in a compact set, so for a uniform short time the signature persists along the whole compact family. (`hasMatSignature_open`, `signature_stable_family`, `EvolvingData.finite`, `evolving_signature_lifts`, `lorentzian_lifting`, `lorentzian_lifting_11d`)
 
@@ -56,7 +56,7 @@ With $v=R_f(g-g_f)$ this is $g$. The difference of the two blocks of $F$ is $f$,
 | [NashSig.lean](lean/Gromov/Lorentz/NashSig.lean) | Nash–Moser iteration with signature |
 | [OpennessSig.lean](lean/Gromov/Lorentz/OpennessSig.lean) | Local openness |
 | [LiftingSig.lean](lean/Gromov/Lorentz/LiftingSig.lean) | Compact-parameter short lifting |
-| [RigiditySig.lean](lean/Gromov/Lorentz/RigiditySig.lean) | Rigidity for $q<s_n$ |
+| [RigiditySig.lean](lean/Gromov/Lorentz/RigiditySig.lean) | Rigidity for $q< s_n$ |
 | [Signature.lean](lean/Gromov/Lorentz/Signature.lean) | Uniqueness, invariance and openness of signature |
 | [LorentzianLifting.lean](lean/Gromov/Lorentz/LorentzianLifting.lean) | Lifting families with fixed signature |
 | [Splitting.lean](lean/Gromov/Lorentz/Splitting.lean) | Splitting into lifts and bendings, integration of velocities |

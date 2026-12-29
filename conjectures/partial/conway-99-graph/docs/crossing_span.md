@@ -13,7 +13,7 @@ Let $Q$ be a matrix whose columns form a basis of $E$. Put
 ```math
   U_L=Q^tB_L,\qquad w_L=U_LJ_2U_L^t,\qquad C(t)=\sum_L t_Lw_L .
 ```
-A pair $(L,t)$ is a *crossing* if $`t_M\in\{1,-1\}`$ for every triangle $M\ne L$, $t_L$ is rational with $-1<t_L<1$, and $\det C(t)=0$. The value $t_L=0$ is allowed.
+A pair $(L,t)$ is a *crossing* if $`t_M\in\{1,-1\}`$ for every triangle $M\ne L$, $t_L$ is rational with $-1< t_L<1$, and $\det C(t)=0$. The value $t_L=0$ is allowed.
 
 [crossing_span](../lean/Conway99/CrossingSpan.lean) proves, for every such graph, every ordering of the vertices of each triangle and every $Q$,
 ```math

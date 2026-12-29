@@ -53,7 +53,7 @@ For a variation $(u,s)$ with $dC(u,s)=0$ we have
 ```
 The map pairing with $dF_x$ has kernel of dimension $p$. Thus the possible $dF_xu-s$ span at most $p+p(p+1)$ dimensions. Their projections must span $n$. This proves [`radical_exclusion`](../lean/Gromov/EqualMetrics/RadicalGraph.lean). Selecting the first two entries of a tuple proves [`radical_tuples`](../lean/Gromov/EqualMetrics/RadicalTuples.lean).
 
-If first and second derivatives agree under the same pointwise orthogonal transformation, one can take $D=0$ at every point by transporting $G$ backwards. Averaging preserves zero. [JetAgreement](../lean/Gromov/EqualMetrics/JetAgreement.lean) then rules out approximation for every $p<n$. The [finite-motion proof](rigid_pieces.md) applies even at $C^1$.
+If first and second derivatives agree under the same pointwise orthogonal transformation, one can take $D=0$ at every point by transporting $G$ backwards. Averaging preserves zero. [JetAgreement](../lean/Gromov/EqualMetrics/JetAgreement.lean) then rules out approximation for every $p< n$. The [finite-motion proof](rigid_pieces.md) applies even at $C^1$.
 
 ## Surface curvature
 

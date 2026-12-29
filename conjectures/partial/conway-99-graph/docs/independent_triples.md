@@ -35,7 +35,7 @@ For each $k,n>0$ the certificate supplies integers $p>0,q\ge0$. Check
 ```math
  6p(F_k(n)-1)< n\left[pW_k(d,r)+q\left(6F_{k-1}(n-d-1)-V(d,r)\right)\right]
 ```
-for $0\le d\le14$ with $d<n$. The expression is affine in $r$, so the two endpoints $0,2\lfloor d/2\rfloor$ suffice. Sum over $x$ with $(d,r)=(d_x,r_x)$. The terms with $q$ have nonpositive sum by induction and the deletion identities. Hence $U_k(H)>6(F_k(n)-1)$. Divisibility by six proves the claim.
+for $0\le d\le14$ with $d< n$. The expression is affine in $r$, so the two endpoints $0,2\lfloor d/2\rfloor$ suffice. Sum over $x$ with $(d,r)=(d_x,r_x)$. The terms with $q$ have nonpositive sum by induction and the deletion identities. Hence $U_k(H)>6(F_k(n)-1)$. Divisibility by six proves the claim.
 
 [DeletionWeights.lean](../lean/Conway99/DeletionWeights.lean) proves this rule. [DeletionBounds.lean](../lean/Conway99/DeletionBounds.lean) checks the integers for $k=1,\ldots,14$ and $n\le98$ in the Lean kernel. For example $F_{14}(98)>3000$ with weights $(4,1)$. But $D,R\le98\cdot14$, so $12D+R<6\cdot3000$. This gives `independent_fifteen` by taking any 98 vertices.
 

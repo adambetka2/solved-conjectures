@@ -57,7 +57,7 @@ For each pair $(i,j)$ two explicit candidates produce $F=w\cdot Z$ and $H=u_iw'\
 ## Limits of the methods
 
 * The scalar gauge fails for $h=(1+y_1+y_1^2)I$ and for $h=e^{y_1}I$ at $n=2$, $q=4$. (`Conformal.at_threshold`, `Exponential.four`)
-* If $q<n+s_n$, every replacement determinant of Step 5 vanishes identically, and at a double dependence every first variation vanishes, so that test cannot repair the rank. (`Minor.narrow_fails`, `Minor.double_fails`)
+* If $q< n+s_n$, every replacement determinant of Step 5 vanishes identically, and at a double dependence every first variation vanishes, so that test cannot repair the rank. (`Minor.narrow_fails`, `Minor.double_fails`)
 * At $dX=0$, every multiplier of Step 9 vanishes for all higher jets, so specialization cannot be commuted with the construction. (`Poly.degeneracy`)
 * `Round.hemisphere` is stated for the explicit metric on $\mathbb R^q$, not for maps crossing the boundary of the hemisphere.
 

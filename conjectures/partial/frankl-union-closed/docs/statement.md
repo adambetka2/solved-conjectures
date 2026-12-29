@@ -54,7 +54,7 @@ M(W)=\sum_{A,B\in F}\log|D_A(W)\vee D_B(W)|,\qquad
 
 Select an inclusion-maximal minimizer of $\Phi$ over subsets of $V$. If $F$ violates the conjecture, the intended obstruction is a nonempty proper $W$ such that for every $W\subsetneq S\subseteq V$,
 
-$$0<M(W)-M(S)<m\left(L(W)-L(S)\right).$$
+$$0< M(W)-M(S)< m\left(L(W)-L(S)\right).$$
 
 In particular each remaining point has a fibre where it varies. Ask whether each must also have a varying fibre where some row lacks a partner differing only at that point. With all partners available the information lost under refinement is fixed, and the loss for a pair of fibres follows from their two types of endpoints. The comparison uses the unaltered frequencies on $F$. It refines all fibres along the same coordinates simultaneously.
 

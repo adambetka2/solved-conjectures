@@ -1,6 +1,6 @@
 # Physical vacuum of the periodic SU(N) Hamiltonian
 
-Let $N\ge2$, $L>1$ be integers, and take $\kappa>0$, $J\ge0$. The vertices of the spatial lattice are $(\mathbb Z/L\mathbb Z)^3$, with one positive link $(x,i)$ for each vertex and coordinate direction. For $i<j$ the oriented square based at $x$ has edges $(x,i)$, $(x+e_i,j)$, $(x+e_j,i)^{-1}$ and $(x,j)^{-1}$. On the real Hilbert space $\mathcal H=L^2(SU(N)^E,dU)$ use normalized product Haar measure and the Frobenius-orthonormal basis $X_a$ of $\mathfrak{su}(N)$.
+Let $N\ge2$, $L>1$ be integers, and take $\kappa>0$, $J\ge0$. The vertices of the spatial lattice are $(\mathbb Z/L\mathbb Z)^3$, with one positive link $(x,i)$ for each vertex and coordinate direction. For $i< j$ the oriented square based at $x$ has edges $(x,i)$, $(x+e_i,j)$, $(x+e_j,i)^{-1}$ and $(x,j)^{-1}$. On the real Hilbert space $\mathcal H=L^2(SU(N)^E,dU)$ use normalized product Haar measure and the Frobenius-orthonormal basis $X_a$ of $\mathfrak{su}(N)$.
 
 **Theorem.** The closed form of the finite periodic Wilson Hamiltonian
 

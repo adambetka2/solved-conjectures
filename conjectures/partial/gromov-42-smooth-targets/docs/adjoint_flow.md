@@ -78,7 +78,7 @@ Let $L_p$ be the $K[\zeta]$-span of the coefficientwise images of $L$. For a slo
 Take any finite detecting set $S$ as in [detect_axis](../lean/Gromov/CurvedNonlinear/Tools/AxisInverse.lean). [exits_iff](../lean/Gromov/CurvedNonlinear/Tools/DerivativeExit.lean) gives
 ```math
  I\subseteq P\iff
- \exists u\ \forall i\ \exists a\in S\ \exists k<k_a,\qquad
+ \exists u\ \forall i\ \exists a\in S\ \exists k< k_a,\qquad
  D_i^m M_a\in J_u\ (0\le m\le k),\quad D_i^{k+1}M_a\notin J_u.
 ```
 In the forward direction choose a missing slot over one nonzero characteristic covector. Every member of $J_u$ vanishes there. On each axis some detected derivative does not vanish. Take the first departure from $J_u$ along that probe. In the reverse direction a surviving multiplier makes every $J_u$ the unit ideal.

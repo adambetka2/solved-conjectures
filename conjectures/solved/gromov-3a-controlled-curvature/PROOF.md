@@ -51,7 +51,7 @@ The namespace is `Gromov.Controlled`.
 | [Flat torus lower bound](lean/ControlledCurvature/TorusBound.lean) | `flat_torus_bound` gives $\sqrt 2\le\delta K$ for an isometric square flat two-torus in the radius $\delta$ ball of $\mathbb R^4$ with curvature bounded by $K$. |
 | [Sharp coefficient](lean/ControlledCurvature/ProductCircles.lean) | `flat_torus_iff` gives `Approximation (angular 2) (standard 4) (fun _ => 0) C ↔ Real.sqrt 2 ≤ C`. |
 | [Clifford threshold](lean/ControlledCurvature/Transfer.lean) | `four_bound_iff` gives `CliffordBound 2 4 C ↔ Real.sqrt (3/2) < C`. |
-| [Geometric interpretation](lean/ControlledCurvature/CliffordModel.lean) | `clifford_model` identifies the integer inequality with the explicit equal-radius torus model. `geometric_separation` separates the two bounds for every $\sqrt{3/2}<C<\sqrt 2$. |
+| [Geometric interpretation](lean/ControlledCurvature/CliffordModel.lean) | `clifford_model` identifies the integer inequality with the explicit equal-radius torus model. `geometric_separation` separates the two bounds for every $\sqrt{3/2}< C<\sqrt 2$. |
 | [Exact attainment](lean/ControlledCurvature/CliffordPlanes.lean) | `prime_obstruction` excludes `CliffordBound 2 q (baseline 2)` at every prime $q>3$. `no_section_two_a` excludes the exact closed-subtorus reading of §2.A by taking $q=53$. |
 
 The separate [coefficient calculation](docs/curvature_bounds.md) explains why allowing a positive error or a nonclosed immersed plane changes the last conclusion. At $(m,N)=(2,4)$ subfreedom is absent. Any valid general curvature bound there must have $\Delta(2,4)\ge\sqrt 2-\sqrt{3/2}$.

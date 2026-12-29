@@ -19,7 +19,7 @@ if and only if $p$ is odd, $p\ge3$ and $q\ge p+2$. The same equivalence holds fo
 ```math
 T_j=\sum_i A_i^j B_i^{p-j}.
 ```
-The resulting analytic curve has $T_p=s$, $T_j=0$ for $j<p$ and $\sum_i A_i B_i^{p-2}B'_i=0$. Replacing $s$ by $\lambda s$ for small $\lambda>0$ gives convergent initial data on a disk of radius greater than one, with $T_p=\lambda s$. See [Nodes](lean/MinimumWidth/Powers/Nodes.lean), [InitialFlow](lean/MinimumWidth/Powers/InitialFlow.lean) and [Seed](lean/MinimumWidth/Powers/Seed.lean).
+The resulting analytic curve has $T_p=s$, $T_j=0$ for $j< p$ and $\sum_i A_i B_i^{p-2}B'_i=0$. Replacing $s$ by $\lambda s$ for small $\lambda>0$ gives convergent initial data on a disk of radius greater than one, with $T_p=\lambda s$. See [Nodes](lean/MinimumWidth/Powers/Nodes.lean), [InitialFlow](lean/MinimumWidth/Powers/InitialFlow.lean) and [Seed](lean/MinimumWidth/Powers/Seed.lean).
 
 **Evolution.** Put $L=(1-s^2)\partial_s+s/p$. The top moment equation loses rank at $s=0$. Before imposing it, solve for a velocity $X$ using the lower moment equations and one differentiated constraint. Write $F=p\sum_i A_i^{p-1}X_i$. Use the evolution
 ```math

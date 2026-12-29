@@ -17,7 +17,7 @@ $$
 u(b)^n\rho_n(a)\le u(a)^n\rho_n(b).
 $$
 
-For every cutoff $N\ge0$ put $R_N(b)$ equal to the single-link kernel $k_b$ minus the terms with $n<N$. The last statement is positive semidefiniteness on every finite sample of
+For every cutoff $N\ge0$ put $R_N(b)$ equal to the single-link kernel $k_b$ minus the terms with $n< N$. The last statement is positive semidefiniteness on every finite sample of
 
 $$
 u(a)^N R_N(b)-u(b)^N R_N(a).

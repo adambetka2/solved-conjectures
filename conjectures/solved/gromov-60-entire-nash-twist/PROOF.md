@@ -8,7 +8,7 @@
 ```
 In particular the $e_i$ are entire functions. $\qquad$(`polynomial_twist`, `gromov60`)
 
-Comparing coefficients of the binary form in $(u,v)$, this says $\sum e_i^p=1$, $\sum (e_i')^p=1$ and that every mixed sum $\sum e_i^{p-j}(e_i')^j$, $0<j<p$, vanishes. For $p=3$ these are the three displayed equations $\sum e_i^3=1$, $\sum (e_i')^3=1$ and $\sum e_i^2e_i'=0$. No target dimension $m$ is prescribed.
+Comparing coefficients of the binary form in $(u,v)$, this says $\sum e_i^p=1$, $\sum (e_i')^p=1$ and that every mixed sum $\sum e_i^{p-j}(e_i')^j$, $0< j< p$, vanishes. For $p=3$ these are the three displayed equations $\sum e_i^3=1$, $\sum (e_i')^3=1$ and $\sum e_i^2e_i'=0$. No target dimension $m$ is prescribed.
 
 ## Proof
 

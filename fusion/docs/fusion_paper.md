@@ -18,7 +18,7 @@ Three distinctions delimit the problem.
 
 ### Magnetic coordinates
 
-Fix $0<m<1$, $D=1+m^2$, $\ell,L>0$ and bend $0<k\le K$. Write $\alpha=(1-m)/D$, $\gamma=(1+m)/D$. For $U\ge0$ an unknown $\chi\in[-U,U]$ and a command $u$ change the offsets by
+Fix $0< m<1$, $D=1+m^2$, $\ell,L>0$ and bend $0< k\le K$. Write $\alpha=(1-m)/D$, $\gamma=(1+m)/D$. For $U\ge0$ an unknown $\chi\in[-U,U]$ and a command $u$ change the offsets by
 
 $$
  A=A_0+\alpha\chi,\qquad Z=Z_0+\gamma\chi,\qquad |u|\le I\le I_{\max}.
@@ -40,7 +40,7 @@ $$
  \lambda_s(s)=\tfrac14\left[\left(\frac{\sin(kz)}k\right)^2-(X_0-Y_0)^2\right].
 $$
 
-Normalize the incident power to one. The law of $s$ is that of $\epsilon b T^p+wV$, where $T$ is uniform on $[0,1]$, $V$ is uniform on $[-1,1]$, and $\epsilon$ is an equiprobable sign, all independent. Here $p$ is a nonnegative integer, $T^0=1$, and $0<b\le w$. The support has radius $r_s=b+w$. Both terms spread deposition along the same line. We prescribe the same law at every command.
+Normalize the incident power to one. The law of $s$ is that of $\epsilon b T^p+wV$, where $T$ is uniform on $[0,1]$, $V$ is uniform on $[-1,1]$, and $\epsilon$ is an equiprobable sign, all independent. Here $p$ is a nonnegative integer, $T^0=1$, and $0< b\le w$. The support has radius $r_s=b+w$. Both terms spread deposition along the same line. We prescribe the same law at every command.
 
 ### Weak balance and collectors
 
@@ -85,7 +85,7 @@ Let $g(s)$ be the derivative of the source label at $\chi=u=0$. Define
 
 The threshold is signed. If it is negative the criterion below already holds at zero command range. The installed range can also be too small to reach it.
 
-**Theorem ([critical_current](../lean/Fusion/Geometry/CurrentPolicy.lean)).** Under Appendix A and the report assumptions, fix $k$ and $I$. There exist $J,C,h_0>0$ such that for every $0<h\le h_0$ and $0<Ca_0\le h$ a policy with $|u(y)|\le I$ guarantees mass at most $Jh$ in every closed window of half-width $h$ on either collector, for all compatible states, steady outcomes and resolved landings, if and only if
+**Theorem ([critical_current](../lean/Fusion/Geometry/CurrentPolicy.lean)).** Under Appendix A and the report assumptions, fix $k$ and $I$. There exist $J,C,h_0>0$ such that for every $0< h\le h_0$ and $0< Ca_0\le h$ a policy with $|u(y)|\le I$ guarantees mass at most $Jh$ in every closed window of half-width $h$ on either collector, for all compatible states, steady outcomes and resolved landings, if and only if
 
 ```math
  \boxed{ I>I_*\quad\text{or}\quad (p>0\ \text{and}\ I=I_*) .} \qquad (2)
@@ -122,7 +122,7 @@ For example, the [upper estimate](../lean/Fusion/Geometry/Peak.lean) permits
 
 The first bound deteriorates as the margin closes. Neither constant is asserted optimal. The scale cutoffs $C,h_0$ are existential.
 
-Here is the estimate behind the scale dependence. Put $S_0=R^2+Q^2$, $\mathcal B=(1+\theta S_0)^2S_0$ and $W=[1+((\lambda-q)/d)^2]^{-1}$. For $0<d\le S_0$ and $32\mathcal B a^2\le d^2$, [localized_power](../lean/Fusion/Transport/LocalizedPower.lean) gives
+Here is the estimate behind the scale dependence. Put $S_0=R^2+Q^2$, $\mathcal B=(1+\theta S_0)^2S_0$ and $W=[1+((\lambda-q)/d)^2]^{-1}$. For $0< d\le S_0$ and $32\mathcal B a^2\le d^2$, [localized_power](../lean/Fusion/Transport/LocalizedPower.lean) gives
 
 ```math
  \left|\sum_i\int W\,d\nu_i-\mathbb E W\right|
@@ -159,10 +159,10 @@ Consider [four observation experiments](../lean/Fusion/Geometry/CoilLine.lean) w
 
 The offsets leave the bend phase unchanged. The entire normal trace changes by $\alpha\chi$, so a constant error can hide that change at every sample. The rotated sensor sees $\chi/\sqrt D$. Repeating a measurement under independent centered noise is a different experiment.
 
-For every $0<m<1$, $L,\ell>0$, source order and nonnegative continuation tolerances, [coil_design](../lean/Fusion/Geometry/CoilHierarchy.lean) constructs configurations with $|t|<U/2$. For $0<\sigma_e\le\alpha U/2$ these satisfy
+For every $0< m<1$, $L,\ell>0$, source order and nonnegative continuation tolerances, [coil_design](../lean/Fusion/Geometry/CoilHierarchy.lean) constructs configurations with $|t|< U/2$. For $0<\sigma_e\le\alpha U/2$ these satisfy
 
 ```math
- 0<I_*^{\rm full}<I_*^{\rm rotated}<I_*^{\rm scan}<I_*^{\rm fixed}<I_{\max}.
+ 0< I_*^{\rm full}< I_*^{\rm rotated}< I_*^{\rm scan}< I_*^{\rm fixed}< I_{\max}.
 ```
 
 Indeed $1/\alpha>\sqrt D$ and both instrument errors are at most $U/2$. The assertion of existence matters. The inequalities between scalar errors alone do not ensure that the required detector and source fit on the same apparatus. The construction permits $A_0=0$, $Z_0=L(1-m^2)/D$, $c_0=2m^2L/D$, $U=c_0/16$, $b=w=U/2$, and $I_{\max}=4U$. The remaining geometry is chosen to satisfy the clearance conditions for a positive interval of bends. See [CoilDesignTarget](../lean/Fusion/Geometry/CoilDesign.lean).
@@ -177,7 +177,7 @@ Before applying the threshold, one would have to establish how much power enters
 
 ## Appendix A. Admissibility and first contact
 
-This appendix spells out [peakRange](../lean/Fusion/Geometry/Peak.lean). Choose positive $R,Q,D_c,B_c$, continuation tolerances $0\le\delta<R$, $0\le\eta<Q$, and stretch limit $V_c>1$. Let $F,T\ge0$ bound $|A|,|Z|$, with $|A_0|+\alpha U\le F$ and $|Z_0|+\gamma U\le T$. Require $K(R+Q)\le1/2$. Set $\Delta=K^2(R+Q)^3/12$. The [cell constraints](../lean/Fusion/Geometry/Bending.lean) are
+This appendix spells out [peakRange](../lean/Fusion/Geometry/Peak.lean). Choose positive $R,Q,D_c,B_c$, continuation tolerances $0\le\delta< R$, $0\le\eta< Q$, and stretch limit $V_c>1$. Let $F,T\ge0$ bound $|A|,|Z|$, with $|A_0|+\alpha U\le F$ and $|Z_0|+\gamma U\le T$. Require $K(R+Q)\le1/2$. Set $\Delta=K^2(R+Q)^3/12$. The [cell constraints](../lean/Fusion/Geometry/Bending.lean) are
 
 $$
  F+(L+T)m+I_{\max}+r_s+\Delta\le R,\qquad
@@ -186,7 +186,7 @@ $$
 
 Put $e=U+I_{\max}+r_s+\Delta$ and $e'=U+I_{\max}+mr_s+\Delta$. For some $l>0$ require $e+l\le d_0\le R-e-l$ and $e'+l\le c_0\le Q-e'-l$.
 
-A continuation from $(\sigma R,z_0)$ follows $(\sigma P(v),Y(v))$, $v\ge1$, with $P(1)=R$, $Y(1)=z_0$ and differentiable components satisfying $|vP'-P|\le\delta$, $|vY'+Y|\le\eta$. The first physical contact is on $x=\sigma D_c$ for $1<v\le V_c$, at a height in $[-B_c,B_c]$. For the [clearance test](../lean/Fusion/Geometry/Arrival.lean) define
+A continuation from $(\sigma R,z_0)$ follows $(\sigma P(v),Y(v))$, $v\ge1$, with $P(1)=R$, $Y(1)=z_0$ and differentiable components satisfying $|vP'-P|\le\delta$, $|vY'+Y|\le\eta$. The first physical contact is on $x=\sigma D_c$ for $1< v\le V_c$, at a height in $[-B_c,B_c]$. For the [clearance test](../lean/Fusion/Geometry/Arrival.lean) define
 
 ```math
 \begin{aligned}
@@ -197,11 +197,11 @@ A continuation from $(\sigma R,z_0)$ follows $(\sigma P(v),Y(v))$, $v\ge1$, with
 \end{aligned}
 ```
 
-Require $KM\le1/2$, $E_c<P_c$ and
+Require $KM\le1/2$, $E_c< P_c$ and
 
 ```math
 \begin{aligned}
- R+mQ+C_c+(1-m)e_c&<P_c,\\
+ R+mQ+C_c+(1-m)e_c&< P_c,\\
  P_c+C_c+mQ+(1-m)e_c&\le (R-\delta)V_c+\delta,\\
  mD_c+mF+T+I_{\max}+H_c&\le B_c .
 \end{aligned}

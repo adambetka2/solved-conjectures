@@ -46,7 +46,7 @@ D_t'(\beta)=324\,t^4\bigl(e_{3t,t}(\beta)-e_{3t,2t}(\beta)\bigr).
 
 **Theorem 4** (`small_of_slopeBound`). If the slope bound holds at every $c>3/5$, then every $\beta\ge0$ is small, so the gap holds at every β.
 
-*Proof.* Otherwise take the $c$ of Theorem 3. A coupling $b<c$ close to $c$ is small, so there are arbitrarily large $t$ with $D_t(b)\le97/100000$. As long as $D_t\le1/1000$ its slope is at most $M$, so for $c-b$ small enough it is still below $1/1000$ at $c$, which contradicts the choice of $c$.
+*Proof.* Otherwise take the $c$ of Theorem 3. A coupling $b< c$ close to $c$ is small, so there are arbitrarily large $t$ with $D_t(b)\le97/100000$. As long as $D_t\le1/1000$ its slope is at most $M$, so for $c-b$ small enough it is still below $1/1000$ at $c$, which contradicts the choice of $c$.
 
 The slope bound is **not proved** at every $c>3/5$. It allows any constant $M$ and only concerns boxes whose defect is still tiny. But it is a criterion and not an easier problem: at a first failing $c$ it is false by Theorem 4's proof, and where the defect decays exponentially in $t$ around $c$ it is expected to hold, so asking for it at every $c$ is probably equivalent to the conclusion.
 

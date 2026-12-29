@@ -8,7 +8,7 @@ For a map $X\colon\mathbb R^n\to\mathbb R^q$ let
 ```
 where $\mathop{\mathrm{Sym}}$ averages $\nabla^2X_r(e_{i_0},e_{i_1})\nabla^2X_r(e_{i_2},e_{i_3})$ over the three pairings of $`\{i_0,i_1,i_2,i_3\}`$. A map is periodic if it is smooth and invariant under translation by $\mathbb Z^n$, that is, a map from the flat torus. Write $S_k=\binom{n+k-1}{k}$.
 
-**Theorem.** Let $n\ge1$ and $q>S_2+S_4$. There is a set $\mathcal U$ of periodic maps $\mathbb R^n\to\mathbb R^q$, open and dense among periodic maps in the $C^\infty$ topology, with the following property. For every $Y\in\mathcal U$, every $m$ and every $r>0$ there are $s$ and $\varepsilon>0$ such that for every periodic $X$ with $`\|X-Y\|_{C^s}<\varepsilon`$ and every periodic pair $e=(e_2,e_4)$ of a symmetric $2$-tensor and a symmetric $4$-tensor with $`\|e\|_{C^s}<\varepsilon`$, there is a periodic $u$ with $`\|u\|_{C^m}<r`$ and
+**Theorem.** Let $n\ge1$ and $q>S_2+S_4$. There is a set $\mathcal U$ of periodic maps $\mathbb R^n\to\mathbb R^q$, open and dense among periodic maps in the $C^\infty$ topology, with the following property. For every $Y\in\mathcal U$, every $m$ and every $r>0$ there are $s$ and $\varepsilon>0$ such that for every periodic $X$ with $`\|X-Y\|_{C^s}<\varepsilon`$ and every periodic pair $e=(e_2,e_4)$ of a symmetric $2$-tensor and a symmetric $4$-tensor with $`\|e\|_{C^s}<\varepsilon`$, there is a periodic $u$ with $`\|u\|_{C^m}< r`$ and
 ```math
 \Psi(X+u)=\Psi(X)+e .
 ```

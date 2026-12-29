@@ -23,7 +23,7 @@ Write $n_i$ for a class size, $d_i$ for the number of monochrome triangles throu
 3\mid n_i,\quad m_i-m_j=6(n_i-n_j),\quad
 9h_i=21m_i+2(n_i-n_j)(n_i-n_k),\quad18m_i\le n_i^2+9n_i.
 ```
-Order the sizes $a\le b\le c$ and use subscripts $A,B,C$ in that order. From $m_A\ge-a$ one gets $c(99-c)\le126a$. If $a=0$ the labeling is constant. For $0<a\le18$ one has $2a\le c\le99-2a$. Thus $2a(99-2a)\le126a$, forcing $a=b=18$, $c=63$ and $m_A=-18$. Then $9h_A=-378$, impossible.
+Order the sizes $a\le b\le c$ and use subscripts $A,B,C$ in that order. From $m_A\ge-a$ one gets $c(99-c)\le126a$. If $a=0$ the labeling is constant. For $0< a\le18$ one has $2a\le c\le99-2a$. Thus $2a(99-2a)\le126a$, forcing $a=b=18$, $c=63$ and $m_A=-18$. Then $9h_A=-378$, impossible.
 
 For $a=21$ write $b=39-3u$, $c=39+3u$ with $0\le u\le6$. Let $r$ count the monochrome triangles of class $A$. Then
 ```math

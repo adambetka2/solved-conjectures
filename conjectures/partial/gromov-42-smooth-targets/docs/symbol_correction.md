@@ -13,7 +13,7 @@ This is a partial result. Put $r=q-s_n$. The outstanding range is $3(r+3)\le n$,
 1. **Stationary.** Uniform loss as defined below occurs at the prime $P_0$ setting the connection jets to zero. There is also a stationary witness of nullity two. The statement does not identify its kernel with $P_0$.
 2. **Moving.** The correction map at $P_0$ vanishes. There is one prime $P$ with uniform loss, a nonzero horizontal tangent and the nilpotent described below. For **every** minimal prime $Q$ over the multiplier ideal $I$ with $Q\subseteq P$, the nullity jumps from $1$ to $2$, $1$ to $3$, or $2$ to $3$. The starting nullity is measured at the generic point of the conormal cone of $Q$. The larger nullity occurs at a nonzero covector over $P$. The fields, covectors and jump sizes may depend on $Q$.
 
-[`components` and `general_reduction`](../lean/Gromov/CurvedNonlinear/Remaining/ComponentJump.lean) give the general inequality $0<j<k$, $k(r+k)\le n$ for these jumps $j\to k$. Once the stationary case is excluded, it suffices to find one such $Q$ per moving $P$ on which no admissible jump is possible.
+[`components` and `general_reduction`](../lean/Gromov/CurvedNonlinear/Remaining/ComponentJump.lean) give the general inequality $0< j< k$, $k(r+k)\le n$ for these jumps $j\to k$. Once the stationary case is excluded, it suffices to find one such $Q$ per moving $P$ on which no admissible jump is possible.
 
 ## The correction map
 
