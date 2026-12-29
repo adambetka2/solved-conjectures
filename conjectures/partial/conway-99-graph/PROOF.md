@@ -71,6 +71,18 @@ where $g$ counts induced $3\times3$ rook grids and $U$ counts squares in no pris
 
 Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vanishes. Try to prove that every vertex on an uncovered square then lies on at least three. Combining this with `double_bound` would rule out this case if the sharper local estimate holds. The other parameter ranges would still need an argument.
 
+**Induced triangles and ternary labels.** [`Conway99.Packing.triangle_packing`](lean/Conway99/TrianglePacking.lean) bounds the total number of triangles in two vertex-disjoint families by 21 if different triangles in each family have no edges between them. There is no restriction on edges between the two families. See the [projection argument and checks](docs/triangle_packing.md). [`Conway99.Ternary.monochromatic_bound`](lean/Conway99/TernaryResidual.lean) gives at least 39 monochromatic triangles for every labeling by $\mathbb F_3$ summing to zero on each triangle. See the [two moments and checks](docs/ternary_labels.md).
+
+**Ternary rank.** [`Conway99.Ternary.incidence_rank`](lean/Conway99/LabelDimension.lean) gives rank at least 89 over $\mathbb F_3$ for the 231 by 99 triangle incidence matrix. By [`star_dimension`](lean/Conway99/TernaryRank.lean) the subspace of the kernel vanishing at a vertex and all its neighbors has dimension at most three. Its nonzero weights belong to $\{54,60,66\}$ by [`supported_weight`, `weight_six` and `upper_weight`](lean/Conway99/SupportGap.lean). See the [direction count and checks](docs/ternary_rank.md).
+
+**Ternary fibers.** [`Conway99.Ternary.fiber_bound`](lean/Conway99/FiberMoments.lean) gives at least 24 vertices per color in any nonconstant ternary labeling with triangle sums zero. For an injection into a ternary vector space of size at most 243 with triangle sums zero, [`five_space`](lean/Conway99/ExtraTriples.lean) forces at least 1830 ordered zero-sum triples with a distinct nonadjacent first pair. See the [general inequality and checks](docs/ternary_fibers.md).
+
+**Triangle Gram matrix.** [`Conway99.Ternary.rank_identity`](lean/Conway99/LineRank.lean) and [`gram_rank`](lean/Conway99/LabelDimension.lean) give $\operatorname{rank}(J-BAB^t)=46-2\dim\ker B\ge26$ over $\mathbb F_3$, with $B$ the triangle incidence matrix. See the [comparison and checks](docs/line_rank.md).
+
+**Parity of square transport.** [`Conway99.Transport.odd_return`](lean/Conway99/OddWalks.lean) gives an odd closed walk from each ordered edge to itself using only moves to parallel opposite sides of squares. [`opposite_zero` and `skew_kernel`](lean/Conway99/OppositeSigns.lean) give the corresponding vanishing statements for integer matrices. See the [argument and checks](docs/odd_walks.md).
+
+**Short integer eigenvectors.** [`Conway99.Shift.below_marks` and `at_marks`](lean/Conway99/ShortMarks.lean) restrict the integer $-4$ eigenvectors with constant residue modulo nine up to the squared length of the graph marks. [`Sides.contact_limit`](lean/Conway99/NegativeSites.lean) bounds the contacts of negative sites in charge-two fields with entries in $[-1,1]$. See the [statements and checks](docs/short_marks.md).
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and

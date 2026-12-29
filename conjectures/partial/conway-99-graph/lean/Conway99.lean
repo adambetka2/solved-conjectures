@@ -14,6 +14,16 @@ public import Conway99.GridTrade
 public import Conway99.TripleExtension
 public import Conway99.BinaryIncidence
 public import Conway99.TriangleLifts
+public import Conway99.TrianglePacking
+public import Conway99.TernaryResidual
+public import Conway99.TernaryRank
+public import Conway99.LineRank
+public import Conway99.LabelDimension
+public import Conway99.ExtraTriples
+public import Conway99.OddWalks
+public import Conway99.ShortMarks
+public import Conway99.CornerProjection
+public import Conway99.CornerClosure
 public import Conway99.SrgSpectral
 public import Conway99.NoCayley
 public import Conway99.Automorphisms
