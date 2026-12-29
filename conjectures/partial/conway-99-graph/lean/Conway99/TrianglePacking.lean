@@ -74,7 +74,8 @@ lemma score (f : I × Fin 3 → ℚ) (c : ℚ) (hc : ∀ i, ∑ a, f (i, a) = c)
         (if i = j then 4 / 7 else 0) - (if i.1 = j.1 then 1 / 7 else 0) + 1 / 63 := by
     rcases i with ⟨i, a⟩
     rcases j with ⟨j, b⟩
-    simp only [projector, Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
+    simp only [projector, TriangleForest.projF, TriangleForest.onesMatrix,
+      Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
       Matrix.one_apply, Matrix.of_apply, s.site.injective.eq_iff, Prod.mk.injEq,
       SimpleGraph.adjMatrix_apply, s.induced]
     by_cases h : i = j <;> by_cases k : a = b <;> norm_num [h, k]

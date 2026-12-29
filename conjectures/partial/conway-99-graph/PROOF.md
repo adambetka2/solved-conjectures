@@ -85,6 +85,8 @@ Start with $P=849,\ g=52$. The total number of loose corners $8316+36g-12P$ vani
 
 **Crossing kernels.** [`Conway99.Transport.crossing_span`](lean/Conway99/CrossingSpan.lean) gives the whole rational $3$-eigenspace as the span of the kernels at [singular crossings](docs/crossing_span.md). The sign assignments may vary.
 
+**Triangle forests.** [`triangle_forest_classification`](lean/Conway99/TriangleForest.lean) gives a forest with 45 odd components for 27 distinct triangles whose paired differences project to rank 54 in the $3$-eigenspace. The [complementary determinant](docs/triangle_forest.md) depends only on the component sizes and edge counts between components.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and

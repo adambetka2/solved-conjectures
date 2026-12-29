@@ -1,8 +1,7 @@
 module
 
 public import Conway99.AdjacencyRigidity
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Conway99.RationalProjector
 
 @[expose] public section
 set_option autoImplicit false
@@ -13,63 +12,18 @@ open Matrix Finset
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-def projector (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℚ :=
-  (3 / 7 : ℚ) • 1 - (1 / 7 : ℚ) • G.adjMatrix ℚ + (1 / 63 : ℚ) • Matrix.of (fun _ _ => 1)
+abbrev projector (G : SimpleGraph V) [DecidableRel G.Adj] := TriangleForest.projF G
 
 omit [Fintype V] in
 lemma self_adjoint (G : SimpleGraph V) [DecidableRel G.Adj] :
-    (projector G)ᵀ = projector G := by
-  have a : (G.adjMatrix ℚ)ᵀ = G.adjMatrix ℚ := by
-    ext x y
-    simp [SimpleGraph.adjMatrix_apply, G.adj_comm]
-  rw [projector, transpose_add, transpose_sub, transpose_smul, transpose_one, transpose_smul,
-    a, transpose_smul]
-  rfl
+    (projector G)ᵀ = projector G := TriangleForest.projF_transpose
 
 lemma idempotent (h : G.IsSRGWith 99 14 1 2) :
-    projector G * projector G = projector G := by
-  let J : Matrix V V ℚ := Matrix.of fun _ _ => 1
-  let A := G.adjMatrix ℚ
-  have s (x y : V) : A x y = (Rigidity.edge G x y : ℚ) := by
-    simp [A, SimpleGraph.adjMatrix_apply, Rigidity.edge]
-  have aa : A * A = (12 : ℚ) • 1 + (2 : ℚ) • J - A := by
-    ext x y
-    have e := congrArg (Int.cast : ℤ → ℚ) (Rigidity.pair h x y)
-    push_cast at e
-    simp only [Matrix.mul_apply, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply,
-      Matrix.one_apply, smul_eq_mul, s, J, Matrix.of_apply]
-    simp_rw [Rigidity.symm (G := G) x]
-    rw [Rigidity.symm (G := G) y x]
-    simpa [mul_ite] using e
-  have aj : A * J = (14 : ℚ) • J := by
-    ext x y
-    have e := congrArg (Int.cast : ℤ → ℚ) (Rigidity.degree h x)
-    push_cast at e
-    simpa [Matrix.mul_apply, s, J] using e
-  have ja : J * A = (14 : ℚ) • J := by
-    have e := congrArg Matrix.transpose aj
-    have a : Aᵀ = A := by ext x y; simp [A, SimpleGraph.adjMatrix_apply, G.adj_comm]
-    rwa [transpose_mul, a, show Jᵀ = J from rfl, transpose_smul, show Jᵀ = J from rfl] at e
-  have jj : J * J = (99 : ℚ) • J := by
-    ext x y
-    simp [Matrix.mul_apply, J, h.card]
-  unfold projector
-  simp only [← show J = Matrix.of (fun _ _ => (1 : ℚ)) from rfl, ← show A = G.adjMatrix ℚ from rfl,
-    Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_smul, Matrix.smul_mul,
-    Matrix.one_mul, Matrix.mul_one, aa, aj, ja, jj]
-  module
+    projector G * projector G = projector G := TriangleForest.projF_mul_self h
 
 theorem dimension (h : G.IsSRGWith 99 14 1 2) :
     Module.finrank ℚ (LinearMap.range (projector G).mulVecLin) = 44 := by
-  have p : IsIdempotentElem (projector G).mulVecLin := by
-    change (projector G).mulVecLin * (projector G).mulVecLin = _
-    rw [Module.End.mul_eq_comp, ← Matrix.mulVecLin_mul, idempotent h]
-  have e := (LinearMap.IsIdempotentElem.isProj_range _ p).trace
-  have t : (projector G).trace = 44 := by
-    simp [Matrix.trace, projector, SimpleGraph.adjMatrix_apply, h.card]
-    norm_num
-  rw [Matrix.trace_mulVecLin_eq, t] at e
-  exact_mod_cast e.symm
+  rw [projector, TriangleForest.range_projF_eq_eigenspaceF h, TriangleForest.finrank_eigenspaceF h]
 
 omit [DecidableEq V] in
 lemma positive (u : V → ℚ) : 0 ≤ u ⬝ᵥ u :=
