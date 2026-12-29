@@ -2,7 +2,7 @@
 
 ## Question on 29 December 2026
 
-Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. For every finite simple graph with Mathlib parameters $99,14,1,2$ the [known interval](diagonal_moves.md) is $287\le m\le885$ for $m=\dim_{\mathbb Q}\mathrm{squareSpace}(G)$. The request was an upper bound near 300. **It was not proved.** This note records what such a bound would have to contain.
+Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. For every finite simple graph with Mathlib parameters $99,14,1,2$ the [known interval](diagonal_moves.md) was $287\le m\le885$ for $m=\dim_{\mathbb Q}\mathrm{squareSpace}(G)$. The request was an upper bound near 300. **It was not proved.** This note records what such a bound would have to contain.
 
 Use $k=\dim\mathrm{edgeKernel}$, $p=\dim\mathrm{periodSpace}$, $s=\dim\mathrm{silent}$, $b=\dim\mathrm{balancedSpace}$ and $g$ for the number of induced three-by-three grids, as in [grid tests](grid_tests.md).
 
@@ -19,13 +19,13 @@ Use $k=\dim\mathrm{edgeKernel}$, $p=\dim\mathrm{periodSpace}$, $s=\dim\mathrm{si
 | `square_grid_rigid` | If $p\le g$ then $m\le298+g$. |
 | `square_three_hundred` | If $m\le300$ then $g\le14$. |
 
-The values $p=k=s=0$ give $m=298$ and $b=67$. These lie inside the proved intervals $287\le m\le885$ and $45+s\le b\le859$. The lower bound for $m$ cannot pass 298 without a proof that $p>0$. A sharp upper bound in the case $p=0$ stops at $298-k$. The two dimension counts therefore need an additional relation between $p$ and $k$ before they can exclude a graph.
+The values $p=k=s=0$ give $m=298$ and $b=67$. These lie inside the proved intervals, [now](edge_rank.md) $288\le m\le790$, and $45+s\le b\le859$. The lower bound for $m$ cannot pass 298 without a proof that $p>0$. A sharp upper bound in the case $p=0$ stops at $298-k$. The two dimension counts therefore need an additional relation between $p$ and $k$ before they can exclude a graph.
 
 The target of 300 includes the statement $g\le14$. The [prism inequalities](../lean/Conway99/PrismBounds.lean) give $24P+45g\le22869$ for $P$ prisms. A grid contains six prisms and a prism lies in at most one grid, so $g\le121$. The last step is not in Lean.
 
 ## Second moment
 
-These calculations are on paper and are not in Lean. For the operator $Z$ of [diagonal moves](diagonal_moves.md) and a square $q=xuyv$ with impulse $d$,
+The upper bound $\operatorname{tr}Z^2\le232848+3P$ is `prism_moment_bound` in [ExactMoment](../lean/Conway99/ExactMoment.lean). The exact formula below, including the cube term, is on paper only. For the operator $Z$ of [diagonal moves](diagonal_moves.md) and a square $q=xuyv$ with impulse $d$,
 $$
  \tfrac14\|Zd\|^2=108+\tfrac12(\varepsilon_q+c_q-h_q).
 $$
@@ -55,7 +55,7 @@ A classification of the period space would do it. The [converse in the grid note
 
 ## Verification
 
-Run `lake env lean conjectures/partial/conway-99-graph/lean/Conway99/SquareValue.lean` from the repository root. The six statements compiled with only `propext`, `Classical.choice` and `Quot.sound`. They are arithmetic consequences of earlier statements and had no separate statement review or independent kernel replay. The module is built through the `Conway99.+` glob and is not yet listed in [Conway99.lean](../lean/Conway99.lean) or [Audit.lean](../lean/Conway99/Audit.lean), which other work was editing.
+Run `lake env lean conjectures/partial/conway-99-graph/lean/Conway99/SquareValue.lean` from the repository root. The six statements compiled with only `propext`, `Classical.choice` and `Quot.sound`. They are arithmetic consequences of earlier statements and had no separate statement review. Their joint export with [the edge rank statements](edge_rank.md#verification) passed the independent kernel. The module is built through the `Conway99.+` glob and is not yet listed in [Conway99.lean](../lean/Conway99.lean) or [Audit.lean](../lean/Conway99/Audit.lean), which other work was editing.
 
 ```sh
 cd conjectures/partial/conway-99-graph/experiments

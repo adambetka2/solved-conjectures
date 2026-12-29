@@ -342,3 +342,18 @@ $$
  b+k+n\le 233+2z_x.
 $$
 Finding any $x$ with $z_x\le33$ would suffice for $b\le299$. The stronger observation problem asks whether some $x$ has $z_x=0$. To continue to $b\le99$ using the same argument one needs to save $67$ more dimensions in the image than are lost to the kernel, or use another independent constraint. For propagation the first step is to determine the restriction of $M$ to $N[x]\times N[x]$ when the 84 observations vanish. The proposed calculation uses commutation with $A$, equal opposite diagonals and vanishing of the positive component on the edges. This tests all graphs, including those without grids or symmetries.
+
+## Observation result
+
+The [observation theorems](../lean/Conway99/BalancedObservation.lean) and [neighborhood theorems](../lean/Conway99/BalancedNeighborhood.lean) give a partial result. For every $x$ let $r_x$ be the rank of the 84 observations. The first-part map on $\mathcal W$ has image $\mathcal M$ and kernel the full negative forms with equal square diagonals, of dimension $n+1$. Thus `field_rank`, `field_dimension` and `observation_bound` give
+$$
+r_x+z_x=q+1,\qquad
+b+k+n\le 65+2(r_x+z_x)\le233+2z_x.
+$$
+Only the last inequality between $b+k+n$ and $233+2z_x$ is the statement of `observation_bound`. The middle expression follows by substituting $q=n+t$ in `matching_interval`.
+
+For $M$ in the kernel of the 84 observations, the row sum at $x$ is zero and $(MA)_{xx}=-4M_{xx}$. These give $M_{xx}=0$. For a triangle $xij$ the two edge equations are $M_{xj}=-4M_{xi}$ and $M_{xi}=-4M_{xj}$, forcing both entries to vanish. Thus the whole row and column vanish. Commutation gives $\sum_{i\sim x}M_{yi}=0$ at every $y$. For distinct nonadjacent neighbors $i,j$ of $x$ the opposite diagonal contains $x$, so $M_{ij}=0$. On a triangle $xij$ the sum identity now gives $M_{ii}=M_{jj}=-M_{ij}$. This leaves at most seven parameters on the principal block indexed by $N[x]$.
+
+**Remaining gap.** The seven parameters describe only that block. The entries outside it are uncontrolled by this argument. `observation_window` proves the implication from some $z_x\le33$ in each graph to $b\le299$ in every graph. `observation_ceiling` proves the corresponding implication for $z_x=0$ and $b\le233$. Both premises remain open. The unconditional bound from [`edge_gap_bounds`](../lean/Conway99/EdgeGap.lean) is $47+s\le b\le848+s\le858$. Neither the 100 nor the 101 lower target has been reached.
+
+The nine new theorem statements passed blind review. The joint export of 125 statements, including the two from the parallel `BalancedSurplus` work, passed `leanchecker-paranoid --from-export` with the default kernel. All 125 axiom lists contain only `propext`, `Classical.choice` and `Quot.sound`. To reproduce the joint check, use the commands above with `BalancedNeighborhood` as the build, import and export module. Add `,Observation,Neighborhood` after `Reflection` inside the braces and use `awk '{sub(/[.][{].*/,"",$2); print "Conway99.Correspondence."$2}'` to remove explicit universe annotations from the declaration names.

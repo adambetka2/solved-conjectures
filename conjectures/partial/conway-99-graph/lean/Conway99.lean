@@ -307,3 +307,5 @@ public import Conway99.DimensionTargets
 public import Conway99.DistantRank
 public import Conway99.JointRank
 public import Conway99.SlopeEnergy
+public import Conway99.PrimitiveRank
+public import Conway99.ParallelModes

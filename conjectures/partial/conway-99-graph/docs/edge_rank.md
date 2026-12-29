@@ -1,0 +1,60 @@
+# Rank with edge weights
+
+## Statement on 29 December 2026
+
+Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. For every finite simple graph with Mathlib parameters $99,14,1,2$ and no symmetry assumption, let $m$ be the dimension over $\mathbb Q$ of the [square space](square_correspondence.md). The theorems [`prism_upper`](../lean/Conway99/ExactMoment.lean) and [`thin_upper`](../lean/Conway99/ThinRank.lean) give
+$$
+m\le861,\qquad m\le790 .
+$$
+The previous bound was [865](joint_trace.md). With the lower bound of [the edge gap](edge_gap.md) the interval is $288\le m\le790$. It is compatible with existence. By [the value of $m$](square_value.md) a contradiction from this dimension needs $m\le286$, and no bound near 300 is proved here.
+
+## Prisms in the second moment
+
+Use $A,L,P$ and $Z(X)=P(A(PX)A)$ from [the two-endpoint calculation](diagonal_moves.md). That calculation dropped two nonnegative terms at each ordered pair of opposite corners. One counts the tips over the two sides of the square that are not joined. The other is the same count with the square and its image exchanged, so both have the same total. A square with $\varepsilon$ prisms on it has $2-\varepsilon$ unjoined pairs of tips. Summing over the 8316 ordered nonedges gives
+$$
+\operatorname{tr}Z^2\le232848+3p\le235404
+$$
+where $p\le852$ is the number of prisms. This is `prism_moment_bound`. The [joint rank test](joint_trace.md) with $(f,g,l,z)=(3,1,120,57)$ gives 861.
+
+## Edge weights
+
+The approach of [the edge extension](edge_extension.md) had been set aside before a bound was proved. It is completed here in a different form.
+
+Call a symmetric matrix $B$ supported on edges thin if its row sums and its sums over triangles vanish. Thin matrices form a space of dimension 364. Let $W_B$ be the [section](../lean/Conway99/EdgeSection.lean) and $S(B)=\partial W_B=[A,W_B]-B$. Let $K=f(Z+12P)+gT+lD$ be the operator of the joint test. It vanishes on the square space. Since $L([A,W_B])=0$ and $W_B\mathbf1=0$,
+$$
+K S(B)=-f\,P(ABA),\qquad \langle S(B),K S(C)\rangle=f\big(12\langle B,C\rangle+\langle B,ACA\rangle\big).
+$$
+On thin weights $\langle B,ACA\rangle=\langle B,(H-1)C\rangle$, where $H$ sums over the twelve opposite edges. Thus $K$ is small on the image of $S$ compared with its average, and rescaling that image makes the rank estimate sharper.
+
+For a self-adjoint $K$, any $S$ and $t\ge0$, the operator $K(1+tSS^*)$ is self-adjoint for the positive form $\langle X,(1+tSS^*)Y\rangle$ and its range lies in the range of $K$. The theorem [`weighted_rank`](../lean/Conway99/EntryTrace.lean) is
+$$
+2z\big(\operatorname{tr}K+t\operatorname{tr}S^*KS\big)-\big(\operatorname{tr}K^2+2t\|KS\|^2+t^2\operatorname{tr}(S^*KS)^2\big)\le z^2\operatorname{rank}K .
+$$
+
+## The three traces
+
+The [projection onto thin weights](../lean/Conway99/ThinProjection.lean) is $\Theta=Q-Q\,e\,q\,\ell\,Q$. Here $Q$ removes the average over each triangle, $\ell$ takes row sums, $e(g)_{ij}=g_i+g_j$ and $q=\tfrac3{11}E+\tfrac16F$. Its trace is $462-98=364$.
+
+* For a square with impulse $d$, the entries of $AdA$ on edges have squares summing to at most 104. At most eight triangles carry two entries of opposite sign, and none carries two of the same sign. Hence [$\|Q(AdA)\|^2\le80$](../lean/Conway99/ImpulseTrim.lean), which gives $\|KS\|^2\le41580f^2$.
+* Removing triangle averages from the twelve opposite edges gives [$\|QH\|^2\le5544$](../lean/Conway99/OppositeTrace.lean).
+* For opposite edges $xy$ and $ab$ with third vertices $z$ and $c$, the matching entry of the vertex correction is at most $1/198$, with equality when $zc$ is an edge. There are $1386\cdot12$ ordered pairs, so $\operatorname{tr}(\Theta H)\ge-84$.
+
+With $h=\operatorname{tr}(\Theta H)$ these give $\operatorname{tr}S^*KS=f(4004+h)$ and $\operatorname{tr}(S^*KS)^2\le f^2(49588+22h)$. Taking $(f,g,l,t,z)=(2,1,81,\tfrac{17}{20},42)$ forces $2079-m\ge1289$.
+
+## What remains in this test
+
+Numerical optimization with the remaining losses removed, namely the cube count, the exact trace on the 44 negative directions and the vertex part of $\|KS\|^2$, gives about 768. This is a floating-point estimate outside Lean. The gap from there to 298 needs higher moments or a different argument, as described in [the value of $m$](square_value.md#higher-moments).
+
+## Verification
+
+Run `lake build +Conway99.ThinRank` from the repository root. The theorem `thin_bounds` states $288\le m\le790$ and $57\le\dim P_c\le559$ for the [primitive space](square_correspondence.md#testing-lifts-from-edge-weights) of any triangle ordering $c$. The axiom lists of the twelve statements below contain only `propext`, `Classical.choice` and `Quot.sound`. Their joint export, together with the six statements of [SquareValue](../lean/Conway99/SquareValue.lean), passed `leanchecker-paranoid --from-export`.
+
+```sh
+roots=(prism_moment_bound prism_square_moment prism_upper weighted_rank thin_trace impulse_trim
+  sandwich_trim opposite_norm thin_opposite thin_rank_test thin_upper thin_bounds)
+export_path=$(mktemp)
+lake env leanexport Conway99.ThinRank -- "${roots[@]/#/Conway99.Correspondence.}" > "$export_path"
+lake env leanchecker-paranoid --from-export "$export_path"
+```
+
+The modules are [ExactMoment](../lean/Conway99/ExactMoment.lean), [EntryTrace](../lean/Conway99/EntryTrace.lean), [ThinProjection](../lean/Conway99/ThinProjection.lean), [ImpulseTrim](../lean/Conway99/ImpulseTrim.lean), [OppositeTrace](../lean/Conway99/OppositeTrace.lean) and [ThinRank](../lean/Conway99/ThinRank.lean). They are built through the `Conway99.+` glob and are not yet listed in [Conway99.lean](../lean/Conway99.lean), [Audit.lean](../lean/Conway99/Audit.lean) or [PROOF.md](../PROOF.md), which other work was editing. No search of prior work was made for this estimate, so priority is unchecked.

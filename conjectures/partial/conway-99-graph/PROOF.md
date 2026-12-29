@@ -121,6 +121,8 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Joint trace.** [The correlation between the two moves](docs/joint_trace.md) gives $2\operatorname{tr}(ZT)+\operatorname{tr}(T^2)\le6237$ by [`joint_trace`](lean/Conway99/JointTrace.lean). Combining it with a correction on skew edge matrices gives $m\le865$ by [`slope_upper`](lean/Conway99/SlopeEnergy.lean). With [`edge_gap_bounds`](lean/Conway99/EdgeGap.lean), this leaves $288\le m\le865$ and $47+\kappa\le b\le848+\kappa\le858$.
 
+**Primitive rank.** [The complex span of the primitive blocks](docs/primitive_rank.md) has dimension $m-231$ by [`pencil_dimension`](lean/Conway99/PencilDimension.lean). Every hypothetical graph forces a nonzero $44$ by $54$ block of rank at most 40 by [`forced_rank`](lean/Conway99/PrimitiveRank.lean). At rank at most 41, [`forced_equations`](lean/Conway99/PrimitiveRank.lean) allows 17 additional polynomial equations vanishing at zero. Excluding every nonzero block of rank at most 41 would give $m\le270$. That exclusion is open.
+
 ## Proof
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
