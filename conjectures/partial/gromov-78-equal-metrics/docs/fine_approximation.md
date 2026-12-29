@@ -6,4 +6,4 @@ Fix positive integers $n,q$ and $k\ge 2$. For any positive integer $r$ or $r=\in
 
 The construction adds a common large scalar to each target coordinate and records the scalar separately. Use square roots of integers for grid vertices. This gives small comparable edges on each relevant box. Move each vertex to its required image in finitely many steps scheduled at its own rate, and use locality to pass from finite updates to the whole grid. Smooth using locally finite sets of centers. For the immersion condition vary the weights in the directions of the chords of the active centers.
 
-The full proofs are [fine_threshold and fine_immersions](../lean/Gromov/EqualMetrics/FineThreshold.lean). The second assertion leaves the intermediate immersion dimensions open.
+The full proofs are [fine_threshold and fine_immersions](../lean/Gromov/EqualMetrics/FineThreshold.lean). For obstructions inside the intermediate immersion range see [codimension one](normal_motions.md) and [higher codimension](normal_planes.md).

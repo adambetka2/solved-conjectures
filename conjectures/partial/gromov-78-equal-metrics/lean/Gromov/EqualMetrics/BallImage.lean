@@ -41,8 +41,8 @@ lemma antipodal_bound {H : R n → R n} {x y : R n} {t : ℝ} (ht : |t| ≤ 1)
   rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ) < 2)] at hs
   linarith
 
-lemma ball_image {H : R n → R n} (hc : Continuous H)
-    (h : ∀ x : R n, ‖x‖ ≤ 1 → ‖H x - x‖ < 1/4) : ball 0 (1/4) ⊆ range H := by
+lemma ball_witness {H : R n → R n} (hc : Continuous H)
+    (h : ∀ x : R n, ‖x‖ ≤ 1 → ‖H x - x‖ < 1/4) : ball 0 (1/4) ⊆ H '' closedBall 0 1 := by
   intro y hy
   rw [mem_ball,dist_zero_right] at hy
   let F (z : R n × ℝ) := (1+z.2) • (H z.1 - y)
@@ -61,10 +61,14 @@ lemma ball_image {H : R n → R n} (hc : Continuous H)
   rcases (abs_eq zero_le_one).mp hv with ht|ht
   · subst t
     rw [sub_self,zero_smul] at he
-    exact ⟨x,sub_eq_zero.mp ((smul_eq_zero.mp he).resolve_left (by norm_num))⟩
+    exact ⟨x,mem_closedBall_zero_iff.mpr hx,sub_eq_zero.mp ((smul_eq_zero.mp he).resolve_left (by norm_num))⟩
   · subst t
     rw [add_neg_cancel,zero_smul] at he
-    exact ⟨-x,sub_eq_zero.mp ((smul_eq_zero.mp he.symm).resolve_left (by norm_num))⟩
+    exact ⟨-x,mem_closedBall_zero_iff.mpr (by rwa [norm_neg]),sub_eq_zero.mp ((smul_eq_zero.mp he.symm).resolve_left (by norm_num))⟩
+
+lemma ball_image {H : R n → R n} (hc : Continuous H)
+    (h : ∀ x : R n, ‖x‖ ≤ 1 → ‖H x - x‖ < 1/4) : ball 0 (1/4) ⊆ range H :=
+  (ball_witness hc h).trans (image_subset_range _ _)
 
 lemma derivative_detects {H : R n → R n} (hc : Differentiable ℝ H)
     (h : ∀ x : R n, ‖x‖ ≤ 1 → ‖H x - x‖ < 1/4) :
