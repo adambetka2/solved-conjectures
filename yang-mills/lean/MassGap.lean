@@ -15,6 +15,7 @@ public import MassGap.QuantumRigidity.SUNPlaquetteVariance
 public import MassGap.QuantumRigidity.CornerOverlap
 public import MassGap.QuantumRigidity.WilsonTrace
 public import MassGap.QuantumRigidity.CompactTrace
+public import MassGap.QuantumRigidity.PeriodicLattice
 
 @[expose] public section
 
