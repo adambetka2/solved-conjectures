@@ -35,7 +35,7 @@ $$
 $$
 At least $18$ components are isolated vertices and $1\le s_i\le55$. The selected triangles have disjoint edges, which gives $3(s_i-1)\le e_{ii}$. [`component_spectral_bounds`](../lean/Conway99/ComponentArithmetic.lean) gives $2s_i^2\le 11e_{ii}+44s_i$ and $11e_{ii}<33s_i+2s_i^2$.
 
-These conditions apply to any full-rank selection. They do not assert that a family of simultaneous crossings has full rank.
+The [binary basis construction](binary_bases.md#forests-through-a-triangle-or-pair) supplies a full-rank selection through every triangle and forces $k\equiv1\pmod4$ for these selections. They do not assert that a family of simultaneous crossings has full rank.
 
 ## Verification
 

@@ -8,7 +8,7 @@ Write $N,N(L),N(L,M)$ for the total number of bases and the numbers containing a
 $$
  N(L,M)\equiv 1+\det(B_L^T A B_M)\pmod 2.
 $$
-By [`odd_card_pairTriangleBases_iff_graph`](../lean/Conway99/PairInteraction.lean), this is odd exactly when the two triangles intersect in one vertex or are disjoint with at most one edge between them. An even count may be positive.
+By [`odd_card_pairTriangleBases_iff_graph`](../lean/Conway99/PairInteraction.lean), this is odd exactly when the two triangles intersect in one vertex or are disjoint with at most one edge between them. Even parity alone does not determine whether the count vanishes.
 
 Every binary basis lifts to a rational basis of $\ker(A_{\mathbb Q}-3I)$ by taking the differences $[e_x-e_z,e_y-e_z]$ and projecting with [`projE`](../lean/Conway99/RationalProjector.lean). Thus a rational projected basis exists through each triangle and through each pair with odd inclusion count. See [`exists_rationalTriangleBasis_mem` and `exists_rationalTriangleBasis_pair`](../lean/Conway99/BinaryBases.lean).
 
@@ -20,12 +20,23 @@ The integral matrix $R=11A_{\mathbb Z}+44I-2J_{99}$ has $R^2=77R$ and trace $77\
 
 For an ordered set of paired differences $D$ from a binary basis, $\det(D^T R D)$ is odd by [`isBinaryTriangleBasis_iff_odd_integralGram_det`](../lean/Conway99/BinaryBases.lean). Over $\mathbb Q$ the Gram matrix of the projected columns is $D^T R D/77$, so the columns are independent.
 
+## Forests through a triangle or pair
+
+Use the notation of [triangle forests](triangle_forest.md). For **every** binary basis $U$, every choice of orderings and every bijection from $\mathrm{Fin}\,27$ onto $U$, [`binary_basis_forest`](../lean/Conway99/BasisForest.lean) gives a selection with $\operatorname{rank}(PD)=54$ and $\det(D^T(A_{\mathbb Z}+4I)D)$ odd. Its two-edge graph is a forest with $45$ odd components, at least $18$ of them isolated. For every indexing of the components,
+$
+  \det M=121k,\qquad
+  \det(D^T(A_{\mathbb Z}+4I)D)=11\cdot7^{10}k,\qquad
+  k>0,\quad k\equiv1\pmod4.
+$
+
+The rational projected columns are the earlier basis after reindexing. Modulo two the edge Gram matrix becomes the binary Gram matrix up to the same permutation of rows and columns. Its determinant is one, forcing the odd branch of the forest congruence. [`forest_through_face` and `forest_through_pair`](../lean/Conway99/BasisForest.lean) yield such a forest through any prescribed triangle or any two distinct unlinked triangles. They impose no condition on which flips are pivotal at an orientation.
+
 ## Verification
 
 ```sh
-lake build +Conway99.BinaryBases
+lake build +Conway99.BasisForest
 lake env lean --stdin <<'LEAN'
-import Conway99.BinaryBases
+import Conway99.BasisForest
 #print axioms Conway99.Transport.det_sum_binary_blocks
 #print axioms Conway99.Transport.binaryAdj_sq
 #print axioms Conway99.Transport.Corners.sum_binaryBlock_form
@@ -65,5 +76,11 @@ import Conway99.BinaryBases
 #print axioms Conway99.Transport.exists_rationalTriangleBasis_mem
 #print axioms Conway99.Transport.exists_rationalTriangleBasis_pair
 #print axioms Conway99.Transport.binary_basis_parity_theorem
+#print axioms Conway99.Transport.selection_entry
+#print axioms Conway99.Transport.selection_rank
+#print axioms Conway99.Transport.selection_gram
+#print axioms Conway99.Transport.binary_basis_forest
+#print axioms Conway99.Transport.forest_through_face
+#print axioms Conway99.Transport.forest_through_pair
 LEAN
 ```
