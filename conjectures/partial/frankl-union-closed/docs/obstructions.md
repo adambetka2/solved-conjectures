@@ -116,3 +116,31 @@ This fails. Let $D$ be a full cube on $n>4$ points with top $V$, followed by two
 For $Y\subseteq V$, the lower interval is Boolean. Each intersection mass is at least its contribution from the product law, so $C_P(Y)\le \lambda^{-1}(p(1-p))^{-|Y|}$. For $Y\ne V$ this gives $P(Y)C_P(Y)\le(1-p)^{n-2|Y|}$. Summing their weighted logarithms gives at most $\lambda n(1-2p)\log(1-p)+O(np^n)$. This is negative of order $n$.
 
 At $V$ the logarithm is at most $O(n)$ and the probability is $O(1/n)$. For either new top the only nonzero Möbius values are at that row and its predecessor. Thus $P(C)C_P(C)\le 1/6+n/8$ and $P(T)C_P(T)=6$. The entire sum is negative for large $n$. The extra mass on the two upper rows is essential to this construction. It does not give a violation for the uniform distribution.
+
+## Products of balanced families
+
+Even if two finite families $A,B$ are both balanced on every coordinate, the inequality $|A\wedge B|^2\ge |A||B|$ can fail. The operation takes all distinct pairwise intersections.
+
+Use two sides of five groups each, with eight positions in each group. Take the whole cube as $A$. For a row of $B$ choose the first side or the second side. On that side include all but one position in each group, choosing the missing position independently. On the other side include just one position in each group, using the same index throughout those five groups.
+
+Each coordinate occurs with probability $(7/8+1/8)/2$ for a uniform row. We have $|A|=2^{80}$ and $|B|=2\cdot8^6=2^{19}$. The intersections form the lower shadow of $B$, meaning all subsets of its members. For a fixed side and a fixed shared index there are at most $2^{40+5}$ such sets. Thus $|A\wedge B|^2\le 2^{98}<2^{99}=|A||B|$. Taking the intersection closure of $B$ leaves its lower shadow unchanged, but also changes its uniform law. The example uses a balanced $B$ without intersection closure.
+
+## Mixtures preserved by deletions
+
+Consider a family $D$ of masks and a random choice of a nonempty intersection-closed family $B$, with $B\wedge D\subseteq B$ for every choice. Even if every coordinate has probability above half when we first choose $B$ and then a uniform row in $B$, it need not follow that $\mathbb E\log |B|\ge\log|D|$.
+
+Use 1000 positions and let $D$ consist of the full set and all subsets of size at most 100. Choose a uniformly random permutation, let $S$ be the first 730 positions and $T$ the first 290. Take for $B$ all subsets of $S$ of size at most 100 together with the whole interval $[T,S]$. Intersections preserve the family, and masking with a proper member of $D$ gives a set of size at most 100 in $S$.
+
+Write $a=\sum_{j=0}^{100}\binom{730}{j}$. Then $a<2^{417}$ and $|D|>2^{464}$, by the binomial sums. For example $a\le \binom{730}{100}/(1-100/631)$ by the ratio of successive terms, and $|D|\ge\binom{1000}{100}$. We have $|B|=a+2^{440}<|D|$. The mean row size within the interval is $290+440/2=510$, hence the overall mean exceeds $510\cdot 2^{440}/(2^{440}+2^{417})>500$. All positions have the same frequency by permutation symmetry. This rules out the proposed size comparison under this averaging. The mixture does not have the constraint of equal total weight on each row of a given closed family.
+
+## Testing only one point in a mixture
+
+Take four points $V=\{x,a,b,c\}$. In the notation of the [product form](../PROOF.md#a-quadratic-form-on-subfamilies), consider a law on blocks in the power set. Put probability $1/10$ on $D=2^V\setminus\{\{x\}\}$, probability $299/1000$ on each $B_j=\{\{j\},\{j,x\}\}$ for $j=a,b,c$, and probability $3/1000$ on $C=\{V\}$. These blocks are union-closed. Drawing a block and then a uniform row gives probability $7/150+897/2000+3/1000<1/2$ at $x$ and $8/150+299/1000+3/1000<1/2$ at each other point.
+
+For a block $A$ varying at $x$ let $A_0,A_1$ be its two sections and $p=|A_1|/|A|$. The first variation for the split at $x$ requires
+$$\mathbb E_B \left[\log_2 |A\vee B|-(1-p)\log_2|A_0\vee B|-p\log_2|A_1\vee B|\right]\le \tfrac12 h(p),$$
+where $h$ denotes binary entropy in bits.
+
+For $A=B_j$ the bracket is $1/2$ for the three partners $B_k$ and for $D$, since adjoining $j$ to $D$ gives the full cube above $j$. For $C$ it is zero. For $A=D$ one has $p=7/15$ and the three values against $B_j,D,C$ are $p,-p\log_2 p,0$. The expected value is less than $h(p)/2$. Indeed $-\log_2 p<11/10$ by $(15/7)^{10}<2^{11}$, so the expectation is less than $1.007p$. Concavity gives $h(p)\ge (2/15)h(1/4)+13/15> 29/30$ using $h(1/4)>3/4$, and $1.007p<29/60$.
+
+Thus every split at this one point passes its strict first-variation test. The other points do not have this property. This law does not give a uniform distribution on the rows of its support. It is not a feasible minimizer of the row-constrained problem.

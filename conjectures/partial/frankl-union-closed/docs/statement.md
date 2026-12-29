@@ -29,3 +29,15 @@ Call a nonempty union-closed family tight if all degrees are at most half the fa
 Select a smallest tight family which is not a block cube, if one exists. Prove that the family has a point of degree exactly half and that at any such point each of the two sections contains a point of degree strictly above half its own size. The sections are obtained by fixing the point to be absent or present, omitting it afterwards. The two points above half must be different. The intended comparison also asks what follows for ordered compressions of the two complementary sections. This uses the notion of tightness in [Long](https://hexagonmath.org/pdf/2612.06957v1#page=1). A counterexample to the original conjecture supplies a tight family which is not a block cube.
 
 If one section is a block cube, the other is closed under adjoining each of its blocks. Encode the parts missing from the blocks, keeping the exterior fixed. These encodings form a downset. Use the upper bound on the average size of a member of a downset to constrain how many different exteriors can occur.
+
+## Products of subfamilies
+
+For a fixed nonempty finite union-closed family $F$ of finite sets write $\mathcal B$ for the nonempty union-closed subfamilies of $F$. For $A,B\in\mathcal B$ put $A\vee B=\{a\cup b:a\in A,b\in B\}$ and
+
+$$K(A,B)=|A||B|\left(2\log|A\vee B|-\log |A|-\log|B|\right).$$
+
+Use coefficients $w_A\ge0$ satisfying $\sum_{A\ni a} w_A=1$ for every $a\in F$. The quadratic expression is $Q(w)=\sum_{A,B\in\mathcal B}w_Aw_BK(A,B)$. The target reduction is that any counterexample has a minimum with $Q(w)<0$ and at this minimum the linear functional with coefficients $\sum_B w_B K(A,B)$ cannot decrease under any feasible replacement, including splitting a positive block into two union-closed parts. Test when that inequality must be strict. The initial negative test uses the two fibres at a used point as in [Long, Lemmas 2 and 3](https://hexagonmath.org/pdf/2612.06645v2#page=2). The minimization keeps the full distribution on rows, allowing overlapping subfamilies.
+
+The goal is to rule out the joint conditions imposed by all replacements. Nonnegativity of the quadratic expression for every family would be false. Even a single point occurring in fewer than half the rows gives a negative test.
+
+For any point $i$ varying within some block of positive weight at the minimum, ask whether the total mass $\sum_{A:i\in\bigcup A}|A| w_A$ must strictly exceed $|F|/2$. This uses the weights of whole blocks. The actual occurrence count is $\sum_A w_A d_A(i)=d_F(i)$, which would be strictly below $|F|/2$ in a counterexample.

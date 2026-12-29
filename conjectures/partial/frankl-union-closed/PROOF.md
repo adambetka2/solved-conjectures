@@ -308,6 +308,75 @@ Take an inclusion-minimal set outside $A$ hitting all strict extensions in $G$. 
 
 I have not excluded these equal sections. The two opposite degree imbalances and the missing singleton trace are simultaneous requirements.
 
+### Simultaneous compression of the sections
+
+For an equal partition as above put $V=\bigcup F$, $D=\{V\setminus A:A\in G\}$ and $E=\{V\setminus R:R\in U\}$. Write $G_i$ for the rows of $G$ through $i$ and $N_i(K)$ for the number of $T\in K$ disjoint from at least one row of $G_i$.
+
+[Frankl.EqualSections.comparison](lean/Frankl/SectionMarks.lean) gives, for $i\in V$, any compression $K$ of $D$ and any compression $J$ of $E$,
+
+$$d_G(i)+N_i(J\setminus K)\le d_U(i)+N_i(K\setminus J).$$
+
+Indeed $N_i(K)=d_G(i)$ and $N_i(J)\le d_U(i)$. For the latter, a compressed row contained in some $V\setminus A$ with $A\in G_i$ comes from an original row of $E$ also contained in $V\setminus A$. This follows from preservation under intersection with $V\setminus A$. For $K$ one has the converse by taking the original row itself as the containing mask. Subtract the common count. See [Frankl.Squeeze.seen_eq, Frankl.Squeeze.seen_le and Frankl.Squeeze.seen_gap](lean/Frankl/MarkedRows.lean).
+
+Now use the **same list of coordinates**, containing every member of $V$, for both compressions. The [sweep](lean/Frankl/MarkedRows.lean) processes the list from right to left. Repetitions are allowed. For every $M\in E$ and $T\in K$ one has $M\cap T\in J$, by induction on the list. Hence each $T\in K\setminus J$ meets every row of $U$. Each member of $K$ is shattered by $G$ and each member of $J$ is shattered by $U$. Indeed the compressed families are downsets, one compression cannot create a shattered set, and complementation in $V$ preserves shattering.
+
+[Frankl.EqualSections.opposite](lean/Frankl/SectionMarks.lean) applies for every $i\in\bigcup G$ with $d_G(i)>d_U(i)$. For every such list both of the following sets exist.
+
+* Some $T\in K\setminus J$ is shattered by $G$, meets every row of $U$ and misses at least one row of $G_i$.
+* Some $S\in J\setminus K$ is shattered by $U$, misses at least one row of $U$ and meets every row of $G_i$.
+
+The strict inequality $N_i(J\setminus K)<N_i(K\setminus J)$ gives both witnesses since $|K|=|J|$. Neither witness has to be the same for different orders.
+
+## A quadratic form on subfamilies
+
+Take a finite union-closed family $F$ of finite sets, $m=|F|$. The blocks $\mathcal B$ are **all** its nonempty union-closed subfamilies. Assign a nonnegative real weight $w_A$ to each block, with
+
+$$\sum_{A\in\mathcal B:\,a\in A}w_A=1\quad(a\in F).$$
+
+The blocks can overlap. Then $\sum_A|A|w_A=m$ and $\sum_Aw_A d_A(i)=d_F(i)$ for every point $i$, by [Frankl.Mixture.Represents.total and Frankl.Mixture.Represents.degree](lean/Frankl/MixtureMass.lean). The Lean definition bounds all coefficients by one, automatic on blocks by these row equations. Coefficients outside $\mathcal B$ never enter the sums and can be set to zero.
+
+For $A\vee B=\{a\cup b:a\in A,\ b\in B\}$, define
+
+$$K(A,B)=|A||B|\left(2\log |A\vee B|-\log |A|-\log|B|\right),\qquad Q(v,w)=\sum_{A,B\in\mathcal B} v_A w_B K(A,B).$$
+
+The [definitions](lean/Frankl/UnionForm.lean) use natural logs. The matrix is symmetric with zero diagonal. For $w$ satisfying the row equations, $Q(w,w)/(2m^2)$ is the expected log size of the product of two independent blocks minus the expected log size of a single block, each sampled with probability $|A|w_A/m$.
+
+### A negative minimum and its variations
+
+[Frankl.Mixture.negative_minimum](lean/Frankl/SplitCost.lean) shows that the minimum of $Q(w,w)$ is negative whenever any used point occurs in fewer than half of $F$. For that point let $G$ omit it and $H$ contain it, giving $0<|H|<|G|$. Put weight one on both blocks and zero elsewhere. Since $G\vee H\subseteq H$, the cost $2K(G,H)$ is negative. This is the two-fibre mechanism of [Long, Lemmas 2 and 3 and Proposition 4](https://hexagonmath.org/pdf/2612.06645v2#page=2). The minimization here fixes the multiplicity of each row. Compactness gives a minimizer.
+
+Fix any minimizing $w$. Put $R(A)=\sum_B w_BK(A,B)$. For every feasible $v$ one has $Q(w,w)\le Q(v,w)$. More generally, if $w+tu$ is feasible for every sufficiently small positive $t$, then $Q(u,w)\ge0$, with strict inequality if $Q(u,u)<0$. Expand the quadratic along the segment. See [Frankl.Mixture.expansion](lean/Frankl/FormAlgebra.lean) and [Frankl.Mixture.Minimum.first, second, strict and linear](lean/Frankl/FirstVariation.lean).
+
+Suppose $D$ is a block with $w_D>0$ and $D=G\sqcup H$ with both pieces nonempty and union-closed. Then
+
+$$R(D)\le R(G)+R(H).$$
+
+[Frankl.Mixture.Minimum.split](lean/Frankl/SplitVariation.lean) uses $u=e_G+e_H-e_D$. If additionally $|H|<|G|$ and $G\vee H\subseteq H$, then [Frankl.Mixture.Minimum.split_strict and exclusion](lean/Frankl/SplitExclusion.lean) give
+
+$$R(D)<R(G)+R(H),\qquad w_G=0\ \text{or}\ w_H=0.$$
+
+Indeed if both weights were positive the reverse variation would also be feasible. To see the strict sign, write $g=|G|,\ h=|H|,\ c=|G\vee H|$. We have $|G\vee D|=g+c$ and $H\vee D=H$. Thus $Q(u,u)/2=K(G,H)-K(G,D)-K(H,D)$ is at most
+
+$$h^2\log\frac{g+h}{h}-g^2\log\frac{g+h}{g}<0.$$
+
+For the upper bound use $h\log(c/h)\le (g+h)\log((g+c)/(g+h))$ by concavity. Strict negativity follows from $\log(g/h)<g/h-1$ and $\log((g+h)/g)\ge h/(g+h)$. See [Frankl.Mixture.log_mix, log_imbalance and log_curvature](lean/Frankl/LogCurvature.lean).
+
+### The mass of blocks using a point
+
+Call $i$ variable if $0<d_D(i)<|D|$ for at least one positive-weight block $D$. [Frankl.Mixture.obstruction](lean/Frankl/ActiveMass.lean) shows that for a counterexample a negative minimizer exists, some point is variable and **every** variable point satisfies
+
+$$d_F(i)<m/2<\sum_{B\in\mathcal B:\ i\in\bigcup B} |B|w_B.$$
+
+For any minimizer the right inequality holds for every variable point, by [Frankl.Mixture.Minimum.upper](lean/Frankl/ActiveMass.lean). A negative value needs some pair of positive-weight blocks with negative interaction. Both cannot be singletons. Any block with two distinct members has a variable point.
+
+For the right inequality, split $D$ at $i$ into its omitting and containing sections $G,H$. Write $g,h$ for their sizes and $T=(g+h)\log(g+h)-g\log g-h\log h>0$. For a block $B$ put
+
+$$J(B)=K(B,G)+K(B,H)-K(B,D).$$
+
+The two smaller products are contained in $B\vee D$, so $J(B)\le |B|T$. This is strict when $B=D$ because $D\vee H=H$ has fewer rows than $D\vee D=D$. If $B$ omits $i$ throughout, the products are disjoint and the log-sum inequality gives $J(B)\le -|B|T$. See [Frankl.Mixture.Slice.separated](lean/Frankl/ProductSlices.lean), [Frankl.Mixture.Slice.absorbs](lean/Frankl/SplitCost.lean) and [Frankl.Mixture.Slice.bound and self](lean/Frankl/ProductGain.lean). Now $0\le \sum_B w_BJ(B)$ by the first variation. The strict comparison at $D$ gives the result.
+
+The occurrence count in the left inequality weights only rows through $i$ within each block. I have not ruled out a minimizer that satisfies both inequalities.
+
 ## Remaining implication
 
 I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.

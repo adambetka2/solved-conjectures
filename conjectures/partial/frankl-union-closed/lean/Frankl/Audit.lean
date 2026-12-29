@@ -1,5 +1,6 @@
 module
 
+import all Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Frankl.Cuts
 import Frankl.Intervals
 import Frankl.Forcing
@@ -9,6 +10,8 @@ import Frankl.CubeBound
 import Frankl.UnionEntropy
 import Frankl.Cancellation
 import Frankl.PairedTraces
+import Frankl.SectionMarks
+import Frankl.ActiveMass
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -151,3 +154,53 @@ import Frankl.PairedTraces
 #print axioms Frankl.ForcesGrowth.private_hits
 #print axioms Frankl.EqualSections.witness
 #print axioms Frankl.MinimalTight.traces
+#print axioms Frankl.sweep_squeeze
+#print axioms Frankl.sweep_stable
+#print axioms Frankl.sweep_exposed
+#print axioms Frankl.Squeeze.seen_le
+#print axioms Frankl.Squeeze.seen_eq
+#print axioms Frankl.Squeeze.seen_gap
+#print axioms Frankl.shatters_down
+#print axioms Frankl.Squeeze.shatters
+#print axioms Frankl.reflect_shatters
+#print axioms Frankl.EqualSections.action
+#print axioms Frankl.EqualSections.comparison
+#print axioms Frankl.seen_reflect
+#print axioms Frankl.EqualSections.shattered
+#print axioms Frankl.EqualSections.opposite
+#print axioms Frankl.Mixture.kernel_comm
+#print axioms Frankl.Mixture.kernel_zero
+#print axioms Frankl.Mixture.form_comm
+#print axioms Frankl.Mixture.cover_compact
+#print axioms Frankl.Mixture.continuous_form
+#print axioms Frankl.Mixture.minimize
+#print axioms Frankl.Mixture.expansion
+#print axioms Frankl.Mixture.Minimum.first
+#print axioms Frankl.Mixture.Minimum.second
+#print axioms Frankl.Mixture.Minimum.strict
+#print axioms Frankl.Mixture.Minimum.linear
+#print axioms Frankl.Mixture.Pieces.cost
+#print axioms Frankl.Mixture.kernel_neg
+#print axioms Frankl.Mixture.slice_exists
+#print axioms Frankl.Mixture.negative_minimum
+#print axioms Frankl.Mixture.Pieces.feasible
+#print axioms Frankl.Mixture.Pieces.value
+#print axioms Frankl.Mixture.Pieces.quadratic
+#print axioms Frankl.Mixture.Minimum.split
+#print axioms Frankl.Mixture.log_mix
+#print axioms Frankl.Mixture.log_imbalance
+#print axioms Frankl.Mixture.log_curvature
+#print axioms Frankl.Mixture.Pieces.curvature
+#print axioms Frankl.Mixture.Minimum.split_strict
+#print axioms Frankl.Mixture.Pieces.reverse
+#print axioms Frankl.Mixture.Minimum.exclusion
+#print axioms Frankl.Mixture.Represents.total
+#print axioms Frankl.Mixture.Represents.degree
+#print axioms Frankl.Mixture.Represents.signed
+#print axioms Frankl.Mixture.Slice.separated
+#print axioms Frankl.Mixture.Slice.bound
+#print axioms Frankl.Mixture.Slice.self
+#print axioms Frankl.Mixture.Minimum.upper
+#print axioms Frankl.Mixture.negative_pair
+#print axioms Frankl.Mixture.active
+#print axioms Frankl.Mixture.obstruction
