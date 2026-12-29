@@ -531,3 +531,9 @@ name = "ControlledCurvature"
 srcDir = "conjectures/solved/gromov-3a-controlled-curvature/lean"
 roots = ["ControlledCurvature"]
 globs = ["ControlledCurvature", "ControlledCurvature.+"]
+
+[[lean_lib]]
+name = "Frankl"
+srcDir = "conjectures/partial/frankl-union-closed/lean"
+roots = ["Frankl"]
+globs = ["Frankl", "Frankl.+"]
