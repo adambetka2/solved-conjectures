@@ -207,7 +207,7 @@ lemma sign_split_shape (h : G.IsSRGWith 99 14 1 2) (p : SignLabel G f) (t : 0 < 
       change 14 + (1 + -1) * (2 * f u * k u) + 1 * -1 * (4 * k u + 4 * (k u)^2 - 12 -
         2 * f u * ∑ y, f y) = 0 at r
       rw [j] at r
-      have q : (k u - 1) * (2 * k u + 5) = 0 := by linear_combination -r/4 + c/2
+      have q : (k u - 1) * (2 * k u + 5) = 0 := by linear_combination -r/4 - c/2
       rcases mul_eq_zero.mp q with q|q
       · have w : k u = 1 := sub_eq_zero.mp q
         rw [w] at c

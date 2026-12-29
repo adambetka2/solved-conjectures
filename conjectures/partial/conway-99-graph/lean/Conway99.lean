@@ -309,3 +309,5 @@ public import Conway99.JointRank
 public import Conway99.SlopeEnergy
 public import Conway99.PrimitiveRank
 public import Conway99.ParallelModes
+public import Conway99.ColumnClasses
+public import Conway99.PairClasses

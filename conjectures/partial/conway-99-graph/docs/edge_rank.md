@@ -10,7 +10,7 @@ The previous bound was [865](joint_trace.md). With the lower bound of [the edge 
 
 ## Prisms in the second moment
 
-Use $A,L,P$ and $Z(X)=P(A(PX)A)$ from [the two-endpoint calculation](diagonal_moves.md). That calculation dropped two nonnegative terms at each ordered pair of opposite corners. One counts the tips over the two sides of the square that are not joined. The other is the same count with the square and its image exchanged, so both have the same total. A square with $\varepsilon$ prisms on it has $2-\varepsilon$ unjoined pairs of tips. Summing over the 8316 ordered nonedges gives
+Let $A$ be the adjacency matrix and $L(X)=AX+XA+X$. Let $P$ be the orthogonal projection, for the entrywise inner product, of all rational matrices onto the symmetric matrices that vanish on the diagonal and on edges and take opposite values on the two diagonals of every square. Put $Z(X)=P(A(PX)A)$ as in [the two-endpoint calculation](diagonal_moves.md). Traces are over the space of all rational $99\times99$ matrices. That calculation dropped two nonnegative terms at each ordered pair of opposite corners. One counts the tips over the two sides of the square that are not joined. The other is the same count with the square and its image exchanged, so both have the same total. A square with $\varepsilon$ prisms on it has $2-\varepsilon$ unjoined pairs of tips. Summing over the 8316 ordered nonedges gives
 $$
 \operatorname{tr}Z^2\le232848+3p\le235404
 $$
@@ -47,7 +47,7 @@ Numerical optimization with the remaining losses removed, namely the cube count,
 
 ## Verification
 
-Run `lake build +Conway99.ThinRank` from the repository root. The theorem `thin_bounds` states $288\le m\le790$ and $57\le\dim P_c\le559$ for the [primitive space](square_correspondence.md#testing-lifts-from-edge-weights) of any triangle ordering $c$. The axiom lists of the twelve statements below contain only `propext`, `Classical.choice` and `Quot.sound`. Their joint export, together with the six statements of [SquareValue](../lean/Conway99/SquareValue.lean), passed `leanchecker-paranoid --from-export`.
+Run `lake build +Conway99.ThinRank` from the repository root. The theorem `thin_bounds` states $288\le m\le790$ and $57\le\dim P_c\le559$ for the [primitive space](square_correspondence.md#testing-lifts-from-edge-weights) of any triangle ordering $c$. The axiom lists of the twelve statements below contain only `propext`, `Classical.choice` and `Quot.sound`. Their joint export, together with the six statements of [SquareValue](../lean/Conway99/SquareValue.lean), passed `leanchecker-paranoid --from-export`. A reader who had not seen the proofs translated `prism_moment_bound`, `prism_upper`, `thin_upper` and `weighted_rank` and found that they match the descriptions above.
 
 ```sh
 roots=(prism_moment_bound prism_square_moment prism_upper weighted_rank thin_trace impulse_trim
