@@ -549,3 +549,9 @@ name = "Digitization"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Digitization"]
 globs = ["Digitization", "Digitization.+"]
+
+[[lean_lib]]
+name = "WeakMitter"
+srcDir = "conjectures/partial/weak-mitter-conjecture/lean"
+roots = ["WeakMitter"]
+globs = ["WeakMitter", "WeakMitter.+"]
