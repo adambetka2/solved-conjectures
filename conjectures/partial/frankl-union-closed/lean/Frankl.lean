@@ -32,3 +32,6 @@ public import Frankl.Labels
 public import Frankl.Encoding
 public import Frankl.Envelope
 public import Frankl.BalancedPowers
+public import Frankl.CubeFaces
+public import Frankl.BlockCode
+public import Frankl.CubeBound

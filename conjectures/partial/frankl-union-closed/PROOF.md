@@ -157,9 +157,31 @@ The [two auxiliary blocks](lean/Frankl/Frame.lean) keep $G$ union-closed since $
 
 This uses product and masking ideas also present in [Peng, Appendix E](https://hexagonmath.org/pdf/2612.00255v1#page=22) and [Long, Section 2](https://hexagonmath.org/pdf/2612.01607v1#page=2). Here exact balance is required on a subfamily of distinct rows whose relative size stays bounded below. The surrounding union-closed family retains the strict deficit.
 
+## Binary words and cube faces
+
+[Frankl.conjecture_iff_cube](lean/Frankl/CubeBound.lean) is an equivalence with the following statement for finite binary codes. Let $S$ be a nonempty finite set, $I$ a finite coordinate set and $f$ any map assigning to each $x\in S$ a distinct subset $f(x)\subseteq I$. Form the family
+
+$\mathcal D=\{\varnothing\}\cup\big\{\{x\in S:P\subseteq f(x)\subseteq Q\}:P,Q\subseteq I\big\}.$
+
+Some $x\in S$ belongs to **at most half** the members of $\mathcal D$. Coincident subsets of $S$ count just once. The empty subset counts once even for the zero-dimensional cube. Both ambient types are in the universe of the locked conjecture. The [definitions and forward implication](lean/Frankl/CubeFaces.lean) use the ordinary order interval. An intersection of traces is again a trace or empty, so their complements in $S$ are union-closed.
+
+### Passage from a counterexample to a code
+
+Take a smallest finite counterexample and adjoin the empty set, obtaining $F$ of size $m$ on $V$. Each used point originally had a pair of rows differing exactly there, so the incidence columns remain distinct. Take $n>0$ blocks. On $S=[n]\times V$ use the coordinate set $I=[n]\times F$ with the code
+
+$f(i,x)=\{(i,A):A\in F,\ x\in A\}.$
+
+Let $E$ be the family of complements of distinct face traces in $S$, including the complement of the empty trace. All $m^n$ rows of $F^n$ occur in $E$. For the row with sections $A_i$, take $P=\varnothing$ and exclude exactly the coordinates $(i,A_i)$ from $Q$. Conversely if $P=\varnothing$, the complement has in section $i$ the union of the rows $A$ for which $(i,A)\notin Q$. The empty union is allowed. See [Frankl.face_zero and Frankl.copies_subset_excluded](lean/Frankl/BlockCode.lean).
+
+A nonempty $P$ restricts the trace to a single block or makes it empty. Hence [Frankl.excluded_bound](lean/Frankl/CubeBound.lean) gives
+
+$|E\setminus F^n|\le n2^{|V|}.$
+
+Choose $n$ so that $4mn2^{|V|}\le m^n$. The deficit in $F^n$ then survives these extra rows by [Frankl.Margin.enlarge](lean/Frankl/BalancedCover.lean). [Frankl.Counterexample.cubical](lean/Frankl/CubeBound.lean) proves the resulting margin. Now every point is in strictly more than half of $\mathcal D$, contradicting the cube statement.
+
 ## Remaining implication
 
-The equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
+I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.
 
 ## Reproduction
 

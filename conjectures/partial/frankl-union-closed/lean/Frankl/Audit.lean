@@ -5,6 +5,7 @@ import Frankl.Intervals
 import Frankl.Forcing
 import Frankl.ClosedBlock
 import Frankl.BalancedPowers
+import Frankl.CubeBound
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -87,3 +88,14 @@ import Frankl.BalancedPowers
 #print axioms Frankl.Counterexample.sequence
 #print axioms Frankl.conjecture_iff_balanced
 #print axioms Frankl.conjecture_iff_dense
+#print axioms Frankl.Conjecture.cube
+#print axioms Frankl.reflect_degree
+#print axioms Frankl.faces_inter
+#print axioms Frankl.Smallest.signatures
+#print axioms Frankl.face_zero
+#print axioms Frankl.copies_subset_excluded
+#print axioms Frankl.excluded_difference
+#print axioms Frankl.excluded_bound
+#print axioms Frankl.Counterexample.cubical
+#print axioms Frankl.Smallest.refutes_cube
+#print axioms Frankl.conjecture_iff_cube
