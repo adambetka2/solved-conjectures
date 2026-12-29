@@ -46,3 +46,10 @@ public import Frankl.Cells
 public import Frankl.MaskCount
 public import Frankl.ProjectionEntropy
 public import Frankl.UnionEntropy
+public import Frankl.MeetBounds
+public import Frankl.RowNorms
+public import Frankl.MeetMatrix
+public import Frankl.MeetCost
+public import Frankl.PrincipalSize
+public import Frankl.MoebiusGap
+public import Frankl.Cancellation

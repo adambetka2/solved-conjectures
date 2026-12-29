@@ -102,3 +102,17 @@ There are $4^{8k}2^{18k}=2^{34k}$ first-kind rows, with average $18k$ points of 
 $$\mathbb E|A\cap W|\ge \frac{18k}{1+2^{1-k}} > 17k+\tfrac12\ge \tfrac12\log_2|D|.$$
 
 Since $D\wedge Z\subseteq D$, the proposed extension would give the reverse inequality.
+
+## Arbitrary probability weights in the determinant comparison
+
+For an intersection-closed family $D$ write $C_P(Y)$ for the [sum of squared Möbius values divided by intersection masses](../PROOF.md#a-determinant-bound-on-inclusion-intervals) using positive probability weights $P$. The theorem controls $\prod_Y P(Y)C_P(Y)$, with one factor per distinct row.
+
+A possible converse would say that if all coordinates have probability strictly above half then
+
+$$\sum_Y P(Y)\log(P(Y)C_P(Y))\ge 0.$$
+
+This fails. Let $D$ be a full cube on $n>4$ points with top $V$, followed by two successive new tops $C$ and $T$, each adjoining one fresh point. Give $C,T$ masses $1/8,5/8$. Add mass $1/n$ at $V$ and distribute the remaining $\lambda=1/4-1/n$ over the original cube by independent bits of probability $p=1/4$. Every inclusion probability is at least $5/8$.
+
+For $Y\subseteq V$, the lower interval is Boolean. Each intersection mass is at least its contribution from the product law, so $C_P(Y)\le \lambda^{-1}(p(1-p))^{-|Y|}$. For $Y\ne V$ this gives $P(Y)C_P(Y)\le(1-p)^{n-2|Y|}$. Summing their weighted logarithms gives at most $\lambda n(1-2p)\log(1-p)+O(np^n)$. This is negative of order $n$.
+
+At $V$ the logarithm is at most $O(n)$ and the probability is $O(1/n)$. For either new top the only nonzero Möbius values are at that row and its predecessor. Thus $P(C)C_P(C)\le 1/6+n/8$ and $P(T)C_P(T)=6$. The entire sum is negative for large $n$. The extra mass on the two upper rows is essential to this construction. It does not give a violation for the uniform distribution.

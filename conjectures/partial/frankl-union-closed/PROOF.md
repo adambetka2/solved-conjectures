@@ -230,6 +230,42 @@ Compress $J$ to a downset. The image $f(a)$ of each row lies below $a$. It lies 
 
 Apply this to $J_B$ and average. Since $H(B)+\mathbb E\log_2 p_B=\log_2 m$, the lower bound becomes $\mathbb E|A\cap W|+\tfrac12\log_2 m$. The upper bound and compression give the claim.
 
+## A determinant bound on inclusion intervals
+
+Let $D$ be a finite intersection-closed family of finite sets, $m=|D|$, and $k_Y=|\{X\in D:X\subseteq Y\}|$. Use the Möbius function $\mu$ of $D$ ordered by inclusion. For arbitrary positive real weights $w$ on $D$ put
+
+$$M_w(Y,Z)=\sum_{X\in D:\ X\cap Y=Z} w(X),\qquad C_w(Y)=\sum_{Z\in D:\ Z\subseteq Y}\frac{\mu(Z,Y)^2}{M_w(Y,Z)}.$$
+
+The term for $Z\subseteq Y$ has positive denominator since $X=Z$ is available. The [Lean definitions](lean/Frankl/MeetBounds.lean) sum over all $Z$ using zero for the other terms. [Frankl.meet_bound](lean/Frankl/MeetCost.lean) gives
+
+$$\prod_{Y\in D} w(Y) C_w(Y)\le 1.$$
+
+With unit weights, write $C_1$ for $C_w$. [Frankl.Counterexample.moebius](lean/Frankl/MoebiusGap.lean) applies to $D$ consisting of the complements in $\bigcup F$ of the rows of a counterexample $F$. Together with [Frankl.moebius_product](lean/Frankl/Cancellation.lean), [Frankl.meet_product](lean/Frankl/MoebiusGap.lean) and [Frankl.principal_product](lean/Frankl/MoebiusGap.lean), it gives
+
+$$\prod_{Y\in D}\left(\sum_{Z\subseteq Y,\ Z\in D}|\mu(Z,Y)|\right)^2
+ \le \prod_{Y\in D}m C_1(Y)\le m^m
+ < m^{m+1}\le\prod_{Y\in D} k_Y^2.$$
+
+The same inequalities hold if $m>1$ and every point used in $D$ occurs in strictly more than half of $D$. In particular, some $Y$ satisfies both $m C_1(Y)<k_Y^2$ and $\sum_Z|\mu(Z,Y)|<k_Y$. Thus some interval with distinct endpoints has zero integer Möbius value. See [Frankl.MoebiusGap.defect and Frankl.MoebiusGap.cancellation](lean/Frankl/Cancellation.lean). The second inequality at this $Y$ requires the number of zeros below $Y$ to exceed the sum of $|\mu(Z,Y)|-1$ over the nonzero terms below $Y$.
+
+### Why the two products differ
+
+The [determinant identity](lean/Frankl/MeetMatrix.lean) is the finite-set case of [Mattila and Haukkanen, Theorem 5.1](https://arxiv.org/pdf/1110.4954#page=8). For functions $f_Y$ on $D$, the matrix with entry $f_Y(X\cap Y)$ in row $Y$ and column $X$ has determinant
+
+$$\prod_{Y\in D}\sum_{Z\in D} f_Y(Z)\mu(Z,Y).$$
+
+Indeed, expand each $f_Y$ in the basis of indicators of principal upper sets. The coefficient matrix restricted to indices below the row is triangular. The remaining incidence matrix has determinant one.
+
+Take $f_Y(Z)=\mu(Z,Y)/M_w(Y,Z)$ on the lower interval and zero elsewhere. Multiply column $X$ by $\sqrt{w(X)}$. Grouping the squared entries in a row by $X\cap Y$ gives exactly $C_w(Y)$ for its squared norm. The determinant squared equals $\prod_Y w(Y)C_w(Y)^2$. Apply [Hadamard's inequality](lean/Frankl/RowNorms.lean) and cancel the positive product of the $C_w(Y)$. Cauchy–Schwarz gives the leftmost inequality.
+
+For the other end, [Frankl.principal_size](lean/Frankl/PrincipalSize.lean) applies to any nonempty family $D$ stable under intersection with each member of another family $G$. If each point of $\bigcup D$ occurs in at least $a$ members of $G$, then
+
+$$a\log |D|\le\sum_{Y\in G}\log |\{X\in D:X\subseteq Y\}|.$$
+
+Compress $D$ into a downset. The test $X\subseteq Y$ is invariant under compression for each such mask $Y$. Apply [Frankl.weighted_projection_rate](lean/Frankl/MaskWeights.lean) with both tables equal to the indicator of the compressed family. For the counterexample take $G=D$ and $a=(m+1)/2$.
+
+The product gap alone does not distinguish counterexamples. On the chain $\varnothing,\{a\},\{a,b\}$ the values of $C_1$ are $1/3,3/2,2$. Hence $\prod_Y m C_1(Y)=27<36=\prod_Y k_Y^2$, yet $b$ occurs in just one member.
+
 ## Remaining implication
 
 I have not proved the bound on distinct cube traces. The other equivalences leave open the case of a large balanced subfamily. Its complement may contain fewer than half occurrences of a point, and union closure applies to the whole family. The projection entropy inequality with $W=\bigcup F$ reduces to Reimer's average-size bound. For sparse families this can be below half the size of the ground, and I have not deduced the half bound by choosing other $W$. The projection counts apply across every cut of a minimal trace. I have not ruled out a family satisfying all of them. In particular, mutual incomparability of two columns on one set of pair bases causes no contradiction by itself. In the formulation with layers, the locally forced point $z$ can differ from the point $y$ used to count gains. The endpoint estimate uses a different distribution from the uniform distribution on the family. For instance, for $G=\{\varnothing,\{1,2\},\{1,3\},\{1,2,3\}\}$ the empty set lies in no interval of maximum width. [Tests of stronger claims](docs/obstructions.md) record limits on the proposed reductions.

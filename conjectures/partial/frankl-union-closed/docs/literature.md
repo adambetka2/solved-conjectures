@@ -21,6 +21,10 @@ For a uniform random member $X$ of a family of $m$ sets, $H(X)=\log m$. For any 
 * [Long's compactness paper, Theorem 2](https://hexagonmath.org/pdf/2612.06956v2#page=2) shows why a proof of compact extremality for infinitely many sizes would suffice. A counterexample yields noncompact extremizers at all sufficiently large sizes by amplification, adjustment of cardinality and Reimer's inequality.
 * [Aguilera on fringes](https://hexagonmath.org/pdf/2612.08963v1) gives well-graded examples with no abundant point in a specified minimal member or its outer fringe. [His image-size bound](https://hexagonmath.org/pdf/2612.08829v1) controls the expected size of the largest feasible subset of a uniform cube point. The distribution of that subset can differ from the uniform distribution on the family.
 
+## Meet matrices
+
+[Mattila and Haukkanen, Theorem 5.1](https://arxiv.org/pdf/1110.4954#page=8) give the determinant of the matrix with entry $f_Y(X\cap Y)$ on a meet-closed family. Their formula, attributed there to Lindström, is the product of the Möbius transforms of the individual row functions at their indices. The Lean proof uses Mathlib's incidence algebra and determinant. The choice of $f_Y$ here uses the number or mass of rows having the same intersection with $Y$.
+
 ## Checking claims of complete proofs
 
 [Abdurakhmanov](https://hal.science/hal-05482771v1/document) uses the heavy-column implication in [Theorem 2](https://arxiv.org/pdf/2601.18450). [Spence, Proposition 3.1](https://zenodo.org/records/20800102) gives the rows 0000, 0011, 0101, 1010, 1100. Each column has weight two. Checking the recursive tests gives a unique zero or a successful smaller test in all children. This refutes the auxiliary implication. These five rows themselves fail union closure.

@@ -105,11 +105,12 @@ theorem splitCost_nonneg {P Q : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) :
     rw [hh]
     exact (mul_nonneg (by positivity) hp).trans (split_lower hP h)
 
-theorem weighted_projection (G : Finset (Finset α)) (h : Table W p s)
-    (hc : ∀ i ∈ W, G.card ≤ 2 * degree G i) :
-    G.card * (((∑ B ∈ W.powerset, p B) * log (∑ B ∈ W.powerset, p B)) +
-      ∑ B ∈ W.powerset, p B * (2 * log (s B) - log (p B))) ≤
-      2 * (∑ B ∈ W.powerset, p B) *
+theorem weighted_projection_rate (G : Finset (Finset α)) (h : Table W p s) (a : ℝ)
+    (hc : ∀ i ∈ W, a ≤ (degree G i : ℝ)) :
+    a * (((∑ B ∈ W.powerset, p B) * log (∑ B ∈ W.powerset, p B)) -
+      ∑ B ∈ W.powerset, p B * log (p B)) +
+      G.card * (∑ B ∈ W.powerset, p B * log (s B)) ≤
+      (∑ B ∈ W.powerset, p B) *
         ∑ R ∈ G, log (∑ B ∈ (W ∩ R).powerset, s B) := by
   induction W using Finset.induction generalizing p s with
   | empty =>
@@ -118,14 +119,13 @@ theorem weighted_projection (G : Finset (Finset α)) (h : Table W p s)
   | insert x W hx ih =>
     let P := ∑ B ∈ W.powerset, p B
     let Q := ∑ B ∈ W.powerset, p (insert x B)
-    have hcov : ∀ i ∈ W, G.card ≤ 2 * degree G i :=
+    have hcov : ∀ i ∈ W, a ≤ (degree G i : ℝ) :=
       fun i hi => hc _ (mem_insert_of_mem hi)
     have h₀ := h.restrict (subset_insert x W)
     have h₁ := h.upper
     have low := ih h₀ hcov
     have high := ih h₁ hcov
-    have hp : (G.card : ℝ) ≤ 2 * (degree G x : ℝ) := by
-      exact_mod_cast hc x (mem_insert_self _ _)
+    have hp := hc x (mem_insert_self _ _)
     have he := mul_le_mul_of_nonneg_right hp (splitCost_nonneg h₀.nonneg h₁.nonneg)
     have ht := sum_le_sum (s := G) fun R _ =>
       projection_step (P := P) (Q := Q) h hx rfl rfl R
@@ -136,5 +136,19 @@ theorem weighted_projection (G : Finset (Finset α)) (h : Table W p s)
     simp only [cube_split _ hx]
     dsimp [P, Q, splitCost] at ht he
     linarith only [low, high, he, ht]
+
+theorem weighted_projection (G : Finset (Finset α)) (h : Table W p s)
+    (hc : ∀ i ∈ W, G.card ≤ 2 * degree G i) :
+    G.card * (((∑ B ∈ W.powerset, p B) * log (∑ B ∈ W.powerset, p B)) +
+      ∑ B ∈ W.powerset, p B * (2 * log (s B) - log (p B))) ≤
+      2 * (∑ B ∈ W.powerset, p B) *
+        ∑ R ∈ G, log (∑ B ∈ (W ∩ R).powerset, s B) := by
+  have hr : ∀ i ∈ W, (G.card : ℝ) / 2 ≤ (degree G i : ℝ) := by
+    intro i hi
+    have hh : (G.card : ℝ) ≤ 2 * (degree G i : ℝ) := by exact_mod_cast hc i hi
+    linarith
+  have he := weighted_projection_rate G h _ hr
+  simp_rw [mul_sub, sum_sub_distrib, mul_left_comm (p _) 2, ← mul_sum]
+  linarith only [he]
 
 end Frankl

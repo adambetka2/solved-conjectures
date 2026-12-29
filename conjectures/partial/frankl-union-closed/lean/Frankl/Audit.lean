@@ -7,6 +7,7 @@ import Frankl.ClosedBlock
 import Frankl.BalancedPowers
 import Frankl.CubeBound
 import Frankl.UnionEntropy
+import Frankl.Cancellation
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -115,3 +116,17 @@ import Frankl.UnionEntropy
 #print axioms Frankl.projection_bound
 #print axioms Frankl.union_entropy
 #print axioms Frankl.Counterexample.entropy
+#print axioms Frankl.weighted_projection_rate
+#print axioms Frankl.lower_projection
+#print axioms Frankl.principal_size
+#print axioms Frankl.principal_product
+#print axioms Frankl.row_determinant
+#print axioms Frankl.meet_determinant
+#print axioms Frankl.meet_bound
+#print axioms Frankl.meet_product
+#print axioms Frankl.moebius_gap
+#print axioms Frankl.Counterexample.moebius
+#print axioms Frankl.moebius_norm
+#print axioms Frankl.moebius_product
+#print axioms Frankl.MoebiusGap.defect
+#print axioms Frankl.MoebiusGap.cancellation
