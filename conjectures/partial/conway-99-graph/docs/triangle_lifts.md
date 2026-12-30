@@ -1,6 +1,6 @@
 # Lifting triangle labels
 
-For [Conway's graph](../PROOF.md) let $c$ take values in an arbitrary abelian group and suppose the labels on every triangle sum to zero. The aim is to bound the exponent of these labelings via the adjacency identity, and to decide whether any nonzero [binary word](binary_incidence.md) lifts to a triangle labeling modulo four. This tests whether a loss of rank in reduction persists at the next precision.
+For [Conway's graph](../PROOF.md) let $c$ take values in an arbitrary abelian group and suppose the labels on every triangle sum to zero. The aim is to bound the exponent of these labelings via the adjacency identity, and to decide whether any nonzero [binary word](archive/binary_incidence.md) lifts to a triangle labeling modulo four. This tests whether a loss of rank in reduction persists at the next precision.
 
 [`TriangleLifts.lean`](../lean/Conway99/TriangleLifts.lean) gives three statements in `Conway99.Cells` for every finite simple graph with `G.IsSRGWith 99 14 1 2`.
 

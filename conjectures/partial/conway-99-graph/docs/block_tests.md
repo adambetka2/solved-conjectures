@@ -2,7 +2,7 @@
 
 ## Question on 30 December 2026
 
-Keep the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged and let $m$ be the dimension of the [square space](square_correspondence.md) of a graph with parameters $99,14,1,2$. The best ceiling in Lean is $m\le723$, from two moments of a trace. The request was an upper bound method of a different kind that provably has room to reach 450.
+Keep the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged and let $m$ be the dimension of the [square space](archive/square_correspondence.md) of a graph with parameters $99,14,1,2$. The best ceiling in Lean is $m\le723$, from two moments of a trace. The request was an upper bound method of a different kind that provably has room to reach 450.
 
 **The inequality below is proved for every such graph, and so is the statement that it loses nothing in the limit. No number below 723 follows yet.** What is missing is a bound for one explicit space, called the remainder.
 
@@ -116,4 +116,4 @@ cd conjectures/partial/conway-99-graph/experiments
 uv run --no-project --with numpy --with scipy python -B block_tests.py 1 3 4 5 6 7 8
 ```
 
-The spaces `positiveBlock` and `negativeBlock` and their dimensions come from [earlier work on balanced spaces](balanced_dimension.md#cancellation-between-the-two-eigenvalues), which used the second one to count periods. No search of prior work was made for the inequality.
+The spaces `positiveBlock` and `negativeBlock` and their dimensions come from [earlier work on balanced spaces](archive/balanced_dimension.md#cancellation-between-the-two-eigenvalues), which used the second one to count periods. No search of prior work was made for the inequality.

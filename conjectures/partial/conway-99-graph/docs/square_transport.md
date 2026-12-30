@@ -41,7 +41,7 @@ The only scalar obstruction is the total sum. This alone cannot rule out a graph
 
 ## A cut inequality
 
-**Candidate.** Every nonempty proper subset of the 231 triangles has at least 28 links to its complement. A singleton has 36. The proof below borrows the moment argument in [adjacency rigidity](adjacency_rigidity.md).
+**Candidate.** Every nonempty proper subset of the 231 triangles has at least 28 links to its complement. A singleton has 36. The proof below borrows the moment argument in [adjacency rigidity](archive/adjacency_rigidity.md).
 
 Take z to be its indicator, b the cut size, and c the number of selected triangles at each vertex. Since T has even degree, a counterexample has $b\le26$. Across an edge ij the bijection of external neighbours compares two lists containing $2(c_i-z_{L(ij)})$ and $2(c_j-z_{L(ij)})$ ones. Each mismatch is a cut link between the other two sides of the square. Summing counts each cut link twice. Hence
 ```math
@@ -91,4 +91,4 @@ The edge and diagonal entries vanish by cyclic orientation. Changing a triangle 
 
 Assume a graph with the stated parameters exists. Seek a contradiction valid without any symmetry assumption. The cut inequality gives $e\le18t-14$ for the number of internal links among any proper nonempty set of t triangles. It controls unsigned transport. It does not force a nonzero signed kernel.
 
-[Signed transport](signed_transport.md) establishes the negative-loop side, even after allowing a localized set of exceptions. The commuting-matrix obstruction without exceptions also follows from [Cinna Davis and OpenAI Codex](https://itsdavis.com/solved-conjectures/results/conway-99-transport/directed/). The missing step is to force an orientation whose exceptional set is small enough to contradict the bound. Local inversion does not supply such an orientation. Follow rule 4.8 throughout.
+[Signed transport](archive/signed_transport.md) establishes the negative-loop side, even after allowing a localized set of exceptions. The commuting-matrix obstruction without exceptions also follows from [Cinna Davis and OpenAI Codex](https://itsdavis.com/solved-conjectures/results/conway-99-transport/directed/). The missing step is to force an orientation whose exceptional set is small enough to contradict the bound. Local inversion does not supply such an orientation. Follow rule 4.8 throughout.

@@ -6,7 +6,7 @@
 
 The [Two-Points Condition](https://arxiv.org/pdf/2101.10026#page=4) fails with three independent vertices as boundary. Take the entire complement as the interior subset. Every boundary vertex has fourteen closest interior points. [Universal completability](https://arxiv.org/pdf/1512.04972#page=9) treats symmetric forms on one framework, whereas our unknown is a bilinear form between two different eigenspaces. [Liberation sets](https://arxiv.org/pdf/2302.01670) concern changes of support with spectral or Arnold constraints. The shift in our equation couples the two eigenvalues and the square rule couples two disjoint entries. [Davis's transport ranks](https://itsdavis.com/solved-conjectures/results/conway-99-transport/rank/) concern edge and square incidence. I found no applicable extension or rigidity theorem in these sources. No priority claim is intended.
 
-Internally, [column extension](column_extension.md) gives the admissible row count. The [observation identity](observation_budget.md) accounts for lost classes. [Triangle columns](triangle_columns.md) uses three mutually adjacent vertices. The [shortening argument](square_interval.md#shortening-on-a-set-of-vertices) handles connected three-vertex sets, and proves injectivity modulo one rotation for compression at a triangle. Here the three vertices are independent.
+Internally, [column extension](archive/column_extension.md) gives the admissible row count. The [observation identity](archive/observation_budget.md) accounts for lost classes. [Triangle columns](archive/triangle_columns.md) uses three mutually adjacent vertices. The [shortening argument](derivations/local_systems.md#shortening-on-a-set-of-vertices) handles connected three-vertex sets, and proves injectivity modulo one rotation for compression at a triangle. Here the three vertices are independent.
 
 ## Two statements on paper
 
@@ -86,7 +86,7 @@ If $j$ is shared and misses label $a$, its entries against private sites of $a$ 
 
 ## Extending all the prescribed entries locally
 
-**Claim on paper.** Every admissible prescription on $W$ from the [column law](column_extension.md) extends to a rational symmetric $X$ satisfying $L(X)=0$ on the entire graph and the following local conditions.
+**Claim on paper.** Every admissible prescription on $W$ from the [column law](archive/column_extension.md) extends to a rational symmetric $X$ satisfying $L(X)=0$ on the entire graph and the following local conditions.
 
 * The columns at $W$ are exactly as prescribed.
 * For every $a\in W$, the whole block $N(a)\times N(a)$ agrees with the prescribed square signs and zeros.

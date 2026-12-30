@@ -4,13 +4,13 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean), covering every graph with Mathlib parameters $99,14,1,2$. [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) lists the case as open. For $m$ the rational dimension of `squareSpace` the targets are $450\le m\le550$. A strict crossing would contradict existence even without symmetry. See the [literature record](literature_status.md#before-starting-work) for the comparison with previous approaches.
 
-Use the [line Gram matrix](line_rank.md) to pair projected forms on any two intersecting triangles. The model for testing a symmetric form against the entries specified by a graph is [Godsil et al., Theorem 3.7](https://arxiv.org/pdf/1512.04972#page=11). Here the graph on triangles is their intersection graph. We use its zero eigenspace and test a different restricted family of forms, so that theorem alone does not give injectivity.
+Use the [line Gram matrix](archive/line_rank.md) to pair projected forms on any two intersecting triangles. The model for testing a symmetric form against the entries specified by a graph is [Godsil et al., Theorem 3.7](https://arxiv.org/pdf/1512.04972#page=11). Here the graph on triangles is their intersection graph. We use its zero eigenspace and test a different restricted family of forms, so that theorem alone does not give injectivity.
 
 For a period $X$ put $Y=3X-XA$ where $A$ is adjacency. At each vertex $x$, take the seven triangles through $x$ and read the 21 numbers
 $$
    \chi_T^t Y\chi_U \qquad(T\ne U,\ x\in T\cap U).
 $$
-Here $\chi_T$ is the indicator column. On the [closed periods](rational_surfaces.md) require zero row sums in each symmetric array with diagonal set to zero. The proposed rank bound per vertex is 14. For a finite set $S$ of vertices let $K(S)$ be the closed periods with zero readings on $S$. Seek
+Here $\chi_T$ is the indicator column. On the [closed periods](archive/rational_surfaces.md) require zero row sums in each symmetric array with diagonal set to zero. The proposed rank bound per vertex is 14. For a finite set $S$ of vertices let $K(S)$ be the closed periods with zero readings on $S$. Seek
 $$
  m+k\le396+14|S|+\dim K(S)
 $$
@@ -23,7 +23,7 @@ $$
  M_x(t)_{TU}=\chi_T^t(3X-XA)\chi_U+
     t\left(\chi_T^t X\chi_U-\tfrac15(d_T+d_U)\right).
 $$
-Here the superscript on $\chi$ denotes transpose and the separate argument $t$ is rational. The first term evaluates a symmetric form in the $-4$ eigenspace. The triangle indicators projected there are pairwise orthogonal at each vertex by the [line Gram formula](line_rank.md). The coefficient of $t$ has zero row sums even before imposing closure.
+Here the superscript on $\chi$ denotes transpose and the separate argument $t$ is rational. The first term evaluates a symmetric form in the $-4$ eigenspace. The triangle indicators projected there are pairwise orthogonal at each vertex by the [line Gram formula](archive/line_rank.md). The coefficient of $t$ has zero row sums even before imposing closure.
 
 Indeed, summing the seven indicator columns at $x$ gives $(7I+A)e_x$. The form $3X-XA$ has eigenvalue $-4$ on the right, so the sum including the self entry is $-3d_T$. Removing the self entry adds $2(d_T+f_{aa'})$. The sum in the coefficient of $t$ is $d_T-(6d_T-d_T)/5=0$ since $\sum_U d_U=0$. Thus the row sum is
 $$
@@ -85,7 +85,7 @@ The build `lake build +Conway99.LineStarPotential` succeeded. All 44 further lem
 
 ## Testing the two readings on the 243-vertex examples
 
-Use the eight [comparison graphs](observation_budget.md) at the two primes 65539 and 1000003. The parameters here are $(243,22,1,2)$. There are eleven triangles at a vertex and the array with zero row sums and diagonal has dimension 44. Let $c_x(X)$ take the sum of the four entries between the two matched pairs. Write $h_T$ for the common entry of $XA$ on triangle $T$. Test three readings on closed periods, setting all diagonals to zero.
+Use the eight [comparison graphs](archive/observation_budget.md) at the two primes 65539 and 1000003. The parameters here are $(243,22,1,2)$. There are eleven triangles at a vertex and the array with zero row sums and diagonal has dimension 44. Let $c_x(X)$ take the sum of the four entries between the two matched pairs. Write $h_T$ for the common entry of $XA$ on triangle $T$. Test three readings on closed periods, setting all diagonals to zero.
 $$
  Z=c_x(Y),\qquad K=9c_x(X)-2(h_T+h_U),\qquad H=6K-9Z .
 $$

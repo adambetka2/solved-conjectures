@@ -2,7 +2,7 @@
 
 ## Question and status
 
-30 December 2026. Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean), including asymmetric graphs. [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) lists the case as open. Can we force incompatible dimensions by changing only the third of three independent columns? The idea is to keep the space being measured fixed while varying the number of triangle rotations known to vanish. This extends the [column calculation](column_extension.md) and [exterior rotation count](edge_windows.md). It uses neither of the [trace estimates](rank_barrier.md).
+30 December 2026. Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean), including asymmetric graphs. [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) lists the case as open. Can we force incompatible dimensions by changing only the third of three independent columns? The idea is to keep the space being measured fixed while varying the number of triangle rotations known to vanish. This extends the [column calculation](archive/column_extension.md) and [exterior rotation count](archive/edge_windows.md). It uses neither of the [trace estimates](rank_barrier.md).
 
 **Unchecked paper argument.** The count below produces a gap of at least four in the numbers of exterior rotations for the same pair. It does not improve the unconditional interval for $m$. The extension and uniqueness estimates needed to use the gap remain open.
 
@@ -50,7 +50,7 @@ Choose a pair reaching this average or better. Since $51\cdot52=2652$, some $e_u
 
 ## The two estimates that would cross
 
-Work over the rationals. Let $M$ be the [square space](square_correspondence.md) and $V$ the subspace with columns $x,y$ zero. The [column law](../lean/Conway99/ColumnExtension.lean) gives 164 admissible coordinates at the pair and 243 at the triple. With the pair fixed to zero, the third column has 82 available entries and three equations. These are zero sum and zero sum over the neighbors of $x$ and of $y$ separately. They are independent since there are available sites exclusive to each neighborhood and sites in neither. Each site is on a different square through the third vertex, and neither of the two fixed vertices lies on any of those squares. Thus the space $B_v$ of allowed third columns has dimension 79.
+Work over the rationals. Let $M$ be the [square space](archive/square_correspondence.md) and $V$ the subspace with columns $x,y$ zero. The [column law](../lean/Conway99/ColumnExtension.lean) gives 164 admissible coordinates at the pair and 243 at the triple. With the pair fixed to zero, the third column has 82 available entries and three equations. These are zero sum and zero sum over the neighbors of $x$ and of $y$ separately. They are independent since there are available sites exclusive to each neighborhood and sites in neither. Each site is on a different square through the third vertex, and neither of the two fixed vertices lies on any of those squares. Thus the space $B_v$ of allowed third columns has dimension 79.
 
 Let $F_v:V\to B_v$ read column $v$. Define
 $$

@@ -57,7 +57,7 @@ In the second line the cost is $200+3\cdot69+40=447$. The last two tests each su
 
 ## Fixed examples
 
-The [calculation](../experiments/neighbor_modes.py) uses the eight [published 243-vertex examples](observation_budget.md#test-on-eight-graphs) with eigenvalues $4,-5$. Use the given vertex numbered zero as the root, and the order on its eleven matched pairs given by the sorted triangle list. The tables show the dimensions with zero, one, two and then more such pairs prescribed. The two prime fields of orders 65539 and 65521 gave identical dimensions. These are computations outside Lean. They make no assertion about rational dimensions or 99 vertices.
+The [calculation](../experiments/neighbor_modes.py) uses the eight [published 243-vertex examples](archive/observation_budget.md#test-on-eight-graphs) with eigenvalues $4,-5$. Use the given vertex numbered zero as the root, and the order on its eleven matched pairs given by the sorted triangle list. The tables show the dimensions with zero, one, two and then more such pairs prescribed. The two prime fields of orders 65539 and 65521 gave identical dimensions. These are computations outside Lean. They make no assertion about rational dimensions or 99 vertices.
 
 | Graph | Extended dimension | $r=4$ as pairs are prescribed | $r=-5$ as pairs are prescribed |
 |---|---:|---|---|

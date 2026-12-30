@@ -2,7 +2,7 @@
 
 ## Question on 30 December 2026
 
-Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. Let $m$ be the dimension of the [square space](square_correspondence.md) of a graph with Mathlib parameters $99,14,1,2$, let $g$ be the number of its induced $3\times3$ grids, $p$ the dimension of its [period space](balanced_periods.md) and $k\le9$ the dimension of its edge kernel. The [note on columns](column_extension.md) left one case of $m\ge320$ open, the graphs with $g\le31$.
+Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. Let $m$ be the dimension of the [square space](archive/square_correspondence.md) of a graph with Mathlib parameters $99,14,1,2$, let $g$ be the number of its induced $3\times3$ grids, $p$ the dimension of its [period space](archive/balanced_periods.md) and $k\le9$ the dimension of its edge kernel. The [note on columns](archive/column_extension.md) left one case of $m\ge320$ open, the graphs with $g\le31$.
 
 **The case is not settled.** Since $m=298+p-k$, it needs $p\ge22+k$. For a graph without grids no source of periods is known that must occur, and the bound there is still $m\ge289$. Two partial results are proved in Lean.
 
@@ -13,7 +13,7 @@ The new arguments use no moments and nothing about surfaces. The numbers 288, 28
 
 ## The period lost by grids
 
-[`grid_period`](../lean/Conway99/GridPeriods.lean) gives $g\le p+1$. The [note on grid tests](grid_tests.md) recorded that its witnesses cannot remove the loss of one for eleven grids that pairwise share at most a vertex. The next theorem says when the loss can occur at all. Let $e$ be the number of unordered pairs of grids that share a line.
+[`grid_period`](../lean/Conway99/GridPeriods.lean) gives $g\le p+1$. The [note on grid tests](archive/grid_tests.md) recorded that its witnesses cannot remove the loss of one for eleven grids that pairwise share at most a vertex. The next theorem says when the loss can occur at all. Let $e$ be the number of unordered pairs of grids that share a line.
 
 **Theorem.** If $p<g$ then $g\equiv3+4e\pmod8$. In particular $p\ge g$ whenever $g\not\equiv3\pmod4$.
 
@@ -39,7 +39,7 @@ The matrix of this system has integer entries, so it also has an integer solutio
 
 The Lean files count ordered pairs, so `lineSharing` equals $2e$.
 
-The last two rows assume the [period target](period_grids.md) $p\le g$, which is open. Under it the lower and upper bounds for $m$ meet at $298+g-k$ for every $g\not\equiv3\pmod4$, and **no graph with at most 21 grids has $m\ge320$**. So a proof of $m\ge320$ for all graphs would, together with the target, exclude every graph with at most 21 grids.
+The last two rows assume the [period target](archive/period_grids.md) $p\le g$, which is open. Under it the lower and upper bounds for $m$ meet at $298+g-k$ for every $g\not\equiv3\pmod4$, and **no graph with at most 21 grids has $m\ge320$**. So a proof of $m\ge320$ for all graphs would, together with the target, exclude every graph with at most 21 grids.
 
 Dependent systems do occur for abstract patterns of shared lines. In 60000 random patterns with at most 12 members the only cases were $g\equiv3$ with $e$ even and $g\equiv7$ with $e$ odd modulo 8, as the theorem predicts. Whether such a pattern of grids occurs in a graph is not known.
 
@@ -72,7 +72,7 @@ Call a set $S$ of vertices *tight* if every vertex of $S$ has $a$ neighbors in $
 
 ## Tests on known graphs
 
-The [graphs with 243 vertices](observation_budget.md#test-on-eight-graphs-with-243-vertices) have tight sets for the eigenvalues $4$ and $-5$. The script below finds those invariant under chosen groups of translations. All ranks are floating-point computations outside Lean. The second column is $p+1$.
+The [graphs with 243 vertices](archive/observation_budget.md#test-on-eight-graphs-with-243-vertices) have tight sets for the eigenvalues $4$ and $-5$. The script below finds those invariant under chosen groups of translations. All ranks are floating-point computations outside Lean. The second column is $p+1$.
 
 | Graph | $p+1$ | Grid sums | Grids and symmetries | Grids and tight sets found |
 | --- | ---: | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ The [graphs with 243 vertices](observation_budget.md#test-on-eight-graphs-with-2
 | G4 | 614 | 516 | 606 | 594 |
 | G5 | 381 | 253 | 369 | 321 |
 
-* In G7 grids and tight sets account for every period. Before, two dimensions had [no known source](period_sources.md#where-periods-come-from-in-the-eight-graphs).
+* In G7 grids and tight sets account for every period. Before, two dimensions had [no known source](archive/period_sources.md#where-periods-come-from-in-the-eight-graphs).
 * In G4, G5 and G6 the tight sets found do not suffice. Only invariant sets were searched, so this does not show that tight sets fail there. G1 and G2 were not run, and G3 did not finish within three minutes.
 * These graphs have at least 405 grids. They do not test the case of few grids.
 

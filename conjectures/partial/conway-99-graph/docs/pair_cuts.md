@@ -23,7 +23,7 @@ $$
 \dim(L\cap\ker(\Gamma-33I))+231=m,\qquad
 L\cap\ker(\Gamma+32I)=\mathrm{quietPeriods}(G).
 $$
-In particular 219 and 319 are the two targets on the first dimension. A bound of 319 on the unrestricted multiplicity of 33 would suffice for the upper target. A bound of 218 would give $m<450$. The second equality gives another test for $m\le550$ via the [quiet-period bound](period_split.md#quiet-periods) if the multiplicity of $-32$ were at most 22. These numerical premises remain open.
+In particular 219 and 319 are the two targets on the first dimension. A bound of 319 on the unrestricted multiplicity of 33 would suffice for the upper target. A bound of 218 would give $m<450$. The second equality gives another test for $m\le550$ via the [quiet-period bound](archive/period_split.md#quiet-periods) if the multiplicity of $-32$ were at most 22. These numerical premises remain open.
 
 ## Why the cuts give these two numbers
 
@@ -43,7 +43,7 @@ $$
 $$
 Equality in the triangle inequality forces $\rho X=\tau X=-tX$. The formal proof works over $\mathbb Q$ by cancellation on the two diagonals and the positive definite coordinate pairing. Conversely these two equations suffice. Multiplying by $R$ on the right gives $RX=-tXR$ on centered matrices.
 
-For $t=-1$ this gives equal square entries, zero edge entries and commutation with $A$. The local condition now gives $XA=0$ on edges, exactly the [quiet-period equations](period_split.md#quiet-periods). Conversely quiet periods are centered and satisfy every condition.
+For $t=-1$ this gives equal square entries, zero edge entries and commutation with $A$. The local condition now gives $XA=0$ on edges, exactly the [quiet-period equations](archive/period_split.md#quiet-periods). Conversely quiet periods are centered and satisfy every condition.
 
 ## Why the difference is 231
 
@@ -64,7 +64,7 @@ The build `lake build +Conway99.PairCutRank` succeeded. The 63 theorem and lemma
 
 ## Fixed examples
 
-For degree $k$ with the other local parameters unchanged the same cut formula gives eigenvalues $2k+5$ and $-2k-4$. In the eight [published examples on 243 vertices](observation_budget.md#test-on-eight-graphs) these are 49 and $-48$. Test the **whole** pair space, imposing the local conditions only afterwards. These computations use exact finite field operations outside Lean. They make no assertion about rational multiplicities or about any graph on 99 vertices.
+For degree $k$ with the other local parameters unchanged the same cut formula gives eigenvalues $2k+5$ and $-2k-4$. In the eight [published examples on 243 vertices](archive/observation_budget.md#test-on-eight-graphs) these are 49 and $-48$. Test the **whole** pair space, imposing the local conditions only afterwards. These computations use exact finite field operations outside Lean. They make no assertion about rational multiplicities or about any graph on 99 vertices.
 
 | Graph | 49 | $-48$ | Combined at 97 | Lost on imposing $L$ at 97 |
 | --- | ---: | ---: | ---: | ---: |
@@ -163,7 +163,7 @@ $$
 $$
 is an $s$-eigenvector restricting to the coordinate vector at $i$. Now $(A-rI)Xe_x$ belongs to that eigenspace because the columns are centered. It vanishes on $S$ by the mixed equation, and at $x$ by the local condition. In the case of the extra triangle vertex $y$, the zero row at $i$ and the triangle sum give $X_{xy}=0$, hence also $(AX)_{yx}=0$ by the local equation.
 
-There is a different restriction when $x$ is the third vertex of the side $iu$. In $K_3(S,x)$ the column $Xe_x$ is supported entirely outside the closed neighborhood of $T=\{x,i,u\}$. In fact it vanishes on $N[x]$ since $(I+2A)Xe_x=7Xe_x$ and the left side vanishes there. For each of $i,u$, the remaining neighbors give zero by the opposite signs on squares. By the [outer eigenspace calculation](outer_modes.md) the allowed space for the column has dimension 18. The exact split is
+There is a different restriction when $x$ is the third vertex of the side $iu$. In $K_3(S,x)$ the column $Xe_x$ is supported entirely outside the closed neighborhood of $T=\{x,i,u\}$. In fact it vanishes on $N[x]$ since $(I+2A)Xe_x=7Xe_x$ and the left side vanishes there. For each of $i,u$, the remaining neighbors give zero by the opposite signs on squares. By the [outer eigenspace calculation](archive/outer_modes.md) the allowed space for the column has dimension 18. The exact split is
 $$
 \dim K_3(S,x)=\dim K(S\cup\{x\})+\dim\{Xe_x:X\in K_3(S,x)\}.
 $$
