@@ -331,13 +331,42 @@ def periods(g, automorphisms):
     print(out)
 
 
+def walks(g):
+    e, d, N = g.edge, g.d, len(g.E)
+    i, j = [], []
+    for x, y, u, w in g.S:
+        for a, b in ((e(x, u), e(y, w)), (e(u, y), e(w, x))):
+            i += [a, b]
+            j += [b, a]
+    H = sp.csr_matrix((np.ones(len(i)), (i, j)), (N, N))
+    K = np.zeros((g.v+len(g.tri), N))
+    for (a, b), t in g.ei.items():
+        K[a, t] = K[b, t] = 1
+    for a, (x, y, z) in enumerate(g.tri):
+        K[g.v+a, [e(x, y), e(y, z), e(x, z)]] = 1
+    w, U = np.linalg.eigh(K.T@K)
+    P = [U[:, w < 1e-8]]
+    s = np.linalg.eigvalsh(P[0].T@(H@P[0]))
+    out = []
+    for deg in range(1, 4):
+        P.append(H@P[-1]/(d-2))
+        M = np.array([[(a*b).sum() for b in P] for a in P])
+        v = (-(d-3)/(d-2))**np.arange(deg+1)
+        out.append(float(round(1/(v@np.linalg.solve(M+1e-11*np.trace(M)*np.eye(deg+1), v)), 3)))
+    two = (H@H).toarray()-(d-2)*np.eye(N)
+    three = two@H-(d-3)*H.toarray()
+    c2, c3 = (d-2)*(d-3), (d-2)*(d-3)**2
+    nu = [((X**2).sum()/N-c*c/N)/c for X, c in ((two, c2), (three, c3))]
+    print(f"G{g.n} least eigenvalue on thin weights {s[0]:.3f} against {-(d-3)}, kernel bounds {out}, concentration {nu[0]:.2f} {nu[1]:.2f}")
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("graph", type=int, choices=range(9))
-    a.add_argument("test", choices=["dimensions", "certificate", "periods"])
+    a.add_argument("test", choices=["dimensions", "certificate", "periods", "walks"])
     a.add_argument("--automorphisms", action="store_true")
     o = a.parse_args()
     t0 = time.time()
     g = Graph(o.graph)
-    {"dimensions": dimensions, "certificate": certificate}.get(o.test, lambda g: periods(g, o.automorphisms))(g)
+    {"dimensions": dimensions, "certificate": certificate, "walks": walks}.get(o.test, lambda g: periods(g, o.automorphisms))(g)
     print(f"  {time.time()-t0:.0f}s", flush=True)

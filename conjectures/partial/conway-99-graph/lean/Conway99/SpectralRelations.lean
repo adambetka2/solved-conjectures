@@ -48,6 +48,13 @@ theorem spectral_kernel_rank (h : G.IsSRGWith 99 14 1 2) :
   have c := spectral_square_exact h
   omega
 
+theorem spectral_excess_iff (h : G.IsSRGWith 99 14 1 2) (c : ℕ) :
+    298 + c ≤ Module.finrank ℚ (squareSpace G) ↔
+      c + Module.finrank ℚ (edgeKernel G) ≤
+        Module.finrank ℚ (negativeTests G) + Module.finrank ℚ (matchingSpace G) := by
+  have a := spectral_square_exact h
+  omega
+
 theorem spectral_equivalents (h : G.IsSRGWith 99 14 1 2) :
     List.TFAE [
       52 + Module.finrank ℚ (edgeKernel G) ≤

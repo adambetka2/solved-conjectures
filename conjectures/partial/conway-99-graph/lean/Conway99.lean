@@ -312,3 +312,9 @@ public import Conway99.ParallelModes
 public import Conway99.ColumnClasses
 public import Conway99.PairClasses
 public import Conway99.ObservationBudget
+public import Conway99.QuietPeriods
+public import Conway99.DualColumns
+public import Conway99.RunTotal
+public import Conway99.RankCeiling
+public import Conway99.MassSpread
+public import Conway99.BinaryRemainder

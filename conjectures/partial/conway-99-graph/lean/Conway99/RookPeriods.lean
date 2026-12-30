@@ -258,12 +258,4 @@ theorem rook_periods : Module.finrank ℚ (periodSpace rook) = 0 := by
   have c : X (0,0) (1,1) = 0 := by linarith
   rw [Submodule.mem_bot,e,c,zero_smul]
 
-theorem no_uniform_period_bound : ¬ ∀ {V : Type} [Fintype V] [DecidableEq V]
-    {G : _root_.SimpleGraph V} [DecidableRel G.Adj] {v k : ℕ},
-    G.IsSRGWith v k 1 2 → 1 ≤ Module.finrank ℚ (periodSpace G) := by
-  intro f
-  have a := f rook_srg
-  rw [rook_periods] at a
-  omega
-
 end Conway99.Correspondence

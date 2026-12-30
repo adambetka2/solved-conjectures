@@ -4,11 +4,201 @@
 
 Problem 2 of Conway's [Five \$1,000 Problems (Update 2017)](https://oeis.org/A248380/a248380.pdf) asks whether there is a strongly regular graph with parameters $\mathrm{srg}(99,14,1,2)$: a $14$-regular graph on $99$ vertices in which every edge lies in exactly one triangle and every two non-adjacent vertices have exactly two common neighbours.
 
+## Current bounds
+
+**30 December 2026 · Open.** The repository gives $289\le m\le723$ for every hypothetical graph, including one with trivial automorphism group. Our next objective is $450\le m\le550$. Even that interval would leave existence open. A disproof by this route requires a lower bound strictly greater than an upper bound on the **same** dimension.
+
+[Where to work](#where-to-work) · [Limits of the methods](#limits-of-the-methods) · [Paper arguments](#paper-arguments) · [Verification](#verification) · [File guide](docs/file_guide.md) · [Earlier results](#earlier-results) · [Proof](#proof) · [Lean](#lean)
+
+Let $A$ be adjacency. Assign one rational number to each of the 2,079 squares. Put that number on one diagonal and its negative on the other, symmetrically in a matrix $X$. Set the diagonal of $X$ and its entries on graph edges to zero. Every nonedge is a diagonal of exactly one square. We count the independent assignments satisfying one further equation.
+
+$$
+m=\dim_{\mathbb Q}\{X\text{ of this form}\mid AX+XA+X=0\}.
+$$
+
+See [squareSpace](lean/Conway99/ShiftTrace.lean). The 693 edges partition into 231 triangles. Each triangle supplies a rotation, and [these rotations are independent](lean/Conway99/SquareSplit.lean). Subtracting 231 measures the freedom left after removing them. The balanced space uses different equations.
+
+| Space | Dimension | Source |
+|---|---:|---|
+| Mixed square matrices $m$ | $289\le m\le723$ | [`square_lower_nine`](lean/Conway99/EdgeNine.lean) and [`gap_ceiling`](lean/Conway99/RunTotal.lean) |
+| Primitive matrices for any triangle ordering | $58\le m-231\le492$ | [`gap_bounds`](lean/Conway99/RunTotal.lean) |
+| Periods $p$ | $0\le p\le434$ | [`period_ceiling`](lean/Conway99/RunTotal.lean) |
+| Balanced square matrices $b$ | $49\le b\le857$ | Arithmetic consequence of [`balanced_periods`](lean/Conway99/BalancedPeriods.lean), [`distant_upper`](lean/Conway99/DistantRank.lean), [`boundary_kernel`](lean/Conway99/BoundaryRank.lean) and [`edge_nine`](lean/Conway99/EdgeNine.lean) |
+
+The [period identity](lean/Conway99/BalancedPeriods.lean) $m+k=298+p$ makes the two targets equivalent to $152+k\le p\le252+k$. Here $k$ is the [edge kernel dimension](lean/Conway99/EdgeNine.lean), with $0\le k\le9$. For comparison, the balanced identity is $b=67+p+p_0+\kappa-2k$, where $p_0$ measures the period radical and $\kappa$ the silent space. The earlier estimates give $49+\kappa\le b\le848+\kappa$ with $0\le\kappa\le k$.
+
+## Where to work
+
+The priorities below reflect which missing results would change the bounds. Each proposed estimate must hold for every graph in the [locked problem](lean/Conway99/MathlibStatement.lean). A local test can use a different triangle or vertex set in each graph. No symmetry permits us to assume all choices are equivalent.
+
+### 1. Force independent periods
+
+**First milestone.** Prove $p>k$ to pass 298. For 450, construct at least $152+k$ independent period classes or prove an equivalent rank lower bound. Count independence after quotienting out the known relations.
+
+- [Grid periods](lean/Conway99/GridPeriods.lean) give $p\ge g-1$ for $g$ grids. The [residue analysis](docs/few_grids.md) sometimes recovers the lost dimension. It leaves the case of few grids. Seek a source that is forced even when $g=0$. Do not assume grids span the periods or that a tight set exists.
+- [Triangle stars](docs/line_stars.md) measure the period loads and then the closed periods in their kernel. [lineStar_lower](lean/Conway99/LineStarBounds.lean) gives $m\ge450$ if the two ranks sum to at least $152+k$. Prove a rank contribution independent of the loads. In the other direction, [lineStar_eleven and lineStar_three](lean/Conway99/LineStarBounds.lean) give $m+k\le550$ or $m+k\le438$ from injectivity on at most eleven or three vertices respectively. The rank and injectivity hypotheses remain open.
+- [Period restrictions](docs/square_interval.md#removing-columns-of-periods) give a paper estimate $298+q-k\le m\le301+q-k$ for two triangles sharing a vertex. The next step is to bound the surviving dimension $q$ between $152+k$ and $249+k$. This $q$ differs from the quiet period dimension in [period splitting](docs/period_split.md).
+
+### 2. Bound binary dependencies at one triangle
+
+The [binary identity](lean/Conway99/BoundaryTurnBalance.lean) is $2m+2\delta+\operatorname{rank}_{\mathbb F_2}T=1968$. Here $T$ measures the turning equations on squares and $\delta=m_2-m\ge0$ is the excess dimension in characteristic two. High binary rank gives a rational upper bound. A rational lower bound from this formula also needs control of $\delta$.
+
+Fix a triangle. Its 36 exterior neighbors and the remaining 60 vertices determine the [active squares](docs/boundary_turns.md#a-graph-at-a-triangle). Let $K$ consist of binary dependencies supported there, with **all** turning equations imposed. Let $P$ consist of perimeters from edge weights supported on edges meeting the triangle or its 36 neighbors, with zero perimeter on inactive squares.
+
+**Already in Lean.** [boundaryTurn_active_perimeters and boundaryTurn_quotient_bound](lean/Conway99/BoundaryTurnPerimeters.lean) give
+$$
+\dim P\le92,\qquad 2m+2\delta\le800+\dim(K/P).
+$$
+**Missing.** Bound the quotient at one triangle. The 92 controls only the specified image $P$. It gives no cap of 92 on $K$ or $K/P$. Try to recover the remaining classes from [exterior square readings](docs/boundary_turns.md#reading-only-exterior-squares), accounting for both the rank of the readings and their kernel.
+
+Each row below is an independent sufficient condition. Lean proves the implications. The dimension estimates in the two right columns remain open. A dash means no threshold is being used here.
+
+| Quantity to bound from above | For $m\le550$ | For $m<450$ |
+|---|---:|---:|
+| [Active dependencies before quotienting](lean/Conway99/BoundaryTurnSamples.lean) | $393+2\delta$ | $191+2\delta$ |
+| [Classes modulo the specified perimeters](lean/Conway99/BoundaryTurnPerimeters.lean) | $301+2\delta$ | $99+2\delta$ |
+| [Kernel after all 360 incidence readings](lean/Conway99/BoundaryTurnDependencies.lean) | $34+2\delta$ | — |
+| [Kernel after one list of 120 readings](lean/Conway99/BoundaryTurnSamples.lean) | — | $71+2\delta$ |
+| [Extra dependencies on 31 vertices spanning at most 56 edges](lean/Conway99/BoundaryTurnClasses.lean) | $309$ | $107$ |
+
+A separate [exterior test](lean/Conway99/BoundaryTurnExterior.lean) gives $16m+16\delta+7r\le7464+8z$. Here $z$ counts dependencies with zero exterior readings **before** quotienting, and $r$ counts ordered adjacent pairs of fringe neighbors summed over the 60 outer vertices. It suffices to show $z\le168$ at one triangle for 550, or $8z+265\le7r+16\delta$ for a strict bound below 450.
+
+The last row of the table uses a different support. The existence of such a sparse set is proved by `boundaryTurn_choice`. Its extra dependencies still need a bound. Combining **any** proof of $m<450$ with the lower target would rule out the graph. The present lower bound alone would require $m\le288$.
+
+### 3. Recover the dimension from local data
+
+| Route | What is available | What would move the bound |
+|---|---|---|
+| [Pair cuts](docs/pair_cuts.md) | [pairCut_dimension](lean/Conway99/PairCutRank.lean) gives $m=231+\dim\mathrm{pairCutFiber}(G,33)$. | Bound this constrained eigenspace between 219 and 319. Keep the extra linear constraints when using the cut matrix. |
+| [Matched neighbor pairs](docs/neighbor_modes.md) | [neighborMode_axes_upper](lean/Conway99/NeighborModeTests.lean) tests the two adjacency eigenvalues separately. | For one root show that the dimension left after five pairs at eigenvalue 3 is at most 5, or after four pairs at $-4$ at most 24. Either gives $m\le550$. |
+| [Three independent columns](docs/triple_columns.md) | On paper, two choices of third vertex give $296-d-d_u\le m\le292-d+h_c$. | Prove $h_c+d_u\le3$ independently. The common deficiency $d$ cancels. [Edge corrections](docs/triple_defects.md) must preserve the columns and square signs. |
+| [39 vertices](docs/square_interval.md#testing-the-equations-on-39-vertices) | The paper estimate is $h-15\le m\le h$ with additional scalar and column tests. | Establish $465\le h\le550$ for that exact system. The nullity of the bare 39 columns is a different quantity. |
+
+The [three-column correction argument](docs/triple_defects.md#consequence-at-the-selected-third-vertex) gives a further warning on paper. Rotations alone miss at least nine dimensions at the selected third vertex. To reach the crossing target, find at least $6+h_c$ independent directions beyond those rotations.
+
+## Limits of the methods
+
+### Proved limits
+
+Even eliminating the edge kernel only raises the lower bound to $298$. The wider of the two trace tests below cannot lower the upper bound past $450$. The bounds cannot cross by these means.
+
+| Method | Proved limit |
+|---|---|
+| Improve only the cap $k\le K$ for $0\le K\le9$ | [`kernel_floor_iff`](lean/Conway99/KernelBarrier.lean) gives exactly $m\ge298-K$ as the strongest lower bound from the listed dimension constraints, even with both families of upper tests imposed simultaneously. |
+| Refine ring counts and optimize the weights in [`gap_ceiling`](lean/Conway99/RunTotal.lean) | [`ring_limit` and `ring_threshold`](lean/Conway99/RankBarrier.lean) show that the smallest integer ceiling in the relaxed formula is $715$. |
+| Allow better cube and edge estimates under the [specified trace inequalities](docs/rank_barrier.md) | [`core_limit`](lean/Conway99/RankBarrier.lean) rules out any ceiling below $450$ from this formula. |
+
+The [endpoint witness](lean/Conway99/KernelBarrier.lean) takes $k=K$, $p=p_0=\kappa=0$, $m=298-K$ and $b=67-2K$. These numbers satisfy all the tests above. They do not establish that a graph realizes them. To raise the lower bound above $298$ one must force $p>k$. To continue pursuing a contradiction in $m$, seek a structural constraint that excludes the witness or an upper argument outside the [two tested families](docs/rank_barrier.md).
+
+**Changing the observation alone cannot close the gap.** For every linear observation, [observation_budget](lean/Conway99/ObservationBudget.lean) fixes the sum of hidden classes and observation loss at $m-231$. More columns can move dimensions between the two terms. To improve the total, prove an independent constraint on them. In particular, [rigidity_iff_nonexistence](docs/observation_budget.md#what-each-route-requires) shows that forcing at most ten hidden classes at some edge in every graph is already equivalent to nonexistence.
+
+### Open premises and failed shortcuts
+
+| Tempting conclusion | What is missing |
+|---|---|
+| $m\le398$ from one triangle | [Missed periods](docs/missed_periods.md) gives $m+k\le398+d_T$. Control the kernel $d_T$ of the observations before dropping it. |
+| A large span of products forces a large square space | [Norton products](docs/norton_products.md) leaves two intersection dimensions. The comparison examples show why the span alone is insufficient. |
+| Binary solutions supply rational periods | The reduction may gain dimension. Control the loss or construct rational lifts. Keep [parity](docs/parity_defect.md) and rational dimensions separate. |
+| A local configuration or symmetry restriction settles existence | Read the [prism](docs/literature_status.md#what-a-prism-bound-can-prove) and [transfer](docs/literature_status.md#what-the-transfer-results-leave-open) gaps. A proof must cover asymmetric graphs. |
+
+These gaps are open. Only the specified scalar methods above have the stated impossibility results. Follow the [working rules](AGENTS.md). Use structural deductions, avoid exhaustive search and keep comparison experiments separate from proofs.
+
+## Paper arguments
+
+The [rank classification](docs/square_interval.md#classification-at-rank-two) holds even if the only eigenblock equation on signed square matrices is $P_E X P_E=0$, with $E$ the eigenspace at three. The nonzero matrices of ordinary rank at most four are exactly 231 lines of triangle rotations, even over $\mathbb C$. Each is [isolated to first order](docs/square_interval.md#first-order-deformations). These arguments use no trace or moment estimates. They are outside Lean and leave both numerical targets open.
+
+| Assumption | Necessary consequence |
+|---|---|
+| $m\ge551$ | At [one triangle](docs/square_interval.md#three-zero-columns-at-once) at least 268 independent classes modulo rotations have representatives with three zero columns. One [real representative](docs/square_interval.md#when-the-witness-can-be-real) of a nonzero class has mixed block rank between 3 and 29. At [one square](docs/square_interval.md#a-square-and-its-four-triangles) at least three independent classes have representatives vanishing on all eight columns of its side triangles. |
+| $m\le449$ | At the same choice of triangle, at least four independent [negative blocks](docs/square_interval.md#a-test-for-the-lower-bound-at-the-same-triangle) $P_F X P_F$ arise from signed square matrices with $P_E X P_E=0$. Both $X$ and its negative block vanish on the three columns. |
+
+The [edge circulation construction](docs/square_interval.md#removing-columns-by-edge-circulations) allows edge entries in representatives of the same quotient. Every class then admits a representative vanishing on any prescribed triangle. If $m\ge551$, at least 312 independent classes admit representatives vanishing on any two triangles through one vertex. A nonzero class has a representative of [real mixed block rank at most 26](docs/square_interval.md#consequences-for-real-representatives) with those zeros. [Rank one is impossible](docs/square_interval.md#a-lower-limit-on-rank-with-free-edge-entries). In the other direction, $m\le449$ forces at least $134+g$ independent [negative blocks](docs/square_interval.md#five-zero-columns-of-the-lift) with extended lifts vanishing on the five columns, where $g$ counts grids.
+
+The [period calculation](docs/square_interval.md#removing-columns-of-periods) gives a separate test on **any** two triangles through one vertex. Write $q$ for the dimension of period classes admitting a representative with those columns zero after adding centered shifts supported initially on the diagonal and edges. Then
+$$
+ 298+q-k\le m\le301+q-k .
+$$
+Thus $152+k\le q\le249+k$ would suffice for the target interval. Both inequalities on $q$ remain open.
+
+At **every root**, [the 1008 squares that meet its closed neighborhood](docs/square_interval.md#testing-only-at-the-boundary) give at least 808 independent equations even on a restricted space of forms. The full rank target is $1529$ to $1629$. A [comparison with commuting matrices](docs/square_interval.md#comparing-the-two-spaces-on-the-same-columns) gives $2m\le1011+w_x$. Here $w_x$ counts independent pairs agreeing on the neighborhood columns. A choice of one diagonal on each of the 1071 exterior squares determines the pair from its difference. If $m\ge551$, at least 91 pairs are required at every root.
+
+Separately, $m\le449$ requires at least 13 independent negative blocks missed by the [tests on any seven neighbors](docs/square_interval.md#how-the-tests-bear-on-the-two-bounds).
+
+The [binary test](docs/square_interval.md#seventy-one-equations-at-a-vertex) gives $2m+r_x\le1897$ for the rank $r_x$ of all parity equations on the 1071 exterior variables. Rank 796 at one root would suffice. If $m\ge551$, at least 276 independent binary solutions survive at every root. [At most 43](docs/square_interval.md#binary-perimeters-outside-a-neighborhood) come from adding edge weights around each square, leaving at least 233 independent classes. One can separately force [22 zero vertex columns](docs/square_interval.md#a-square-and-three-of-its-tips) on a nonzero binary solution. A lift to rational matrices is not asserted.
+
+For any triangle let $a$ be the rank of reading the 36 neighbor columns and $c$ the number of components on those 36 vertices. The [column support theorem](docs/square_interval.md#matrices-supported-outside-a-triangle) gives $a\le m\le a+16+3c\le a+34$ on paper, with an error at most 19 for a connected neighborhood. The [uniform bound in Lean](lean/Conway99/OuterGram.lean) is 45.
+
+A [test on 39 vertices](docs/square_interval.md#testing-the-equations-on-39-vertices) starts with 2079 independent signed square variables. Impose $LX=0$ on the columns at a triangle and its 36 neighbors, then 153 scalar equations and $c-1\le5$ additional columns chosen as in (O2). If $h$ is the resulting nullity, then $h-15\le m\le h$ on paper. In particular $465\le h\le550$ would suffice. These bounds on $h$ remain open.
+
+A [shorter test](docs/square_interval.md#a-smaller-set-of-scalar-checks) keeps 62 of the 153 scalar checks and has error at most 98. A [structural restriction](docs/square_interval.md#low-ranks-on-the-positive-eigenspace) used here says that a nonzero symmetric form of rank at most three supported outside the triangle neighborhood, zero on the diagonal and edges and with image in $E$, requires at least three pairwise anticomplete prisms with the same three tips.
+
+## Verification
+
+On 30 December 2026 the following seven Lake targets built successfully in the working tree. All 31 declarations below reported only `propext`, `Classical.choice` and `Quot.sound`. This check covers the listed results, including the conditional tests. It does not certify their missing premises, the paper arguments or the entire library. See the [binary verification records](docs/boundary_turns.md#verification) and [perimeter review](docs/boundary_turns.md#verification-of-the-perimeter-bound) for independent checks.
+
+<details>
+<summary>Reproduce the targeted build and axiom checks from the repository root</summary>
+
+```sh
+lake build +Conway99.RunTotal +Conway99.KernelBarrier +Conway99.PairCutRank +Conway99.NeighborModeTests +Conway99.BoundaryTurnPerimeters +Conway99.BoundaryTurnExterior +Conway99.LineStarBounds
+lake env lean --stdin <<'LEAN'
+import Conway99.RunTotal
+import Conway99.KernelBarrier
+import Conway99.PairCutRank
+import Conway99.NeighborModeTests
+import Conway99.BoundaryTurnPerimeters
+import Conway99.BoundaryTurnExterior
+import Conway99.LineStarBounds
+open Conway99.Correspondence
+#print axioms square_lower_nine
+#print axioms edge_nine
+#print axioms gap_ceiling
+#print axioms gap_bounds
+#print axioms period_ceiling
+#print axioms period_rank
+#print axioms balanced_periods
+#print axioms kernel_floor_iff
+#print axioms ring_limit
+#print axioms ring_threshold
+#print axioms core_limit
+#print axioms pairCut_dimension
+#print axioms neighborMode_axes_upper
+#print axioms neighborMode_axes_cross
+#print axioms boundaryTurn_balance
+#print axioms boundaryTurn_choice
+#print axioms boundaryTurn_classes
+#print axioms boundaryTurn_class_upper
+#print axioms boundaryTurn_class_below
+#print axioms boundaryTurn_active_test
+#print axioms boundaryTurn_active_perimeters
+#print axioms boundaryTurn_quotient_bound
+#print axioms boundaryTurn_quotient_targets
+#print axioms boundaryTurn_residual_upper
+#print axioms boundaryTurn_sample_below
+#print axioms boundaryTurn_exterior_bound
+#print axioms boundaryTurn_exterior_targets
+#print axioms lineStar_lower
+#print axioms lineStar_cap
+#print axioms lineStar_eleven
+#print axioms lineStar_three
+LEAN
+```
+
+</details>
+
+## Earlier results
+
+The numbered results and their [proof](#proof) are retained for reference. Bounds in the development below record intermediate steps. For the strongest bounds on the square space use the [current table](#current-bounds). The [file guide](docs/file_guide.md) groups the later work by question.
+
+### Equivalent statements
+
 **Statement.** `Conway99Problem` asserts the existence of such a graph on `Fin 99`. It is proved equivalent to the following three forms:
 
 - Mathlib's `∃ H : SimpleGraph (Fin 99), ∃ _ : DecidableRel H.Adj, H.IsSRGWith 99 14 1 2` (`conway99Problem_iff_exists_isSRGWith`);
 - the local form `∃ H : SimpleGraph (Fin 99), H.LocallyLinear ∧ NonEdgesAreDiagonals H`, in which regularity is not assumed (`conway99Problem_iff_locallyLinear`). This is the form stated in [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Conway99Graph.lean) (Apache-2.0); `NonEdgesAreDiagonals` is restated here with the same meaning;
 - a finite form (`conway99Problem_iff_exists_hangingSolution`). Let the $14$ points be $`\mathrm{Fin}\,7\times\mathrm{Bool}`$, the partner of $(i,s)$ be $(i,\lnot s)$, and the $84$ pairs be the two-element sets of points with different first coordinates. The problem is equivalent to the existence of a symmetric irreflexive relation $H$ on the pairs such that: every pair has $12$ $H$-neighbours; for a pair $w$ and a point $a$, the number of $H$-neighbours of $w$ containing $a$ is $1$ if $a$ or its partner lies in $w$ and $2$ otherwise; and for distinct pairs $w,z$, the number of common points plus the number of common $H$-neighbours is $1$ if $H(w,z)$ and $2$ otherwise.
+
+### Numbered results
 
 **Proved.** Let $G$ be an $\mathrm{srg}(99,14,1,2)$.
 
@@ -65,6 +255,8 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Open.** Parts 20, 23 and 24 describe what a graph with a nontrivial automorphism would require. The general results below also apply to an asymmetric graph. Neither existence nor nonexistence has been proved here.
 
+### Incidence, transport and labels
+
 **Prisms.** [`Conway99.Cells.prism_cap`](docs/grid_trade.md) gives $P=N_3\le849$. [`Conway99.Cells.prism_range`](lean/Conway99/GridTrade.lean#L115) shows that the [three final inequalities](docs/grid_trade.md#exact-range-of-the-three-inequalities) admit integer counts for every $P$ from 0 through 849. The [stronger external bound](docs/literature_status.md#what-a-prism-bound-can-prove) of $P\le839$ relies on computations. It covers the previously proposed case $P=849$, $g=52$. Even an upper bound of zero would leave the prism-free case to exclude.
 
 **Labelled reconstruction.** [`unique_completion` and `sharp_completion`](docs/adjacency_rigidity.md) give the sharp threshold of 74 arbitrary rows for a fixed labelling, assuming existence.
@@ -99,6 +291,8 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Weighted crossings.** [`weighted_basis_transfer`](lean/Conway99/WeightedTransfer.lean) gives 27 simultaneous crossings with independent input pairs on any binary basis for [sufficiently small positive rational weights on the remaining triangles](docs/weighted_basis.md). The output space stays the same as for the original transfer.
 
+### Square equations and earlier estimates
+
 **Square correspondences.** [`edge_kernel_bound`](lean/Conway99/EdgeKernel.lean) bounds the dimension of the symmetric rational solutions of $AX+XA+X=0$ supported on edges and the diagonal by 13. [`square_dimension`](lean/Conway99/ShiftTrace.lean) forces at least 285 dimensions of solutions supported on nonedges with opposite values on the two diagonals of every square. [`rooted_dimension`](lean/Conway99/SquareCurl.lean) leaves at least 11 dimensions after imposing the [triangle and single-vertex equations](docs/square_correspondence.md).
 
 **Skew edge lifts.** [`lift_codimension` and `no_edge_lift`](lean/Conway99/CyclicLift.lean) show that skew matrices $W$ supported on edges cannot produce all the [square weights satisfying the triangle equations](docs/square_correspondence.md#testing-lifts-from-edge-weights) by restricting $AW-WA$ to nonedges. The subspace they produce within this space has codimension at least 41.
@@ -121,6 +315,8 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Joint trace.** [The correlation between the two moves](docs/joint_trace.md) gives $2\operatorname{tr}(ZT)+\operatorname{tr}(T^2)\le6237$ by [`joint_trace`](lean/Conway99/JointTrace.lean). Combining it with a correction on skew edge matrices gives $m\le865$ by [`slope_upper`](lean/Conway99/SlopeEnergy.lean). The [edge weight extension](docs/edge_rank.md) gives $m\le790$ by [`thin_upper`](lean/Conway99/ThinRank.lean). With [`edge_gap_bounds`](lean/Conway99/EdgeGap.lean), this leaves $288\le m\le790$ and $47+\kappa\le b\le848+\kappa\le858$.
 
+### Primitive matrices and observations
+
 **Primitive rank.** [The complex span of the primitive blocks](docs/primitive_rank.md) has dimension $m-231$ by [`pencil_dimension`](lean/Conway99/PencilDimension.lean). Every hypothetical graph forces a nonzero $44$ by $54$ block of rank at most 40 by [`forced_rank`](lean/Conway99/PrimitiveRank.lean). At rank at most 41, [`forced_equations`](lean/Conway99/PrimitiveRank.lean) allows 17 additional polynomial equations vanishing at zero. Excluding every nonzero block of rank at most 41 would give $m\le270$. That exclusion is open.
 
 **Edge rigidity.** For [one edge of any ordered triangle](docs/edge_rigidity.md) the kernel of the projected edge difference has dimension at least 15 by [`edge_rest_bounds`](lean/Conway99/EdgeDirection.lean). Setting the twelve square values around the same edge to zero leaves at least four dimensions by [`silence_bounds`](lean/Conway99/EdgeSilence.lean). The two columns then vanish on the union of the neighborhoods. The [transport equations](lean/Conway99/ParallelModes.lean) leave propagation to the rest of the graph open.
@@ -129,7 +325,17 @@ Parts 4, 5 and 7 overlap with the literature recorded in [literature_status.md](
 
 **Observation budget.** For [every linear observation](docs/observation_budget.md) of the square space, the hidden classes and the loss add up to $m-231=67+p-k$ by [`observation_budget`](lean/Conway99/ObservationBudget.lean). A bound $q_{xy}\le10$ at one edge, the corresponding bound for a triangle, or the exclusion of primitive blocks of rank at most 40 would each give $k\ge p+11$, against $k\le10$. By [`rigidity_iff_nonexistence`](lean/Conway99/ObservationBudget.lean) the first of these at some edge of every graph is equivalent to nonexistence. The corresponding vanishing fails in eight graphs with parameters $(243,22,1,2)$.
 
+**Periods.** [Splitting the period space](docs/period_split.md) by the edge values of $AX$ gives $m+k\le528+q$ by [`quiet_square_bound`](lean/Conway99/QuietPeriods.lean), where $q$ is the dimension of the periods with $AX=0$ on edges. If the periods are determined by their columns at a vertex set $S$ then $m+k\le298+83|S|$ by [`column_ceiling`](lean/Conway99/DualColumns.lean), and one determining column gives $m\le381$. Neither $q$ nor the size of such a set has been bounded.
+
+**Ring patterns.** Counting prisms, cubes and coincidences [around triangles](docs/ring_patterns.md) lowers the upper bound to $m\le723$ by [`gap_ceiling`](lean/Conway99/RunTotal.lean). With the lower bound [`square_lower_nine`](lean/Conway99/EdgeNine.lean) this gives $289\le m\le723$ and $58\le\dim P(c)\le492$ by [`gap_bounds`](lean/Conway99/RunTotal.lean). The current lower bound would contradict $m\le288$. The [limits of the rank test](docs/rank_barrier.md) rule out reaching that threshold by refining this estimate.
+
+**Low rank.** A route without traces is in [the rank ceiling](docs/rank_ceiling.md). By [`rank_ceiling`](lean/Conway99/RankCeiling.lean), if every nonzero complex primitive block has rank above $r\le44$, then $m\le231+(44-r)(54-r)$. Rank at least 28 would give $m\le690$ and rank at least 32 would give $m\le530$. Neither hypothesis is proved, so the ceiling remains 723.
+
+**Spreading.** [Mass spreading](docs/mass_spread.md) bounds $m$ by how much of its mass a solution can put on one square. By [`spread_threshold`](lean/Conway99/MassSpread.lean), if $378X_{ij}^2\le25\sum X_{xy}^2$ for every $X$ in the square space and all distinct nonadjacent $i,j$, then $m\le550$. The equations near one triangle give an average of this strength in the eight known graphs with 243 vertices. At 99 vertices it is not proved.
+
 ## Proof
+
+### Parameters and local models
 
 **Step 1. Strongly regular graphs.** Counting paths of length two gives $k(k-\lambda-1)=\mu(v-k-1)$ and
 ```math
@@ -150,6 +356,8 @@ A^2+(\mu-\lambda)A+(\mu-k)I=\mu J .
 **Step 6. Regularity is automatic.** In a finite graph with constant $\lambda$ and constant $\mu\ge2$, counting walks of length three gives $(\mu-a_{uv})(d_u-d_v)=0$, so the graph is regular. (`regular_of_commonNeighbors_const_ge_two`, `isStronglyRegular_of_commonNeighbors_const_ge_two`) Together with $k^2=2(v-1)$ this gives the equivalence with the local form of the statement. (`degree_eq_fourteen_of_srg_99_1_2`, `locallyLinear_of_commonNeighbors_adj_one`, `commonNeighbors_adj_one_of_locallyLinear`)
 
 **Step 7. Parameters with $\lambda=1$, $\mu=2$.** With $\lambda=1$ the degree is even and $2(v-1)=k^2$. If $k\ge6$ the graph is not a conference graph, so $4k-7=d^2$ and $d$ divides $2k-(v-1)$; then $`32\,d\,(f-g)=(d^2+7)(d^2-9)`$ shows $d\mid63$, and $`d\in\{1,3,7,9,21,63\}`$ gives $`k\in\{2,4,14,22,112,994\}`$. Below $100$ vertices this leaves $`v\in\{1,3,9,99\}`$; the rook graph $K_3\square K_3$ is an $\mathrm{srg}(9,4,1,2)$. This proves part 7. (`two_mul_card_pred_eq_degree_sq`, `degree_mem_of_srg_lam1_mu2`, `card_degree_mem_of_srg_lam1_mu2`, `no_srg_19_6_1_2`, `no_srg_33_8_1_2`, `no_srg_51_10_1_2`, `no_srg_73_12_1_2`, `card_of_lam1_mu2_le_99`, `rookGraph3_isSRG`, `exists_srg_9_4_1_2`)
+
+### Automorphisms and orbit constraints
 
 **Step 8. Automorphisms of odd prime order.** An automorphism $\sigma$ of odd prime order fixes both common neighbours of two fixed non-adjacent vertices, so the fixed subgraph is again a $(1,2)$-graph on fewer than $99$ vertices, and by Step 7 it has $0$, $1$, $3$ or $9$ vertices. Non-fixed vertices form orbits of size $p$, and Cauchy's theorem excludes primes $p\ge13$. (`fixed_subgraph_conway99`, `prime_order_dvd_card_sub_fixed`, `fixed_card_of_odd_prime_aut`, `prime_order_aut_mem`, `fixed_card_exact_of_prime_order`, `no_prime_dvd_aut_card_ge_13`) If $\sigma$ fixes $f$ it permutes the $14$ neighbours of $f$ with orbits of size $1$ or $p$. (`card_fixedNeighbors_modEq`) Nine fixed vertices form an $\mathrm{srg}(9,4,1,2)$, in which a fixed vertex has four fixed neighbours; for $p=3$ this contradicts $14\equiv 2 \pmod 3$. (`card_fixedNeighbors_of_nine_fixed`, `fixed_card_of_order_three`)
 
@@ -309,6 +517,8 @@ Let $\omega$ be a primitive cube root of unity and $`M_{ab}=\sum_j[x_a\sim g^jx_
 
 *Modulo $3$.* Since the fixed vertices are pairwise adjacent, the columns of $N$ belonging to $F$ vanish modulo $3$, and the block $N_{UU}$ is $2S$, where $S=Q_{UU}+1$ is also the reduction of $N'$. So the reductions of the rows of $B$ belonging to $U$ and of $B'$ are two bases of the image of the idempotent $S$. Hence they have the same number of columns and $d\equiv t^2d'\equiv1\pmod3$ with $t\ne0$. (`gram_det_compare`) So $3\nmid d$, thus $d=7^x11^y$ with $y$ odd, and $d\equiv2\pmod3$, a contradiction. By Cauchy's theorem $3\nmid|\mathrm{Aut}(G)|$, and with part 10 the order divides $2$. This proves part 20. (`orderOf_ne_three`, `not_three_dvd_card_aut`, `card_aut_dvd_two`)
 
+### Triangle pairs, neighborhoods and counts
+
 **Step 51. Pairs of triangles.** For a vertex $u$ and a triangle $L$ let $n(u,L)$ be the number of neighbours of $u$ in $L$; it is $2$ if $u\in L$ and at most $1$ otherwise. Put
 ```math
 P(u,L)=1+9[u\in L]-3n(u,L),\qquad S_{LM}=3|L\cap M|-e(L,M)+1,
@@ -337,6 +547,8 @@ for $S=\emptyset$, $`S=\{a\}`$, $`S=\{a,b\}`$. (`cnt_ext_zero`, `cnt_ext_one`, `
 
 *Pairs of triangles.* Let $L$, $M$ be disjoint triangles joined by three edges. A vertex of $L$ has at most one neighbour in $M$ (Step 51), so each has exactly one, and these three neighbours are distinct, as a vertex adjacent to two vertices of $L$ lies in $L$. Listing the vertices of $L$ and then their neighbours in $M$ in the same order gives a map counted by $c(\Pi)$, whose first three values form $L$ and whose last three form $M$. (`exists_prism_copy`) Permuting the three positions of both triangles in the same way gives six different such maps. (`six_le_fiber`) Maps that belong to different ordered pairs $(L,M)$ are different, and there are $2N_3$ ordered pairs (`sum_linked`), so $12N_3\le c(\Pi)\le10235$ and $N_3\le852$. With $N_2+3N_3=4158$ this gives $N_2\ge1602$ and proves part 25.  (`twelve_mul_trianglePairs_le`, `card_trianglePairs_three_le`, `card_trianglePairs_two_ge`)
 
+### Eigenvectors and lattices
+
 **Step 56. Norms of eigenvectors.** Let $b$ be an integral vector with $Ab=-4b$; then $\sum_vb_v=0$. Write $b=b^+-b^-$ with $b^\pm\ge0$ of disjoint support and $s=\sum b^+=\sum b^-$. From $Ab=-4b$, $(Ab^-)_v=(Ab^+)_v+4b_v\ge4b^+_v$, and as $Ab^-$ is integral, $\bigl((Ab^-)_v-4b^+_v\bigr)\bigl((Ab^-)_v+4b^+_v-1\bigr)\ge0$. Summing, and computing $\sum_v(Ab^-)_v^2$ from $A^2+A=12I+2J$, gives
 ```math
 16\textstyle\sum(b^+)^2+10s\le12\sum(b^-)^2+2s^2,
@@ -362,6 +574,8 @@ Applying the functional equation with $z=0$ to $\tau=\tfrac1c+iy$, the periodici
 
 **Step 64. Dual and roots of $M$.** Since every $n(c)$ is an integral combination of the $m_i$, a vector $x$ of the dual of $M$ has $\tfrac1{63}x\cdot n(c)\in\mathbb Z$, so it lies in $`N^*`$ and is an integral congruent eigenvector by part 27; its norm bound is part 27's. Integral combinations of the $m_i$ pair integrally with every $m_j$, so $M$ lies in its dual; four roots of $M$ are then four vectors of $`N^*`$ with $z\cdot z=126$ and pairwise $63\mid z\cdot w$, which part 26 excludes unless two agree up to sign; and two such vectors are orthogonal or agree up to sign, by the second statement of part 26. (`lattice_roots_orthogonal`, `comb_inner`, `comb_mem_dual`, `overlattice_dual`, `rannou_det_49_dual`)
 
+### Involutions and eigenspace forms
+
 **Step 65. Odd eigenvectors.** Let $\sigma$ have order $2$ and $\varphi$ be as in part 33. By Step 56, $\sum\varphi^2\ge14$; it is even, as $\sum_v\varphi(v)=0$; so it suffices to exclude a root $b$ with $b\circ\sigma=-b$. Let $`P=\{b=1\}`$, so $`\sigma P=\{b=-1\}`$. Put $M_{xy}=[x,y\in P,\ x\sim\sigma y]$, $E_{xy}=[x,y\in P]$ and $D_{xy}=[x\in P,\ x=y]$. Every vertex of $P$ has four neighbours in $\sigma P$, and two vertices of $P$ have both common neighbours in $\sigma P$ (Step 56), so $M^2=2D+2E$, $ME=EM=4E$, $E^2=7E$, $DM=M$ and $DE=E$. Hence $Y=7M-4E$ is symmetric with $Y^3=98Y$, its eigenvalues lie in $`\{0,\pm\sqrt{98}\}`$, and since $\sqrt{98}$ is irrational and the trace is an integer, $\operatorname{tr}Y=0$, that is $`\#\{x\in P:x\sim\sigma x\}=4`$. But $x\sim\sigma x$ only for neighbours $x$ of the fixed vertex $p$ (Step 11, `involution_fixed_structure`), so $\sigma x$ is then a neighbour of $p$ in $\sigma P$; and $b(p)=0$ gives $p$ at most one neighbour with $b=-1$. So the count is at most $1$. (`trace_zero_of_cube`, `oddM_MM`, `oddY_cube`, `odd_trace_le`, `odd_root_false`, `odd_eigenvector_norm`)
 
 **Step 66. Spectrum of $S$.** The matrices $\tfrac17(S+4I)$ and $\tfrac17(3I-S)$ sum to $I$ and satisfy $S\cdot\tfrac17(S+4I)=3\cdot\tfrac17(S+4I)$ and $S\cdot\tfrac17(3I-S)=-4\cdot\tfrac17(3I-S)$ by $S^2=12I-S$; their traces are $\tfrac17(-7+196)=27$ and $\tfrac17(147+7)=22$, since $\operatorname{tr}S=-7$. (`SignedData.sq_rat`, `SignedData.trace_rat`, `SignedData.finrank_eigenspace`)
@@ -377,6 +591,8 @@ Applying the functional equation with $z=0$ to $\tau=\tfrac1c+iy$, the periodici
 **Step 71. Positivity of the eigenspace forms.** If $M$ is a real symmetric matrix with $M^2=cM$, then $`c\,g^TMg=(Mg)^T(Mg)\ge0`$. (`form_nonneg_of_mul_self`) For a strongly regular graph, $A^2=(\lambda-\mu)A+(k-\mu)I+\mu J$ (Step 1 in the general form `srg_adj_sq`), $AJ=JA=kJ$ and $J^2=vJ$; multiplying the first identity by $J$ gives $k^2=(\lambda-\mu)k+k-\mu+\mu v$. Let $\theta+\tau=\lambda-\mu$, $\theta\tau=\mu-k$ and $`c\,(k-\theta)=\mu`$, and $N=A-\tau I-cJ$. Then $N^2=(\theta-\tau)N$: the coefficients of $A$ and $I$ agree by the first two relations, and the coefficient of $J$ is $\mu-2ck+(\theta+\tau)c+c^2v$, which vanishes because its product with $(k-\theta)^2$ does, by the identity for $k^2$. (`srg_shifted_mul_self`, `srg_form_nonneg`) For the parameters $(99,14,1,2)$, $(\theta,\tau,c)=(-4,3,\tfrac19)$ gives $-9N=27I-9A+J$, with entries $28,-8,1$, and $(3,-4,\tfrac2{11})$ gives $11N=44I+11A-2J$, with entries $42,9,-2$. (`form_neg_four_nonneg`, `form_three_nonneg`) For the triangle vectors, by Step 67, $`\sum_v(t_L+t_M-t_K)_v^2=63\,(12+2S_{LM}-2S_{LK}-2S_{MK})=63\,(12-4-2-2)`$ and $`\sum_v(t_L+t_M-t_K-t_J)_v^2=63\,(16+2S_{LM}+2S_{KJ}-2S_{LK}-2S_{LJ}-2S_{MK}-2S_{MJ})=63\,(16-2-2-8)`$. (`sum_sq_add_sub`, `sum_sq_prism_far`, `sum_sq_two_pairs`, `sum_sq_far_pairs`) For two prisms with no edge between them the same formula gives $`63\,(16-4-4-8)=0`$, so every entry of $t_L+t_M-t_K-t_J$ vanishes; for a vertex outside the four triangles this entry is $-3$ times the difference of the two numbers of neighbours. (`far_prisms_eq`, `far_prisms_neighbors`) For the last statement, $`w=p\,t_M+2\sum_it_{L_i}`$ has $`0\le\sum_vw_v^2=63\,\bigl(4p^2+4p\sum_iS_{ML_i}+4\sum_{i,j}S_{L_iL_j}\bigr)=63\,(12p-4E)`$, where $S_{ML_i}=-2$, $S_{L_iL_i}=4$, $S_{L_iL_j}=1-e(L_i,L_j)$ for $i\ne j$, and $E$ is the sum of $e(L_i,L_j)$ over the ordered pairs $i\ne j$. $\qquad\blacksquare$ (`star_edges`)
 
 ## Computations
+
+Historical record only. The [repository rules](../../../AGENTS.md) prohibit new or repeated exhaustive searches for Conway 99, including those encoded in Lean. See the [file guide](docs/file_guide.md) for diagnostic programs.
 
 The scripts in [experiments](experiments/) run outside Lean. They report the following; none of it is formalized.
 
@@ -396,6 +612,8 @@ The scripts in [experiments](experiments/) run outside Lean. They report the fol
 - Two programs test a further family of necessary conditions outside Lean, [kernel_cuts.py](experiments/kernel_cuts.py) and [hanging_moments.py](experiments/hanging_moments.py). For a fixed small graph and each of its induced copies, the inequality of part 37 is applied to a function that depends only on how a vertex is attached to the copy; the sum over the copies is a linear form in the counts of Step 55. For the parameters $(57,14,1,4)$, for which no graph exists (Wilbrink and Brouwer, cited, not read), one such inequality on eight vertices contradicts the counting identities, in exact rational arithmetic outside Lean. For $(99,14,1,2)$ no contradiction was found in the cases computed: up to ten vertices in the general form, up to eleven with an automorphism of order $2$, and around a vertex with up to three of its non-neighbours. The outcomes, including the runs that did not finish, are in [structural_notes.md](docs/structural_notes.md), item 16.
 
 ## Lean
+
+This table describes earlier modules. Use the [subject guide](docs/file_guide.md) for later families, the [module directory](lean/Conway99/) for individual files and [verification](#verification) for the current results.
 
 | File | Content |
 |---|---|

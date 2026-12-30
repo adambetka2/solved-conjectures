@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. The [research handoff](column_cycles.md#research-handoff-29-december) proposes three ways to finish. Bound the classes that survive when two adjacent columns vanish, do the same for the three columns of a triangle, or [exclude primitive blocks of low rank](primitive_rank.md). A fourth proposal is to reconstruct a matrix from a few columns with relative error below one. The question was whether any of them can be completed on paper.
 
-**None was completed, and existence remains open.** The first three premises each imply $k\ge p+11$ for the two dimensions below, while $k\le10$ is proved. The fourth fails on at least 11 dimensions for every linear reconstruction. This is a statement about these routes. It is no evidence for or against a graph.
+**None was completed, and existence remains open.** The first three premises each imply $k\ge p+11$ for the two dimensions below, while $k\le10$ is proved. The fourth fails on at least 11 dimensions for every linear reconstruction from two adjacent columns. This is a statement about these routes. It is no evidence for or against a graph.
 
 ## The budget
 
@@ -41,33 +41,35 @@ The common conclusion asks for at least eleven independent symmetric edge weight
 
 These implications are not a reduction. Each premise is false for every graph with these parameters by the results already in the library. The statement that every such graph has an edge with $q_{xy}\le10$ is equivalent to nonexistence.
 
+<a name="test-on-eight-graphs"></a>
+
 ## Test on eight graphs with 243 vertices
 
-An argument for vanishing that uses only one triangle on each edge and two common neighbours for each nonadjacent pair would also apply to graphs with parameters $(243,22,1,2)$. [Djematene, *Eight strongly regular graphs with parameters (243,22,1,2)*](https://zenodo.org/records/25077279) (preprint of 11 December 2026, CC BY 4.0) gives formulas for eight of them. [sister_graphs.py](../experiments/sister_graphs.py) rebuilds them and checks $A^2=20I-A+2J$. The numbers of grids agree with the paper for all eight. The orders of the automorphism groups were compared for G3, G6, G7 and G8 and agree.
+An argument for vanishing that uses only one triangle on each edge and two common neighbours for each nonadjacent pair would also apply to graphs with parameters $(243,22,1,2)$. [Djematene, *Eight strongly regular graphs with parameters (243,22,1,2)*](https://zenodo.org/records/25077279) (preprint of 11 December 2026, CC BY 4.0) gives formulas for eight of them. [sister_graphs.py](../experiments/sister_graphs.py) rebuilds them and checks $A^2=20I-A+2J$. The numbers of grids agree with the paper for all eight. The orders of the automorphism groups of G3 to G8 were recomputed and agree. Those of G1 and G2 were not recomputed.
 
 The next table samples six triangles in each graph. The dimensions are floating-point ranks outside Lean. In the last column $k$ and the ranks of rotations are computed modulo the prime 1000003. This gives a lower bound for $\dim Q_T$ at some triangle, using $m+k\ge1156$ and the ranks $219,199,179$ available to three successive columns.
 
 | Graph | Grids | $m$ | $k$ | $p$ | $\dim Q_{xy}$ | $\dim Q_T$ | Modular bound for $\dim Q_T$ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | G1, Berlekamp, van Lint and Seidel | 1485 | 2640 | 0 | 1484 | 1652 | 1608 | 113 |
-| G2 | 405 | 1534 | 0 | 378 | 584 to 603 | 569 to 600 | 212 |
-| G3 | 621 | 1580 | 0 | 424 | 633 to 638 | 606 to 624 | 195 |
-| G4 | 837 | 1769 | 0 | 613 | 799 to 808 | 765 to 783 | 167 |
-| G5 | 675 | 1536 | 0 | 380 | 586 | 558 to 560 | 179 |
-| G6 | 459 | 1304 | 0 | 148 | 370 to 377 | 341 to 358 | 208 |
-| G7 | 459 | 1250 | 0 | 94 | 320 to 323 | 287 to 303 | 209 |
-| G8 | 513 | 1327 | 0 | 171 | 392 to 396 | 363 to 380 | 209 |
+| G2 | 405 | 1534 | 0 | 378 | 595 to 606 | 569 to 574 | 212 |
+| G3 | 621 | 1580 | 0 | 424 | 633 to 640 | 601 to 614 | 195 |
+| G4 | 837 | 1769 | 0 | 613 | 801 to 808 | 765 to 776 | 167 |
+| G5 | 675 | 1536 | 0 | 380 | 586 | 560 | 179 |
+| G6 | 459 | 1304 | 0 | 148 | 374 to 377 | 341 to 352 | 208 |
+| G7 | 459 | 1250 | 0 | 94 | 321 to 323 | 296 to 303 | 209 |
+| G8 | 513 | 1327 | 0 | 171 | 391 to 396 | 368 to 372 | 209 |
 
 Vanishing on a whole triangle leaves hundreds of classes in each graph. A proof of rigidity must use the number 99 or some property that fails in all eight.
 
 ## Consequence for periods and grids
 
-The same graphs test the [period target](period_grids.md), which was compared earlier with G1 and the rook graph only.
+The same graphs test the [period target](period_grids.md), which was compared earlier with G1 and the rook graph only. These are floating-point ranks as well. In G3 to G8 the squared singular values counted as zero and as nonzero are separated by more than nine orders of magnitude. An exact certificate has not been produced.
 
 * The equality $p=g-1$ for the number $g$ of grids holds in those two graphs and fails in G2 to G8.
 * The hypothesis `GridsDetect` says that a matrix in the dual space with all grid sums zero is an edge shift. It holds in G1 and fails in G2 to G8. The undetected dimensions are 82, 38, 98, 128, 7, 5 and 4 in that order.
-* The first approach in that note needs the same implication modulo $J-I-A$. Every grid sum of $J-I-A$ is 36, so the seven graphs refute that lemma as a consequence of the local rules.
-* Symmetry does not explain all of it. After adding the traces against every automorphism, 17, 6 and 2 dimensions remain undetected in G3, G6 and G7, and none in G8.
+* The first approach in that note needs the same implication modulo $J-I-A$. Every grid sum of $J-I-A$ is 36, so on these ranks the lemma does not follow from the local rules.
+* Symmetry does not explain all of it. After adding the traces against every automorphism, 17, 8, 12, 6, 2 and 0 dimensions remain undetected in G3 to G8. This was not run for G2.
 * The inequality $p\le g$ holds in all eight graphs. The target survives as an inequality.
 
 At 99 vertices [`grid_period`](../lean/Conway99/GridPeriods.lean) gives $g\le p+1$. This fails in G2 to G8. Its proof uses that each vertex outside a grid has exactly one neighbour in it, which holds because $9\cdot10=99-9$. This is one place where the parameters 99 and 243 give different answers in these spaces.
@@ -77,7 +79,7 @@ At 99 vertices [`grid_period`](../lean/Conway99/GridPeriods.lean) gives $g\le p+
 Two statements would sharpen the picture without deciding existence.
 
 * Prove $k=0$. It holds in the eight graphs above and fails in the rook graph, where $k=4$. It would give $m=298+p$.
-* Prove $p\le g$, for which the mechanism proposed so far is refuted.
+* Prove $p\le g$, for which the mechanism proposed so far fails on these graphs.
 
 A contradiction needs a fact that is not a linear consequence of the equations for $M$. No such fact was found here.
 
