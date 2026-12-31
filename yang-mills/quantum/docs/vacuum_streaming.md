@@ -52,7 +52,7 @@ At the halfway cut the emitted registers and persistent memory have Schmidt numb
 
 ## Fixed cubical marginal (additional estimate)
 
-If the joint local magnetic exponential estimate in [PR #50](https://github.com/adambetka2/solved-conjectures/pull/50) is available for a physical spectral window, a sharper bound holds for a fixed cubical region $A$. Let $b$ be its number of boundary vertices and select a tree of $b-1$ boundary edges. For each such edge choose a distinct outward plaquette with exactly that edge in $A$. Write $u$ for the tree values, $x$ for remaining $A$-links, and $y$ for exterior links. Set $B(u,y)=g^{-2}\sum v(U_p)$ over the selected plaquettes and
+If the joint local magnetic exponential estimate in [magnetic concentration](magnetic_concentration.md) is available for a physical spectral window, a sharper bound holds for a fixed cubical region $A$. Let $b$ be its number of boundary vertices and select a tree of $b-1$ boundary edges. For each such edge choose a distinct outward plaquette with exactly that edge in $A$. Write $u$ for the tree values, $x$ for remaining $A$-links, and $y$ for exterior links. Set $B(u,y)=g^{-2}\sum v(U_p)$ over the selected plaquettes and
 $$
 F(u,x)=\int e^{\eta B(u,y)}|\psi(u,x,y)|^2\,dy.
 $$

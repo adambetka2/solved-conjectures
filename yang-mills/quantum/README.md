@@ -55,3 +55,9 @@ The compatible-grid 2+1-dimensional pure $SU(N)$ matching physical counting and 
 **Digitization**
 
 [Weak-coupling digitization](docs/weak_coupling_digitization.md) · [Lean formalization](lean/Digitization.lean) · [Statement audit](lean/Digitization/StatementAudit.lean)
+
+**Physical-scale digitization ([PR #50](https://github.com/adambetka2/solved-conjectures/pull/50))**
+
+[Magnetic concentration](docs/magnetic_concentration.md) · [Local curvature compression](docs/curvature_compression.md) · [Mesoscopic fiber separation](docs/fiber_separation.md) · [Dressed reduction](docs/dressed_reduction.md) · [Euclidean-data simulation](docs/euclidean_simulation.md) · [Physical sources](docs/physical_sources.md) · [Holonomy rigidity](docs/holonomy_rigidity.md)
+
+These analytical notes are not Lean-verified. The local curvature simulator takes an encoded initial state as input. The physical-time simulator requires vacuum data. The [research roadmap](docs/research_roadmap.md) tracks the remaining work on vacuum preparation, memory and runtime under lattice refinement.

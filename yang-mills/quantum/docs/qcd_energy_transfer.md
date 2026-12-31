@@ -1,6 +1,6 @@
 # Physical QCD energy transfer
 
-**Analytical result; not Lean-verified.** For the actual gauge–fermion Hamiltonian of [QCD capacity](qcd_capacity.md), scalar gauge-invariant interventions admit a uniform ground-relative energy estimate for every finite-mean-energy input. This extends the ground-state heat-trace gradient observation in [PR #50](https://github.com/adambetka2/solved-conjectures/pull/50) to an arbitrary-state work bound with dynamical fermions. It does not assert that the chosen intervention has a nonzero continuum response.
+**Analytical result; not Lean-verified.** For the actual gauge–fermion Hamiltonian of [QCD capacity](qcd_capacity.md), scalar gauge-invariant interventions admit a uniform ground-relative energy estimate for every finite-mean-energy input. This extends the ground-state heat-trace gradient observation in [physical sources](physical_sources.md) to an arbitrary-state work bound with dynamical fermions. It does not assert that the chosen intervention has a nonzero continuum response.
 
 ## A relative work inequality
 

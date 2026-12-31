@@ -35,7 +35,7 @@ $\langle\Omega,B(e^{-c\ell A}-e^{-2c\ell A})B\Omega\rangle>c_*>0$ uniformly fine
 
 ## Buffered Gram computation and sparse likelihood correction
 
-For the fixed bounded, heat-buffered operators, the Euclidean Gram construction in [PR #50](https://github.com/adambetka2/solved-conjectures/pull/50) uses polynomial approximations in $e^{-\tau A}$ with dyadic $\tau\asymp1/\log(1/\epsilon)$. For fixed pulse count and times, the candidate degree and matrix count are polynomial in $\log(1/\epsilon)$, with word accuracy $\eta=\epsilon^C$. The Gram data are vacuum words, not inputs supplied by a state oracle. Their estimation is the classical bottleneck.
+For the fixed bounded, heat-buffered operators, the Euclidean Gram construction in [Euclidean simulation](euclidean_simulation.md) uses polynomial approximations in $e^{-\tau A}$ with dyadic $\tau\asymp1/\log(1/\epsilon)$. For fixed pulse count and times, the candidate degree and matrix count are polynomial in $\log(1/\epsilon)$, with word accuracy $\eta=\epsilon^C$. The Gram data are vacuum words, not inputs supplied by a state oracle. Their estimation is the classical bottleneck.
 
 In the regular shell integration $u\to U=lu$, let $t=Gu$. Its exact fiber scalar takes the form of a stationary density times a tilted Gaussian integral times a regular-window ratio. In the source expansion the smooth tilted integral has a rooted logarithm remainder of size $O(t^5)$ per cell after subtracting the low-degree polynomial. A bounded local score representation of that remainder uses the identity
 $$
