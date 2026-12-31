@@ -4,20 +4,20 @@ Having some time during Christmas break, I've decided to pursue some open conjec
 
 ## Results
 
-Theorems and counterexamples formalized in Lean. Read down the left half, then the right.
+Solutions to open problems, extensions and corpus proofs formalized in Lean. Read down the left half, then the right.
 
 | Topic | Lean | Topic | Lean |
 | :--- | :---: | :--- | :---: |
-| [Gromov 42 · Infinitesimal inversion of metric induction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) & [2023 generic invertibility prediction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#generic-immersions) | ✅ | [Gromov 55 · Elliptic surfaces (disproved on Bolza)](conjectures/solved/gromov-55-elliptic-surfaces-bolza/PROOF.md) | ✅ |
-| [Gromov 76 · Generic local rigidity of immersions](conjectures/partial/gromov-76-cartan-rigidity/PROOF.md) | ✅ | [Gromov 45 · Entire differential powers (p ≥ 2)](conjectures/solved/gromov-45-entire-differential-powers/PROOF.md) | ✅ |
+| [Gromov 42 · Infinitesimal inversion of metric induction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) & [2023 generic invertibility prediction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#generic-immersions) | ✅ | [Gromov 45 · Entire differential powers (p ≥ 2)](conjectures/solved/gromov-45-entire-differential-powers/PROOF.md) | ✅ |
 | [Gromov 77 · Infinitesimal inversion for Euclidean targets](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#euclidean-specialization-and-item-77) | ✅ | [Gromov 59 · Polynomial and entire weighted powers (p ≥ 3)](conjectures/solved/gromov-59-weighted-differential-powers/PROOF.md) | ✅ |
-| [Chatterjee 5.1 · 4D SU(2) radial-limit refutation](yang-mills/lean/MassGap/PlaquetteDecay/Anisotropy.lean#L1772) | ✅ | [Gromov 60 · Entire polynomial Nash twist (p ≥ 2)](conjectures/solved/gromov-60-entire-nash-twist/PROOF.md) | ✅ |
+| [Chatterjee 5.1 · 4D SU(2) radial limit refuted at strong coupling](yang-mills/lean/MassGap/PlaquetteDecay/Anisotropy.lean#L1772) | ✅ | [Gromov 60 · Entire polynomial Nash twist (p ≥ 2)](conjectures/solved/gromov-60-entire-nash-twist/PROOF.md) | ✅ |
 | [Kaul–Mudrock Q7 · DP coloring disproof](conjectures/solved/kaul-mudrock-dp-coloring/PROOF.md) | ✅ | [Gromov 44 · Smooth and analytic minimum on the plane](conjectures/solved/gromov-44-minimum-power-width/PROOF.md) | ✅ |
 | [Blackstone–Miller–Mitchell 1.9–1.10 · Pearcey integral](conjectures/solved/pearcey-benjamin-ono-string-equation/PROOF.md) | ✅ | [De Leo · Formal homotopy classes on Tⁿ (all n ≥ 3)](conjectures/solved/de-leo-formal-homotopy-classes/PROOF.md) | ✅ |
-| [von Kármán · Smooth strain correction on compact sets](conjectures/solved/lewicka-von-karman-strain-flexibility/PROOF.md) | ✅ | [De Leo · k-free maps on T² (all k ≥ 7)](conjectures/solved/de-leo-k-free-tori/PROOF.md) | ✅ |
-| [Gromov 3.A · Controlled curvatures (subfreedom disproved)](conjectures/solved/gromov-3a-controlled-curvature/PROOF.md) | ✅ | [De Leo · Cross-free maps (2,3) & (3,3)](conjectures/solved/de-leo-cross-free-odd-tori/PROOF.md) | ✅ |
-| [Kružík–Riva 2.1 · Membrane pressure](conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md) | ✅ | [k-Fold](conjectures/solved/dp-kfold-color-functions/PROOF.md) & [Hypergraph](conjectures/solved/dp-hypergraph-color-functions/PROOF.md) DP color functions (k ≥ 1, r ≥ 3 non-poly) | ✅ |
-| [Buoso–Freitas · Clamped rectangles](conjectures/solved/clamped-plate-rectangles/PROOF.md) | ✅ | [Duhamel–Cazenave spectral corpus (31/31 inequalities & controls)](conjectures/solved/duhamel-cazenave-spectral-graphs/PROOF.md) | ✅ |
+| [von Kármán · Strain correction on compact sets (smooth variant)](conjectures/solved/lewicka-von-karman-strain-flexibility/PROOF.md) | ✅ | [De Leo · k-free maps on T² (all k ≥ 7)](conjectures/solved/de-leo-k-free-tori/PROOF.md) | ✅ |
+| [Gromov 3.A · Controlled curvatures (subfreedom disproved)](conjectures/solved/gromov-3a-controlled-curvature/PROOF.md) | ✅ | [De Leo · Cross-free maps (2,3)](conjectures/solved/de-leo-formal-homotopy-classes/lean/HomotopyClasses/Add.lean#L24) & [(3,3) (extension)](conjectures/solved/de-leo-cross-free-odd-tori/PROOF.md) | ✅ |
+| [Kružík–Riva 2.1 · Membrane pressure](conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md) | ✅ | [DP nonpolynomiality · k-fold extension (k ≥ 1)](conjectures/solved/dp-kfold-color-functions/PROOF.md) | ✅ |
+| [Buoso–Freitas · Clamped rectangles](conjectures/solved/clamped-plate-rectangles/PROOF.md) | ✅ | [DP nonpolynomiality · Hypergraph extension (r ≥ 3)](conjectures/solved/dp-hypergraph-color-functions/PROOF.md) | ✅ |
+| [Gromov 55 · Elliptic surfaces (disproved on Bolza)](conjectures/solved/gromov-55-elliptic-surfaces-bolza/PROOF.md) | ✅ | [Duhamel–Cazenave · Spectral corpus (13 inequalities, 18 controls)](conjectures/solved/duhamel-cazenave-spectral-graphs/PROOF.md) | ✅ |
 
 ## Methods & Yang–Mills program
 
