@@ -312,3 +312,5 @@ public import Conway99.ParallelModes
 public import Conway99.ColumnClasses
 public import Conway99.PairClasses
 public import Conway99.ObservationBudget
+public import Conway99.ThinMoments
+public import Conway99.SpectralDefect
