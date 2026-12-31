@@ -338,3 +338,5 @@ public import Conway99.TipCeiling
 public import Conway99.HigherMoments
 public import Conway99.SquareOperator
 public import Conway99.ThinSchur
+public import Conway99.ThinMoments
+public import Conway99.SpectralDefect
