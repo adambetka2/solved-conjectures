@@ -591,3 +591,9 @@ name = "AllaireCompliance"
 srcDir = "conjectures/partial/allaire-compliance-local-minima/lean"
 roots = ["AllaireCompliance"]
 globs = ["AllaireCompliance", "AllaireCompliance.+"]
+
+[[lean_lib]]
+name = "WeakMitter"
+srcDir = "conjectures/partial/weak-mitter-conjecture/lean"
+roots = ["WeakMitter"]
+globs = ["WeakMitter", "WeakMitter.+"]
