@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -12,7 +13,7 @@ public import WeightedPullbacks.Statement
 set_option autoImplicit false
 noncomputable section
 
-open scoped ContDiff Manifold BigOperators
+open scoped ContDiff Manifold BigOperators Matrix.Norms.Elementwise
 open Gromov.Targets HigherOrderPDE Wave3.Pullbacks
 
 namespace ConformalDecomposition
@@ -24,7 +25,7 @@ def GroupMin {a d : ℕ} (c : Assignment a d) (m : ℕ) : Prop :=
   ∀ i : Fin a, m ≤ (Finset.univ.filter (fun r : Fin d => c r = some i)).card
 
 def conformalAssignment (n p : ℕ) : Assignment p (p * n) :=
-  fun r => some ⟨r.val / n, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact r.isLt)⟩
+  fun r => some ⟨r.val / n, Nat.div_lt_of_lt_mul (r.isLt.trans_eq (Nat.mul_comm p n))⟩
 
 def partialDeriv {n : ℕ} (f : R n → ℝ) (i : Fin n) (x : R n) : ℝ :=
   fderiv ℝ f x (basisVector i)
@@ -161,8 +162,8 @@ def WeightedManifoldOpenness : Prop :=
       [ChartedSpace (R n) M] [IsManifold 𝓘(ℝ, R n) ∞ M],
       ∃ U : Set (M → R (a + d)),
         StrongGenericManifold n (a + d) U ∧
-        WeightedInfinitesimal c U ∧
-        WeightedLocallyOpen c U
+        WeightedInfinitesimal (n := n) c U ∧
+        WeightedLocallyOpen (n := n) c U
 
 def ConformallyFlatManifoldOpenness : Prop :=
   ∀ (n p : ℕ), 2 ≤ n → symDim n 2 < p * (n + 1) →
@@ -170,8 +171,8 @@ def ConformallyFlatManifoldOpenness : Prop :=
       [ChartedSpace (R n) M] [IsManifold 𝓘(ℝ, R n) ∞ M],
       ∃ U : Set (M → R (p + p * n)),
         StrongGenericManifold n (p + p * n) U ∧
-        WeightedInfinitesimal (conformalAssignment n p) U ∧
-        WeightedLocallyOpen (conformalAssignment n p) U
+        WeightedInfinitesimal (n := n) (conformalAssignment n p) U ∧
+        WeightedLocallyOpen (n := n) (conformalAssignment n p) U
 
 end ConformalDecomposition
 end
