@@ -573,3 +573,9 @@ name = "MembranePressure"
 srcDir = "conjectures/solved/kruzik-riva-membrane-pressure/lean"
 roots = ["MembranePressure"]
 globs = ["MembranePressure", "MembranePressure.+"]
+
+[[lean_lib]]
+name = "PearceyString"
+srcDir = "conjectures/solved/pearcey-benjamin-ono-string-equation/lean"
+roots = ["PearceyString"]
+globs = ["PearceyString", "PearceyString.+"]
