@@ -597,3 +597,9 @@ name = "WeakMitter"
 srcDir = "conjectures/partial/weak-mitter-conjecture/lean"
 roots = ["WeakMitter"]
 globs = ["WeakMitter", "WeakMitter.+"]
+
+[[lean_lib]]
+name = "ConservationLaws"
+srcDir = "conjectures/partial/arsie-lorenzoni-moro-conservation-laws/lean"
+roots = ["ConservationLaws"]
+globs = ["ConservationLaws", "ConservationLaws.+"]
