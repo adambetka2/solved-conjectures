@@ -340,3 +340,7 @@ public import Conway99.SquareOperator
 public import Conway99.ThinSchur
 public import Conway99.ThinMoments
 public import Conway99.SpectralDefect
+public import Conway99.HarmonicProjector
+public import Conway99.CommutatorLift
+public import Conway99.CubicResidual
+public import Conway99.TauCubicSplit
