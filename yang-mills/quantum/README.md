@@ -42,11 +42,11 @@ The matching weak-coupling and accuracy laws hold for fixed finite lattices and 
 
 [Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md)
 
-**Physical-scale proof candidates**
+**Physical-scale analytical results and proof candidates**
 
-[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md) · [Spatial Fourier saddle](docs/spatial_saddle.md)
+[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md) · [Spatial Fourier saddle](docs/spatial_saddle.md) · [Physical shell](docs/physical_shell.md) · [Thermal frame](docs/thermal_frame.md) · [Research roadmap](docs/research_roadmap.md)
 
-These notes record the unchecked, source-dependent 2+1-dimensional counting and preparation constructions and the precise scalar saddle progress. The independent 3+1-dimensional QCD results do not rely on them. None is added to the verified Lean results.
+The compatible-grid 2+1-dimensional pure $SU(N)$ matching physical counting and coherent memory argument has been independently reviewed at paper level. Preparation and physical continuum identification remain open; the independent 3+1-dimensional QCD results do not assume this count. None of these paper-level statements is added to the verified Lean results.
 
 **Digitization**
 
