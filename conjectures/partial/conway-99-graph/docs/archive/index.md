@@ -48,6 +48,7 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 - [Grid trade](grid_trade.md)
 - [Line stars](../line_stars.md)
 - [Missed periods](missed_periods.md)
+- [Nonedge splits](nonedge_splits.md)
 - [Outer loads](outer_loads.md)
 - [Period carriers](period_carriers.md)
 - [Period grids](period_grids.md)

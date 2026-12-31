@@ -47,6 +47,19 @@ In G1 one has $p+1=\tfrac19\cdot13365=1485$, the number of grids. G1 satisfies t
 
 The equality in G1 has a simple reason. For a character of its translation group that is trivial on $a$ of the eleven lines, the periods and the constant have total dimension $\binom a2$. This counts pairs of lines, hence grids. It gives no rule for graphs in which some pairs of lines do not span a grid.
 
+## Further attempts on 30 December
+
+The request was a ceiling at least 50 below 723, that is $m\le673$. **It was not reached. The ceiling in Lean is still 723.** The following was tried. All numbers are floating point, outside Lean, and only for the graphs named.
+
+* **Values at the third vertices.** Each side of a square lies in one triangle, which has a third vertex. Tests that also use entries at these four vertices were compared in G7 with the plain two-moment tests, with the edges exact. On the commuting side the dimension bound went from 4713 to 4712. On the side of the square space it stayed at 4702.
+* **Removing outliers.** In G1, G4 and G7 the largest eigenvalues below 1 on the commuting side were treated as known. The two-moment bound never improved. In G7 there are 1281 of 13365 eigenvalues between 0.95 and 1. In G1 there are none in that range, so such a gap is not excluded in general.
+* **Indefinite forms.** On the mixed matrices vanishing on the diagonal and edges, a form $\sum c\,(X_{ij}^2-X_{ab}^2)$ over the squares vanishes on the square space for all weights $c$. So $m$ is at most the number of zero eigenvalues plus the smaller of the numbers of positive and negative ones. With $c$ from sets of 1, 2, 3, 5 and 10 vertices in G1 and G7, and 14 in G7, the last two numbers were equal. A nondegenerate form of this kind would give about 793 at 99 vertices, on paper. None below 723 was found.
+
+* **Five zero columns.** By [`pairCut_tip_test`](../../lean/Conway99/PairCutTips.lean) $m\le567+d$, where $d$ is the dimension of the reduced solutions vanishing on a square and the third vertex at one side. So $d\le106$ would give 673. Since $d\ge m-567$ always, this is at least as strong as the target. In G1 and G3 to G8 the rank read from columns was compared with the full dimension. Two sets of five columns were taken in each graph, with random sets of up to seven columns. In G3 to G8 five columns read everything, so $d=0$. In G1 they read 954 of 1760 and $d=806$. In no case was the rank small for another reason. So $d$ behaves as the total minus what five columns can hold, and bounding it is the original problem.
+
+The tests modulo 2 were reached again on this day by another way. They are not new. The inequality $2m+\operatorname{rank}\le1968$ is `square_rank` in [ParityRank](../../lean/Conway99/ParityRank.lean), and the question for one closed neighborhood is treated in [binary turns](../boundary_turns.md).
+
+
 ## Reproduction
 
 ```sh

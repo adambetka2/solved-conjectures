@@ -2,14 +2,16 @@
 
 ## Question on 30 December 2026
 
-Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. Let $m$ be the dimension of the [square space](archive/square_correspondence.md) of a graph with Mathlib parameters $99,14,1,2$, let $g$ be the number of its induced $3\times3$ grids, $p$ the dimension of its [period space](archive/balanced_periods.md) and $k\le9$ the dimension of its edge kernel. The [note on columns](archive/column_extension.md) left one case of $m\ge320$ open, the graphs with $g\le31$.
+Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../lean/Conway99/MathlibStatement.lean) unchanged. Let $m$ be the dimension of the [square space](archive/square_correspondence.md) of a graph with Mathlib parameters $99,14,1,2$, let $g$ be the number of its induced $3\times3$ grids, $p$ the dimension of its [period space](archive/balanced_periods.md) and $k$ the dimension of its edge kernel. The [note on columns](archive/column_extension.md) left one case of $m\ge320$ open, the graphs with $g\le31$.
 
-**The case is not settled.** Since $m=298+p-k$, it needs $p\ge22+k$. For a graph without grids no source of periods is known that must occur, and the bound there is still $m\ge289$. Two partial results are proved in Lean.
+**The case is not settled.** Since $m=298+p-k$, it needs $p\ge22+k$. For a graph without grids no source of periods is known that must occur, and the bound there is $m\ge290$. Two partial results are proved in Lean.
 
 * Every grid gives a period, with an exception only when $g\equiv3\pmod4$. The bound rises by one for all other $g$, and $m\ge320$ now covers 31 grids if the number of pairs of grids sharing a line is even.
 * Grids are one kind of a larger class of vertex sets that give linear conditions on periods. The class has six possible sizes. No theorem says that a set other than a grid occurs.
 
-The new arguments use no moments and nothing about surfaces. The numbers 288, 289 and 290 also contain the earlier bound $k\le9$ from [EdgeNine](../lean/Conway99/EdgeNine.lean), which was proved with moments.
+**Update.** Later the same day [`edge_eight`](../lean/Conway99/EdgeEight.lean) lowered $k\le9$ to $k\le8$. The [argument](dense_sets.md) settles $m\ge320$ for every graph with at least 30 grids by `grid_square_eight`. The case is now $g\le29$. The theorems below still use $k\le9$.
+
+The arguments of this note use no moments and nothing about surfaces. The numbers 288, 289 and 290 in its theorems also contain the bound $k\le9$ from [EdgeNine](../lean/Conway99/EdgeNine.lean), which was proved with moments.
 
 ## The period lost by grids
 
@@ -99,11 +101,11 @@ The other term in $m=298+p-k$ cannot replace this. Even $k=0$ gives only $m\ge29
 
 ### How far each case is from 320
 
-By `grid_residue` and $m=298+p-k$, the bound $m\ge320$ follows from $k\le g-22$, or from $k\le g-23$ in the exceptional case $g\equiv3+4e\pmod8$. The known bound is $k\le9$.
+By `grid_residue` and $m=298+p-k$, the bound $m\ge320$ follows from $k\le g-22$, or from $k\le g-23$ in the exceptional case $g\equiv3+4e\pmod8$. The known bound is [$k\le8$](dense_sets.md).
 
 | Grids | Sufficient bound on $k$ |
 | ---: | --- |
-| 31 with $e$ odd, or 30 | $k\le8$, one better than known |
+| 31 with $e$ odd, or 30 | $k\le8$, proved |
 | 29 | $k\le7$ |
 | 28 | $k\le6$ |
 | 22 | $k=0$ |
@@ -115,7 +117,7 @@ By `grid_residue` and $m=298+p-k$, the bound $m\ge320$ follows from $k\le g-22$,
 * **Periods from pairs of grids.** The matrices $\mathbf1_S\mathbf1_T^t+\mathbf1_T\mathbf1_S^t$ for two grids commute with $A$ after centering. For disjoint $S,T$ the nine edges between them form a perfect matching. Its sum does not vanish on edge weights in general, and the matrix is not equal on the two diagonals of every square.
 * **The edge kernel near a grid.** A member of the edge kernel restricted to a grid is a $3\times3$ array with zero row and column sums, taken with opposite signs on rows and columns. This leaves four free dimensions on each grid, and the sums between grids are zero automatically. No bound on $k$ follows.
 
-The only proof of $k\le9$ uses moments, a method this project has stopped using. No other argument that reaches $k\le9$ is known here.
+The proofs of $k\le9$ and $k\le8$ use moments, a method this project otherwise set aside. The second adds a [count of small configurations](dense_sets.md). No argument without moments that reaches $k\le9$ is known here. A trace-free restriction on a single edge weight is in [zero rows](kernel_rows.md). It does not change this table.
 
 ## Verification
 

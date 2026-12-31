@@ -198,7 +198,7 @@ def dotForm (V : Type*) [Fintype V] : (V → ZMod 2) →ₗ[ZMod 2] (V → ZMod 
     (fun _ _ _ => smul_dotProduct _ _ _) (fun _ _ _ => dotProduct_add _ _ _)
     (fun _ _ _ => dotProduct_smul _ _ _)
 
-theorem product_dimension (h : G.IsSRGWith 99 14 1 2)
+theorem idempotent_dimension (h : G.IsSRGWith 99 14 1 2)
     (l : ∀ X ∈ alternatingRemainder G, X * X = X) :
     finrank 𝔽 (alternatingRemainder G) ≤ 27 := by
   obtain ⟨v,z⟩ := separating_vector l
@@ -237,10 +237,10 @@ theorem product_dimension (h : G.IsSRGWith 99 14 1 2)
   rw [e,finrank_bot,finrank_binaryImage h] at d
   omega
 
-theorem product_ceiling (h : G.IsSRGWith 99 14 1 2)
+theorem idempotent_ceiling (h : G.IsSRGWith 99 14 1 2)
     (l : ∀ X ∈ alternatingRemainder G, X * X = X) : finrank ℚ (squareSpace G) ≤ 675 := by
   have a := binary_ceiling h
-  have b := product_dimension h l
+  have b := idempotent_dimension h l
   omega
 
 end Conway99.Correspondence

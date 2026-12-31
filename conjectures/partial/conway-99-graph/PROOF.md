@@ -6,7 +6,7 @@ Problem 2 of Conway's [Five \$1,000 Problems (Update 2017)](https://oeis.org/A24
 
 ## Current bounds
 
-**30 December 2026 · Open.** The repository gives $289\le m\le723$ for every hypothetical graph, including one with trivial automorphism group. Our next objective is $450\le m\le550$. Even that interval would leave existence open. A disproof by this route requires a lower bound strictly greater than an upper bound on the **same** dimension.
+**31 December 2026 · Open.** The repository gives $290\le m\le716$ for every hypothetical graph, including one with trivial automorphism group. Our next objective is $450\le m\le550$. Even that interval would leave existence open. A disproof by this route requires a lower bound strictly greater than an upper bound on the **same** dimension.
 
 [Where to work](#where-to-work) · [Limits of the methods](#limits-of-the-methods) · [Paper arguments](#paper-arguments) · [Verification](#verification) · [File guide](docs/file_guide.md) · [Other results](#other-results) · [Detailed proofs](docs/archive/earlier_results.md#proof)
 
@@ -20,12 +20,12 @@ See [squareSpace](lean/Conway99/ShiftTrace.lean). The 693 edges partition into 2
 
 | Space | Dimension | Source |
 |---|---:|---|
-| Mixed square matrices $m$ | $289\le m\le723$ | [`square_lower_nine`](lean/Conway99/EdgeNine.lean) and [`gap_ceiling`](lean/Conway99/RunTotal.lean) |
-| Primitive matrices for any triangle ordering | $58\le m-231\le492$ | [`gap_bounds`](lean/Conway99/RunTotal.lean) |
-| Periods $p$ | $0\le p\le434$ | [`period_ceiling`](lean/Conway99/RunTotal.lean) |
-| Balanced square matrices $b$ | $49\le b\le857$ | Arithmetic consequence of [`balanced_periods`](lean/Conway99/BalancedPeriods.lean), [`distant_upper`](lean/Conway99/DistantRank.lean), [`boundary_kernel`](lean/Conway99/BoundaryRank.lean) and [`edge_nine`](lean/Conway99/EdgeNine.lean) |
+| Mixed square matrices $m$ | $290\le m\le716$ | [`square_lower_eight`](lean/Conway99/EdgeEight.lean) and [`tip_ceiling`](lean/Conway99/TipCeiling.lean) ([note](docs/mixed_test.md)) |
+| Primitive matrices for any triangle ordering | $59\le m-231\le485$ | [`tip_ceiling_bounds`](lean/Conway99/TipCeiling.lean) |
+| Periods $p$ | $0\le p\le426$ | [`tip_ceiling_periods`](lean/Conway99/TipCeiling.lean) |
+| Balanced square matrices $b$ | $51\le b\le856$ | Arithmetic consequence of [`balanced_periods`](lean/Conway99/BalancedPeriods.lean), [`distant_upper`](lean/Conway99/DistantRank.lean), [`boundary_kernel`](lean/Conway99/BoundaryRank.lean) and [`edge_eight`](lean/Conway99/EdgeEight.lean) |
 
-The [period identity](lean/Conway99/BalancedPeriods.lean) $m+k=298+p$ makes the two targets equivalent to $152+k\le p\le252+k$. Here $k$ is the [edge kernel dimension](lean/Conway99/EdgeNine.lean), with $0\le k\le9$. For comparison, the balanced identity is $b=67+p+p_0+\kappa-2k$, where $p_0$ measures the period radical and $\kappa$ the silent space. The earlier estimates give $49+\kappa\le b\le848+\kappa$ with $0\le\kappa\le k$.
+The [period identity](lean/Conway99/BalancedPeriods.lean) $m+k=298+p$ makes the two targets equivalent to $152+k\le p\le252+k$. Here $k$ is the [edge kernel dimension](docs/dense_sets.md), with $0\le k\le8$. For comparison, the balanced identity is $b=67+p+p_0+\kappa-2k$, where $p_0$ measures the period radical and $\kappa$ the silent space. The estimates give $51+\kappa\le b\le848+\kappa$ with $0\le\kappa\le k$.
 
 ## Where to work
 
@@ -35,7 +35,7 @@ The priorities below reflect which missing results would change the bounds. Each
 
 **First milestone.** Prove $p>k$ to pass 298. For 450, construct at least $152+k$ independent period classes or prove an equivalent rank lower bound. Count independence after quotienting out the known relations.
 
-- [Grid periods](lean/Conway99/GridPeriods.lean) give $p\ge g-1$ for $g$ grids. The [residue analysis](docs/few_grids.md) sometimes recovers the lost dimension. It leaves the case of few grids. Seek a source that is forced even when $g=0$. Do not assume grids span the periods or that a tight set exists.
+- [Grid periods](lean/Conway99/GridPeriods.lean) give $p\ge g-1$ for $g$ grids. The [residue analysis](docs/few_grids.md) sometimes recovers the lost dimension. With $k\le8$ it gives [$m\ge320$ for at least 30 grids](docs/dense_sets.md). It leaves the case of few grids. Seek a source that is forced even when $g=0$. Do not assume grids span the periods or that a tight set exists.
 - [Triangle stars](docs/line_stars.md) measure the period loads and then the closed periods in their kernel. [lineStar_lower](lean/Conway99/LineStarBounds.lean) gives $m\ge450$ if the two ranks sum to at least $152+k$. Prove a rank contribution independent of the loads. In the other direction, [lineStar_eleven and lineStar_three](lean/Conway99/LineStarBounds.lean) give $m+k\le550$ or $m+k\le438$ from injectivity on at most eleven or three vertices respectively. The rank and injectivity hypotheses remain open.
 - [Period restrictions](docs/derivations/restricted_periods.md#removing-columns-of-periods) give a paper estimate $298+q-k\le m\le301+q-k$ for two triangles sharing a vertex. The next step is to bound the surviving dimension $q$ between $152+k$ and $249+k$. This $q$ differs from the quiet period dimension in [period splitting](docs/archive/period_split.md).
 
@@ -74,8 +74,9 @@ The last row of the table uses a different support. The existence of such a spar
 | [Pair cuts](docs/pair_cuts.md) | [pairCut_dimension](lean/Conway99/PairCutRank.lean) gives $m=231+\dim\mathrm{pairCutFiber}(G,33)$. | Bound this constrained eigenspace between 219 and 319. Keep the extra linear constraints when using the cut matrix. |
 | [Matched neighbor pairs](docs/neighbor_modes.md) | [neighborMode_axes_upper](lean/Conway99/NeighborModeTests.lean) tests the two adjacency eigenvalues separately. | For one root show that the dimension left after five pairs at eigenvalue 3 is at most 5, or after four pairs at $-4$ at most 24. Either gives $m\le550$. |
 | [Three independent columns](docs/triple_columns.md) | On paper, two choices of third vertex give $296-d-d_u\le m\le292-d+h_c$. | Prove $h_c+d_u\le3$ independently. The common deficiency $d$ cancels. [Edge corrections](docs/triple_defects.md) must preserve the columns and square signs. |
-| [Single eigenspace](docs/block_tests.md) | [binary_ceiling](lean/Conway99/BinaryRemainder.lean) gives $m\le648+q$ for $q=\dim_{\mathbb F_2}\mathrm{alternatingRemainder}(G)$. | Establish $q\le74$ to improve 723. The inequality alone cannot yield 550. |
+| [Remainder modulo 2](docs/binary_remainder.md) | [binary_ceiling](lean/Conway99/BinaryRemainder.lean) gives $m\le648+q$ without traces. Here $q\ge1$ is the dimension of a space of binary matrices. | Prove $q\le67$ to improve 716. The law $X^2=X$ on that space would give $m\le675$ by [idempotent_ceiling](lean/Conway99/BinaryRemainder.lean). |
 | [39 vertices](docs/outer_test.md) | The paper estimate is $h-15\le m\le h$ with additional scalar and column tests. | Establish $465\le h\le550$ for that exact system. The nullity of the bare 39 columns is a different quantity. |
+| [Cubic relations](docs/square_syzygies.md#a-single-root-defect) | [squareSyzygy_free_balance](lean/Conway99/SquareSyzygyReducedFlat.lean) gives $99m+L_V=49896+D+C_V$ on 139986 triples. [squareSyzygy_flat_ceiling](lean/Conway99/SquareSyzygySavingTotal.lean) gives $D\le3863$. [squareSyzygy_defect_ceiling](lean/Conway99/SquareSyzygyDefectCeiling.lean) gives $99m+L_V\le54524+e$. On [70686 exterior triples](docs/square_syzygies.md#sampling-the-exterior-fields), [squareSyzygy_exterior_probes](lean/Conway99/SquareSyzygyExteriorProbe.lean) gives $99m+L_o\le41923+tm+\eta(w)$ for $t$ weighted sums. | Prove $L_V\le5444+D+C_V$ for $450$. For $550$ it suffices to bound the root defect $e\le24+L_V$ or find [one weight](lean/Conway99/SquareSyzygySavingTarget.lean) with $n+\eta_r\le250+L_V$. For $\lvert H\rvert=93$ [the exchange test](lean/Conway99/SquareSyzygyExchangeBounds.lean) gives $m<450$ if $\dim T_H+\rho_H\le2913+L_H$. Alternatively, [five exterior weights](lean/Conway99/SquareSyzygyExteriorLimits.lean) with $\eta(w)\le376+L_o$ suffice for $m<450$. |
 
 The [three-column correction argument](docs/triple_defects.md#consequence-at-the-selected-third-vertex) gives a further warning on paper. Rotations alone miss at least nine dimensions at the selected third vertex. To reach the crossing target, find at least $6+h_c$ independent directions beyond those rotations.
 
@@ -89,6 +90,7 @@ Even eliminating the edge kernel only raises the lower bound to $298$. The wider
 |---|---|
 | Improve only the cap $k\le K$ for $0\le K\le9$ | [`kernel_floor_iff`](lean/Conway99/KernelBarrier.lean) gives exactly $m\ge298-K$ as the strongest lower bound from the listed dimension constraints, even with both families of upper tests imposed simultaneously. |
 | Refine ring counts and optimize the weights in [`gap_ceiling`](lean/Conway99/RunTotal.lean) | [`ring_limit` and `ring_threshold`](lean/Conway99/RankBarrier.lean) show that the smallest integer ceiling in the relaxed formula is $715$. |
+| Better weights in [`mixed_test`](lean/Conway99/MixedTest.lean) with the counts now in Lean | On paper the best value is $716.95$, so [a new count is needed](docs/mixed_test.md#what-stops-the-method) for $715$. |
 | Allow better cube and edge estimates under the [specified trace inequalities](docs/rank_barrier.md) | [`core_limit`](lean/Conway99/RankBarrier.lean) rules out any ceiling below $450$ from this formula. |
 
 The [endpoint witness](lean/Conway99/KernelBarrier.lean) takes $k=K$, $p=p_0=\kappa=0$, $m=298-K$ and $b=67-2K$. These numbers satisfy all the tests above. They do not establish that a graph realizes them. To raise the lower bound above $298$ one must force $p>k$. To continue pursuing a contradiction in $m$, seek a structural constraint that excludes the witness or an upper argument outside the [two tested families](docs/rank_barrier.md).
@@ -123,7 +125,11 @@ $$
 $$
 Thus $152+k\le q\le249+k$ would suffice for the target interval. Both inequalities on $q$ remain open.
 
-At **every root**, [the 1008 squares that meet its closed neighborhood](docs/derivations/root_compression.md#testing-only-at-the-boundary) give at least 808 independent equations even on a restricted space of forms. The full rank target is $1529$ to $1629$. A [comparison with commuting matrices](docs/derivations/commuting_pairs.md#comparing-the-two-spaces-on-the-same-columns) gives $2m\le1011+w_x$. Here $w_x$ counts independent pairs agreeing on the neighborhood columns. A choice of one diagonal on each of the 1071 exterior squares determines the pair from its difference. If $m\ge551$, at least 91 pairs are required at every root.
+At **every root**, [the 1008 squares that meet its closed neighborhood](docs/derivations/root_compression.md#testing-only-at-the-boundary) give at least 808 independent equations even on a restricted space of forms. The full rank target is $1529$ to $1629$.
+
+**Verified in Lean.** At every root $x$, [`commuting_bound`](lean/Conway99/CommutingPairs.lean) gives $2m\le1011+w_x$. Here $w_x$ counts independent pairs with zero root columns and equal neighbor columns. Reading the difference on [one diagonal per exterior square](lean/Conway99/ExteriorReading.lean) determines the pair. The [one-root target](lean/Conway99/CommutingLimit.lean) $w_x\le90$ remains open. [`commuting_defect_iff`](lean/Conway99/CommutingDefects.lean) makes it equivalent at that root to a combined rank of at least 981 on the 1071 exterior variables at some power of two. See the [exact lifting criterion](docs/derivations/commuting_pairs.md#exact-lifting-criterion).
+
+Write $Z=\sigma W$ for the matrix obtained by exchanging the two diagonals of every square in $W$. If $m\ge551$, [`mirror_survivors`](lean/Conway99/MirrorPairs.lean) gives at least five independent rational $W$ with $Ze_p=0$ and $AZe_q=3Ze_q$ at every root and every pair of exterior sites $p,q$. A dimension bound of four at one choice would suffice for $m\le550$. The [support condition on the second column](lean/Conway99/MirrorSupport.lean) alone admits at least ten dimensions of $3$-eigenvectors.
 
 Separately, $m\le449$ requires at least 13 independent negative blocks missed by the [tests on any seven neighbors](docs/derivations/neighbor_tests.md#how-the-tests-bear-on-the-two-bounds).
 
@@ -157,9 +163,12 @@ On 30 December 2026 the following eight Lake targets built successfully in the w
 <summary>Reproduce the targeted build and axiom checks from the repository root</summary>
 
 ```sh
-lake build +Conway99.RunTotal +Conway99.KernelBarrier +Conway99.PairCutRank +Conway99.NeighborModeTests +Conway99.BoundaryTurnPerimeters +Conway99.BoundaryTurnExterior +Conway99.LineStarBounds +Conway99.DiagonalLiftTargets
+lake build +Conway99.EdgeEight +Conway99.RunTotal +Conway99.KernelBarrier +Conway99.PairCutRank +Conway99.NeighborModeTests +Conway99.BoundaryTurnPerimeters +Conway99.BoundaryTurnExterior +Conway99.LineStarBounds +Conway99.DiagonalLiftTargets
 lake env lean --stdin <<'LEAN'
+import Conway99.EdgeEight
 import Conway99.RunTotal
+import Conway99.TipCeiling
+import Conway99.DiagonalCeiling
 import Conway99.KernelBarrier
 import Conway99.PairCutRank
 import Conway99.NeighborModeTests
@@ -168,9 +177,14 @@ import Conway99.BoundaryTurnExterior
 import Conway99.LineStarBounds
 import Conway99.DiagonalLiftTargets
 open Conway99.Correspondence
-#print axioms square_lower_nine
-#print axioms edge_nine
+#print axioms square_lower_eight
+#print axioms edge_eight
+#print axioms grid_square_eight
 #print axioms gap_ceiling
+#print axioms tip_ceiling
+#print axioms tip_ceiling_bounds
+#print axioms tip_ceiling_periods
+#print axioms diagonal_ceiling
 #print axioms gap_bounds
 #print axioms period_ceiling
 #print axioms period_rank

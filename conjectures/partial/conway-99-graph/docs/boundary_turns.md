@@ -183,6 +183,48 @@ The build `lake build +Conway99.BoundaryTurnPerimeters` succeeded. The 48 additi
 
 For the comparison table, the eight values of $\dim K/P$ are $486,104,1,1,0,0,0,0$. The calculations illustrate why a description by local perimeters alone would need a further hypothesis.
 
+## Local rules do not bound the quotient
+
+**The bound on $\dim K/P$ does not follow from one triangle on every edge and two common neighbors for every pair at distance two.** Take degree 14 and drop the condition that any two vertices are within two steps. The same definitions of active squares, $K$ and $P$ apply. In the product of seven triangles $\dim K/P=1794$, far above the thresholds $301$ and $99$.
+
+*Why.* On paper the turning operator is zero there. Let $x,y$ be a diagonal of a square and let $y'$ be a neighbor of $y$ at distance two from $x$. In a product of triangles $y'$ must be the third vertex of the triangle on a side of the square at $y$. The square on $x,y'$ then meets the first square in a side, and the diagonals at the two ends of that side contribute once each. They cancel, so every binary weight on squares is a dependency.
+
+With all pairs within two steps, each square has $4\cdot12=48$ contributions at degree 14, and at most eight come from third vertices. So the equations are never empty in this way for 99 vertices.
+
+| Graph | Vertices | Degree | $\#Z$ | $\dim K$ | $P$ | $\dim K/P$ | Odd entries per square |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Product of seven triangles | 2187 | 14 | 1980 | 1980 | 186 | 1794 | 0 |
+| Its quotient by $(1,\dots,1)$ | 729 | 14 | 1980 | 1980 | 186 | 1794 | 0 |
+| Two dodecahedra at distance two and a triangle | 1200 | 14 | 1980 | 1620 | 186 | 1434 | 0 to 16 |
+| $\mathbb F_3^5$ with seven directions | 243 | 14 | 1836 | 201 | 156 | 45 | 6 to 12 |
+| G1 | 243 | 22 | 8100 | 690 | 204 | 486 | 72 |
+| G5 | 243 | 22 | 8118 | 185 | 185 | 0 | 72 to 80 |
+
+The rows give the smallest value of $\dim K/P$ over the triangles at vertex 0. The last column samples 40 squares. These are computations outside Lean.
+
+**Consequences for the target.** A proof has to use that any two vertices are within two steps. The computations do not refute the bound at 99 vertices. In the four graphs of diameter two listed in the script the equations have rank at least $0.91\,\#Z$. The threshold for $m\le550$ asks for about $0.69\,\#Z$ and the one for $m<450$ for about $0.85\,\#Z$. This comparison is evidence and not an argument.
+
+## Two ways to count independent equations
+
+The present ceiling is $m\le716$. To improve it from the formula $2m+2\delta+\operatorname{rank}T=1968$ one needs $\operatorname{rank}T\ge537$.
+
+**Fresh equations at separate vertices stop short.** The rows through one vertex have rank 71. Take vertices one after another and keep an equation at a new vertex only if no earlier vertex takes part in it. A square meets the closed neighborhood of a given other vertex with frequency about $\tfrac{47}{98}$. If squares behaved independently this would give total rank about 400, where 537 are needed. The estimate is a random model and not a bound. In the 243-vertex graphs one may also reuse solved equations. This recovers at least $0.9$ of the full rank for 6 and 9 vertices and at most $0.3$ for 13. Such counting is therefore too weak at 99 vertices, even before asking for a proof.
+
+**All squares at one neighborhood look much better.** Fix a vertex $x$ and use the 1008 squares that meet its closed neighborhood. Let $e$ be the number of dependencies supported there beyond the 174 dimensions of edge perimeters. The perimeter count uses 189 edges and 15 vertex potentials. Then
+$$
+ 2m+2\delta\le1134+e,\qquad m\le567+\tfrac e2 .
+$$
+
+| $e$ at one vertex | Consequence |
+| ---: | --- |
+| at most 297 | $m\le715$ |
+| at most 100 | $m\le617$ |
+| 1 | $m\le567$ |
+
+The [vertex vector](#vertex-vectors) of the closed neighborhood shows $e\ge1$. In seven of the eight graphs on 243 vertices $e=1$ at each of three further random vertices, after vertex 0 in [the table above](#fixed-examples-on-243-vertices). In the graph on 243 vertices of degree 14 from the previous section $e=22$, and in the product of seven triangles $e=834$. So the bound again needs that any two vertices are within two steps.
+
+**The next statement to prove.** For some vertex of every graph on 99 vertices, $e\le297$. The expected value is 1. At a vertex every other vertex is a pair of nonadjacent neighbors, so the unknowns are 14 functions on pairs, one for each neighbor. No argument for this is known here.
+
 ## Reading only exterior squares
 
 For a dependency $X$ on active squares the two pieces $M=DX$ and $N=X+DX$ are in $S$. They satisfy $DM=M$ and $DN=0$. Read their common value on every square lying entirely in $O$. Let $E$ count these squares, $s$ count active squares, and $z$ count dimensions of dependencies for which all these readings vanish. Write $r$ for the number of ordered triples $(p,a,b)$ with $p\in O$ and $a,b$ adjacent among its six fringe neighbors. Each triangle with one outer and two fringe vertices counts twice.

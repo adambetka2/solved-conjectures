@@ -1,6 +1,6 @@
 # The square dimension
 
-[Current results](../PROOF.md) · [39-vertex formalization](outer_test.md)
+[Current results](../PROOF.md) · [Rank of the 36 columns](fringe_rank.md) · [39-vertex formalization](outer_test.md)
 
 ## Derivations by question
 
