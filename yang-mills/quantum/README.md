@@ -40,15 +40,15 @@ The matching weak-coupling and accuracy laws hold for fixed finite lattices and 
 
 **Propagation and terminal bounds**
 
-[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md) · [Energy-constrained locality](docs/energy_locality.md) · [Temporal transfer](docs/temporal_transfer.md) · [Terminal gauge pressure](docs/terminal_pressure.md)
+[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md) · [Energy-constrained locality](docs/energy_locality.md) · [Temporal transfer](docs/temporal_transfer.md) · [Terminal gauge pressure](docs/terminal_pressure.md) · [Baryon screening](docs/baryon_screening.md)
 
 **Regular-shell analytical estimates and inherited proof gaps**
 
 [Replica determinants](docs/replica_determinants.md) · [Compact core inheritance](docs/core_inheritance.md) · [Regular marginal flow](docs/marginal_flow.md)
 
-[Regular classical refinement](docs/classical_refinement.md) · [Symmetric fermion blocking](docs/fermion_symmetry.md) · [Regular quantum shells](docs/regular_quantum.md) · [Compact sector energy](docs/core_energy.md) · [Coupled regular running](docs/coupled_running.md) · [Physical counting corrections](docs/counting_corrections.md)
+[Regular classical refinement](docs/classical_refinement.md) · [Symmetric fermion blocking](docs/fermion_symmetry.md) · [Regular quantum shells](docs/regular_quantum.md) · [Compact sector energy](docs/core_energy.md) · [Coupled regular running](docs/coupled_running.md) · [Physical counting corrections](docs/counting_corrections.md) · [Fermion regulator and flavour flow](docs/fermion_regulator.md)
 
-The regular classical construction uses the corrected single-offset 4D free saddle, exact cubic Bianchi reduction and fixed-radius nested stationary branches. The coherent fermion contact block preserves charge conjugation and temporal/spatial reflection in the symmetric scheme. The regular loop source has an O(g²) bound and compact high-mode joint estimates are uniform in an added local hard penalty at regular retained fields. Shape-normalized rough births, transport of old signed sectors and the complete actual marginal flow remain conditional or open. The counting coefficient and corrections are conditional on the physical pressure and variance estimates.
+The regular classical construction uses the corrected single-offset 4D free saddle, exact cubic Bianchi reduction and fixed-radius nested stationary branches. The coherent fermion contact block preserves charge conjugation and temporal/spatial reflection in the symmetric scheme. The regular loop source has an O(g²) bound and compact high-mode joint estimates are uniform in an added local hard penalty at regular retained fields. Shape-normalized rough births and transport of old signed sectors are assembled in the [finite-horizon compact normalization proof draft](docs/compact_normalization.md), with [compact ownership](docs/compact_ownership.md) and [source maturation](docs/source_maturation.md). The draft covers the compatible weak-coupling lattice horizon and its coupled regular running, not a continuum construction, and requires line-by-line verification. The physical-temperature signed pressure, counting coefficient and corrections remain open or conditional on the actual pressure and variance estimates.
 
 **Physical-scale analytical results and proof candidates**
 

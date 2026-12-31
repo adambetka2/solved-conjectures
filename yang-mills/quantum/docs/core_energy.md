@@ -2,6 +2,8 @@
 
 **Analytical estimates and conditional transport; not Lean-verified.** These bounds concern the positive reference and absolute rare insertions in actual compact coordinates. They do not establish the full signed interacting recurrence. A regular parent, a rough parent and the physical coarse law must not be interchanged.
 
+The subsequent [finite-horizon compact normalization](compact_normalization.md) proof draft assembles the weak-shell induction with [compact ownership](compact_ownership.md) and [source maturation](source_maturation.md). It requires line-by-line verification and does not establish a continuum theorem. The results and qualifications in this note remain at their stated scopes.
+
 ## Regular-parent joint compact rarity
 
 Let $\lambda=g^{-2}$, fix a regular retained field $B$, and use the actual stationary-relative compact free coordinates $x$ (minimal logarithms). Suppose the positive auxiliary high energy with fixed hard-collar penalty has the actual global relative gap

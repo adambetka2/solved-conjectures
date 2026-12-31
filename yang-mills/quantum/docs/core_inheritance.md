@@ -2,6 +2,8 @@
 
 **Analytical partial results and explicitly conditional estimates; not Lean-verified.** These address later coupled gauge–fermion blocking steps. Subsequent regular-parent rarity, local compact energy normalization, the smooth-insertion obstruction and the remaining old/new charge transport are recorded in [Compact sector energy](core_energy.md). They do not prove actual all-scale compact gauge rarity, regular reference stability, critical-mass tuning or continuum renormalization.
 
+The subsequent [finite-horizon compact normalization](compact_normalization.md) proof draft assembles the weak-shell induction with [compact ownership](compact_ownership.md) and [source maturation](source_maturation.md). It requires line-by-line verification and does not establish a continuum theorem. The results and qualifications in this note remain at their stated scopes.
+
 ## Signed fermionic cores without an actual inverse
 
 At a fixed step choose a regular invertible reference augmented quadratic $A_*$, covariance $C=A_*^{-1}$, actual coarse interpolation from that Gaussian. After shifting high variables by reference low interpolants, every local difference in actual fine Dirac, blocking quadratic, or inherited higher Grassmann term is exactly an even polynomial factor (finite lattice). Apply the reference Gaussian to these factors, including all retained external fields, instead of computing a determinant or Schur inverse of the actual rough quadratic. The scalar body of a defect factor may be zero. Thus singular actual high Dirac operators and unequal flavor signs do not require division, and the identity holds before any expansion. Its useful bound requires actual normalized absolute rare core measures.

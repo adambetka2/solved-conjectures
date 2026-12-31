@@ -2,6 +2,8 @@
 
 **Regular-reference estimates and a conditional coupled recurrence; not Lean-verified.** This note combines the actual centered classical, coherent fermion, and regular quantum calculations. Closure of the actual compact signed measure, local scalar shape estimates and running-parameter reference normalization is required before applying the recurrence to interacting physical QCD.
 
+The subsequent [finite-horizon compact normalization](compact_normalization.md) proof draft assembles the weak-shell induction with [compact ownership](compact_ownership.md) and [source maturation](source_maturation.md). It requires line-by-line verification and does not establish a continuum theorem. The results and qualifications in this note remain at their stated scopes. The [independent-flavour running extension](fermion_regulator.md) separates scalar masses and relative velocities by flavour.
+
 ## Deterministic background versus quantum corrections
 
 Let $x=g^{-2}$, $t=1/x$. Use the actual positive classical family $x E_j(c)$ in [Regular classical refinement](classical_refinement.md), with calibrated clock $c$. The gauge scalar order-one quantum remainder has a curvature pair of zero **affine moment** plus individually cubic terms. Zero affine moment $R(1)=0$ is distinct from zero flat Hessian: the pair need not vanish as a quadratic operator. Write its pair as
