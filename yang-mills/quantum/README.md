@@ -32,11 +32,21 @@
 
 [Original-link vacuum streaming](docs/vacuum_streaming.md) · [Coherent capacity](docs/coherent_capacity.md) · [Microscopic QCD capacity](docs/qcd_capacity.md) · [Physical QCD energy transfer](docs/qcd_energy_transfer.md) · [Gauge-covariant fermion blocks](docs/fermion_blocks.md)
 
+**Fixed-lattice information capacity (analytical results; not Lean-verified)**
+
+[Lattice capacity](docs/lattice_capacity.md) · [Accuracy capacity](docs/accuracy_capacity.md) · [Geometric encoding](docs/geometric_encoding.md) · [Filtered dynamics](docs/filtered_dynamics.md) · [Euclidean data and vacuum preparation](docs/euclidean_data.md)
+
+The matching weak-coupling and accuracy laws hold for fixed finite lattices and the stated dimensionless energy windows. The real-time construction uses buffered Euclidean matrix data. Its classical work and adaptive pure vacuum preparation do not establish efficient physical refinement or constant total memory.
+
+**Propagation and terminal bounds**
+
+[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md)
+
 **Physical-scale proof candidates**
 
-[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md)
+[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md) · [Spatial Fourier saddle](docs/spatial_saddle.md)
 
-The latter two notes record the unchecked, source-dependent 2+1-dimensional counting and preparation constructions. The independent 3+1-dimensional QCD results do not rely on them. None is added to the verified Lean results.
+These notes record the unchecked, source-dependent 2+1-dimensional counting and preparation constructions and the precise scalar saddle progress. The independent 3+1-dimensional QCD results do not rely on them. None is added to the verified Lean results.
 
 **Digitization**
 
