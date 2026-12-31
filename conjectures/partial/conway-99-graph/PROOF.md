@@ -150,6 +150,7 @@ A [shorter test](docs/derivations/positive_forms.md#a-smaller-set-of-scalar-chec
 | Prisms | [prism_cap and prism_range](lean/Conway99/GridTrade.lean) give at most 849 prisms. The three scalar inequalities admit counts for every integer from 0 to 849. These counts do not construct graphs. |
 | Transport | [cut_bound and reversal_bound](lean/Conway99/TransportBound.lean) give at least 36 crossing links in a nontrivial triangle cut and at least 36 disagreements for cyclic orientations. |
 | Incidence | [incidence_rank and gram_rank](lean/Conway99/LabelDimension.lean) give ternary ranks at least 89 and 26 respectively. |
+| Thin moments | [`degree2_thin_barrier`](lean/Conway99/ThinSchur.lean) limits the quadratic estimate. The higher-moment thresholds require additional trace bounds. |
 
 Two further sufficient conditions remain open. [rank_ceiling](lean/Conway99/RankCeiling.lean) gives $m\le530$ if every nonzero complex primitive block has rank at least 32. [spread_threshold](lean/Conway99/MassSpread.lean) gives $m\le550$ if $378X_{ij}^2\le25\sum_{x,y}X_{xy}^2$ for every square-space matrix and every nonedge.
 

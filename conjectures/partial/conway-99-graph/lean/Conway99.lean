@@ -335,3 +335,6 @@ public import Conway99.SquareFaces
 public import Conway99.SquareTips
 public import Conway99.SquarePairs
 public import Conway99.TipCeiling
+public import Conway99.HigherMoments
+public import Conway99.SquareOperator
+public import Conway99.ThinSchur
