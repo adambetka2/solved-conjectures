@@ -1,6 +1,6 @@
 # Compact core inheritance
 
-**Analytical partial results and explicitly conditional estimates; not Lean-verified.** These address later coupled gauge–fermion blocking steps. They do not prove actual all-scale compact gauge rarity, regular reference stability, critical-mass tuning or continuum renormalization.
+**Analytical partial results and explicitly conditional estimates; not Lean-verified.** These address later coupled gauge–fermion blocking steps. Subsequent regular-parent rarity, local compact energy normalization, the smooth-insertion obstruction and the remaining old/new charge transport are recorded in [Compact sector energy](core_energy.md). They do not prove actual all-scale compact gauge rarity, regular reference stability, critical-mass tuning or continuum renormalization.
 
 ## Signed fermionic cores without an actual inverse
 

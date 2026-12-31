@@ -1,6 +1,6 @@
 # Regular marginal flow
 
-**Partially established analytical mechanisms and conditional recurrences; not Lean-verified.** Four-dimensional renormalization is not a consequence of the 2+1-dimensional shell estimate. In particular at a ratio $m$ the power-counting factor of a curvature vertex of degree $k$ is $m^{4-2k}$, leaving quadratic stiffnesses marginal at every loop order. The exact all-scale interacting compact gauge reference is still outstanding.
+**Partially established analytical mechanisms and conditional recurrences; not Lean-verified.** Four-dimensional renormalization is not a consequence of the 2+1-dimensional shell estimate. In particular at a ratio $m$ the power-counting factor of a curvature vertex of degree $k$ is $m^{4-2k}$, leaving quadratic stiffnesses marginal at every loop order. The exact all-scale interacting compact gauge reference is still outstanding. The subsequent single-offset 4D classical induction and its scope are in [Regular classical refinement](classical_refinement.md); the actual coherent symmetry and composite source calculations and conditional flow are in [Symmetric fermion blocking](fermion_symmetry.md) and [Coupled regular running](coupled_running.md).
 
 ## All-order regular contraction
 

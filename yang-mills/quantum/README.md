@@ -46,6 +46,10 @@ The matching weak-coupling and accuracy laws hold for fixed finite lattices and 
 
 [Replica determinants](docs/replica_determinants.md) · [Compact core inheritance](docs/core_inheritance.md) · [Regular marginal flow](docs/marginal_flow.md)
 
+[Regular classical refinement](docs/classical_refinement.md) · [Symmetric fermion blocking](docs/fermion_symmetry.md) · [Regular quantum shells](docs/regular_quantum.md) · [Compact sector energy](docs/core_energy.md) · [Coupled regular running](docs/coupled_running.md) · [Physical counting corrections](docs/counting_corrections.md)
+
+The regular classical construction uses the corrected single-offset 4D free saddle, exact cubic Bianchi reduction and fixed-radius nested stationary branches. The coherent fermion contact block preserves charge conjugation and temporal/spatial reflection in the symmetric scheme. The regular loop source has an O(g²) bound and compact high-mode joint estimates are uniform in an added local hard penalty at regular retained fields. Shape-normalized rough births, transport of old signed sectors and the complete actual marginal flow remain conditional or open. The counting coefficient and corrections are conditional on the physical pressure and variance estimates.
+
 **Physical-scale analytical results and proof candidates**
 
 [Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md) · [Spatial Fourier saddle](docs/spatial_saddle.md) · [Physical shell](docs/physical_shell.md) · [Thermal frame](docs/thermal_frame.md) · [Research roadmap](docs/research_roadmap.md)
