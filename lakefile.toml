@@ -603,3 +603,9 @@ name = "ConservationLaws"
 srcDir = "conjectures/partial/arsie-lorenzoni-moro-conservation-laws/lean"
 roots = ["ConservationLaws"]
 globs = ["ConservationLaws", "ConservationLaws.+"]
+
+[[lean_lib]]
+name = "HigherMetrics"
+srcDir = "conjectures/partial/gromov-73-74-higher-isometric/lean"
+roots = ["HigherMetrics"]
+globs = ["HigherMetrics", "HigherMetrics.+"]
