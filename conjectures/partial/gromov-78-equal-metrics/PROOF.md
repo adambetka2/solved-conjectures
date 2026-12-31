@@ -168,3 +168,9 @@ Theorem 1 also gives approximation on $[0,1]^n$ under the stronger assumption $q
 | [Gromov78.lean](lean/Gromov/EqualMetrics/Gromov78.lean) | Pairs above $s_n$, on the torus and in dimension one |
 | [Gromov78Tuples.lean](lean/Gromov/EqualMetrics/Gromov78Tuples.lean) | Tuples above $s_n$ and in dimension one |
 | [StatementAudit.lean](lean/StatementAudit.lean) | Checks of the statements |
+
+## Pairs of surfaces in three dimensions
+
+The case of two immersions with a common positive definite metric in dimension two and codimension one remains open here. [`immersion_pair_of_fst`](lean/Gromov/EqualMetrics/SurfacePairs.lean) proves that the paired map is an immersion when the first map is an immersion and the second is smooth. It imposes no equality of induced metrics. [`Hw_sign_change`](lean/Gromov/EqualMetrics/ThetaSurface.lean) gives opposite signs for two derivatives in the theta-function construction. [`psingW_tame_bound`](lean/Gromov/EqualMetrics/TameFlow.lean) bounds the auxiliary flow term under its smoothness and size hypotheses.
+
+Run `lake build Gromov.EqualMetrics`.
