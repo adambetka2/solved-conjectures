@@ -567,3 +567,9 @@ name = "CoverEntropy"
 srcDir = "conjectures/partial/cover-entropy/lean"
 roots = ["CoverEntropy"]
 globs = ["CoverEntropy", "CoverEntropy.+"]
+
+[[lean_lib]]
+name = "MembranePressure"
+srcDir = "conjectures/solved/kruzik-riva-membrane-pressure/lean"
+roots = ["MembranePressure"]
+globs = ["MembranePressure", "MembranePressure.+"]
