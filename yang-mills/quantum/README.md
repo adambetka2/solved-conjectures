@@ -34,13 +34,17 @@
 
 **Fixed-lattice information capacity (analytical results; not Lean-verified)**
 
-[Lattice capacity](docs/lattice_capacity.md) · [Accuracy capacity](docs/accuracy_capacity.md) · [Geometric encoding](docs/geometric_encoding.md) · [Filtered dynamics](docs/filtered_dynamics.md) · [Euclidean data and vacuum preparation](docs/euclidean_data.md)
+[Lattice capacity](docs/lattice_capacity.md) · [Accuracy capacity](docs/accuracy_capacity.md) · [Leading spectral coefficients](docs/spectral_coefficients.md) · [Geometric encoding](docs/geometric_encoding.md) · [Filtered dynamics](docs/filtered_dynamics.md) · [Euclidean data and vacuum preparation](docs/euclidean_data.md)
 
 The matching weak-coupling and accuracy laws hold for fixed finite lattices and the stated dimensionless energy windows. The real-time construction uses buffered Euclidean matrix data. Its classical work and adaptive pure vacuum preparation do not establish efficient physical refinement or constant total memory.
 
 **Propagation and terminal bounds**
 
-[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md)
+[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md) · [Energy-constrained locality](docs/energy_locality.md) · [Temporal transfer](docs/temporal_transfer.md) · [Terminal gauge pressure](docs/terminal_pressure.md)
+
+**Regular-shell analytical estimates and inherited proof gaps**
+
+[Replica determinants](docs/replica_determinants.md) · [Compact core inheritance](docs/core_inheritance.md) · [Regular marginal flow](docs/marginal_flow.md)
 
 **Physical-scale analytical results and proof candidates**
 
