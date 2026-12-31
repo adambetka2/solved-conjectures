@@ -28,6 +28,16 @@
 
 [Wilson Gram bounds](../proofs/wilson-gram/PROOF.md) · [Electric packets](../proofs/electric-packets/PROOF.md) · [Spatial blocking](../proofs/vacuum-blocking/PROOF.md) · [Link energy](../proofs/link-energy/PROOF.md) · [Plaquette variance](../proofs/plaquette-variance/PROOF.md)
 
+**Physical information capacity (analytical results; not Lean-verified)**
+
+[Original-link vacuum streaming](docs/vacuum_streaming.md) · [Coherent capacity](docs/coherent_capacity.md) · [Microscopic QCD capacity](docs/qcd_capacity.md) · [Physical QCD energy transfer](docs/qcd_energy_transfer.md) · [Gauge-covariant fermion blocks](docs/fermion_blocks.md)
+
+**Physical-scale proof candidates**
+
+[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md)
+
+The latter two notes record the unchecked, source-dependent 2+1-dimensional counting and preparation constructions. The independent 3+1-dimensional QCD results do not rely on them. None is added to the verified Lean results.
+
 **Digitization**
 
 [Weak-coupling digitization](docs/weak_coupling_digitization.md) · [Lean formalization](lean/Digitization.lean) · [Statement audit](lean/Digitization/StatementAudit.lean)
