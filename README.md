@@ -16,7 +16,7 @@ Fully verified resolutions of previously open problems from the published litera
 | [Gromov 44 · Smooth and analytic minimum on the plane](conjectures/solved/gromov-44-minimum-power-width/PROOF.md) | ✅ | [Gromov 77 · Infinitesimal inversion for Euclidean targets](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#euclidean-specialization-and-item-77) | ✅ |
 | [Gromov 42 · Infinitesimal inversion of metric induction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) & [2023 generic invertibility prediction](conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md#generic-immersions) | ✅ | [Kružík–Riva 2.1 · Membrane pressure](conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md) | ✅ |
 | [Gromov 3.A · Controlled curvatures (subfreedom disproved)](conjectures/solved/gromov-3a-controlled-curvature/PROOF.md) | ✅ | [Blackstone–Miller–Mitchell 1.9–1.10 · Pearcey integral](conjectures/solved/pearcey-benjamin-ono-string-equation/PROOF.md) | ✅ |
-| [Chatterjee 5.1 · 4D SU(2) radial-limit refutation](yang-mills/lean/MassGap/PlaquetteDecay/) | ✅ |  |  |
+| [Chatterjee 5.1 · 4D SU(2) radial-limit refutation](yang-mills/lean/MassGap/PlaquetteDecay/) | ✅ | [Buoso–Freitas · Clamped rectangles](conjectures/solved/clamped-plate-rectangles/PROOF.md) | ✅ |
 
 ## Methods & Yang–Mills program
 

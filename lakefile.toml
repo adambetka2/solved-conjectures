@@ -579,3 +579,9 @@ name = "PearceyString"
 srcDir = "conjectures/solved/pearcey-benjamin-ono-string-equation/lean"
 roots = ["PearceyString"]
 globs = ["PearceyString", "PearceyString.+"]
+
+[[lean_lib]]
+name = "ClampedPlate"
+srcDir = "conjectures/solved/clamped-plate-rectangles/lean"
+roots = ["ClampedPlate"]
+globs = ["ClampedPlate", "ClampedPlate.+"]
