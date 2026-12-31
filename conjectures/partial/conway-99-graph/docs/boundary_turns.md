@@ -225,6 +225,23 @@ The [vertex vector](#vertex-vectors) of the closed neighborhood shows $e\ge1$. I
 
 **The next statement to prove.** For some vertex of every graph on 99 vertices, $e\le297$. The expected value is 1. At a vertex every other vertex is a pair of nonadjacent neighbors, so the unknowns are 14 functions on pairs, one for each neighbor. No argument for this is known here.
 
+### The equations at one vertex
+
+This part is on paper and has not been reviewed. Write a vertex outside the closed neighborhood of $x$ as the pair $ab$ of its neighbors in $N(x)$. For $a\in N[x]$ let $u^a$ be the values on the squares through $a$, a function on nonadjacent pairs of neighbors of $a$, and put
+$$
+ f^a(p,r,s)=u^a(p,r)+u^a(p,s)+u^a(r,s).
+$$
+A dependency is an edge perimeter when every $f^a$ vanishes. For $p=ab$ and $q=cd$ nonadjacent with $a,b,c,d$ distinct let $f^a(p;q)$ be the value at $p$ and the two neighbors of $a$ adjacent to $q$. Then
+$$
+ (DX)_{pq}=f^a(p;q)+f^b(p;q)+f^c(q;p)+f^d(q;p),
+$$
+and each of the 1071 squares outside the neighborhood says that this sum is the same on its two diagonals.
+
+* **The function at $x$ separates.** It does not occur in these equations, because no vertex of such a square is adjacent to $x$. The equations through $x$ bound it by rank 71. The whole difficulty lies in the 14 functions $u^a$ with $a\in N(x)$.
+* **Neighbors cannot be removed one at a time.** The proofs for a vertex, an edge and a triangle isolate one value of one function. Here one may set functions to zero at the cost of their dimension. The functions at $x$ and at two triangles through $x$ cost $71+2\cdot109=289$, and the budget is 297. So at most four of the 14 neighbors can be removed. An outside square whose vertices use eight distinct neighbors still contains at least four unknown functions. No value is isolated except on a few special squares.
+
+A proof of $e\le297$ therefore needs an argument that treats all neighbors together. The identity $D^2=D$ is the obvious candidate. It holds before restricting to squares, and no use of it that bounds $e$ was found. **This step is open.**
+
 ## Reading only exterior squares
 
 For a dependency $X$ on active squares the two pieces $M=DX$ and $N=X+DX$ are in $S$. They satisfy $DM=M$ and $DN=0$. Read their common value on every square lying entirely in $O$. Let $E$ count these squares, $s$ count active squares, and $z$ count dimensions of dependencies for which all these readings vanish. Write $r$ for the number of ordered triples $(p,a,b)$ with $p\in O$ and $a,b$ adjacent among its six fringe neighbors. Each triangle with one outer and two fringe vertices counts twice.
