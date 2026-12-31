@@ -41,7 +41,7 @@ The equality holds for every edge. The existence of edges satisfying the hypothe
 
 ## First edge of each 243-vertex example
 
-The corresponding count is 480 exterior triangles and the reading has capacity $219+199+(20\cdot19-39)=759$ before signs inside the cross block. Here $h$ is the kernel dimension, $h_R$ the dimension in rotations, and $a$ the number of squares in the union of the neighborhoods beyond the 20 on the edge. All counts in this table are diagnostics from [outer_columns.py](../../experiments/outer_columns.py) on the [published examples](observation_budget.md#test-on-eight-graphs), with the same ranks over both prime fields. They are outside Lean.
+The corresponding count is 480 exterior triangles and the reading has capacity $219+199+(20\cdot19-39)=759$ before signs inside the cross block. Here $h$ is the kernel dimension, $h_R$ the dimension in rotations, and $a$ the number of squares in the union of the neighborhoods beyond the 20 on the edge. All counts in this table are diagnostics from [outer_columns.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/outer_columns.py) on the [published examples](observation_budget.md#test-on-eight-graphs), with the same ranks over both prime fields. They are outside Lean.
 
 | Graph | $m$ | $r$ | $h$ | $h_R$ | $a$ | $759-r-a$ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -77,7 +77,7 @@ These points are on paper.
 
 ## Numerical check
 
-[tensor_ranks.py](../../experiments/tensor_ranks.py) forms the tensors and counts their relations in floating point.
+[tensor_ranks.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/tensor_ranks.py) forms the tensors and counts their relations in floating point.
 
 | Graph | Relations among square tensors | Relations among edge and vertex tensors |
 | --- | --- | --- |

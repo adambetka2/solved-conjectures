@@ -44,7 +44,7 @@ The bound by $s$ is far from sharp, since one sphere can serve several pairs. A 
 
 ## Known graphs
 
-The same complex exists for every graph with one triangle on each edge and one 4-cycle on each nonadjacent pair. The constant 253 becomes 3 for the rook graph on 9 vertices and 1023 for the parameters $243,22,1,2$. [surface_cohomology.py](../../experiments/surface_cohomology.py) computes the dimensions for the rook graph R and the eight graphs of [Djematene](https://github.com/amazing-source/strongly-regular-graphs-research/blob/main/papers/srg243_eight/srg243_eight.tex). In all nine $h^1=0$ and the formula agrees with a separate computation of $m_2$.
+The same complex exists for every graph with one triangle on each edge and one 4-cycle on each nonadjacent pair. The constant 253 becomes 3 for the rook graph on 9 vertices and 1023 for the parameters $243,22,1,2$. [surface_cohomology.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/surface_cohomology.py) computes the dimensions for the rook graph R and the eight graphs of [Djematene](https://github.com/amazing-source/strongly-regular-graphs-research/blob/main/papers/srg243_eight/srg243_eight.tex). In all nine $h^1=0$ and the formula agrees with a separate computation of $m_2$.
 
 | Graph | $h^2$ | $m_2$ | distinct spheres | $h_s$ | $h_{sp}$ |
 | --- | ---: | ---: | ---: | ---: | ---: |

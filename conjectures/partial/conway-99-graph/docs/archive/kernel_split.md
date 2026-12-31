@@ -74,7 +74,7 @@ The even sets form a space of dimension $45$, and $44$ after removing constants.
 
 ## Test on known graphs
 
-[kernel_split.py](../../experiments/kernel_split.py) computes $k$ in floating point and $\ell$, $h^1$ over $\mathbb F_2$. The argument for the first inequality uses only that the graph is connected and that the edge kernel is given by face sums. It therefore applies to other graphs following the same local rules.
+[kernel_split.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/kernel_split.py) computes $k$ in floating point and $\ell$, $h^1$ over $\mathbb F_2$. The argument for the first inequality uses only that the graph is connected and that the edge kernel is given by face sums. It therefore applies to other graphs following the same local rules.
 
 | Graph | $k$ | $\ell-1+h^1$ |
 | --- | ---: | ---: |

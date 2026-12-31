@@ -63,7 +63,7 @@ One can also write $t_k$ for $k\ge1$ as a quadratic form on lists of ordered edg
 
 ## Fixed examples
 
-Use [square_channels.py](../../experiments/square_channels.py) on the [published graphs](observation_budget.md#test-on-eight-graphs). Use `--constant 0` so $R$ kills the constant vector. The flag also permits the two orthogonal extensions acting by $+1$ and $-1$ on constants as separate diagnostics. All values here are numerical. For $n=1$, the unrestricted energy column is $\|SWS\|^2_{\mathrm{HS}}$ before the two multiplications by $L$. The edge energy column is $e_1$ after both multiplications. Their ratio includes any loss on constants.
+Use [square_channels.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/square_channels.py) on the [published graphs](observation_budget.md#test-on-eight-graphs). Use `--constant 0` so $R$ kills the constant vector. The flag also permits the two orthogonal extensions acting by $+1$ and $-1$ on constants as separate diagnostics. All values here are numerical. For $n=1$, the unrestricted energy column is $\|SWS\|^2_{\mathrm{HS}}$ before the two multiplications by $L$. The edge energy column is $e_1$ after both multiplications. Their ratio includes any loss on constants.
 
 | Graph | $\|SWS\|^2_{\mathrm{HS}}$ | $e_1$ | $t_3$ |
 | --- | ---: | ---: | ---: |

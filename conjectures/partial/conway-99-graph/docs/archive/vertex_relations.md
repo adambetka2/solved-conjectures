@@ -36,7 +36,7 @@ For $\rho=27$ this is $1592+e$. With $e=51$ it is 1643 and would give $m\le436$.
 
 ## Test on a known graph
 
-[vertex_relations.py](../../experiments/vertex_relations.py) computes the relations for the graph with parameters $243,22,1,2$ in floating point.
+[vertex_relations.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/vertex_relations.py) computes the relations for the graph with parameters $243,22,1,2$ in floating point.
 
 | Set | Vertices | Equations | Relations | Commutators inside $R$ |
 | --- | --- | --- | --- | --- |

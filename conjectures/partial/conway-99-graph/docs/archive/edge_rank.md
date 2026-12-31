@@ -115,7 +115,7 @@ The following is on paper or numerical. It was worked out on 30 December 2026 to
 
 ## Related graphs near the limit
 
-[related_moments.py](../../experiments/related_moments.py) applies the same construction to other strongly regular graphs in which two nonadjacent vertices lie in one square. Here $m$ is computed with a rank modulo 1000003 and agrees with the floating-point spectrum.
+[related_moments.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/related_moments.py) applies the same construction to other strongly regular graphs in which two nonadjacent vertices lie in one square. Here $m$ is computed with a rank modulo 1000003 and agrees with the floating-point spectrum.
 
 | Graph | Parameters | Squares | $m$ | Ratio | Bound from two moments |
 | --- | --- | --- | --- | --- | --- |

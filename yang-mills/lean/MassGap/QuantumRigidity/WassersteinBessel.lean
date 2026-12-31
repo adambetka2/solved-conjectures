@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.ParamagneticShift
 public import MassGap.QuantumRigidity.ParamagneticShift
 public import MassGap.QuantumRigidity.TreeRecursion
 public import Mathlib.Analysis.Fourier.AddCircle
@@ -57,9 +58,6 @@ def su2SphIntegral (f : SU2 → ℝ) : ℝ :=
     ∫ θ in (0 : ℝ)..Real.pi,
       (∫ φ in (0 : ℝ)..Real.pi,
         (∫ ψ in (0 : ℝ)..(2 * Real.pi), f (su2Sph θ φ ψ)) * Real.sin φ) * Real.sin θ ^ 2
-
-private lemma su2_cont_integrable {f : SU2 → ℝ} (hf : Continuous f) : Integrable f su2Haar :=
-  hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 def negOneSU2 : SU2 := ⟨![-1, 0, 0, 0], by norm_num⟩
 
@@ -211,7 +209,7 @@ private lemma su2Haar_planar_moment_swap (i : Fin 3) (a b : ℕ) (g : SU2 → �
       (Metric.ball_mem_nhds (0 : ℝ) one_pos)
       (Eventually.of_forall fun t =>
         ((((hcont_v t 0).pow (a + 1)).mul ((hcont_v t i.succ).pow (b + 1))).mul hg).aestronglyMeasurable)
-      (su2_cont_integrable ((((hcont_v 0 0).pow (a + 1)).mul ((hcont_v 0 i.succ).pow (b + 1))).mul hg))
+      (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((((hcont_v 0 0).pow (a + 1)).mul ((hcont_v 0 i.succ).pow (b + 1))).mul hg))
       ((((continuous_const.mul ((hcont_v 0 0).pow (a + 2))).mul ((hcont_v 0 i.succ).pow b)).sub
         ((continuous_const.mul ((hcont_v 0 0).pow a)).mul ((hcont_v 0 i.succ).pow (b + 2)))).mul
         hg).aestronglyMeasurable
@@ -291,9 +289,9 @@ private lemma su2Haar_planar_moment_swap (i : Fin 3) (a b : ℕ) (g : SU2 → �
     rw [hc.1, hc.2.1]; ring
   rw [hF'0_eq] at hF'0
   have hint1 : Integrable (fun u : SU2 => u.1 0 ^ (a + 2) * u.1 i.succ ^ b * g u) su2Haar :=
-    su2_cont_integrable ((((continuous_su2_coord 0).pow _).mul ((continuous_su2_coord i.succ).pow _)).mul hg)
+    YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((((continuous_su2_coord 0).pow _).mul ((continuous_su2_coord i.succ).pow _)).mul hg)
   have hint2 : Integrable (fun u : SU2 => u.1 0 ^ a * u.1 i.succ ^ (b + 2) * g u) su2Haar :=
-    su2_cont_integrable ((((continuous_su2_coord 0).pow _).mul ((continuous_su2_coord i.succ).pow _)).mul hg)
+    YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((((continuous_su2_coord 0).pow _).mul ((continuous_su2_coord i.succ).pow _)).mul hg)
   rw [integral_sub (hint1.const_mul _) (hint2.const_mul _), integral_const_mul, integral_const_mul] at hF'0
   linarith
 
@@ -319,13 +317,13 @@ theorem su2Haar_coord0_moment_recurrence (n : ℕ) :
         _ = u.1 0 ^ n * (1 - u.1 0 ^ 2) := by rw [hsq]
         _ = u.1 0 ^ n - u.1 0 ^ (n + 2) := by ring
     have hi (k : Fin 4) : Integrable (fun u : SU2 => u.1 0 ^ n * u.1 k ^ 2) su2Haar :=
-      su2_cont_integrable (((continuous_su2_coord 0).pow n).mul ((continuous_su2_coord k).pow 2))
+      YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (((continuous_su2_coord 0).pow n).mul ((continuous_su2_coord k).pow 2))
     have h12 : Integrable (fun u : SU2 => u.1 0 ^ n * u.1 1 ^ 2 + u.1 0 ^ n * u.1 2 ^ 2) su2Haar :=
       (hi 1).add (hi 2)
     rw [← integral_add (hi 1) (hi 2), ← integral_add h12 (hi 3),
       ← integral_sub (f := fun u : SU2 => u.1 0 ^ n) (g := fun u : SU2 => u.1 0 ^ (n + 2))
-        (su2_cont_integrable ((continuous_su2_coord 0).pow n))
-        (su2_cont_integrable ((continuous_su2_coord 0).pow (n + 2)))]
+        (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((continuous_su2_coord 0).pow n))
+        (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((continuous_su2_coord 0).pow (n + 2)))]
     exact integral_congr_ae (Eventually.of_forall h1)
   have h1 : ((n : ℝ) + 1) * ∫ u : SU2, u.1 0 ^ n * u.1 1 ^ 2 ∂su2Haar =
       ∫ u : SU2, u.1 0 ^ (n + 2) ∂su2Haar := hswap 0
@@ -912,7 +910,7 @@ theorem su2Haar_spherical_integral {f : SU2 → ℝ} (hf : Continuous f) :
       simpa using hz.symm
     · intro x y _ _ hx hy
       change ∫ u : SU2, (x u + y u) ∂su2Haar = su2SphIntegral (fun u => x u + y u)
-      rw [integral_add (su2_cont_integrable x.continuous) (su2_cont_integrable y.continuous),
+      rw [integral_add (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont x.continuous) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont y.continuous),
         su2SphIntegral_add x.continuous y.continuous, hx, hy]
     · intro r x _ hx
       change ∫ u : SU2, r * x u ∂su2Haar = su2SphIntegral (fun u => r * x u)
@@ -935,11 +933,11 @@ theorem su2Haar_spherical_integral {f : SU2 → ℝ} (hf : Continuous f) :
     rw [h1]
     exact (ContinuousMap.dist_apply_le_dist u).trans hp_dist.le
   have hH_diff : |∫ u : SU2, fC u ∂su2Haar - ∫ u : SU2, p u ∂su2Haar| ≤ ε / 2 := by
-    rw [← integral_sub (su2_cont_integrable fC.continuous) (su2_cont_integrable p.continuous)]
+    rw [← integral_sub (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont fC.continuous) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont p.continuous)]
     calc |∫ u : SU2, (fC u - p u) ∂su2Haar|
         ≤ ∫ u : SU2, |fC u - p u| ∂su2Haar := abs_integral_le_integral_abs
       _ ≤ ∫ _u : SU2, (ε / 2) ∂su2Haar :=
-          integral_mono (su2_cont_integrable (fC.continuous.sub p.continuous).abs) (integrable_const _) hp_bd
+          integral_mono (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (fC.continuous.sub p.continuous).abs) (integrable_const _) hp_bd
       _ = ε / 2 := by rw [integral_const, probReal_univ, one_smul]
   have hS_diff : |su2SphIntegral fC - su2SphIntegral p| ≤ ε / 2 := by
     rw [← su2SphIntegral_sub fC.continuous p.continuous]
@@ -1032,7 +1030,7 @@ private lemma su2Expect_const' (v : Fin 4 → ℝ) (c : ℝ) : su2Expect v (fun 
       apply Real.exp_monotone
       have hsq : qdot u.1 v ^ 2 ≤ qnormSq v := by simpa [qnormSq_su2] using qdot_sq_le u.1 v
       exact neg_le_of_abs_le ((Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg v)).mpr (by rwa [sq_abs]))
-    have hle := integral_mono (integrable_const _) (su2_cont_integrable (continuous_qdot_su2 v).rexp) hM
+    have hle := integral_mono (integrable_const _) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_qdot_su2 v).rexp) hM
     rw [integral_const, probReal_univ, one_smul] at hle
     exact lt_of_lt_of_le (Real.exp_pos _) hle
   exact mul_div_cancel_right₀ c hZpos.ne'
@@ -2311,9 +2309,9 @@ theorem su2_transverse_chordal_cov_le_quarter (V w : Fin 4 → ℝ) (horth : qdo
             fun u => f u * qdot u.1 w * Real.exp (qdot u.1 V) -
               mf0 * qdot u.1 w * Real.exp (qdot u.1 V) := by funext u; ring
         have hi1 : Integrable (fun u : SU2 => f u * qdot u.1 w * Real.exp (qdot u.1 V)) su2Haar :=
-          su2_cont_integrable ((hf.mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
+          YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((hf.mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
         have hi2 : Integrable (fun u : SU2 => mf0 * qdot u.1 w * Real.exp (qdot u.1 V)) su2Haar :=
-          su2_cont_integrable ((continuous_const.mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
+          YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((continuous_const.mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
         rw [h1, integral_sub hi1 hi2, sub_div, hconst0', sub_zero]
       rw [hlin]
       have hflip : su2Expect V (fun u => f (su2Reflect wn u) * qdot u.1 w) =
@@ -2338,9 +2336,9 @@ theorem su2_transverse_chordal_cov_le_quarter (V w : Fin 4 → ℝ) (horth : qdo
       have hR_cont : Continuous (su2Reflect wn) :=
         ((continuous_const.mul ContinuousInv.continuous_inv).mul continuous_const)
       have hint1 : Integrable (fun u : SU2 => f u * qdot u.1 w * Real.exp (qdot u.1 V)) su2Haar :=
-        su2_cont_integrable ((hf.mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
+        YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((hf.mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
       have hint2 : Integrable (fun u : SU2 => f (su2Reflect wn u) * qdot u.1 w * Real.exp (qdot u.1 V)) su2Haar :=
-        su2_cont_integrable (((hf.comp hR_cont).mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
+        YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (((hf.comp hR_cont).mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp)
       have hsplit : (fun u : SU2 => (f u - f (su2Reflect wn u)) / 2 * qdot u.1 w * Real.exp (qdot u.1 V)) =
           fun u => (1 / 2 : ℝ) * (f u * qdot u.1 w * Real.exp (qdot u.1 V) -
             f (su2Reflect wn u) * qdot u.1 w * Real.exp (qdot u.1 V)) := by funext u; ring
@@ -2353,7 +2351,7 @@ theorem su2_transverse_chordal_cov_le_quarter (V w : Fin 4 → ℝ) (horth : qdo
         apply Real.exp_monotone
         have hsq : qdot u.1 V ^ 2 ≤ qnormSq V := by simpa [qnormSq_su2] using qdot_sq_le u.1 V
         exact neg_le_of_abs_le ((Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg V)).mpr (by rwa [sq_abs]))
-      have hle' := integral_mono (integrable_const _) (su2_cont_integrable (continuous_qdot_su2 V).rexp) hM
+      have hle' := integral_mono (integrable_const _) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_qdot_su2 V).rexp) hM
       rw [integral_const, probReal_univ, one_smul] at hle'
       exact lt_of_lt_of_le (Real.exp_pos _) hle'
     have habs_le : |su2Expect V (fun u => ((f u - f (su2Reflect wn u)) / 2) * qdot u.1 w)| ≤
@@ -2369,9 +2367,9 @@ theorem su2_transverse_chordal_cov_le_quarter (V w : Fin 4 → ℝ) (horth : qdo
             have hR_cont : Continuous (su2Reflect wn) :=
               (continuous_const.mul ContinuousInv.continuous_inv).mul continuous_const
             have hiL : Integrable (fun u : SU2 => |(f u - f (su2Reflect wn u)) / 2 * qdot u.1 w * Real.exp (qdot u.1 V)|) su2Haar :=
-              su2_cont_integrable ((((hf.sub (hf.comp hR_cont)).div_const 2).mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp).abs
+              YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((((hf.sub (hf.comp hR_cont)).div_const 2).mul (continuous_qdot_su2 w)).mul (continuous_qdot_su2 V).rexp).abs
             have hiR : Integrable (fun u : SU2 => qdot u.1 w ^ 2 * Real.exp (qdot u.1 V) / nw) su2Haar :=
-              su2_cont_integrable (((continuous_qdot_su2 w).pow 2).mul (continuous_qdot_su2 V).rexp |>.div_const nw)
+              YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (((continuous_qdot_su2 w).pow 2).mul (continuous_qdot_su2 V).rexp |>.div_const nw)
             apply integral_mono hiL hiR
             intro u
             dsimp only
@@ -3484,7 +3482,7 @@ theorem su2_vmf_poincare_three_on_su2 (V : Fin 4 → ℝ)
           rw [abs_mul]; calc |r| * |u.1 0| ≤ |r| * 1 := mul_le_mul_of_nonneg_left hu0 (abs_nonneg _)
             _ = |r| := mul_one _
         exact neg_le_of_abs_le habs
-      have hle := integral_mono (integrable_const _) (su2_cont_integrable (continuous_qdot_su2 _).rexp) hM
+      have hle := integral_mono (integrable_const _) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_qdot_su2 _).rexp) hM
       rw [integral_const, probReal_univ, one_smul] at hle
       exact lt_of_lt_of_le (Real.exp_pos _) hle
 
@@ -3817,7 +3815,7 @@ theorem su2_boltzmann_chordal_lipschitz_inv_two_sqrt_three (V V' : Fin 4 → ℝ
         (F' := fun t u => h u * qdot u.1 W * Real.exp (qdot u.1 (Vt t)))
         (bound := fun _ => C) (Metric.ball_mem_nhds t₀ one_pos)
         (Eventually.of_forall fun t => (hh.mul (continuous_qdot_su2 (Vt t)).rexp).aestronglyMeasurable)
-        (su2_cont_integrable (hh.mul (continuous_qdot_su2 (Vt t₀)).rexp))
+        (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (hh.mul (continuous_qdot_su2 (Vt t₀)).rexp))
         ((hh.mul (continuous_qdot_su2 W)).mul (continuous_qdot_su2 (Vt t₀)).rexp).aestronglyMeasurable
         (Eventually.of_forall fun u t ht => by
           rw [Metric.mem_ball, Real.dist_eq] at ht
@@ -3844,7 +3842,7 @@ theorem su2_boltzmann_chordal_lipschitz_inv_two_sqrt_three (V V' : Fin 4 → ℝ
         apply Real.exp_monotone
         have hsq : qdot u.1 (Vt t₀) ^ 2 ≤ qnormSq (Vt t₀) := by simpa [qnormSq_su2] using qdot_sq_le u.1 (Vt t₀)
         exact neg_le_of_abs_le ((Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg _)).mpr (by rwa [sq_abs]))
-      have hle := integral_mono (integrable_const _) (su2_cont_integrable (continuous_qdot_su2 _).rexp) hM
+      have hle := integral_mono (integrable_const _) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_qdot_su2 _).rexp) hM
       rw [integral_const, probReal_univ, one_smul] at hle
       exact lt_of_lt_of_le (Real.exp_pos _) hle
     have hnum := hderiv_int hf
@@ -3863,13 +3861,13 @@ theorem su2_boltzmann_chordal_lipschitz_inv_two_sqrt_three (V V' : Fin 4 → ℝ
         su2Expect (Vt t₀) (fun u => F u.1 * qdot u.1 W) - mf * mW := by
       unfold su2Expect
       have hint1 : Integrable (fun u : SU2 => F u.1 * qdot u.1 W * Real.exp (qdot u.1 (Vt t₀))) su2Haar :=
-        su2_cont_integrable ((hf.mul (continuous_qdot_su2 W)).mul (continuous_qdot_su2 (Vt t₀)).rexp)
+        YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((hf.mul (continuous_qdot_su2 W)).mul (continuous_qdot_su2 (Vt t₀)).rexp)
       have hint2 : Integrable (fun u : SU2 => mW * (F u.1 * Real.exp (qdot u.1 (Vt t₀)))) su2Haar :=
-        su2_cont_integrable (continuous_const.mul (hf.mul (continuous_qdot_su2 (Vt t₀)).rexp))
+        YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_const.mul (hf.mul (continuous_qdot_su2 (Vt t₀)).rexp))
       have hint3 : Integrable (fun u : SU2 => mf * (qdot u.1 W * Real.exp (qdot u.1 (Vt t₀)))) su2Haar :=
-        su2_cont_integrable (continuous_const.mul ((continuous_qdot_su2 W).mul (continuous_qdot_su2 (Vt t₀)).rexp))
+        YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_const.mul ((continuous_qdot_su2 W).mul (continuous_qdot_su2 (Vt t₀)).rexp))
       have hint4 : Integrable (fun u : SU2 => (mf * mW) * Real.exp (qdot u.1 (Vt t₀))) su2Haar :=
-        su2_cont_integrable (continuous_const.mul (continuous_qdot_su2 (Vt t₀)).rexp)
+        YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_const.mul (continuous_qdot_su2 (Vt t₀)).rexp)
       have h12 : Integrable (fun u : SU2 => F u.1 * qdot u.1 W * Real.exp (qdot u.1 (Vt t₀)) -
           mW * (F u.1 * Real.exp (qdot u.1 (Vt t₀)))) su2Haar := hint1.sub hint2
       have h123 : Integrable (fun u : SU2 => (F u.1 * qdot u.1 W * Real.exp (qdot u.1 (Vt t₀)) -
@@ -3909,7 +3907,7 @@ theorem su2_boltzmann_chordal_lipschitz_inv_two_sqrt_three (V V' : Fin 4 → ℝ
         apply Real.exp_monotone
         have hsq : qdot u.1 (Vt t) ^ 2 ≤ qnormSq (Vt t) := by simpa [qnormSq_su2] using qdot_sq_le u.1 (Vt t)
         exact neg_le_of_abs_le ((Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg _)).mpr (by rwa [sq_abs]))
-      have hle := integral_mono (integrable_const _) (su2_cont_integrable (continuous_qdot_su2 _).rexp) hM
+      have hle := integral_mono (integrable_const _) (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_qdot_su2 _).rexp) hM
       rw [integral_const, probReal_univ, one_smul] at hle
       exact lt_of_lt_of_le (Real.exp_pos _) hle
     have hcs : b ^ 2 ≤ a * c := by
@@ -3927,13 +3925,13 @@ theorem su2_boltzmann_chordal_lipschitz_inv_two_sqrt_three (V V' : Fin 4 → ℝ
               (2 * s) * (f0 u * w0 u * Real.exp (qdot u.1 (Vt t)))) +
               w0 u ^ 2 * Real.exp (qdot u.1 (Vt t)) := by funext u; ring
         have hi1 : Integrable (fun u : SU2 => s ^ 2 * (f0 u ^ 2 * Real.exp (qdot u.1 (Vt t)))) su2Haar :=
-          su2_cont_integrable (continuous_const.mul ((hf0.pow 2).mul (continuous_qdot_su2 (Vt t)).rexp))
+          YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_const.mul ((hf0.pow 2).mul (continuous_qdot_su2 (Vt t)).rexp))
         have hi2 : Integrable (fun u : SU2 => (2 * s) * (f0 u * w0 u * Real.exp (qdot u.1 (Vt t)))) su2Haar :=
-          su2_cont_integrable (continuous_const.mul ((hf0.mul hw0).mul (continuous_qdot_su2 (Vt t)).rexp))
+          YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_const.mul ((hf0.mul hw0).mul (continuous_qdot_su2 (Vt t)).rexp))
         have hi12 : Integrable (fun u : SU2 => s ^ 2 * (f0 u ^ 2 * Real.exp (qdot u.1 (Vt t))) +
             (2 * s) * (f0 u * w0 u * Real.exp (qdot u.1 (Vt t)))) su2Haar := hi1.add hi2
         have hi3 : Integrable (fun u : SU2 => w0 u ^ 2 * Real.exp (qdot u.1 (Vt t))) su2Haar :=
-          su2_cont_integrable ((hw0.pow 2).mul (continuous_qdot_su2 (Vt t)).rexp)
+          YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont ((hw0.pow 2).mul (continuous_qdot_su2 (Vt t)).rexp)
         rw [hexp, integral_add hi12 hi3, integral_add hi1 hi2,
           integral_const_mul, integral_const_mul, add_div, add_div, mul_div_assoc, mul_div_assoc] at hnn
         change 0 ≤ s ^ 2 * a + 2 * s * b + c at hnn
@@ -4556,8 +4554,8 @@ theorem four_dim_plaquette_six_disjoint_families :
         _ ≤ dim ^ 4 * χ u ^ 2 := mul_le_mul_of_nonneg_right h4 (sq_nonneg _)
     calc ∫ u : SU2, χ u ^ 6 ∂su2Haar
         ≤ ∫ u : SU2, dim ^ 4 * χ u ^ 2 ∂su2Haar :=
-          integral_mono (su2_cont_integrable (hχ_c.pow 6))
-            (su2_cont_integrable (continuous_const.mul (hχ_c.pow 2))) hpt
+          integral_mono (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (hχ_c.pow 6))
+            (YMMassGap.QuantumRigidity.DobrushinParamagneticShift.su2_integrable_of_cont (continuous_const.mul (hχ_c.pow 2))) hpt
       _ = dim ^ 4 * ∫ u : SU2, χ u ^ 2 ∂su2Haar := integral_const_mul _ _
       _ = dim ^ 4 := by rw [hl2, mul_one]
 

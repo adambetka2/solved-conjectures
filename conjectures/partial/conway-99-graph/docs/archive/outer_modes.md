@@ -94,7 +94,7 @@ The theorem `fringe_rank_targets` gives $301\le m\le400$ if $301\le r\le355$ at 
 
 ## Finite-field comparisons
 
-The [calculation](../../experiments/outer_columns.py) uses the first triangle in each of the [eight specified graphs](observation_budget.md#test-on-eight-graphs) with 243 vertices. Here $|U|=60$ and $|O|=180$. The counts are dimensions over the two fields of orders 1000003 and 65539, which agreed. Each sequence gives the initial dimension, the kernel after reading the three columns of $T$, and the kernel after also reading $U\times U$. After additionally reading all columns indexed by $U$, every kernel was zero. In the rotation column all dimensions count matrices. Relations among the coefficients of triangle rotations have been removed.
+The [calculation](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/outer_columns.py) uses the first triangle in each of the [eight specified graphs](observation_budget.md#test-on-eight-graphs) with 243 vertices. Here $|U|=60$ and $|O|=180$. The counts are dimensions over the two fields of orders 1000003 and 65539, which agreed. Each sequence gives the initial dimension, the kernel after reading the three columns of $T$, and the kernel after also reading $U\times U$. After additionally reading all columns indexed by $U$, every kernel was zero. In the rotation column all dimensions count matrices. Relations among the coefficients of triangle rotations have been removed.
 
 | Graph | Mixed square weights | Rotations | Relations among rotation coefficients |
 | --- | ---: | ---: | ---: |

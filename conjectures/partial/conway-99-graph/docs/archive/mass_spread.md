@@ -25,7 +25,7 @@ Every square has four ordered entries. Call $4c$ the *share* of a square, the la
 
 ## Measurements
 
-[mass_spread.py](../../experiments/mass_spread.py) keeps only the equations in chosen rows of $AX+XA+X=0$ and computes the best share that they imply. Dropping equations can only raise the share, so each value is an upper bound for its graph, up to floating point. The graphs are [eight with parameters](observation_budget.md#test-on-eight-graphs-with-243-vertices) $243,22,1,2$. One region was sampled in each case.
+[mass_spread.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/mass_spread.py) keeps only the equations in chosen rows of $AX+XA+X=0$ and computes the best share that they imply. Dropping equations can only raise the share, so each value is an upper bound for its graph, up to floating point. The graphs are [eight with parameters](observation_budget.md#test-on-eight-graphs-with-243-vertices) $243,22,1,2$. One region was sampled in each case.
 
 | Rows used | G7 share | G7 bound on $m$ | G1 share | G1 bound on $m$ |
 | --- | ---: | ---: | ---: | ---: |

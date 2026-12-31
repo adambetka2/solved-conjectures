@@ -41,7 +41,7 @@ $$
  \sum_i (T_i X P_i+P_i X T_i),\quad
  \sum_{ij} X_{ij} T_i A T_j.
 $$
-The [program](../../experiments/triangle_products.py) records their rank and the ranks of their images under the support test, each square sign, each adjacency equation and the two complete systems. For a sampled period in G7 their rank is five, and the complete commuting system has rank four on them. For the sampled mixed solution their rank is four and the complete mixed system has rank three. Thus the original line accounts for all solutions of the original kind in the indicated span. This blocks obtaining a universal new independent solution from that span. A more promising way to use the triangle algebra is to replace $T_i$ by slices of a [fully symmetric cubic](cubic_pencil.md).
+The [program](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/triangle_products.py) records their rank and the ranks of their images under the support test, each square sign, each adjacency equation and the two complete systems. For a sampled period in G7 their rank is five, and the complete commuting system has rank four on them. For the sampled mixed solution their rank is four and the complete mixed system has rank three. Thus the original line accounts for all solutions of the original kind in the indicated span. This blocks obtaining a universal new independent solution from that span. A more promising way to use the triangle algebra is to replace $T_i$ by slices of a [fully symmetric cubic](cubic_pencil.md).
 
 ```sh
 cd conjectures/partial/conway-99-graph/experiments

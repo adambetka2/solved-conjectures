@@ -26,7 +26,6 @@ struct StepParams {
     uint readout_slot;
 };
 
-// Runtime self-test verifying strict IEEE-754 RN + ULP-directed & FTZ-safe bounds
 kernel void self_test_rounding(device float *out [[buffer(0)]], uint tid [[thread_position_in_grid]]) {
     if (tid != 0) return;
     float a = 1.0f;
@@ -137,7 +136,6 @@ DEFINE_SPMM32_KERNEL(spmm_32_cert_hi, acc_cert_hi, w <= 0.0f,
 DEFINE_SPMM32_KERNEL(spmm_32_cert_lo, acc_cert_lo, w <= 0.0f,
                      (a0 > 0.0f || a1 > 0.0f || a2 > 0.0f || a3 > 0.0f || a4 > 0.0f || a5 > 0.0f))
 
-// Register-resident Knuth TwoSum compensated float2 partial readout (zero thread-local spill!)
 inline float2 twosum_add(float2 s, float x) {
     float t = s.x + x;
     float v = t - s.x;
@@ -195,7 +193,6 @@ kernel void readout_9x192_twosum(
     partials[base + 8ul * 192ul + ulong(c)] = a8;
 }
 
-// 1-SIMD-group (32 threads) barrier-free per-row max/min + sum projection
 kernel void proj_minmax_32(
     device const float *V         [[buffer(0)]],
     device float       *proj_out  [[buffer(1)]],

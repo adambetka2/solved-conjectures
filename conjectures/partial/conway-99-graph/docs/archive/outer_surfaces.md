@@ -72,7 +72,7 @@ $$
 $$
 Here $X(q)$ is the common entry on the two diagonals. The definition uses existential edge weights, so only the dimension of the $X$ projection counts. By ordinary duality this is precisely the kernel of evaluation on closed outer surfaces with square sum zero. Thus $p\le b(T)+\gamma(T)$. A bound $\gamma(T)\le2+k$ for one triangle would suffice with $b(T)\le100$. The estimate $b(T)\le96$ would leave room for $\gamma(T)\le6+k$ at the same triangle.
 
-[`outer_surfaces.py`](../../experiments/outer_surfaces.py) measured those evaluations for the first triangle of each fixed 243-vertex example. The two prime fields 1000003 and 65539 gave the same ranks. The third numerical column is the dimension of closed outer surfaces **after** imposing square sum zero. No rank computation in this table is a Lean proof.
+[`outer_surfaces.py`](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/outer_surfaces.py) measured those evaluations for the first triangle of each fixed 243-vertex example. The two prime fields 1000003 and 65539 gave the same ranks. The third numerical column is the dimension of closed outer surfaces **after** imposing square sum zero. No rank computation in this table is a Lean proof.
 
 |Graph|Triangle|Squares|Triangles|Closed, sum zero|Periods|Detected|Missed|
 |---|---|---:|---:|---:|---:|---:|---:|

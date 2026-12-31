@@ -58,7 +58,7 @@ The last three lines are conditional or contain the unknown $u(w)$. No bound on 
 
 ## Test on known graphs
 
-At 243 vertices the same argument gives $s(220-s)$. The table shows the dimension spanned by the chosen rows of $M$ for a random separated family. Bold entries equal the law. These are floating-point ranks from [column_extension.py](../../experiments/column_extension.py), outside Lean.
+At 243 vertices the same argument gives $s(220-s)$. The table shows the dimension spanned by the chosen rows of $M$ for a random separated family. Bold entries equal the law. These are floating-point ranks from [column_extension.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/column_extension.py), outside Lean.
 
 | Graph | $m$ | 4 | 5 | 6 | 7 | 9 | 14 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -154,7 +154,7 @@ The matrices $e_{w_i}\mathbf1^t+\mathbf1e_{w_i}^t$ and $L(e_{w_i}e_{w_j}^t+e_{w_
 
 ## Two sources that do not work
 
-[solution_sources.py](../../experiments/solution_sources.py) tests two ways of building elements of $M$ directly.
+[solution_sources.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/solution_sources.py) tests two ways of building elements of $M$ directly.
 
 * **Small supports.** In G1, G5, G6, G7 and G8 the solutions supported on the squares containing an edge of a given vertex set were computed for a triangle, a grid, and the neighborhoods of a vertex, an edge and a triangle. The last has 63 vertices. In every case they are exactly the rotations of the triangles inside the set. Counting local pieces therefore stops at 231, the number of triangles. The [shortening theorem](../derivations/local_systems.md#shortening-on-a-set-of-vertices) proves a statement of this kind at 99 vertices.
 * **Triple brackets.** The mixed space is closed under $[[X,Y],Z]$, being the tangent space of a Grassmannian. Applied to rotations at neighbouring triangles the bracket is mixed but breaks the sign rule. In 60 to 80 nonzero samples in each graph the violation was at least 0.6 of the norm. It gives no new solutions.

@@ -1,5 +1,7 @@
 module
 
+import all MassGap.QuantumRigidity.ChordalDecay
+import all MassGap.QuantumRigidity.SU2VMFPoincare
 public import MassGap.QuantumRigidity.SU2VMFPoincare
 public import MassGap.NonabelianRigidity.SU2ChordalW1
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
@@ -24,10 +26,6 @@ section PolarHalfDisc
 
 private lemma qdot_comm (a b : Fin 4 → ℝ) : qdot a b = qdot b a := by
   unfold qdot; ring
-
-private lemma qnormSq_eq_sum (v : Fin 4 → ℝ) :
-    qnormSq v = v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2 := by
-  unfold qnormSq qdot; ring
 
 private lemma continuous_qdot_su2_local (v : Fin 4 → ℝ) :
     Continuous (fun u : SU2 => qdot u.1 v) := by
@@ -1961,33 +1959,11 @@ private lemma su2ChordDist_rot23 (ψ : ℝ) (u v : SU2) :
   simp only [Pi.sub_apply, rot23, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   linear_combination ((u.1 2 - v.1 2) ^ 2 + (u.1 3 - v.1 3) ^ 2) * Real.sin_sq_add_cos_sq ψ
 
-private lemma continuous_of_isChordalLip1' {f : SU2 → ℝ} (hf : IsChordalLip1 f) : Continuous f := by
-  rw [Metric.continuous_iff]
-  intro u ε hε
-  have hcd : Continuous (fun v : SU2 => su2ChordDist u v) := by
-    unfold su2ChordDist su2ChordSq
-    have hq : Continuous (fun v : SU2 => qnormSq (u.1 - v.1)) := by
-      unfold qnormSq qdot; simp only [Pi.sub_apply]
-      have hc : ∀ k : Fin 4, Continuous (fun v : SU2 => (u.1 k - v.1 k) * (u.1 k - v.1 k)) := fun k =>
-        (continuous_const.sub (continuous_su2_coord k)).mul (continuous_const.sub (continuous_su2_coord k))
-      exact (((hc 0).add (hc 1)).add (hc 2)).add (hc 3)
-    exact Real.continuous_sqrt.comp hq
-  have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq qnormSq qdot; simp
-  have hnhds : {v : SU2 | su2ChordDist u v < ε} ∈ 𝓝 u :=
-    (isOpen_lt hcd continuous_const).mem_nhds (by simpa [h0] using hε)
-  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hnhds
-  refine ⟨δ, hδ, fun v hv => ?_⟩
-  rw [Real.dist_eq]
-  have hsym : su2ChordDist v u = su2ChordDist u v := by
-    unfold su2ChordDist su2ChordSq; congr 1
-    unfold qnormSq qdot; simp only [Pi.sub_apply]; ring
-  exact (hf v u).trans_lt (by rw [hsym]; exact hball hv)
-
 def fBar (f : SU2 → ℝ) (u : SU2) : ℝ :=
   (1 / (2 * Real.pi)) * ∫ ψ in (0 : ℝ)..(2 * Real.pi), f (rot23 ψ u)
 
 private lemma fBar_isChordalLip1 {f : SU2 → ℝ} (hf : IsChordalLip1 f) : IsChordalLip1 (fBar f) := by
-  have hf_c := continuous_of_isChordalLip1' hf
+  have hf_c := YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_of_isChordalLip1_local hf
   intro u v
   unfold fBar
   rw [← mul_sub, abs_mul, abs_of_pos (by positivity : 0 < 1 / (2 * Real.pi))]
@@ -2111,7 +2087,7 @@ private def mcshane3 (f : SU2 → ℝ) (x y ρ : ℝ) : ℝ :=
 
 private lemma mcshane3_lip {f : SU2 → ℝ} (hf : IsChordalLip1 f) (x₁ y₁ ρ₁ x₂ y₂ ρ₂ : ℝ) :
     |mcshane3 f x₁ y₁ ρ₁ - mcshane3 f x₂ y₂ ρ₂| ≤ dist3 x₁ y₁ ρ₁ x₂ y₂ ρ₂ := by
-  have hfbar_c : Continuous (fBar f) := continuous_of_isChordalLip1' (fBar_isChordalLip1 hf)
+  have hfbar_c : Continuous (fBar f) := YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_of_isChordalLip1_local (fBar_isChordalLip1 hf)
   have hbdd : ∀ x y ρ, BddBelow (Set.range fun u : SU2 =>
       fBar f u + dist3 x y ρ (u.1 0) (u.1 1) (Real.sqrt (u.1 2 ^ 2 + u.1 3 ^ 2))) := fun x y ρ => by
     obtain ⟨u0, _, hu0⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty hfbar_c.continuousOn
@@ -2141,7 +2117,7 @@ private lemma mcshane3_on_su2Sph {f : SU2 → ℝ} (hf : IsChordalLip1 f)
     {θ φ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) Real.pi) (hφ : φ ∈ Icc (0 : ℝ) Real.pi) :
     mcshane3 f (Real.cos θ) (Real.sin θ * Real.cos φ) (Real.sin θ * Real.sin φ) =
       fBar f (su2Sph θ φ 0) := by
-  have hfbar_c : Continuous (fBar f) := continuous_of_isChordalLip1' (fBar_isChordalLip1 hf)
+  have hfbar_c : Continuous (fBar f) := YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_of_isChordalLip1_local (fBar_isChordalLip1 hf)
   have hbdd : BddBelow (Set.range fun u : SU2 =>
       fBar f u + dist3 (Real.cos θ) (Real.sin θ * Real.cos φ) (Real.sin θ * Real.sin φ)
         (u.1 0) (u.1 1) (Real.sqrt (u.1 2 ^ 2 + u.1 3 ^ 2))) := by
@@ -2804,7 +2780,7 @@ theorem canonical_lip1_cov_le_quarter {κ : ℝ} (hκ : 0 < κ) (φ₀ : ℝ)
     {f : SU2 → ℝ} (hf : IsChordalLip1 f) :
     |su2Expect (fun k => κ * e0Vec k)
       (fun u => f u * ((u.1 0 - su2MeanCos κ) * Real.cos φ₀ + u.1 1 * Real.sin φ₀))| ≤ su2CPerp κ := by
-  have hf_c := continuous_of_isChordalLip1' hf
+  have hf_c := YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_of_isChordalLip1_local hf
   have hZpos : 0 < su2Z1 κ := su2Z1_pos κ
 
   have hcov_eq :
@@ -3039,7 +3015,7 @@ private lemma su2_inv_val (q : SU2) :
 theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf : IsChordalLip1 f) :
     |su2Expect V (fun u => (f u - su2Expect V f) *
       (qdot u.1 W - su2Expect V (fun v => qdot v.1 W)))| ≤ (1 / 4 : ℝ) * Real.sqrt (qnormSq W) := by
-  have hf_c := continuous_of_isChordalLip1' hf
+  have hf_c := YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_of_isChordalLip1_local hf
 
   have hcov_simp : ∀ (V₀ W₀ : Fin 4 → ℝ) (g : SU2 → ℝ), Continuous g →
       su2Expect V₀ (fun u => (g u - su2Expect V₀ g) *
@@ -3082,7 +3058,7 @@ theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf
     · have hW0 : ∀ k : Fin 4, W₁ k = 0 := fun k => by
         have hsq : rW ^ 2 = qnormSq W₁ := Real.sq_sqrt (qnormSq_nonneg W₁)
         have hq0 : qnormSq W₁ = 0 := by rw [hrW] at hsq; linarith
-        rw [qnormSq_eq_sum] at hq0
+        rw [YMMassGap.QuantumRigidity.ChordalDecay.qnormSq_eq_sum_sq] at hq0
         have h0 : W₁ 0 = 0 := by nlinarith [sq_nonneg (W₁ 0), sq_nonneg (W₁ 1), sq_nonneg (W₁ 2), sq_nonneg (W₁ 3)]
         have h1 : W₁ 1 = 0 := by nlinarith [sq_nonneg (W₁ 0), sq_nonneg (W₁ 1), sq_nonneg (W₁ 2), sq_nonneg (W₁ 3)]
         have h2 : W₁ 2 = 0 := by nlinarith [sq_nonneg (W₁ 0), sq_nonneg (W₁ 1), sq_nonneg (W₁ 2), sq_nonneg (W₁ 3)]
@@ -3168,7 +3144,7 @@ theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf
 
       have hnorm2 : (W₁ 0 / rW) ^ 2 + (w₁ / rW) ^ 2 = 1 := by
         have hqW : rW ^ 2 = W₁ 0 ^ 2 + w₁ ^ 2 := by
-          rw [Real.sq_sqrt (qnormSq_nonneg W₁), qnormSq_eq_sum]; linarith
+          rw [Real.sq_sqrt (qnormSq_nonneg W₁), YMMassGap.QuantumRigidity.ChordalDecay.qnormSq_eq_sum_sq]; linarith
         field_simp [hrW_pos.ne']; linarith
       have hc1 : -1 ≤ W₁ 0 / rW := by nlinarith [sq_nonneg (w₁ / rW)]
       have hc2 : W₁ 0 / rW ≤ 1 := by nlinarith [sq_nonneg (w₁ / rW)]
@@ -3219,7 +3195,7 @@ theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf
     have hV0 : V = fun _ => 0 := funext fun k => by
       have hsq : κ ^ 2 = qnormSq V := Real.sq_sqrt (qnormSq_nonneg V)
       have hq0 : qnormSq V = 0 := by rw [hκ0] at hsq; linarith
-      rw [qnormSq_eq_sum] at hq0
+      rw [YMMassGap.QuantumRigidity.ChordalDecay.qnormSq_eq_sum_sq] at hq0
       have h0 : V 0 = 0 := by nlinarith [sq_nonneg (V 0), sq_nonneg (V 1), sq_nonneg (V 2), sq_nonneg (V 3)]
       have h1 : V 1 = 0 := by nlinarith [sq_nonneg (V 0), sq_nonneg (V 1), sq_nonneg (V 2), sq_nonneg (V 3)]
       have h2 : V 2 = 0 := by nlinarith [sq_nonneg (V 0), sq_nonneg (V 1), sq_nonneg (V 2), sq_nonneg (V 3)]
@@ -3307,7 +3283,7 @@ theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf
     have hκ_pos : 0 < κ := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hκ0)
     have hκ_sq : κ ^ 2 = qnormSq V := Real.sq_sqrt (qnormSq_nonneg V)
     let a : SU2 := ⟨fun k => V k / κ, by
-      have hq : V 0 ^ 2 + V 1 ^ 2 + V 2 ^ 2 + V 3 ^ 2 = κ ^ 2 := by rw [← qnormSq_eq_sum]; exact hκ_sq.symm
+      have hq : V 0 ^ 2 + V 1 ^ 2 + V 2 ^ 2 + V 3 ^ 2 = κ ^ 2 := by rw [← YMMassGap.QuantumRigidity.ChordalDecay.qnormSq_eq_sum_sq]; exact hκ_sq.symm
       field_simp [hκ_pos.ne']; linarith⟩
 
     let W₁ : Fin 4 → ℝ := SU2.qmul W a⁻¹.1
@@ -3322,7 +3298,7 @@ theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf
       unfold qdot SU2.qmul e0Vec; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
       linear_combination κ * u.1 0 * a.2
     have hnorm_W₁ : qnormSq W₁ = qnormSq W := by
-      dsimp only [W₁]; rw [qnormSq_eq_sum, qnormSq_eq_sum]
+      dsimp only [W₁]; rw [YMMassGap.QuantumRigidity.ChordalDecay.qnormSq_eq_sum_sq, YMMassGap.QuantumRigidity.ChordalDecay.qnormSq_eq_sum_sq]
       have ha_inv := a⁻¹.2
       unfold SU2.qmul
       linear_combination (W 0 ^ 2 + W 1 ^ 2 + W 2 ^ 2 + W 3 ^ 2) * ha_inv
@@ -3342,7 +3318,7 @@ theorem su2_boltzmann_cov_le_quarter (V W : Fin 4 → ℝ) {f : SU2 → ℝ} (hf
 theorem su2_boltzmann_chordal_w1_quarter (V V' : Fin 4 → ℝ)
     {f : SU2 → ℝ} (hf : IsChordalLip1 f) :
     |su2Expect V' f - su2Expect V f| ≤ (1 / 4 : ℝ) * Real.sqrt (qnormSq (V' - V)) := by
-  have hf_cont : Continuous f := continuous_of_isChordalLip1' hf
+  have hf_cont : Continuous f := YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_of_isChordalLip1_local hf
   set W : Fin 4 → ℝ := V' - V
   let Vt : ℝ → Fin 4 → ℝ := fun t k => V k + t * W k
   let Φ : ℝ → ℝ := fun t => su2Expect (Vt t) f

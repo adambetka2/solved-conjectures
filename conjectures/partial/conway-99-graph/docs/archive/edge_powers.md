@@ -33,7 +33,7 @@ A zero fourth-power term forces $w_e+w_f=0$ everywhere, hence $w_e=0$ by the sam
 
 ## Numerical check
 
-The matrix of $D-4T/3$ is $(d-2)I-H-4Q$ where $d$ is the degree and $Q$ removes triangle averages. [edge_powers.py](../../experiments/edge_powers.py) gave the following floating-point eigenvalue counts on the [published examples](observation_budget.md#test-on-eight-graphs), using $10^{-8}$ as the tolerance for zero. None of these counts is a Lean proof.
+The matrix of $D-4T/3$ is $(d-2)I-H-4Q$ where $d$ is the degree and $Q$ removes triangle averages. [edge_powers.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/edge_powers.py) gave the following floating-point eigenvalue counts on the [published examples](observation_budget.md#test-on-eight-graphs), using $10^{-8}$ as the tolerance for zero. None of these counts is a Lean proof.
 
 | Graph | Negative | Zero | First positive |
 | --- | ---: | ---: | ---: |

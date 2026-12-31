@@ -36,7 +36,7 @@ For $m\le550$ it is enough that no such arrangement with $r\le31$ comes from a n
 
 ## Evidence
 
-[low_rank.py](../../experiments/low_rank.py) looks for members of low rank by alternating between the space and the matrices of rank at most $r$. It works with real matrices in floating point, outside Lean, on three of the graphs with parameters $243,22,1,2$. Their blocks have size 110 by 132. The rank 31 of 44 corresponds to about 77 of 110. The last column is the relative size of the part beyond rank 77 in the best matrix found.
+[low_rank.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/low_rank.py) looks for members of low rank by alternating between the space and the matrices of rank at most $r$. It works with real matrices in floating point, outside Lean, on three of the graphs with parameters $243,22,1,2$. Their blocks have size 110 by 132. The rank 31 of 44 corresponds to about 77 of 110. The last column is the relative size of the part beyond rank 77 in the best matrix found.
 
 | Graph | $\dim\mathcal P$ | Rank that must occur | Beyond rank 77 |
 | --- | ---: | ---: | ---: |

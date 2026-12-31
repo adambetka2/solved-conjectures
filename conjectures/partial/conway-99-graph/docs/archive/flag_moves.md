@@ -74,7 +74,7 @@ These relations were confirmed on the full flag sets of three graphs.
 
 An edge weight $w$ becomes a vector fixed by $\beta$ and $E$. Thin means $\Pi w=0$ and $w+\gamma w+\beta\gamma w=0$. The edge kernel adds $w+\alpha w+\beta\alpha w+\alpha\beta\alpha w=0$. So the edge kernel is nonzero only if this algebra has a positive functional with these properties. That can be tested with words of bounded length by semidefinite programming. The method treats one weight at a time.
 
-[flag_hierarchy.py](../../experiments/flag_hierarchy.py) computes the least possible value of $\langle w,\alpha\beta\alpha w\rangle$ for a thin unit vector. The actual value is that of $h/(d-2)$.
+[flag_hierarchy.py](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/flag_hierarchy.py) computes the least possible value of $\langle w,\alpha\beta\alpha w\rangle$ for a thin unit vector. The actual value is that of $h/(d-2)$.
 
 | Word length | $d=4$ | $d=6$ | $d=8$ | $d=14$ |
 | --- | --- | --- | --- | --- |

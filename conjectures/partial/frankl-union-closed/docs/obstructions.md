@@ -107,7 +107,7 @@ Since $D\wedge Z\subseteq D$, the proposed extension would give the reverse ineq
 
 ## Arbitrary probability weights in the determinant comparison
 
-For an intersection-closed family $D$ write $C_P(Y)$ for the [sum of squared Möbius values divided by intersection masses](../PROOF.md#a-determinant-bound-on-inclusion-intervals) using positive probability weights $P$. The theorem controls $\prod_Y P(Y)C_P(Y)$, with one factor per distinct row.
+For an intersection-closed family $D$ write $C_P(Y)$ for the [sum of squared Möbius values divided by intersection masses](union_inequalities.md#a-determinant-bound-on-inclusion-intervals) using positive probability weights $P$. The theorem controls $\prod_Y P(Y)C_P(Y)$, with one factor per distinct row.
 
 A possible converse would say that if all coordinates have probability strictly above half then
 
@@ -137,7 +137,7 @@ Write $a=\sum_{j=0}^{100}\binom{730}{j}$. Then $a<2^{417}$ and $|D|>2^{464}$, by
 
 ## Testing only one point in a mixture
 
-Take four points $`V=\{x,a,b,c\}`$. In the notation of the [product form](../PROOF.md#a-quadratic-form-on-subfamilies), consider a law on blocks in the power set. Put probability $1/10$ on $`D=2^V\setminus\{\{x\}\}`$, probability $299/1000$ on each $`B_j=\{\{j\},\{j,x\}\}`$ for $j=a,b,c$, and probability $3/1000$ on $`C=\{V\}`$. These blocks are union-closed. Drawing a block and then a uniform row gives probability $7/150+897/2000+3/1000<1/2$ at $x$ and $8/150+299/1000+3/1000<1/2$ at each other point.
+Take four points $`V=\{x,a,b,c\}`$. In the notation of the [product form](union_inequalities.md#a-quadratic-form-on-subfamilies), consider a law on blocks in the power set. Put probability $1/10$ on $`D=2^V\setminus\{\{x\}\}`$, probability $299/1000$ on each $`B_j=\{\{j\},\{j,x\}\}`$ for $j=a,b,c$, and probability $3/1000$ on $`C=\{V\}`$. These blocks are union-closed. Drawing a block and then a uniform row gives probability $7/150+897/2000+3/1000<1/2$ at $x$ and $8/150+299/1000+3/1000<1/2$ at each other point.
 
 For a block $A$ varying at $x$ let $A_0,A_1$ be its two sections and $p=|A_1|/|A|$. The first variation for the split at $x$ requires
 ```math

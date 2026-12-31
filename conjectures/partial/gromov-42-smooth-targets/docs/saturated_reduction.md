@@ -1,6 +1,6 @@
 # Saturated reduction
 
-The [smooth target problem](../PROOF.md) remains open in the higher nullity range beginning at $12\to79$. The goal here is the finite linear algebra in its [proposed rescaling argument](../PROOF.md#a-possible-continuation-of-step-12). For a finite coordinate set $I$, field $K$ and valuation subring $V$ with residue field $k$, put
+The [proof for all dimensions](../PROOF.md#proof-in-all-dimensions) covers the higher nullity range beginning at $12\to79$. This calculation concerns the [earlier rescaling argument](lifting_estimates.md#earlier-approach-to-step-12). For a finite coordinate set $I$, field $K$ and valuation subring $V$ with residue field $k$, put
 ```math
 S(A)=\operatorname{im}(A\cap V^I\longrightarrow k^I),\qquad A\subseteq K^I\text{ a linear subspace}.
 ```

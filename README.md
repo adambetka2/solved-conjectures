@@ -22,7 +22,7 @@ Fully verified resolutions of previously open problems from the published litera
 
 | Framework / route | Lean | Framework / route | Lean |
 | :--- | :---: | :--- | :---: |
-| [Yang–Mills · 4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.6](yang-mills/proofs/square-gap/) | ✅ | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ |
+| [Yang–Mills](yang-mills/README.md) · [4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.6](yang-mills/proofs/square-gap/) | ✅ | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ |
 | [Formal-adjoint multiplier skip & Nash–Moser engine](frameworks/methods/) | ✅ | [SU(2) · Wilson Gram bounds](yang-mills/proofs/wilson-gram/PROOF.md) | ✅ |
 | [SU(2) · Plaquette cutoff dimension](yang-mills/proofs/electric-packets/PROOF.md) | ✅ | [SU(2) · Vacuum cost of spatial blocking](yang-mills/proofs/vacuum-blocking/PROOF.md) | ✅ |
 | [SU(N) · Single-link energy bounds](yang-mills/proofs/link-energy/PROOF.md) | ✅ | [SU(N) · Strong-coupling plaquette variance](yang-mills/proofs/plaquette-variance/PROOF.md) | ✅ |

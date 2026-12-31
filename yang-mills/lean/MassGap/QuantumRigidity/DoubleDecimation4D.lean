@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.Decimation4D
 public import MassGap.QuantumRigidity.Decimation4D
 
 @[expose] public section
@@ -420,30 +421,6 @@ theorem psiSU2_tangent_sandwich_sharp {s₀ s : ℝ} (hs₀ : 0 < s₀) (hs : 0 
         (Filter.Eventually.mono self_mem_nhdsWithin fun t (ht : 0 < t) => (hpos t ht).2)⟩
   · exact hpos s hs_pos
 
-private lemma continuous_finset_sum_dp {α ι : Type*} [TopologicalSpace α]
-    (s : Finset ι) {f : ι → α → ℝ} (hf : ∀ i ∈ s, Continuous (f i)) :
-    Continuous (fun x => ∑ i ∈ s, f i x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using continuous_const
-  | insert a s ha ih =>
-    have h1 : (fun x => ∑ i ∈ insert a s, f i x) = fun x => f a x + ∑ i ∈ s, f i x := by
-      funext x; exact Finset.sum_insert ha
-    rw [h1]
-    exact (hf a (Finset.mem_insert_self a s)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-private lemma integrable_finset_sum_dp {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
-    (s : Finset ι) {f : ι → α → ℝ} (hf : ∀ i ∈ s, Integrable (f i) μ) :
-    Integrable (fun x => ∑ i ∈ s, f i x) μ := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    have h1 : (fun x => ∑ i ∈ insert a s, f i x) = fun x => f a x + ∑ i ∈ s, f i x := by
-      funext x; exact Finset.sum_insert ha
-    rw [h1]
-    exact (hf a (Finset.mem_insert_self a s)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
 private lemma integral_finset_sum_dp {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
     (s : Finset ι) {f : ι → α → ℝ} (hf : ∀ i ∈ s, Integrable (f i) μ) :
     ∫ x, (∑ i ∈ s, f i x) ∂μ = ∑ i ∈ s, ∫ x, f i x ∂μ := by
@@ -454,18 +431,9 @@ private lemma integral_finset_sum_dp {α ι : Type*} [MeasurableSpace α] {μ : 
     have h1 : (fun x => ∑ i ∈ insert a s, f i x) = fun x => f a x + ∑ i ∈ s, f i x := by
       funext x; exact Finset.sum_insert ha
     have hsum_int : Integrable (fun x => ∑ i ∈ s, f i x) μ :=
-      integrable_finset_sum_dp s fun i hi => hf i (Finset.mem_insert_of_mem hi)
+      Exact4DDecimationPush.integrable_finset_sum' s fun i hi => hf i (Finset.mem_insert_of_mem hi)
     rw [h1, integral_add (hf a (Finset.mem_insert_self a s)) hsum_int,
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi), Finset.sum_insert ha]
-
-private lemma su2TiltedZ_pos_dp {Φ : SU2 → ℝ} (hΦ : Continuous Φ) : 0 < su2TiltedZ Φ := by
-  obtain ⟨u0, _, hu0⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty hΦ.continuousOn
-  have hle : Real.exp (Φ u0) ≤ su2TiltedZ Φ := by
-    calc Real.exp (Φ u0) = ∫ _u : SU2, Real.exp (Φ u0) ∂su2Haar := by simp [integral_const]
-      _ ≤ ∫ u : SU2, Real.exp (Φ u) ∂su2Haar := integral_mono (integrable_const _)
-          (hΦ.rexp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-          fun u => Real.exp_le_exp.mpr (hu0 (Set.mem_univ u))
-  exact lt_of_lt_of_le (Real.exp_pos _) hle
 
 private lemma mvt_abs_sub_le_dp {a b M : ℝ} (_hab : a ≤ b) {f f' : ℝ → ℝ}
     (hf : ∀ t ∈ Icc a b, HasDerivAt f (f' t) t) (hbd : ∀ t ∈ Icc a b, |f' t| ≤ M)
@@ -540,7 +508,7 @@ theorem decimated_singleLink_chordal_w1_sharp {β : ℝ} (hβ : 0 < β)
     have h1 := hR k; have h2 := hR' k
     nlinarith [ht.1, ht.2, sq_nonneg (1 - t), sq_nonneg t, mul_nonneg (sub_nonneg.mpr ht.2) ht.1]
   have hΦ_cont : ∀ t : ℝ, Continuous (Φ t) := fun t =>
-    continuous_finset_sum_dp _ fun k _ =>
+    Exact4DDecimationPush.continuous_finset_sum' _ fun k _ =>
       (continuous_su2Z_of_continuous' fun j => continuous_const.mul ((continuous_su2_coord' j).add continuous_const)).log
         fun u => (su2Z_pos' _).ne'
   let hterm : ℝ → Fin 6 → SU2 → ℝ := fun t k u =>
@@ -571,7 +539,7 @@ theorem decimated_singleLink_chordal_w1_sharp {β : ℝ} (hβ : 0 < β)
       (fun u => Eventually.of_forall fun v => hp0 (Set.mem_univ (u, v)))
       (integrable_const _)
       (Eventually.of_forall fun v => hprod_cont.comp (continuous_id.prodMk (continuous_const (y := v))))
-  have hΦ'_cont : ∀ t, Continuous (Φ' t) := fun t => continuous_finset_sum_dp _ fun k _ => hterm_cont t k
+  have hΦ'_cont : ∀ t, Continuous (Φ' t) := fun t => Exact4DDecimationPush.continuous_finset_sum' _ fun k _ => hterm_cont t k
   have hΦ_deriv : ∀ u : SU2, ∀ t : ℝ, HasDerivAt (fun s => Φ s u) (Φ' t u) t := fun u t => by
     dsimp only [Φ, Φ']
     have hsum : ∀ k : Fin 6, HasDerivAt (fun s => Real.log (su2Z (fun j => β * (u.1 j + Rt s k j)))) (hterm t k u) t := by
@@ -622,7 +590,7 @@ theorem decimated_singleLink_chordal_w1_sharp {β : ℝ} (hβ : 0 < β)
       (su2TiltedExpect (Φ t) (fun u => (f u - su2TiltedExpect (Φ t) f) *
         (Φ' t u - su2TiltedExpect (Φ t) (Φ' t)))) t := by
     intro t _
-    have hZ_pos : 0 < su2TiltedZ (Φ t) := su2TiltedZ_pos_dp (hΦ_cont t)
+    have hZ_pos : 0 < su2TiltedZ (Φ t) := Exact4DDecimationPush.su2TiltedZ_pos (hΦ_cont t)
     let Mw : ℝ := ∑ k : Fin 6, Real.sqrt (qnormSq (W k))
     let MR : ℝ := ∑ k : Fin 6, Real.sqrt (qnormSq (R k))
     have hΦ_le : ∀ s ∈ Metric.ball t 1, ∀ u : SU2, Φ s u ≤ β * (6 + MR + (|t| + 1) * Mw) := fun s hs u => by
@@ -749,7 +717,7 @@ theorem decimated_singleLink_chordal_w1_sharp {β : ℝ} (hβ : 0 < β)
         (Φ' t u - su2TiltedExpect (Φ t) (Φ' t)))| ≤
       (β ^ 2 / 12) * Real.exp ((25 / 16 : ℝ) * β ^ 4) * ∑ k : Fin 6, Real.sqrt (qnormSq (W k)) := by
     intro t ht
-    have hZ_pos : 0 < su2TiltedZ (Φ t) := su2TiltedZ_pos_dp (hΦ_cont t)
+    have hZ_pos : 0 < su2TiltedZ (Φ t) := Exact4DDecimationPush.su2TiltedZ_pos (hΦ_cont t)
     let s0 : Fin 6 → ℝ := fun k => β ^ 2 * (1 + qnormSq (Rt t k))
     have hs0_pos : ∀ k : Fin 6, 0 < s0 k := fun k => by
       dsimp only [s0]; have := qnormSq_nonneg (Rt t k); positivity
@@ -931,7 +899,7 @@ lemma decimated_singleLink_chordal_w1_sharp_scaled {β : ℝ} (hβ : 0 < β)
   let Φ' : SU2 → ℝ := fun u => ∑ k : Fin 6, Real.log (su2Z (fun j => β * (u.1 j + R' k j)))
   let Φ : SU2 → ℝ := fun u => ∑ k : Fin 6, Real.log (su2Z (fun j => β * (u.1 j + R k j)))
   have hΦ_cont : ∀ S : Fin 6 → Fin 4 → ℝ, Continuous (fun u : SU2 => ∑ k : Fin 6, Real.log (su2Z (fun j => β * (u.1 j + S k j)))) :=
-    fun S => continuous_finset_sum_dp _ fun k _ =>
+    fun S => Exact4DDecimationPush.continuous_finset_sum' _ fun k _ =>
       (continuous_su2Z_of_continuous' fun j => continuous_const.mul ((continuous_su2_coord' j).add continuous_const)).log
         fun u => (su2Z_pos' _).ne'
   rcases hc.eq_or_lt with rfl | hc_pos
@@ -941,7 +909,7 @@ lemma decimated_singleLink_chordal_w1_sharp_scaled {β : ℝ} (hβ : 0 < β)
     rw [hconst]
     have hE : ∀ S : Fin 6 → Fin 4 → ℝ,
         su2TiltedExpect (fun u => ∑ k : Fin 6, Real.log (su2Z (fun j => β * (u.1 j + S k j)))) (fun _ => f 1) = f 1 := fun S => by
-      unfold su2TiltedExpect; rw [integral_const_mul]; exact mul_div_cancel_right₀ _ (su2TiltedZ_pos_dp (hΦ_cont S)).ne'
+      unfold su2TiltedExpect; rw [integral_const_mul]; exact mul_div_cancel_right₀ _ (Exact4DDecimationPush.su2TiltedZ_pos (hΦ_cont S)).ne'
     rw [hE R', hE R, sub_self, abs_zero, mul_zero, zero_mul]
   · let g : SU2 → ℝ := fun u => f u / c
     have hg : IsChordalLip1 g := fun u w => by
@@ -1372,15 +1340,6 @@ section Periodic4DSharpUpgrade
 
 def alphaDecSharp (β : ℝ) : ℝ := (25 / 2 : ℝ) * β ^ 2 * Real.exp ((25 / 16 : ℝ) * β ^ 4)
 
-private lemma exp_le_inv_one_sub_dp {x : ℝ} (hx : x < 1) : Real.exp x ≤ 1 / (1 - x) := by
-  have h1 : 1 - x ≤ Real.exp (-x) := by linarith [Real.add_one_le_exp (-x)]
-  have hpos : 0 < 1 - x := by linarith
-  rw [Real.exp_neg] at h1
-  rw [le_div_iff₀ hpos]
-  have h2 := mul_le_mul_of_nonneg_left h1 (Real.exp_pos x).le
-  rw [mul_inv_cancel₀ (Real.exp_pos x).ne'] at h2
-  linarith
-
 theorem alphaDecSharp_lt_one_of_le_281_div_1000 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : β ≤ 281 / 1000) :
     alphaDecSharp β < 1 := by
   unfold alphaDecSharp
@@ -1391,7 +1350,7 @@ theorem alphaDecSharp_lt_one_of_le_281_div_1000 {β : ℝ} (hβ_pos : 0 < β) (h
   have hx_le : (25 / 16 : ℝ) * β ^ 4 ≤ (25 / 16 : ℝ) * (281 / 1000 : ℝ) ^ 4 := by linarith
   have hx_lt1 : (25 / 16 : ℝ) * (281 / 1000 : ℝ) ^ 4 < 1 := by norm_num
   have hexp : Real.exp ((25 / 16 : ℝ) * β ^ 4) ≤ 1 / (1 - (25 / 16 : ℝ) * (281 / 1000 : ℝ) ^ 4) :=
-    (Real.exp_le_exp.mpr hx_le).trans (exp_le_inv_one_sub_dp hx_lt1)
+    (Real.exp_le_exp.mpr hx_le).trans (Exact4DDecimationPush.exp_le_inv_one_sub hx_lt1)
   calc (25 / 2 : ℝ) * β ^ 2 * Real.exp ((25 / 16 : ℝ) * β ^ 4)
       ≤ (25 / 2 : ℝ) * (281 / 1000 : ℝ) ^ 2 * (1 / (1 - (25 / 16 : ℝ) * (281 / 1000 : ℝ) ^ 4)) :=
         mul_le_mul (by linarith) hexp (Real.exp_pos _).le (by positivity)
@@ -1432,7 +1391,7 @@ private lemma continuous_singleLinkCond_gen {E : Type*} [Fintype E] [DecidableEq
   have hden_ne : ∀ U : E → SU2, (∫ u : SU2, Real.exp (S (Function.update U e u)) ∂su2Haar) ≠ 0 := fun U => by
     have hS_u : Continuous (fun u : SU2 => S (Function.update U e u)) :=
       hS.comp (hupd.comp ((continuous_const (y := U)).prodMk continuous_id))
-    exact (su2TiltedZ_pos_dp hS_u).ne'
+    exact (Exact4DDecimationPush.su2TiltedZ_pos hS_u).ne'
   exact (hden.inv₀ hden_ne).mul hnum
 
 private lemma isChordalRemLip_singleLinkCond_sharp {L T : ℕ} (hL : 2 ≤ L) (hT : 2 ≤ T)
@@ -1472,10 +1431,10 @@ private lemma isChordalRemLip_singleLinkCond_sharp {L T : ℕ} (hL : 2 ≤ L) (h
         by_cases hx : x = f
         · subst hx; convert continuous_id using 1; ext u; simp
         · simpa [Function.update, hx] using continuous_const)
-      have hΦU_cont : Continuous ΦU := continuous_finset_sum_dp _ fun k _ =>
+      have hΦU_cont : Continuous ΦU := Exact4DDecimationPush.continuous_finset_sum' _ fun k _ =>
         (continuous_su2Z_of_continuous' fun j => continuous_const.mul ((continuous_su2_coord' j).add continuous_const)).log
           fun u => (su2Z_pos' _).ne'
-      have hZpos : 0 < su2TiltedZ ΦU := su2TiltedZ_pos_dp hΦU_cont
+      have hZpos : 0 < su2TiltedZ ΦU := Exact4DDecimationPush.su2TiltedZ_pos hΦU_cont
       have hterm1 : |su2TiltedExpect ΦU fU - su2TiltedExpect ΦU fV| ≤ v g * su2ChordDist (U g) (V g) := by
         unfold su2TiltedExpect
         have hiU : Integrable (fun u : SU2 => fU u * Real.exp (ΦU u)) su2Haar :=
@@ -1562,7 +1521,7 @@ theorem wilson4D_decimated_strong_coupling_decay_sharp (L T : ℕ) [NeZero (2 * 
   have hT1 : 1 ≤ T := by omega
   rw [wilsonCov4_exact_decimation hL1 hT1 s β hF_cont hG_cont]
   set S : (RemLink4 s L T → SU2) → ℝ := decimatedAction4 s β
-  have hS_cont : Continuous S := continuous_finset_sum_dp _ fun e _ =>
+  have hS_cont : Continuous S := Exact4DDecimationPush.continuous_finset_sum' _ fun e _ =>
     (continuous_su2Z_of_continuous' fun k => continuous_const.mul (continuous_decStapleSum4_coord s e k)).log
       fun uR => (su2Z_pos' _).ne'
   have hS_meas : Measurable S := hS_cont.measurable
@@ -2065,7 +2024,7 @@ private lemma continuous_boxDecStapleSum4_coord {L T : ℕ} [NeZero (2 * L)] [Ne
   have hm : Continuous (fun uR : BoxRemLink4 L T → SU2 => mergeBox4 (fun _ => 1) uR) :=
     continuous_mergeBox4.comp ((continuous_const (y := (fun _ : BoxDecLink4 L T => (1 : SU2)))).prodMk continuous_id)
   split_ifs
-  · refine continuous_finset_sum_dp _ fun ν _ => Continuous.add ?_ ?_
+  · refine Exact4DDecimationPush.continuous_finset_sum' _ fun ν _ => Continuous.add ?_ ?_
     · split_ifs
       · have h1 : Continuous (fun U : Config4 (2 * L) (2 * T) => U (e.1.1.1, ν)) :=
           continuous_apply (e.1.1.1, ν)
@@ -2336,7 +2295,7 @@ theorem integral_openBoxWeight4_double_decimation {L T : ℕ} (hL : 1 ≤ L) (hT
       ∫ uR : BoxRemLink4 L T → SU2, FR uR * Real.exp (boxDecimatedAction4 β uR) ∂(piHaar (BoxRemLink4 L T)) := by
   have hact_cont : Continuous (openBoxAction4 (L := 2 * L) (T := 2 * T) β) := by
     unfold openBoxAction4
-    refine continuous_const.mul (continuous_finset_sum_dp _ fun x _ => continuous_finset_sum_dp _ fun p _ => ?_)
+    refine continuous_const.mul (Exact4DDecimationPush.continuous_finset_sum' _ fun x _ => Exact4DDecimationPush.continuous_finset_sum' _ fun p _ => ?_)
     split_ifs
     · refine SU2.continuous_normTrace.comp ?_
       unfold plaquetteHol4
@@ -2445,7 +2404,7 @@ theorem alphaDouble4D_lt_one_of_le_nine_div_25 {β : ℝ} (hβ_pos : 0 < β) (h�
   have hx_le : (25 / 16 : ℝ) * β ^ 4 ≤ (25 / 16 : ℝ) * (9 / 25 : ℝ) ^ 4 := by linarith
   have hx_lt1 : (25 / 16 : ℝ) * (9 / 25 : ℝ) ^ 4 < 1 := by norm_num
   have hexp : Real.exp ((25 / 16 : ℝ) * β ^ 4) ≤ 1 / (1 - (25 / 16 : ℝ) * (9 / 25 : ℝ) ^ 4) :=
-    (Real.exp_le_exp.mpr hx_le).trans (exp_le_inv_one_sub_dp hx_lt1)
+    (Real.exp_le_exp.mpr hx_le).trans (Exact4DDecimationPush.exp_le_inv_one_sub hx_lt1)
   calc (15 / 2 : ℝ) * β ^ 2 * Real.exp ((25 / 16 : ℝ) * β ^ 4)
       ≤ (15 / 2 : ℝ) * (9 / 25 : ℝ) ^ 2 * (1 / (1 - (25 / 16 : ℝ) * (9 / 25 : ℝ) ^ 4)) :=
         mul_le_mul (by linarith) hexp (Real.exp_pos _).le (by positivity)
@@ -2484,54 +2443,15 @@ def boxSlotRtilde {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T) [NeZero (2 * L)] [Ne
     else SU2.qmul (SU2.qmul a⁻¹.1 R5) b⁻¹.1
   else fun _ => 0
 
-private lemma qnormSq_qmul_dp (p q : Fin 4 → ℝ) : qnormSq (SU2.qmul p q) = qnormSq p * qnormSq q := by
-  unfold qnormSq qdot SU2.qmul; ring
-
-private lemma qnormSq_qconj_dp (p : Fin 4 → ℝ) : qnormSq (SU2.qconj p) = qnormSq p := by
-  unfold qnormSq qdot SU2.qconj; ring
-
-private lemma qmul_add_right_dp (p q r : Fin 4 → ℝ) : SU2.qmul p (q + r) = SU2.qmul p q + SU2.qmul p r := by
-  funext k; fin_cases k <;> (simp [SU2.qmul, Pi.add_apply]; ring)
-
-private lemma qmul_add_left_dp (p q r : Fin 4 → ℝ) : SU2.qmul (p + q) r = SU2.qmul p r + SU2.qmul q r := by
-  funext k; fin_cases k <;> (simp [SU2.qmul, Pi.add_apply]; ring)
-
-private lemma qmul_sub_right_dp (p q r : Fin 4 → ℝ) : SU2.qmul p (q - r) = SU2.qmul p q - SU2.qmul p r := by
-  funext k; fin_cases k <;> (simp [SU2.qmul, Pi.sub_apply]; ring)
-
-private lemma qmul_sub_left_dp (p q r : Fin 4 → ℝ) : SU2.qmul (p - q) r = SU2.qmul p r - SU2.qmul q r := by
-  funext k; fin_cases k <;> (simp [SU2.qmul, Pi.sub_apply]; ring)
-
-private lemma qconj_add_dp (p q : Fin 4 → ℝ) : SU2.qconj (p + q) = SU2.qconj p + SU2.qconj q := by
-  funext k; fin_cases k <;> simp [SU2.qconj, Pi.add_apply, add_comm]
-
-private lemma qconj_sub_dp (p q : Fin 4 → ℝ) : SU2.qconj (p - q) = SU2.qconj p - SU2.qconj q := by
-  funext k; fin_cases k <;> simp [SU2.qconj, Pi.sub_apply, sub_eq_add_neg, add_comm]
-
-private lemma qnorm_tri_dp (p q : Fin 4 → ℝ) :
-    Real.sqrt (qnormSq (p + q)) ≤ Real.sqrt (qnormSq p) + Real.sqrt (qnormSq q) := by
-  have ha := qnormSq_nonneg p; have hb := qnormSq_nonneg q
-  have hcs := qdot_sq_le p q
-  have hdot : qdot p q ≤ Real.sqrt (qnormSq p) * Real.sqrt (qnormSq q) := by
-    have hsq : qdot p q ^ 2 ≤ (Real.sqrt (qnormSq p) * Real.sqrt (qnormSq q)) ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb]; exact hcs
-    have habs := sq_le_sq.mp hsq
-    rw [abs_of_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] at habs
-    exact (le_abs_self _).trans habs
-  have hexp : qnormSq (p + q) = qnormSq p + qnormSq q + 2 * qdot p q := by
-    unfold qnormSq qdot; simp only [Pi.add_apply]; ring
-  rw [Real.sqrt_le_iff]; refine ⟨by positivity, ?_⟩
-  rw [hexp, add_sq, Real.sq_sqrt ha, Real.sq_sqrt hb]; linarith
-
 private lemma qnorm_sub_tri_dp (p q r : Fin 4 → ℝ) :
     Real.sqrt (qnormSq (p - r)) ≤ Real.sqrt (qnormSq (p - q)) + Real.sqrt (qnormSq (q - r)) := by
   have hrew : p - r = (p - q) + (q - r) := by funext k; simp
-  rw [hrew]; exact qnorm_tri_dp _ _
+  rw [hrew]; exact Exact4DDecimationPush.qnorm_tri _ _
 
 private lemma qnormSq_su2_sub_inv_dp (a b : SU2) : qnormSq (a⁻¹.1 - b⁻¹.1) = qnormSq (a.1 - b.1) := by
   have h : a⁻¹.1 - b⁻¹.1 = SU2.qconj (a.1 - b.1) := by
-    change SU2.qconj a.1 - SU2.qconj b.1 = _; exact (qconj_sub_dp a.1 b.1).symm
-  rw [h, qnormSq_qconj_dp]
+    change SU2.qconj a.1 - SU2.qconj b.1 = _; exact (Exact4DDecimationPush.qconj_sub a.1 b.1).symm
+  rw [h, Exact4DDecimationPush.qnormSq_qconj]
 
 private lemma su2ChordDist_mul3_le_dp (a b c a' b' c' : SU2) :
     Real.sqrt (qnormSq ((a' * b' * c').1 - (a * b * c).1)) ≤
@@ -2541,20 +2461,20 @@ private lemma su2ChordDist_mul3_le_dp (a b c a' b' c' : SU2) :
     have hrew : (a' * b' * c').1 - (a * b' * c').1 = SU2.qmul (a'.1 - a.1) (b' * c').1 := by
       rw [mul_assoc a', mul_assoc a]
       change SU2.qmul a'.1 (b' * c').1 - SU2.qmul a.1 (b' * c').1 = _
-      exact (qmul_sub_left_dp a'.1 a.1 (b' * c').1).symm
-    rw [hrew, qnormSq_qmul_dp, qnormSq_su2, mul_one]
+      exact (Exact4DDecimationPush.qmul_sub_left a'.1 a.1 (b' * c').1).symm
+    rw [hrew, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, mul_one]
   have h2 : Real.sqrt (qnormSq ((a * b' * c').1 - (a * b * c').1)) = su2ChordDist b' b := by
     unfold su2ChordDist su2ChordSq
     have hrew : (a * b' * c').1 - (a * b * c').1 = SU2.qmul (SU2.qmul a.1 (b'.1 - b.1)) c'.1 := by
       change SU2.qmul (SU2.qmul a.1 b'.1) c'.1 - SU2.qmul (SU2.qmul a.1 b.1) c'.1 = _
-      rw [← qmul_sub_left_dp, ← qmul_sub_right_dp]
-    rw [hrew, qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
+      rw [← Exact4DDecimationPush.qmul_sub_left, ← Exact4DDecimationPush.qmul_sub_right]
+    rw [hrew, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
   have h3 : Real.sqrt (qnormSq ((a * b * c').1 - (a * b * c).1)) = su2ChordDist c' c := by
     unfold su2ChordDist su2ChordSq
     have hrew : (a * b * c').1 - (a * b * c).1 = SU2.qmul (a * b).1 (c'.1 - c.1) := by
       change SU2.qmul (a * b).1 c'.1 - SU2.qmul (a * b).1 c.1 = _
-      exact (qmul_sub_right_dp (a * b).1 c'.1 c.1).symm
-    rw [hrew, qnormSq_qmul_dp, qnormSq_su2, one_mul]
+      exact (Exact4DDecimationPush.qmul_sub_right (a * b).1 c'.1 c.1).symm
+    rw [hrew, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, one_mul]
   calc Real.sqrt (qnormSq ((a' * b' * c').1 - (a * b * c).1))
       ≤ Real.sqrt (qnormSq ((a' * b' * c').1 - (a * b' * c').1)) +
         Real.sqrt (qnormSq ((a * b' * c').1 - (a * b * c).1)) := qnorm_sub_tri_dp _ _ _
@@ -2570,14 +2490,14 @@ private lemma qnorm_sandwich_diff_le_dp (a b a' b' : SU2) (R R' : Fin 4 → ℝ)
       Real.sqrt (qnormSq R) * su2ChordDist b' b := by
   have h1 : Real.sqrt (qnormSq (SU2.qmul (SU2.qmul a'.1 R') b'.1 - SU2.qmul (SU2.qmul a.1 R') b'.1)) =
       su2ChordDist a' a * Real.sqrt (qnormSq R') := by
-    rw [← qmul_sub_left_dp, ← qmul_sub_left_dp, qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_su2, mul_one,
+    rw [← Exact4DDecimationPush.qmul_sub_left, ← Exact4DDecimationPush.qmul_sub_left, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, mul_one,
       Real.sqrt_mul (qnormSq_nonneg _)]; rfl
   have h2 : Real.sqrt (qnormSq (SU2.qmul (SU2.qmul a.1 R') b'.1 - SU2.qmul (SU2.qmul a.1 R) b'.1)) =
       Real.sqrt (qnormSq (R' - R)) := by
-    rw [← qmul_sub_left_dp, ← qmul_sub_right_dp, qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
+    rw [← Exact4DDecimationPush.qmul_sub_left, ← Exact4DDecimationPush.qmul_sub_right, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
   have h3 : Real.sqrt (qnormSq (SU2.qmul (SU2.qmul a.1 R) b'.1 - SU2.qmul (SU2.qmul a.1 R) b.1)) =
       Real.sqrt (qnormSq R) * su2ChordDist b' b := by
-    rw [← qmul_sub_right_dp, qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_su2, one_mul,
+    rw [← Exact4DDecimationPush.qmul_sub_right, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, one_mul,
       Real.sqrt_mul (qnormSq_nonneg _)]; rfl
   calc Real.sqrt (qnormSq (SU2.qmul (SU2.qmul a'.1 R') b'.1 - SU2.qmul (SU2.qmul a.1 R) b.1))
       ≤ Real.sqrt (qnormSq (SU2.qmul (SU2.qmul a'.1 R') b'.1 - SU2.qmul (SU2.qmul a.1 R') b'.1)) +
@@ -2590,12 +2510,6 @@ private lemma qnorm_sandwich_diff_le_dp (a b a' b' : SU2) (R R' : Fin 4 → ℝ)
     _ = su2ChordDist a' a * Real.sqrt (qnormSq R') + Real.sqrt (qnormSq (R' - R)) +
         Real.sqrt (qnormSq R) * su2ChordDist b' b := by rw [h1, h2, h3]; ring
 
-private lemma decSlotInfo_stapleDir_ne_dp {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T)
-    [NeZero (2 * L)] [NeZero (2 * T)] (s : Shift4) (f : RemLink4 s L T) (k : Fin 6) :
-    (decSlotInfo hL hT s f k).stapleDir ≠ (decSlotInfo hL hT s f k).decLink.1.2 := by
-  dsimp only [decSlotInfo]
-  split_ifs <;> first | exact otherDir4_ne _ _ | exact (otherDir4_ne _ _).symm
-
 lemma qnormSq_boxSlotR5_le_25 {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T) [NeZero (2 * L)] [NeZero (2 * T)]
     (f : BoxRemLink4 L T) (uR : BoxRemLink4 L T → SU2) (k : Fin 6) :
     qnormSq (boxSlotR5 hL hT f uR k) ≤ 25 := by
@@ -2605,7 +2519,7 @@ lemma qnormSq_boxSlotR5_le_25 {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T) [NeZero 
     set info := decSlotInfo hL hT (k4Shift 1) (boxRemToRem1 f) k
     set e := info.decLink.1
     set U0 := mergeBox4 (fun _ => 1) uR
-    have hdir_ne : info.stapleDir ≠ e.2 := decSlotInfo_stapleDir_ne_dp hL hT (k4Shift 1) (boxRemToRem1 f) k
+    have hdir_ne : info.stapleDir ≠ e.2 := Exact4DDecimationPush.decSlotInfo_stapleDir_ne hL hT (k4Shift 1) (boxRemToRem1 f) k
     let S : Finset (Fin 4 × Bool) :=
       (Finset.univ.filter (fun p : Fin 4 × Bool => p.1 ≠ e.2)).erase (info.stapleDir, info.isFwdOfDec)
     have hmem : (info.stapleDir, info.isFwdOfDec) ∈ Finset.univ.filter (fun p : Fin 4 × Bool => p.1 ≠ e.2) :=
@@ -2682,7 +2596,7 @@ lemma qnormSq_boxSlotR5_le_25 {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T) [NeZero 
           funext j; rw [Finset.sum_cons]; rfl
         rw [hrew, Finset.card_cons, Nat.cast_add, Nat.cast_one]
         calc Real.sqrt (qnormSq (vec a + fun j => ∑ p ∈ s', vec p j))
-            ≤ Real.sqrt (qnormSq (vec a)) + Real.sqrt (qnormSq (fun j => ∑ p ∈ s', vec p j)) := qnorm_tri_dp _ _
+            ≤ Real.sqrt (qnormSq (vec a)) + Real.sqrt (qnormSq (fun j => ∑ p ∈ s', vec p j)) := Exact4DDecimationPush.qnorm_tri _ _
           _ ≤ 1 + (s'.card : ℝ) := add_le_add (hvec_norm a) ih
           _ = (s'.card : ℝ) + 1 := add_comm _ _
     have h5 : Real.sqrt (qnormSq (fun j => ∑ ν ∈ Finset.univ.filter (fun ν : Fin 4 => ν ≠ e.2),
@@ -2712,8 +2626,8 @@ lemma qnormSq_boxSlotRtilde_le_25 {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T) [NeZ
           ((decSlotInfo hL hT (k4Shift 1) (boxRemToRem1 f) k).bFun (mergeBox4 (fun _ => 1) uR))⁻¹.1) =
         qnormSq (boxSlotR5 hL hT f uR k) := by
       split_ifs
-      · rw [qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_qconj_dp, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
-      · rw [qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
+      · rw [Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qconj, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
+      · rw [Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
     rw [heq]; exact qnormSq_boxSlotR5_le_25 hL hT f uR k
   · simp [hopen, qnormSq, qdot]
 
@@ -2869,12 +2783,6 @@ private lemma stepSite4_ne_self_dp {L T : ℕ} (hL : 2 ≤ L) (hT : 2 ≤ T)
   rcases x with ⟨x0, x1, x2, x3⟩
   fin_cases μ <;> simp [stepSite4, finSuccMod_ne_self h2L, finSuccMod_ne_self h2T]
 
-private lemma stepSite4_backSite4_comm_dp {L T : ℕ} [NeZero L] [NeZero T]
-    (x : Site4 L T) {μ ν : Fin 4} (h : μ ≠ ν) :
-    stepSite4 (backSite4 x μ) ν = backSite4 (stepSite4 x ν) μ := by
-  rcases x with ⟨x0, x1, x2, x3⟩
-  fin_cases μ <;> fin_cases ν <;> simp at h <;> rfl
-
 private lemma boxDecStapleSum4_update_eq_of_not_touching {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T)
     [NeZero (2 * L)] [NeZero (2 * T)]
     (f : BoxRemLink4 L T) (uR : BoxRemLink4 L T → SU2) (u : SU2) (e : BoxDecLink4 L T)
@@ -3010,7 +2918,7 @@ private lemma log_su2Z_boxTouching_eq {L T : ℕ} (hL : 2 ≤ L) (hT : 2 ≤ T)
   set info := decSlotInfo hL1 hT1 (k4Shift 1) (boxRemToRem1 f) k
   set e := info.decLink.1
   set U0 := mergeBox4 (fun _ => 1) uR
-  have hdir_ne : info.stapleDir ≠ e.2 := decSlotInfo_stapleDir_ne_dp hL1 hT1 (k4Shift 1) (boxRemToRem1 f) k
+  have hdir_ne : info.stapleDir ≠ e.2 := Exact4DDecimationPush.decSlotInfo_stapleDir_ne hL1 hT1 (k4Shift 1) (boxRemToRem1 f) k
 
   have hother_ne : ∀ (u : SU2) (ν : Fin 4), ν ≠ e.2 →
       ((¬ (ν = info.stapleDir ∧ info.isFwdOfDec = true)) →
@@ -3167,7 +3075,7 @@ private lemma log_su2Z_boxTouching_eq {L T : ℕ} (hL : 2 ≤ L) (hT : 2 ≤ T)
               have := congrArg (fun z => stepSite4 z ν) hs; rw [stepSite4_backSite4] at this; exact this.symm)
           · have hνμ := (Prod.mk.inj h).2; subst hνμ
             have hs := (Prod.mk.inj h).1
-            rw [stepSite4_backSite4_comm_dp (backSite4 x d) hμd, stepSite4_backSite4] at hs
+            rw [Exact4DDecimationPush.stepSite4_backSite4_comm (backSite4 x d) hμd, stepSite4_backSite4] at hs
             exact backSite4_ne_self_dp hL hT x ν hs
         · rintro ⟨he, hsd, hfw⟩; rw [he] at hν ⊢; dsimp only at hν ⊢
           refine ⟨fun h => ?_, fun h => hμd (Prod.mk.inj h).2.symm, fun h => hnot ⟨by rw [(Prod.mk.inj h).2, hsd], hfw⟩⟩
@@ -3339,17 +3247,17 @@ private lemma log_su2Z_boxTouching_eq {L T : ℕ} (hL : 2 ≤ L) (hT : 2 ≤ T)
     · change qnormSq ((a * u * b).1 + R5) = qnormSq (u.1 + SU2.qmul (SU2.qmul a⁻¹.1 R5) b⁻¹.1)
       have hrew : u.1 + SU2.qmul (SU2.qmul a⁻¹.1 R5) b⁻¹.1 =
           SU2.qmul (SU2.qmul a⁻¹.1 ((a * u * b).1 + R5)) b⁻¹.1 := by
-        rw [qmul_add_right_dp, qmul_add_left_dp]; congr 1
+        rw [Exact4DDecimationPush.qmul_add_right, Exact4DDecimationPush.qmul_add_left]; congr 1
         have hgrp : a⁻¹ * (a * u * b) * b⁻¹ = u := by group
         exact (congrArg Subtype.val hgrp).symm
-      rw [hrew, qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
+      rw [hrew, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
     · change qnormSq ((a * u⁻¹ * b).1 + R5) = qnormSq (u.1 + SU2.qmul (SU2.qmul b.1 (SU2.qconj R5)) a.1)
       have hrew : u.1 + SU2.qmul (SU2.qmul b.1 (SU2.qconj R5)) a.1 =
           SU2.qmul (SU2.qmul b.1 (SU2.qconj ((a * u⁻¹ * b).1 + R5))) a.1 := by
-        rw [qconj_add_dp, qmul_add_right_dp, qmul_add_left_dp]; congr 1
+        rw [Exact4DDecimationPush.qconj_add, Exact4DDecimationPush.qmul_add_right, Exact4DDecimationPush.qmul_add_left]; congr 1
         have hgrp : b * (a * u⁻¹ * b)⁻¹ * a = u := by group
         exact (congrArg Subtype.val hgrp).symm
-      rw [hrew, qnormSq_qmul_dp, qnormSq_qmul_dp, qnormSq_qconj_dp, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
+      rw [hrew, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qmul, Exact4DDecimationPush.qnormSq_qconj, qnormSq_su2, qnormSq_su2, one_mul, mul_one]
   ·
     refine ⟨Real.log (su2Z (fun j => β * boxDecStapleSum4 uR
         (dec1ToBoxDec (decTouching4 hL1 hT1 (k4Shift 1) (boxRemToRem1 f) k)) j)) - psiSU2 (β ^ 2), fun u => ?_⟩
@@ -3511,7 +3419,7 @@ theorem sum_boxDecWeight4_le_90 {L T : ℕ} (hL : 1 ≤ L) (hT : 1 ≤ T) [NeZer
         · rfl
         · have hd := isForestLink4_disjoint_isBoxDecLink4 e hc
           unfold isBoxDecLink4 at hd; rw [info.decLink.2] at hd; exact Bool.noConfusion hd
-      have hdir_ne : info.stapleDir ≠ e.2 := decSlotInfo_stapleDir_ne_dp hL hT (k4Shift 1) (boxRemToRem1 f) k
+      have hdir_ne : info.stapleDir ≠ e.2 := Exact4DDecimationPush.decSlotInfo_stapleDir_ne hL hT (k4Shift 1) (boxRemToRem1 f) k
 
       have hother_sum : (∑ g : BoxRemLink4 L T, if g.1.1 = info.other1 then (5 : ℕ) else 0) +
           (∑ g : BoxRemLink4 L T, if g.1.1 = info.other2 then 5 else 0) ≤ 5 := by
@@ -3858,7 +3766,7 @@ lemma boxSlotRtilde_diff_le_boxDecWeightSlot {L T : ℕ} (hL : 1 ≤ L) (hT : 1 
           have hrew : (fun j => ∑ ν ∈ Finset.cons a s' ha, term ν j) = term a + (fun j => ∑ ν ∈ s', term ν j) := by
             funext j; rw [Finset.sum_cons]; rfl
           rw [hrew, Finset.sum_cons]
-          exact (qnorm_tri_dp _ _).trans (add_le_add le_rfl ih)
+          exact (Exact4DDecimationPush.qnorm_tri _ _).trans (add_le_add le_rfl ih)
       have hterm_bd : ∀ ν : Fin 4, Real.sqrt (qnormSq (term ν)) ≤
           ((if (ν = info.stapleDir ∧ info.isFwdOfDec = true) ∨ ¬ (boxCoord4 e.1 ν + 1 < boxDim4 (2 * L) (2 * T) ν) then (0 : ℝ) else
               (if g.1.1 = (e.1, ν) then 1 else 0) + (if g.1.1 = (stepSite4 e.1 ν, e.2) then 1 else 0) +
@@ -3874,7 +3782,7 @@ lemma boxSlotRtilde_diff_le_boxDecWeightSlot {L T : ℕ} (hL : 1 ≤ L) (hT : 1 
           else (bwdStaple4 U0' e.1 e.2 ν).1 j - (bwdStaple4 U0 e.1 e.2 ν).1 j
         have htv : term ν = v1 + v2 := rfl
         rw [htv, add_mul]
-        refine (qnorm_tri_dp v1 v2).trans (add_le_add ?_ ?_)
+        refine (Exact4DDecimationPush.qnorm_tri v1 v2).trans (add_le_add ?_ ?_)
         · by_cases hc : (ν = info.stapleDir ∧ info.isFwdOfDec = true) ∨ ¬ (boxCoord4 e.1 ν + 1 < boxDim4 (2 * L) (2 * T) ν)
           · have hv1 : v1 = fun _ => 0 := funext fun j => by dsimp only [v1]; split_ifs; rfl
             rw [hv1]; simp only [qnormSq, qdot, mul_zero, add_zero, Real.sqrt_zero]; split_ifs; rw [zero_mul]
@@ -3914,7 +3822,7 @@ lemma boxSlotRtilde_diff_le_boxDecWeightSlot {L T : ℕ} (hL : 1 ≤ L) (hT : 1 
         have hb_nn : 0 ≤ su2ChordDist (info.bFun U0') (info.bFun U0) := Real.sqrt_nonneg _
         nlinarith
       · have h1 := qnorm_sandwich_diff_le_dp (info.bFun U0) (info.aFun U0) (info.bFun U0') (info.aFun U0') (SU2.qconj R5) (SU2.qconj R5')
-        rw [← qconj_sub_dp, qnormSq_qconj_dp, qnormSq_qconj_dp, qnormSq_qconj_dp] at h1
+        rw [← Exact4DDecimationPush.qconj_sub, Exact4DDecimationPush.qnormSq_qconj, Exact4DDecimationPush.qnormSq_qconj, Exact4DDecimationPush.qnormSq_qconj] at h1
         have ha_nn : 0 ≤ su2ChordDist (info.aFun U0') (info.aFun U0) := Real.sqrt_nonneg _
         have hb_nn : 0 ≤ su2ChordDist (info.bFun U0') (info.bFun U0) := Real.sqrt_nonneg _
         nlinarith
@@ -3985,10 +3893,10 @@ private lemma isChordalBoxRemLip_singleLinkCond_double {L T : ℕ} (hL : 2 ≤ L
         by_cases hx : x = f
         · subst hx; convert continuous_id using 1; ext u; simp
         · simpa [Function.update, hx] using continuous_const)
-      have hΦU_cont : Continuous ΦU := continuous_finset_sum_dp _ fun k _ =>
+      have hΦU_cont : Continuous ΦU := Exact4DDecimationPush.continuous_finset_sum' _ fun k _ =>
         (continuous_su2Z_of_continuous' fun j => continuous_const.mul ((continuous_su2_coord' j).add continuous_const)).log
           fun u => (su2Z_pos' _).ne'
-      have hZpos : 0 < su2TiltedZ ΦU := su2TiltedZ_pos_dp hΦU_cont
+      have hZpos : 0 < su2TiltedZ ΦU := Exact4DDecimationPush.su2TiltedZ_pos hΦU_cont
       have hterm1 : |su2TiltedExpect ΦU fU - su2TiltedExpect ΦU fV| ≤ v g * su2ChordDist (U g) (V g) := by
         unfold su2TiltedExpect
         have hiU : Integrable (fun u : SU2 => fU u * Real.exp (ΦU u)) su2Haar :=
@@ -4078,7 +3986,7 @@ theorem boxDecimatedAction4_exponential_decay (L T : ℕ) [NeZero (2 * L)] [NeZe
   have hL1 : 1 ≤ L := by omega
   have hT1 : 1 ≤ T := by omega
   set S : (BoxRemLink4 L T → SU2) → ℝ := boxDecimatedAction4 β
-  have hS_cont : Continuous S := continuous_finset_sum_dp _ fun e _ =>
+  have hS_cont : Continuous S := Exact4DDecimationPush.continuous_finset_sum' _ fun e _ =>
     (continuous_su2Z_of_continuous' fun k => continuous_const.mul (continuous_boxDecStapleSum4_coord e k)).log
       fun uR => (su2Z_pos' _).ne'
   have hS_meas : Measurable S := hS_cont.measurable
@@ -4451,9 +4359,9 @@ theorem openBox4_double_perfect_rect_wilson_clustering (L T : ℕ) [NeZero (2 * 
         nlinarith [sq_nonneg (a.1 1 - b.1 1), sq_nonneg (a.1 2 - b.1 2), sq_nonneg (a.1 3 - b.1 3)]
       have hinv_c : ∀ p q : SU2, su2ChordDist p⁻¹ q⁻¹ = su2ChordDist p q := fun p q => by
         unfold su2ChordDist su2ChordSq
-        have hsub : p⁻¹.1 - q⁻¹.1 = SU2.qconj (p.1 - q.1) := (qconj_sub_dp p.1 q.1).symm
+        have hsub : p⁻¹.1 - q⁻¹.1 = SU2.qconj (p.1 - q.1) := (Exact4DDecimationPush.qconj_sub p.1 q.1).symm
         change Real.sqrt (qnormSq (p⁻¹.1 - q⁻¹.1)) = Real.sqrt (qnormSq (p.1 - q.1))
-        rw [hsub, qnormSq_qconj_dp]
+        rw [hsub, Exact4DDecimationPush.qnormSq_qconj]
       have hmul2 : ∀ p q p' q' : SU2, su2ChordDist (p * q) (p' * q') ≤ su2ChordDist p p' + su2ChordDist q q' :=
         fun p q p' q' => by
           have h : su2ChordDist (p * q * 1) (p' * q' * 1) ≤ su2ChordDist p p' + su2ChordDist q q' + su2ChordDist 1 1 :=

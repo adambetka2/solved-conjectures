@@ -49,9 +49,6 @@ private lemma chebyshevUDeriv_continuous : ∀ m : ℕ, Continuous (chebyshevUDe
       ((continuous_const.mul continuous_id).mul (chebyshevUDeriv_continuous (m + 1)))).sub
       (chebyshevUDeriv_continuous m)
 
-private lemma chebyshevU_neg_one (m : ℕ) : chebyshevU m (-1) = (-1 : ℝ) ^ m * ((m : ℝ) + 1) := by
-  rw [chebyshevU_neg, chebyshevU_one]
-
 private lemma chebyshevUDeriv_neg_one : ∀ m : ℕ,
     chebyshevUDeriv m (-1) = (-1 : ℝ) ^ (m + 1) * (m : ℝ) * ((m : ℝ) + 1) * ((m : ℝ) + 2) / 3
   | 0 => by simp [chebyshevUDeriv]
@@ -59,7 +56,7 @@ private lemma chebyshevUDeriv_neg_one : ∀ m : ℕ,
   | m + 2 => by
     have h1 := chebyshevUDeriv_neg_one (m + 1)
     have h0 := chebyshevUDeriv_neg_one m
-    simp only [chebyshevUDeriv, chebyshevU_neg_one, h1, h0]
+    simp only [chebyshevUDeriv, YMMassGap.chebyshevU_neg_one, h1, h0]
     push_cast
     rw [show (-1 : ℝ) ^ (m + 1 + 1 + 1) = (-1 : ℝ) ^ (m + 1) by
       rw [pow_succ, pow_succ]; ring]
@@ -376,7 +373,7 @@ theorem su2HeatKernel_antipodal_concavity_102 :
       intro k
       rw [Real.norm_eq_abs]
       unfold su2HeatTerm
-      rw [chebyshevU_neg_one, abs_mul, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
+      rw [YMMassGap.chebyshevU_neg_one, abs_mul, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
         abs_of_nonneg (by positivity : 0 ≤ ((k + 4 : ℕ) : ℝ) + 1),
         abs_of_nonneg (Real.exp_pos _).le]
       have h1 := hge6 (k + 4) (by omega)
@@ -413,7 +410,7 @@ theorem su2HeatKernel_antipodal_concavity_102 :
       1 - 4 * Real.exp (-(25 / 17 : ℝ)) + 9 * Real.exp (-(200 / 51 : ℝ)) -
         16 * Real.exp (-(15 * (25 / 51 : ℝ))) := by
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, su2HeatTerm,
-      chebyshevU_neg_one, su2Casimir]
+      YMMassGap.chebyshevU_neg_one, su2Casimir]
     norm_num; ring
   have hK_lo : (22 / 100 : ℝ) < su2HeatKernel 8 (25 / 51) (-1) := by
     change (22 / 100 : ℝ) < ∑' m, su2HeatTerm 8 (25 / 51) (-1) m

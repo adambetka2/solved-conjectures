@@ -88,7 +88,7 @@ Connect two squares if they occur among the four choices of endpoints
 in a pair of triangles meeting at a vertex. The slide condition says
 precisely that the square weights are constant on the connected components.
 The following sizes come from the component calculation in
-[the wedge program](../../experiments/wedge_differences.py), on fixed
+[the wedge program](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/wedge_differences.py), on fixed
 examples only. The spectral extension above uses the specific eigenvalue
 3 at 99 vertices.
 

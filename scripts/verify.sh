@@ -7,8 +7,9 @@ case "${1:-}" in
   build)
     set -- +Gromov.Curved.Region.Program $(targets modules)
     exec lake build "$@" ;;
-  list) targets names; printf '%s\n' build integration wightman; exit ;;
+  list) targets names; printf '%s\n' build integration joint wightman; exit ;;
   dp-coloring) uv run python -B conjectures/solved/kaul-mudrock-dp-coloring/experiments/compile_cube.py ;;
+  joint) shift; exec uv run --no-cache --no-project python -B scripts/verify_joint.py "$@" ;;
   integration|wightman) name=$1; shift; exec "./scripts/$name.sh" "$@" ;;
 esac
 row=$(targets show "$1") || { echo "Unknown check. Run sh scripts/verify.sh list" >&2; exit 2; }

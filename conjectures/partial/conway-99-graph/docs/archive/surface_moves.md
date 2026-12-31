@@ -84,7 +84,7 @@ Clearing the links removes $77+65+54=196$ dimensions in this order. The dimensio
 
 ## Independent check on fixed graphs
 
-[`surface_moves.py`](../../experiments/surface_moves.py) uses the eight 243-vertex examples of [Djematene](https://github.com/amazing-source/strongly-regular-graphs-research/blob/main/papers/srg243_eight/srg243_eight.tex). It builds the map from nonedges to face chains, checks the boundary, vertex and square parity identities, and checks a prescribed change at each vertex of the first triangle in order. It computes the binary ranks of the full face maps independently of the group decomposition in [the lift calculation](parity_defect.md#fixed-examples-on-243-vertices).
+[`surface_moves.py`](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/surface_moves.py) uses the eight 243-vertex examples of [Djematene](https://github.com/amazing-source/strongly-regular-graphs-research/blob/main/papers/srg243_eight/srg243_eight.tex). It builds the map from nonedges to face chains, checks the boundary, vertex and square parity identities, and checks a prescribed change at each vertex of the first triangle in order. It computes the binary ranks of the full face maps independently of the group decomposition in [the lift calculation](parity_defect.md#fixed-examples-on-243-vertices).
 
 At 243 vertices the three successive incidence maps $\partial$, $(\partial,w)$ and $(\partial,w,\ell)$ have measured ranks $2431,2673,2674$ in all eight graphs. The rank of $A$ is 110. Thus $\dim R=14256-2674=11582$ and the residual dimension is $11582-\dim Z+110$.
 

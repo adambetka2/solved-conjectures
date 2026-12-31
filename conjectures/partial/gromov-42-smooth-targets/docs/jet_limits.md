@@ -1,6 +1,6 @@
 # Taylor limits at a symbol rank jump
 
-[Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks for generic infinitesimal invertibility of metric induction for arbitrary smooth target metrics when $q>s_n=n(n+1)/2$. The [locked statement](../../gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean) asks for a finite differential right inverse on a strong Whitney open dense set. The [existing reduction](../PROOF.md#theorem-3) leaves $n\ge 3(q-s_n+3)$, starting with $12\to79$. The result below is partial. It gives no additional dimension pair.
+[Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks for generic infinitesimal invertibility of metric induction for arbitrary smooth target metrics when $q>s_n=n(n+1)/2$. The [locked statement](../../gromov-42-curved-targets/lean/Gromov/Curved/Statement.lean) asks for a finite differential right inverse on a strong Whitney open dense set. The [existing reduction](lifting_estimates.md#theorem-3) leaves $n\ge 3(q-s_n+3)$, starting with $12\to79$. The result below is partial. It gives no additional dimension pair.
 
 ## What a failure would imply
 

@@ -42,7 +42,7 @@ This is $AY_T=Y_T A$ at $b,d$, after removing entries zero by $B$ and far suppor
 
 ## Fixed examples
 
-The [calculation](../../experiments/rotation_periods.py) on the [published examples](observation_budget.md#test-on-eight-graphs) gives these modular dimensions at each of 65539 and 1000003. It first imposes $B$, then restricts $D$ to its kernel and uses every character of the given translation group up to conjugation. Each triangle orbit contributes only the coefficients invariant under its stabilizer after the character twist. The test checks the sum of the initial dimensions before $B$ against the full tensor dimension.
+The [calculation](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/rotation_periods.py) on the [published examples](observation_budget.md#test-on-eight-graphs) gives these modular dimensions at each of 65539 and 1000003. It first imposes $B$, then restricts $D$ to its kernel and uses every character of the given translation group up to conjugation. Each triangle orbit contributes only the coefficients invariant under its stabilizer after the character twist. The test checks the sum of the initial dimensions before $B$ against the full tensor dimension.
 
 | Graph | $p$ | $891p$ | $\dim\ker(D,B)$ |
 | --- | ---: | ---: | ---: |

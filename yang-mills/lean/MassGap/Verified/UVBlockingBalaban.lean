@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.SmallFieldBlock
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Complex.ExponentialBounds
@@ -430,13 +431,6 @@ private lemma vecNorm3_sub_le_fv (a b : Fin 3 → ℝ) : vecNorm3 (a - b) ≤ ve
     unfold vecNorm3 vecDot3; simp only [Pi.neg_apply]; congr 1; ring
   rw [sub_eq_add_neg]; exact (vecNorm3_add_le_fv a (-b)).trans (by rw [hneg])
 
-private lemma vecNorm3_smul_fv (c : ℝ) (v : Fin 3 → ℝ) : vecNorm3 (c • v) = |c| * vecNorm3 v := by
-  unfold vecNorm3 vecDot3
-  have heq : (c • v) 0 * (c • v) 0 + (c • v) 1 * (c • v) 1 + (c • v) 2 * (c • v) 2 =
-      c ^ 2 * (v 0 * v 0 + v 1 * v 1 + v 2 * v 2) := by
-    simp only [Pi.smul_apply, smul_eq_mul]; ring
-  rw [heq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
-
 private lemma vecNorm3_cross_le_fv (a b : Fin 3 → ℝ) :
     vecNorm3 (vecCross3 a b) ≤ vecNorm3 a * vecNorm3 b := by
   have hlag : vecDot3 (vecCross3 a b) (vecCross3 a b) ≤ vecDot3 a a * vecDot3 b b := by
@@ -626,7 +620,7 @@ theorem exact_s3_quaternion_coercivity
         (Real.sin (a_max / 2) / 2) * (vecNorm3 a + vecNorm3 b) := by
     intro a b ha hb
     have hva : vecNorm3 (su2ImVec (su2Exp a)) = Real.sin (vecNorm3 a / 2) := by
-      rw [(hq_parts a).2, vecNorm3_smul_fv]
+      rw [(hq_parts a).2, YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul]
       by_cases hr : vecNorm3 a = 0
       · rw [hr, zero_div, Real.sin_zero, mul_zero]
       · have hrpos : 0 < vecNorm3 a := lt_of_le_of_ne (vecNorm3_nonneg_fv a) (Ne.symm hr)
@@ -636,7 +630,7 @@ theorem exact_s3_quaternion_coercivity
           dsimp only [sf]; simp only [hr, ↓reduceIte]; field_simp [hr]
         rw [hsf_eq, abs_of_nonneg (div_nonneg hsin_nn hrpos.le), div_mul_cancel₀ _ hr]
     have hvb : vecNorm3 (su2ImVec (su2Exp b)) = Real.sin (vecNorm3 b / 2) := by
-      rw [(hq_parts b).2, vecNorm3_smul_fv]
+      rw [(hq_parts b).2, YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul]
       by_cases hr : vecNorm3 b = 0
       · rw [hr, zero_div, Real.sin_zero, mul_zero]
       · have hrpos : 0 < vecNorm3 b := lt_of_le_of_ne (vecNorm3_nonneg_fv b) (Ne.symm hr)
@@ -661,7 +655,7 @@ theorem exact_s3_quaternion_coercivity
       mul_le_mul hsa_le2 hsb_le1 hsb_nn (by linarith [vecNorm3_nonneg_fv a])
     calc vecNorm3 ((2 : ℝ) • vecCross3 (su2ImVec (su2Exp a)) (su2ImVec (su2Exp b)))
         = 2 * vecNorm3 (vecCross3 (su2ImVec (su2Exp a)) (su2ImVec (su2Exp b))) := by
-          rw [vecNorm3_smul_fv]; norm_num
+          rw [YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul]; norm_num
       _ ≤ 2 * (vecNorm3 (su2ImVec (su2Exp a)) * vecNorm3 (su2ImVec (su2Exp b))) :=
           mul_le_mul_of_nonneg_left (vecNorm3_cross_le_fv _ _) (by norm_num)
       _ = 2 * (Real.sin (vecNorm3 a / 2) * Real.sin (vecNorm3 b / 2)) := by rw [hva, hvb]
@@ -681,8 +675,8 @@ theorem exact_s3_quaternion_coercivity
     have ht4 := vecNorm3_add_le_fv ((cf a₃ * sf a₂ - c_mid) • a₂) ((cf a₂ * sf a₃ - c_mid) • a₃)
     have ht5 := vecNorm3_sub_le_fv ((2 : ℝ) • vecCross3 (su2ImVec q₀) (su2ImVec q₁))
       ((2 : ℝ) • vecCross3 (su2ImVec q₃) (su2ImVec q₂))
-    rw [vecNorm3_smul_fv, vecNorm3_smul_fv] at ht3
-    rw [vecNorm3_smul_fv, vecNorm3_smul_fv] at ht4
+    rw [YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul, YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul] at ht3
+    rw [YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul, YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul] at ht4
     have ha0 := mul_le_mul_of_nonneg_right (hα_bounds a₀ a₁ h0 h1) (vecNorm3_nonneg_fv a₀)
     have ha1 := mul_le_mul_of_nonneg_right (hα_bounds a₁ a₀ h1 h0) (vecNorm3_nonneg_fv a₁)
     have ha2 := mul_le_mul_of_nonneg_right (hα_bounds a₂ a₃ h2 h3) (vecNorm3_nonneg_fv a₂)

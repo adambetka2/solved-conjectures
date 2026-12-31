@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.SUNHamiltonianForm
 public import MassGap.QuantumRigidity.SUNPacket
 
 @[expose] public section
@@ -15,11 +16,6 @@ open YMMassGap.SUNRigidity
 namespace YMMassGap.QuantumRigidity.SUNHamiltonianForm
 
 variable {N : ℕ} [Fact (2 ≤ N)] {n r k : ℕ}
-
-private theorem cont_integrable {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X]
-    {μ : Measure X} [IsFiniteMeasure μ] {F : X → ℝ} (hF : Continuous F) :
-    Integrable F μ := hF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 def shiftedPacket (R : ℝ) (a u : SUN N) : ℝ :=
   capPacket R (u*a⁻¹) / Real.sqrt (capMass (N := N) R)
@@ -94,7 +90,7 @@ theorem LocalModel.incPotential_packet_bound (M : LocalModel N n r k) (R : ℝ)
     funext u; unfold LocalModel.incPotential; rw [Finset.sum_mul]
   have hi (p : Fin k) : Integrable (fun u : SUN N =>
       (1-normTrace (M.stapleHol p x*u))*shiftedPacket R a u^2) (sunHaar N) :=
-    cont_integrable ((continuous_const.sub (continuous_normTrace.comp (continuous_const.mul continuous_id))).mul
+    YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable ((continuous_const.sub (continuous_normTrace.comp (continuous_const.mul continuous_id))).mul
       ((shiftedPacket_cont R a).pow 2))
   rw [hsum, integral_finsetSum _ (fun p _ => hi p)]
   have he (p : Fin k) : (∫ u : SUN N, (1-normTrace (M.stapleHol p x*u))*shiftedPacket R a u^2
@@ -104,8 +100,8 @@ theorem LocalModel.incPotential_packet_bound (M : LocalModel N n r k) (R : ℝ)
         funext u; ring
     rw [hfun, integral_sub (f := fun u => shiftedPacket R a u^2)
       (g := fun u => normTrace (M.stapleHol p x*u)*shiftedPacket R a u^2)
-      (cont_integrable ((shiftedPacket_cont R a).pow 2))
-      (cont_integrable ((continuous_normTrace.comp (continuous_const.mul continuous_id)).mul
+      (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable ((shiftedPacket_cont R a).pow 2))
+      (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable ((continuous_normTrace.comp (continuous_const.mul continuous_id)).mul
         ((shiftedPacket_cont R a).pow 2))), shiftedPacket_norm R hR]
     linarith [shiftedPacket_trace_bound R hR a (M.stapleHol p x)]
   calc
@@ -149,8 +145,8 @@ private theorem packetLink_frozen_energy (M : LocalModel N n r k) (κ J : ℝ)
   unfold frozenEnergy restEnergy
   rw [hfun, integral_add (f := fun x => shiftedPacket R a u^2*restDensity M κ J φ x)
     (g := fun x => J*(M.incPotential u x*(shiftedPacket R a u^2*φ.wave x^2)))
-    (cont_integrable (continuous_const.mul (restDensity_cont M κ J φ)))
-    (cont_integrable (continuous_const.mul
+    (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (continuous_const.mul (restDensity_cont M κ J φ)))
+    (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (continuous_const.mul
       ((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).mul
         (continuous_const.mul (φ.cont.pow 2))))), integral_const_mul, integral_const_mul]
 
@@ -164,8 +160,8 @@ private theorem frozenEnergy_decomp (M : LocalModel N n r k) (κ J : ℝ) (a : S
   have hh : (fun x => restDensity M κ J φ x + J*M.incPotential a x*φ.wave x^2) =
     fun x => restDensity M κ J φ x + J*(M.incPotential a x*φ.wave x^2) := by funext x; ring
   rw [hh, integral_add (f := restDensity M κ J φ) (g := fun x => J*(M.incPotential a x*φ.wave x^2))
-    (cont_integrable (restDensity_cont M κ J φ))
-    (cont_integrable (continuous_const.mul
+    (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (restDensity_cont M κ J φ))
+    (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (continuous_const.mul
       ((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).mul (φ.cont.pow 2)))),
     integral_const_mul]
 
@@ -177,7 +173,7 @@ theorem packetLink_energy_bound (M : LocalModel N n r k) (κ J : ℝ) (hJ : 0 �
       M.incPotential z.1 z.2*(shiftedPacket R a z.1^2*φ.wave z.2^2)) :=
     M.continuous_incPotential.mul ((((shiftedPacket_cont R a).comp continuous_fst).pow 2).mul
       ((φ.cont.comp continuous_snd).pow 2))
-  have hi := cont_integrable (μ := (sunHaar N).prod (restHaar N n)) hjoint
+  have hi := YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (μ := (sunHaar N).prod (restHaar N n)) hjoint
   have hI : (∫ u : SUN N, ∫ x, M.incPotential u x*(shiftedPacket R a u^2*φ.wave x^2) ∂restHaar N n ∂(sunHaar N)) ≤
       (∫ x, M.incPotential a x*φ.wave x^2 ∂restHaar N n) +
         ((k:ℝ)*(R^2/(2*(N:ℝ))))*restMass φ := by
@@ -185,7 +181,7 @@ theorem packetLink_energy_bound (M : LocalModel N n r k) (κ J : ℝ) (hJ : 0 �
     have hsum : (fun x => (M.incPotential a x+(k:ℝ)*(R^2/(2*(N:ℝ))))*φ.wave x^2) =
       fun x => M.incPotential a x*φ.wave x^2 + ((k:ℝ)*(R^2/(2*(N:ℝ))))*φ.wave x^2 := by funext x; ring
     have hu := integral_mono hi.integral_prod_right
-      (cont_integrable (((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).add
+      (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).add
         continuous_const).mul (φ.cont.pow 2)))
       (fun x => by
         change (∫ u : SUN N, M.incPotential u x*(shiftedPacket R a u^2*φ.wave x^2) ∂(sunHaar N)) ≤ _
@@ -197,15 +193,15 @@ theorem packetLink_energy_bound (M : LocalModel N n r k) (κ J : ℝ) (hJ : 0 �
       ∫ x, (M.incPotential a x+(k:ℝ)*(R^2/(2*(N:ℝ))))*φ.wave x^2 ∂restHaar N n at hu
     rw [hsum, integral_add (f := fun x => M.incPotential a x*φ.wave x^2)
       (g := fun x => ((k:ℝ)*(R^2/(2*(N:ℝ))))*φ.wave x^2)
-      (cont_integrable ((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).mul (φ.cont.pow 2)))
-      (cont_integrable (continuous_const.mul (φ.cont.pow 2))), integral_const_mul] at hu
+      (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable ((M.continuous_incPotential.comp (continuous_const.prodMk continuous_id)).mul (φ.cont.pow 2)))
+      (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (continuous_const.mul (φ.cont.pow 2))), integral_const_mul] at hu
     exact hu
   unfold fullEnergy
   rw [packetLink_kinetic R hR]
   simp_rw [packetLink_frozen_energy M κ J R hR]
   rw [integral_add (f := fun u : SUN N => shiftedPacket R a u^2*restEnergy M κ J φ)
     (g := fun u => J*(∫ x, M.incPotential u x*(shiftedPacket R a u^2*φ.wave x^2) ∂restHaar N n))
-    (cont_integrable (((shiftedPacket_cont R a).pow 2).mul continuous_const))
+    (YMMassGap.QuantumRigidity.SUNHamiltonianForm.cont_integrable (((shiftedPacket_cont R a).pow 2).mul continuous_const))
     (hi.integral_prod_left.const_mul _), integral_mul_const, shiftedPacket_norm R hR, one_mul, integral_const_mul,
     frozenEnergy_decomp]
   unfold packetCost

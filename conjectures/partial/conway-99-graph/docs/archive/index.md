@@ -62,18 +62,9 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 
 **Programs**
 
-- [`character_periods.py`](../../experiments/character_periods.py)
-- [`dual_ceiling.py`](../../experiments/dual_ceiling.py)
-- [`grid_tiling.py`](../../experiments/grid_tiling.py)
 - [`line_stars.py`](../../experiments/line_stars.py)
-- [`missed_periods.py`](../../experiments/missed_periods.py)
-- [`period_carriers.py`](../../experiments/period_carriers.py)
 - [`period_pencil.py`](../../experiments/period_pencil.py)
-- [`period_split.py`](../../experiments/period_split.py)
 - [`rational_surfaces.py`](../../experiments/rational_surfaces.py)
-- [`rotation_periods.py`](../../experiments/rotation_periods.py)
-- [`surface_cohomology.py`](../../experiments/surface_cohomology.py)
-- [`surface_moves.py`](../../experiments/surface_moves.py)
 - [`tight_sets.py`](../../experiments/tight_sets.py)
 
 ## Binary equations and surfaces
@@ -94,7 +85,6 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 **Programs**
 
 - [`boundary_turns.py`](../../experiments/boundary_turns.py)
-- [`outer_surfaces.py`](../../experiments/outer_surfaces.py)
 - [`square_lifts.py`](../../experiments/square_lifts.py)
 - [`square_residues.py`](../../experiments/square_residues.py)
 - [`square_surfaces.py`](../../experiments/square_surfaces.py)
@@ -131,11 +121,8 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 
 - [`axis_costs.py`](../../experiments/axis_costs.py)
 - [`block_tests.py`](../../experiments/block_tests.py)
-- [`column_extension.py`](../../experiments/column_extension.py)
 - [`edge_readings.py`](../../experiments/edge_readings.py)
-- [`kernel_split.py`](../../experiments/kernel_split.py)
 - [`neighbor_modes.py`](../../experiments/neighbor_modes.py)
-- [`outer_columns.py`](../../experiments/outer_columns.py)
 - [`pair_cuts.py`](../../experiments/pair_cuts.py)
 
 ## Ranks, products and support
@@ -158,25 +145,6 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 - [Vertex relations](vertex_relations.md)
 - [Wedge differences](wedge_differences.md)
 - [Wedge graph](wedge_graph.md)
-
-**Programs**
-
-- [`alternating_triples.py`](../../experiments/alternating_triples.py)
-- [`cubic_pencil.py`](../../experiments/cubic_pencil.py)
-- [`edge_sources.py`](../../experiments/edge_sources.py)
-- [`flag_products.py`](../../experiments/flag_products.py)
-- [`low_rank.py`](../../experiments/low_rank.py)
-- [`mass_spread.py`](../../experiments/mass_spread.py)
-- [`negative_forms.py`](../../experiments/negative_forms.py)
-- [`norton_products.py`](../../experiments/norton_products.py)
-- [`solution_sources.py`](../../experiments/solution_sources.py)
-- [`square_channels.py`](../../experiments/square_channels.py)
-- [`tensor_ranks.py`](../../experiments/tensor_ranks.py)
-- [`triangle_products.py`](../../experiments/triangle_products.py)
-- [`vertex_relations.py`](../../experiments/vertex_relations.py)
-- [`wedge_differences.py`](../../experiments/wedge_differences.py)
-- [`wedge_graph.py`](../../experiments/wedge_graph.py)
-- [`wedge_relations.py`](../../experiments/wedge_relations.py)
 
 ## Incidence, transport and labels
 
@@ -212,13 +180,6 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 - [Triangle slides](triangle_slides.md)
 - [Weighted basis](weighted_basis.md)
 
-**Programs**
-
-- [`anchor_forcing.py`](../../experiments/anchor_forcing.py)
-- [`corner_transfer.py`](../../experiments/corner_transfer.py)
-- [`flag_hierarchy.py`](../../experiments/flag_hierarchy.py)
-- [`hanging_model.py`](../../experiments/hanging_model.py)
-
 ## Method limits and earlier estimates
 
 **Lean**  [KernelBarrier](../../lean/Conway99/KernelBarrier.lean) · [RankBarrier](../../lean/Conway99/RankBarrier.lean) · [EdgeCeiling](../../lean/Conway99/EdgeCeiling.lean)
@@ -240,55 +201,13 @@ Programs are indexed for provenance. Use only structural arguments for Conway 99
 - [Ring patterns](ring_patterns.md)
 - [Triangle energy](triangle_energy.md)
 
-**Programs**
-
-- [`edge_powers.py`](../../experiments/edge_powers.py)
-- [`edge_spectrum.py`](../../experiments/edge_spectrum.py)
-- [`edge_variance.py`](../../experiments/edge_variance.py)
-- [`hanging_moments.py`](../../experiments/hanging_moments.py)
-- [`load_ceiling.py`](../../experiments/load_ceiling.py)
-- [`local_spectrum.sh`](../../experiments/local_spectrum.sh)
-- [`moment_ceiling.py`](../../experiments/moment_ceiling.py)
-- [`moment_limits.py`](../../experiments/moment_limits.py)
-- [`moments_16x16.sh`](../../experiments/moments_16x16.sh)
-- [`moments_20x20.sh`](../../experiments/moments_20x20.sh)
-- [`moments_8x8.sh`](../../experiments/moments_8x8.sh)
-- [`related_moments.py`](../../experiments/related_moments.py)
-- [`theta_bounds.py`](../../experiments/theta_bounds.py)
-- [`word_ceiling.py`](../../experiments/word_ceiling.py)
-
 ## Fixed comparison graphs
 
 **Programs**
 
-- [`graph_switches.py`](../../experiments/graph_switches.py)
-- [`nine_abelian.py`](../../experiments/nine_abelian.py)
 - [`sister_dimensions.py`](../../experiments/sister_dimensions.py)
 - [`sister_graphs.py`](../../experiments/sister_graphs.py)
 
 ## Historical computations
 
-**Programs**
-
-- [`association_scheme.sh`](../../experiments/association_scheme.sh)
-- [`certificate_degrees.py`](../../experiments/certificate_degrees.py)
-- [`count_cases.py`](../../experiments/count_cases.py)
-- [`deletion_bounds.py`](../../experiments/deletion_bounds.py)
-- [`dihedral_orbits.c`](../../experiments/dihedral_orbits.c)
-- [`dihedral_refine.py`](../../experiments/dihedral_refine.py)
-- [`five_vertex_lp.sh`](../../experiments/five_vertex_lp.sh)
-- [`flip_quotient.py`](../../experiments/flip_quotient.py)
-- [`gram_cases.py`](../../experiments/gram_cases.py)
-- [`kernel_cuts.py`](../../experiments/kernel_cuts.py)
-- [`orbit_counts.py`](../../experiments/orbit_counts.py)
-- [`positive_control.sh`](../../experiments/positive_control.sh)
-- [`psd_39.sh`](../../experiments/psd_39.sh)
-- [`rooted_counts.py`](../../experiments/rooted_counts.py)
-- [`search.c`](../../experiments/search.c)
-- [`six_cases.py`](../../experiments/six_cases.py)
-- [`six_orbits.c`](../../experiments/six_orbits.c)
-- [`six_vertex_lp.sh`](../../experiments/six_vertex_lp.sh)
-- [`subgraph_counts.py`](../../experiments/subgraph_counts.py)
-- [`sum_cases.py`](../../experiments/sum_cases.py)
-- [`triple_counts.sh`](../../experiments/triple_counts.sh)
-- [`vertex_counts.sh`](../../experiments/vertex_counts.sh)
+The [archived programs](https://github.com/adambetka2/solved-conjectures/tree/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/) accompany the [earlier calculations](earlier_results.md#computations). The [current diagnostics](../../experiments/) include the scripts for the fixed examples.

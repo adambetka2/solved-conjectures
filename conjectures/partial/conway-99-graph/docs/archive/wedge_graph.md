@@ -93,7 +93,7 @@ on the ranks are still open.
 
 ## Fixed examples
 
-[The program](../../experiments/wedge_graph.py) uses the
+[The program](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/wedge_graph.py) uses the
 [published 243-vertex examples](observation_budget.md#test-on-eight-graphs)
 and the rook graph G0. This is diagnostic work outside Lean. Ranks at the
 primes 1000003 and 65539 agreed. In every row both losses were zero.

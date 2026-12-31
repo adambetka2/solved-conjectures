@@ -10,7 +10,7 @@ The four entries come from four different induced squares. Changing the order wi
 
 ## Fixed examples
 
-The [calculation](../../experiments/wedge_differences.py) works over the fields of orders 1000003 and 65539. It uses the [eight published graphs](observation_budget.md#test-on-eight-graphs) with 243 vertices and the $3\times3$ rook graph G0. It splits the matrices by the free translations already used for [projected columns](period_pencil.md). Only linear algebra on these specified graphs is involved. Both primes gave the same table.
+The [calculation](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/wedge_differences.py) works over the fields of orders 1000003 and 65539. It uses the [eight published graphs](observation_budget.md#test-on-eight-graphs) with 243 vertices and the $3\times3$ rook graph G0. It splits the matrices by the free translations already used for [projected columns](period_pencil.md). Only linear algebra on these specified graphs is involved. Both primes gave the same table.
 
 Write $C$ for the equal-diagonal commuting space including the constant on nonedges and $M$ for the opposite-diagonal mixed space. Write $H=C\cap\ker W_+$. On $H$, $d$ is the rank of the three differences comparing the four values at every row with the first, $e$ the rank of the edge values of $AX$, and $j$ the rank of their differences within triangles.
 

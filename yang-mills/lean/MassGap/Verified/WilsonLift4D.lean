@@ -1,5 +1,7 @@
 module
 
+import all MassGap.QuantumRigidity.SU2DecayONeill
+import all MassGap.QuantumRigidity.SU2VMFPoincare
 public import MassGap.Verified.BeckmannW1
 public import MassGap.QuantumRigidity.SU2DecayONeill
 public import MassGap.QuantumRigidity.AxialBox4D
@@ -56,41 +58,6 @@ private lemma su2ChordDist_le_two_lift (p q : SU2) : su2ChordDist p q ≤ 2 := b
   have hexp : qnormSq (p.1 - q.1) = qnormSq p.1 + qnormSq q.1 - 2 * qdot p.1 q.1 := by
     unfold qnormSq qdot; simp only [Pi.sub_apply]; ring
   rw [hexp, qnormSq_su2, qnormSq_su2]; linarith
-
-private lemma continuous_singleLinkCond_lift {E : Type*} [Fintype E] [DecidableEq E]
-    {S F : (E → SU2) → ℝ} (hS : Continuous S) (hF : Continuous F) (e : E) :
-    Continuous (singleLinkCond S e F) := by
-  have hupd : Continuous (fun p : (E → SU2) × SU2 => Function.update p.1 e p.2) :=
-    continuous_pi fun x => by
-      by_cases hx : x = e
-      · subst hx; simpa using continuous_snd
-      · convert (continuous_apply x).comp continuous_fst using 1; ext p; simp [Function.update, hx]
-  have hS_upd : Continuous (fun p : (E → SU2) × SU2 => Real.exp (S (Function.update p.1 e p.2))) :=
-    (hS.comp hupd).rexp
-  have hF_upd : Continuous (fun p : (E → SU2) × SU2 =>
-      F (Function.update p.1 e p.2) * Real.exp (S (Function.update p.1 e p.2))) :=
-    (hF.comp hupd).mul hS_upd
-  have hnum_cont : Continuous (fun U : E → SU2 =>
-      ∫ u : SU2, F (Function.update U e u) * Real.exp (S (Function.update U e u)) ∂su2Haar) := by
-    obtain ⟨p0, _, hp0⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hF_upd.norm.continuousOn
-    exact continuous_of_dominated
-      (fun U => (hF_upd.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
-      (fun U => Eventually.of_forall fun u => hp0 (Set.mem_univ (U, u)))
-      (integrable_const _)
-      (Eventually.of_forall fun u => hF_upd.comp (continuous_id.prodMk continuous_const))
-  have hden_cont : Continuous (singleLinkZ S e) := by
-    unfold singleLinkZ
-    obtain ⟨p0, _, hp0⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hS_upd.norm.continuousOn
-    exact continuous_of_dominated
-      (fun U => (hS_upd.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
-      (fun U => Eventually.of_forall fun u => hp0 (Set.mem_univ (U, u)))
-      (integrable_const _)
-      (Eventually.of_forall fun u => hS_upd.comp (continuous_id.prodMk continuous_const))
-  have hS_bd : ∃ B : ℝ, ∀ U, |S U| ≤ B := by
-    obtain ⟨U0, _, hU0⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hS.abs.continuousOn
-    exact ⟨|S U0|, fun U => hU0 (Set.mem_univ U)⟩
-  unfold singleLinkCond
-  exact (hden_cont.inv₀ fun U => (singleLinkZ_pos hS.measurable hS_bd e U).ne').mul hnum_cont
 
 private lemma continuous_polyakovLoop4_lift {L T : ℕ} [NeZero L] [NeZero T]
     (z : Fin L × Fin L × Fin L) :
@@ -363,7 +330,7 @@ theorem wilson4D_strong_coupling_decay_two_ninths (L T : ℕ) [NeZero L] [NeZero
         have heStar_notB : eStar ∉ B := (Finset.mem_sdiff.mp heStar_mem).2
         let Fn1 := singleLinkCond S eStar Fn
         let vn1 := dobrushinUpdate C eStar vn
-        refine ⟨Fn1, vn1, continuous_singleLinkCond_lift hS_cont hFn_cont eStar,
+        refine ⟨Fn1, vn1, YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_singleLinkCond_local hS_cont hFn_cont eStar,
           fun U => abs_singleLinkCond_le hS_meas hS_bd hFn_cont.measurable hFn_bd eStar U,
           isChordalLinkLip_singleLinkCond_beckmann hL hT hβ_pos.le hFn_cont hFn_lip eStar,
           (dobrushin_lyapunov_le hα_pos hα_lt (hFn_lip.1 eStar) (hC_nn eStar) (hC_diag eStar)
@@ -608,58 +575,6 @@ private lemma one_le_axialPFWeight_lift {L T : ℕ} [NeZero L] [NeZero T] (e : L
       nlinarith [Real.sqrt_nonneg 10]
     linarith
   · norm_num
-
-private lemma dobrushin_weighted_lyapunov_lift {E : Type*} [Fintype E] [DecidableEq E]
-    {C : E → E → ℝ} {w d v : E → ℝ} {α : ℝ} (hα_pos : 0 < α) (hα_lt : α < 1)
-    {e₀ : E} (hv0 : 0 ≤ v e₀) (hw_nn : ∀ e, 0 ≤ w e) (hC_nn : ∀ e', 0 ≤ C e₀ e')
-    (hC_diag : C e₀ e₀ = 0)
-    (hC_wsum : ∑ e' : E, C e₀ e' * w e' ≤ α * w e₀)
-    (hd_lip : ∀ e', C e₀ e' ≠ 0 → d e' ≤ d e₀ + 1) :
-    let lam := -Real.log α
-    ∑ e' : E, Real.exp (lam * d e') * w e' * dobrushinUpdate C e₀ v e' ≤
-      ∑ e' : E, Real.exp (lam * d e') * w e' * v e' := by
-  intro lam
-  have hlam_pos : 0 < lam := neg_pos.mpr (Real.log_neg hα_pos hα_lt)
-  have hdiff : (∑ e' : E, Real.exp (lam * d e') * w e' * dobrushinUpdate C e₀ v e') -
-      (∑ e' : E, Real.exp (lam * d e') * w e' * v e') =
-      v e₀ * ((∑ e' : E, Real.exp (lam * d e') * w e' * C e₀ e') -
-        Real.exp (lam * d e₀) * w e₀) := by
-    rw [← Finset.sum_sub_distrib]
-    have hpt : ∀ e' : E,
-        Real.exp (lam * d e') * w e' * dobrushinUpdate C e₀ v e' -
-          Real.exp (lam * d e') * w e' * v e' =
-        if e' = e₀ then -(Real.exp (lam * d e₀) * w e₀ * v e₀)
-        else Real.exp (lam * d e') * w e' * (C e₀ e' * v e₀) := fun e' => by
-      by_cases h : e' = e₀
-      · subst h; simp [dobrushinUpdate]
-      · simp [dobrushinUpdate, h]; ring
-    rw [Finset.sum_congr rfl fun e' _ => hpt e', ← Finset.add_sum_erase _ _ (Finset.mem_univ e₀)]
-    simp only [↓reduceIte]
-    have h1 : ∑ e' ∈ Finset.univ.erase e₀,
-        (if e' = e₀ then -(Real.exp (lam * d e₀) * w e₀ * v e₀)
-         else Real.exp (lam * d e') * w e' * (C e₀ e' * v e₀)) =
-        v e₀ * ∑ e' : E, Real.exp (lam * d e') * w e' * C e₀ e' := by
-      rw [Finset.mul_sum, ← Finset.add_sum_erase _ _ (Finset.mem_univ e₀), hC_diag, mul_zero, mul_zero, zero_add]
-      refine Finset.sum_congr rfl fun e' he' => by simp [(Finset.mem_erase.mp he').1]; ring
-    rw [h1]; ring
-  have hbound : ∑ e' : E, Real.exp (lam * d e') * w e' * C e₀ e' ≤ Real.exp (lam * d e₀) * w e₀ := by
-    calc ∑ e' : E, Real.exp (lam * d e') * w e' * C e₀ e'
-        ≤ ∑ e' : E, Real.exp (lam * (d e₀ + 1)) * (C e₀ e' * w e') := by
-          refine Finset.sum_le_sum fun e' _ => ?_
-          by_cases h0 : C e₀ e' = 0
-          · simp [h0]
-          · have h1 := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hd_lip e' h0) hlam_pos.le)
-            have h2 := mul_le_mul_of_nonneg_right h1 (mul_nonneg (hC_nn e') (hw_nn e'))
-            linarith
-      _ = Real.exp (lam * (d e₀ + 1)) * ∑ e' : E, C e₀ e' * w e' := (Finset.mul_sum _ _ _).symm
-      _ ≤ Real.exp (lam * (d e₀ + 1)) * (α * w e₀) := mul_le_mul_of_nonneg_left hC_wsum (Real.exp_pos _).le
-      _ = Real.exp (lam * d e₀) * (Real.exp lam * α) * w e₀ := by
-          rw [mul_add, mul_one, Real.exp_add]; ring
-      _ = Real.exp (lam * d e₀) * w e₀ := by
-          have hexp : Real.exp lam * α = 1 := by
-            dsimp only [lam]; rw [Real.exp_neg, Real.exp_log hα_pos]; exact inv_mul_cancel₀ hα_pos.ne'
-          rw [hexp, mul_one]
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hv0 (sub_nonpos.mpr hbound)]
 
 private lemma isChordalLinkLip_singleLinkCond_axial_beckmann {L T : ℕ} [NeZero L] [NeZero T]
     (hL : 2 ≤ L) (hT : 2 ≤ T) {β : ℝ} (hβ : 0 ≤ β)
@@ -906,10 +821,10 @@ theorem wilson4D_temporal_axial_beckmann_decay (L T : ℕ) [NeZero L] [NeZero T]
         let vn1 := dobrushinUpdate C eStar vn
         have hstep := isChordalLinkLip_singleLinkCond_axial_beckmann hL hT hβ_pos.le
           hFn_cont hFn_lip hFn_free hvn_free eStar heStar_free
-        refine ⟨Fn1, vn1, continuous_singleLinkCond_lift hS_cont hFn_cont eStar,
+        refine ⟨Fn1, vn1, YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_singleLinkCond_local hS_cont hFn_cont eStar,
           fun U => abs_singleLinkCond_le hS_meas hS_bd hFn_cont.measurable hFn_bd eStar U,
           hstep.1, hstep.2.1, hstep.2.2,
-          (dobrushin_weighted_lyapunov_lift hα_pos hα_lt (hFn_lip.1 eStar)
+          (YMMassGap.QuantumRigidity.Sharp4DSU2DecayAndOneill.dobrushin_weighted_lyapunov_le hα_pos hα_lt (hFn_lip.1 eStar)
             (fun e => (axialPFWeight_pos_lift e).le) (hC_nn eStar) (hC_diag eStar)
             (hC_wsum eStar) (hd_lip eStar)).trans hlyap, ?_, ?_⟩
         · have hstep_sum : ∑ e' ∈ restFree, axialPFWeight e' * vn1 e' ≤
@@ -1312,7 +1227,7 @@ theorem openTime_wilson4D_temporal_gauge_decay_two_sevenths (L T : ℕ) [NeZero 
         have heStar_notB : eStar ∉ B := (Finset.mem_sdiff.mp heStar_mem).2
         let Fn1 := singleLinkCond S eStar Fn
         let vn1 := dobrushinUpdate (axialBeckmannMatrix β) eStar vn
-        refine ⟨Fn1, vn1, continuous_singleLinkCond_lift hS_c hFn_c eStar,
+        refine ⟨Fn1, vn1, YMMassGap.QuantumRigidity.SU2VMFPoincare.continuous_singleLinkCond_local hS_c hFn_c eStar,
           fun U => abs_singleLinkCond_le hS_c.measurable hS_bd hFn_c.measurable hFn_bd eStar U,
           isAxialChordalLip_singleLinkCond_beckmann hL hβ_pos.le hFn_c hFn_lip eStar, ?_, ?_, ?_⟩
         · have hstep : ∑ e' : SpatialLink4 L T, Real.exp (lam * d e') * vn1 e' ≤

@@ -1,5 +1,7 @@
 module
 
+import all MassGap.QuantumRigidity.DoubleDecimation4D
+
 public import MassGap.NonabelianRigidity.SU2ChordalW1
 public import MassGap.QuantumRigidity.DoubleDecimation4D
 public import MassGap.QuantumRigidity.SU2VMFPoincare
@@ -7,7 +9,7 @@ public import MassGap.QuantumRigidity.SU2VMFPoincare
 @[expose] public section
 noncomputable section
 set_option autoImplicit false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4800000
 
 open scoped BigOperators Topology RealInnerProductSpace intervalIntegral
 open Set Real Filter Topology Metric MeasureTheory
@@ -2890,7 +2892,7 @@ private lemma isOpenPosMeasure_piHaar {E : Type*} [Fintype E] :
     apply hsub
     intro i hi
     have hgi := hg i (Set.mem_univ i)
-    rwa [if_pos (show i ∈ I from hi)] at hgi
+    simpa only [if_pos (show i ∈ I from hi)] using hgi
   have hpos_i : ∀ i : E, su2Haar (if i ∈ I then t i else Set.univ) ≠ 0 := fun i => by
     split_ifs with hi
     · exact (ht i hi).1.measure_ne_zero su2Haar ⟨f i, (ht i hi).2⟩
@@ -4333,7 +4335,7 @@ private lemma su2_cov_qdot_axis_diag {κ : ℝ} (hκ : 0 ≤ κ) (W D : Fin 4 �
             have hd : ∀ θ ∈ uIcc (0 : ℝ) Real.pi, HasDerivAt (fun x => (1 / 4 : ℝ) * Real.sin (2 * x))
                 ((1 / 2 : ℝ) * Real.cos (2 * θ)) θ := fun θ _ => by
               have h1 : HasDerivAt (fun x : ℝ => 2 * x) 2 θ := by simpa using (hasDerivAt_id θ).const_mul 2
-              convert ((Real.hasDerivAt_sin (2 * θ)).comp θ h1).const_mul (1 / 4 : ℝ) using 1; ring
+              convert ((Real.hasDerivAt_sin (2 * θ)).comp θ h1).const_mul (1 / 4 : ℝ) using 1 <;> first | rfl | ring
             rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
               ((continuous_const.mul (Real.continuous_cos.comp (continuous_const.mul continuous_id))).intervalIntegrable _ _)]
             simp [Real.sin_two_pi, Real.sin_zero]
@@ -4373,7 +4375,7 @@ private lemma su2_cov_qdot_axis_diag {κ : ℝ} (hκ : 0 ≤ κ) (W D : Fin 4 �
             have hd : ∀ θ ∈ uIcc (0 : ℝ) Real.pi, HasDerivAt (fun x => -(1 / 4 : ℝ) * Real.sin (2 * x))
                 (-(1 / 2 : ℝ) * Real.cos (2 * θ)) θ := fun θ _ => by
               have h1 : HasDerivAt (fun x : ℝ => 2 * x) 2 θ := by simpa using (hasDerivAt_id θ).const_mul 2
-              convert ((Real.hasDerivAt_sin (2 * θ)).comp θ h1).const_mul (-(1 / 4 : ℝ)) using 1; ring
+              convert ((Real.hasDerivAt_sin (2 * θ)).comp θ h1).const_mul (-(1 / 4 : ℝ)) using 1 <;> first | rfl | ring
             rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
               ((continuous_const.mul (Real.continuous_cos.comp (continuous_const.mul continuous_id))).intervalIntegrable _ _)]
             simp [Real.sin_two_pi, Real.sin_zero]
@@ -4381,11 +4383,11 @@ private lemma su2_cov_qdot_axis_diag {κ : ℝ} (hκ : 0 ≤ κ) (W D : Fin 4 �
             have hd : ∀ θ ∈ uIcc (0 : ℝ) Real.pi, HasDerivAt (fun x => (1 / 32 : ℝ) * Real.sin (4 * x))
                 ((1 / 8 : ℝ) * Real.cos (4 * θ)) θ := fun θ _ => by
               have h1 : HasDerivAt (fun x : ℝ => 4 * x) 4 θ := by simpa using (hasDerivAt_id θ).const_mul 4
-              convert ((Real.hasDerivAt_sin (4 * θ)).comp θ h1).const_mul (1 / 32 : ℝ) using 1; ring
+              convert ((Real.hasDerivAt_sin (4 * θ)).comp θ h1).const_mul (1 / 32 : ℝ) using 1 <;> first | rfl | ring
             rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
               ((continuous_const.mul (Real.continuous_cos.comp (continuous_const.mul continuous_id))).intervalIntegrable _ _)]
             have hs4p : Real.sin (4 * Real.pi) = 0 := by
-              rw [show 4 * Real.pi = ((2 : ℕ) : ℝ) * (2 * Real.pi) by norm_num; ring]; exact Real.sin_nat_mul_two_pi 2
+              rw [show 4 * Real.pi = 2 * (2 * Real.pi) by ring, Real.sin_two_mul, Real.sin_two_pi]; ring
             simp [hs4p, Real.sin_zero]
           rw [h20, h40]; ring
         linarith
@@ -4932,13 +4934,13 @@ private lemma psiSU2_tangent_sandwich_sharp_R5 {β : ℝ} (hβ_pos : 0 < β) (h�
     rw [hpow]; nlinarith [sq_nonneg (β ^ 2)]
 
   by_cases hrR1 : rR ≤ 1
-  · have hS5_le : S5 ≤ 7 / 2 := by
+  · have hS5_le : S5 ≤ 4 := by
       dsimp only [S5]; exact Real.sqrt_le_iff.mpr ⟨by norm_num, by nlinarith⟩
-    have hden_le : (S5 + 3) * (1 + S5) ^ 2 ≤ 150 := by
+    have hden_le : (S5 + 3) * (1 + S5) ^ 2 ≤ 175 := by
       have hS5_nn : 0 ≤ S5 := Real.sqrt_nonneg _
-      have hsq1 : (1 + S5) ^ 2 ≤ (9 / 2) ^ 2 := by nlinarith
+      have hsq1 : (1 + S5) ^ 2 ≤ (5) ^ 2 := by nlinarith
       have h1 : 0 ≤ S5 + 3 := by linarith
-      nlinarith [mul_le_mul (show S5 + 3 ≤ 13 / 2 by linarith) hsq1 (sq_nonneg (1 + S5)) (by norm_num : (0 : ℝ) ≤ 13 / 2)]
+      nlinarith [mul_le_mul (show S5 + 3 ≤ 7 by linarith) hsq1 (sq_nonneg (1 + S5)) (by norm_num : (0 : ℝ) ≤ 7)]
     have hrR2_le1 : rR ^ 2 ≤ 1 := by nlinarith
     have h1 : (1 / 384 : ℝ) * (s - s0) ^ 2 ≤ (1 / 96 : ℝ) * β ^ 4 := by nlinarith [sq_nonneg (β ^ 2)]
     have h2 : (1 / 96 : ℝ) * β ^ 4 ≤ 25 * β ^ 4 / ((S5 + 3) * (1 + S5) ^ 2) := by
@@ -5037,14 +5039,14 @@ private lemma psiSU2_tangent_sandwich_sharp_R5 {β : ℝ} (hβ_pos : 0 < β) (h�
           convert h1 using 1; norm_num; ring
         have hS_d : HasDerivAt Sfun (β ^ 2 * (t - 1) / Sfun t) t := by
           have h1 := (Real.hasDerivAt_sqrt hpos_in.ne').comp t hinner
-          dsimp only [Sfun]; convert h1 using 1; field_simp [hSt_pos.ne']
+          convert h1 using 1 <;> first | rfl | (dsimp only [Sfun]; field_simp <;> ring)
         have hden_d : HasDerivAt (fun x => (Sfun x + 3) * (1 + Sfun x) ^ 2)
             ((3 * Sfun t + 7) * (1 + Sfun t) * (β ^ 2 * (t - 1) / Sfun t)) t := by
           have h1 := hS_d.add_const 3
           have h2 := (hS_d.const_add 1).pow 2
           convert h1.mul h2 using 1; norm_num; ring
         have ht2_d : HasDerivAt (fun x : ℝ => x ^ 2) (2 * t) t := by
-          simpa using (hasDerivAt_id t).pow 2
+          simpa using hasDerivAt_pow 2 t
         have hden_pos : 0 < (Sfun t + 3) * (1 + Sfun t) ^ 2 := by positivity
         convert ht2_d.div hden_d hden_pos.ne' using 1
         have h1S : 0 < 1 + Sfun t := by linarith
@@ -5077,8 +5079,8 @@ private lemma psiSU2_tangent_sandwich_sharp_R5 {β : ℝ} (hβ_pos : 0 < β) (h�
         have hM_nn : 0 ≤ M / 2 := by dsimp only [M]; positivity
         calc (M / 2) * (s - s0) ^ 2 ≤ (M / 2) * (4 * β ^ 4 * rR ^ 2) := mul_le_mul_of_nonneg_left hsq_diff hM_nn
           _ = β ^ 4 * gfun rR := by
-              have hSr_eq : Sr = Sfun rR := by dsimp only [Sr, Sfun, sMin]; rfl
-              dsimp only [M, gfun]; rw [hSr_eq]; ring
+              have hSr_eq : Sr = Sfun rR := by dsimp only [Sr, Sfun, sMin]
+              dsimp only [M, gfun]; rw [hSr_eq]; field_simp <;> ring
       have h5 : β ^ 4 * gfun 5 = 25 * β ^ 4 / ((S5 + 3) * (1 + S5) ^ 2) := by
         dsimp only [gfun, Sfun, S5]
         rw [show (5 - 1 : ℝ) ^ 2 = 16 by norm_num, mul_comm (β ^ 2) 16]; ring
@@ -5496,7 +5498,7 @@ theorem decimated_singleLink_chordal_w1_bhatia_davis_scaled {β C_slot : ℝ}
           ((((hg_cont.sub continuous_const).mul (hres_cont.sub continuous_const)).mul (hΦ_cont t).rexp).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))]
         congr 1; funext u
         have hrew : hterm t k u - mH = (β ^ 2 * lamMid) * (qdot u.1 (W k) - mW) + (res u - mR) := by
-          have : mH = (β ^ 2 * lamMid) * mW + mR := by dsimp only [mH, mW, mR]; rw [hmean_sum, hmean_lin]
+          have : mH = (β ^ 2 * lamMid) * mW + mR := by rw [hmean_sum, hmean_lin]
           dsimp only [res, lin]; linarith
         rw [hrew]; ring
 
@@ -5578,7 +5580,8 @@ theorem decimated_singleLink_chordal_w1_bhatia_davis_scaled {β C_slot : ℝ}
                 s ^ 2 * ((∫ u, A u ^ 2 * Real.exp (Φ t u) ∂su2Haar) / su2TiltedZ (Φ t)) +
                 2 * s * ((∫ u, A u * B u * Real.exp (Φ t u) ∂su2Haar) / su2TiltedZ (Φ t)) +
                 (∫ u, B u ^ 2 * Real.exp (Φ t u) ∂su2Haar) / su2TiltedZ (Φ t) := by ring
-            linarith
+            rw [hrew] at hnn
+            exact hnn
           by_cases hA0 : su2TiltedVar (Φ t) g = 0
           · have hlin : ∀ s : ℝ, 0 ≤ 2 * s * su2TiltedExpect (Φ t) (fun u => A u * B u) +
                 su2TiltedVar (Φ t) res := fun s => by simpa [hA0] using hquad s
@@ -5651,7 +5654,7 @@ private lemma exp_le_inv_cubic {x : ℝ} (hx : 0 ≤ x) (hden : 0 < 1 - x + x ^ 
       have h2 : HasDerivAt (fun s : ℝ => 1 - s + s ^ 2 / 2) (-1 + t) t := by
         have ha : HasDerivAt (fun s : ℝ => 1 - s) (-1) t := (hasDerivAt_id t).const_sub 1
         have hb : HasDerivAt (fun s : ℝ => s ^ 2 / 2) t t := by
-          have hb1 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by simpa using (hasDerivAt_id t).pow 2
+          have hb1 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by simpa using hasDerivAt_pow 2 t
           convert hb1.div_const 2 using 1; ring
         exact ha.add hb
       convert h1.sub h2 using 1; ring
@@ -5672,10 +5675,10 @@ private lemma exp_le_inv_cubic {x : ℝ} (hx : 0 ≤ x) (hden : 0 < 1 - x + x ^ 
       have h2 : HasDerivAt (fun s : ℝ => 1 - s + s ^ 2 / 2 - s ^ 3 / 6) (-1 + t - t ^ 2 / 2) t := by
         have ha : HasDerivAt (fun s : ℝ => 1 - s) (-1) t := (hasDerivAt_id t).const_sub 1
         have hb : HasDerivAt (fun s : ℝ => s ^ 2 / 2) t t := by
-          have hb1 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by simpa using (hasDerivAt_id t).pow 2
+          have hb1 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by simpa using hasDerivAt_pow 2 t
           convert hb1.div_const 2 using 1; ring
         have hc : HasDerivAt (fun s : ℝ => s ^ 3 / 6) (t ^ 2 / 2) t := by
-          have hc1 : HasDerivAt (fun s : ℝ => s ^ 3) (3 * t ^ 2) t := by simpa using (hasDerivAt_id t).pow 3
+          have hc1 : HasDerivAt (fun s : ℝ => s ^ 3) (3 * t ^ 2) t := by simpa using hasDerivAt_pow 3 t
           convert hc1.div_const 6 using 1; ring
         exact (ha.add hb).sub hc
       convert h1.sub h2 using 1; dsimp only [h]; ring
@@ -5768,19 +5771,19 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
         have hS_d : HasDerivAt Sf (8 / Sf t) t := by
           have hi : HasDerivAt (fun x : ℝ => 9 + 16 * x) 16 t := by
             simpa using ((hasDerivAt_id t).const_mul 16).const_add 9
-          convert (Real.hasDerivAt_sqrt hpos_in.ne').comp t hi using 1
-          field_simp [hSt_pos.ne']
+          convert (Real.hasDerivAt_sqrt hpos_in.ne').comp t hi using 1 <;> first | rfl | skip
+          dsimp only [Sf]; ring
         have hden_d : HasDerivAt (fun x => (Sf x + 3) * (1 + Sf x) ^ 2)
             ((3 * Sf t + 7) * (1 + Sf t) * (8 / Sf t)) t := by
           convert (hS_d.add_const 3).mul ((hS_d.const_add 1).pow 2) using 1; norm_num; ring
         have hnum_d : HasDerivAt (fun x : ℝ => 150 * x ^ 2) (300 * t) t := by
-          have h1 := ((hasDerivAt_id t).pow 2).const_mul (150 : ℝ)
+          have h1 := ((hasDerivAt_id' t).pow 2).const_mul (150 : ℝ)
           convert h1 using 1; norm_num; ring
         have hden_pos : 0 < (Sf t + 3) * (1 + Sf t) ^ 2 := by positivity
         convert hnum_d.div hden_d hden_pos.ne' using 1
         have h1S : 0 < 1 + Sf t := by linarith
         have hS3 : 0 < Sf t + 3 := by linarith
-        field_simp [hSt_pos.ne', h1S.ne', hS3.ne']
+        field_simp [hSt_pos.ne', h1S.ne', hS3.ne'] <;> ring
       have hm := monotoneOn_of_deriv_nonneg (convex_Icc 0 s_max)
         (fun t ht => (hderiv t ht).continuousAt.continuousWithinAt)
         (fun t ht => (hderiv t (interior_subset ht)).differentiableAt.differentiableWithinAt)
@@ -5810,7 +5813,7 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
     have h2 := exp_le_inv_cubic (x := 2463 / 100000) (by norm_num) (by norm_num)
     have h3 : 1 / (1 - (2463 / 100000 : ℝ) + (2463 / 100000) ^ 2 / 2 - (2463 / 100000) ^ 3 / 6) ≤ eE_hi := by
       dsimp only [eE_hi]; norm_num
-    linarith
+    exact h1.trans (h2.trans h3)
   set s3_hi : ℝ := 14434 / 100000
   have hs3_le : 1 / (4 * Real.sqrt 3) ≤ s3_hi := by
     rw [div_le_iff₀ (by positivity)]
@@ -5857,8 +5860,9 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
       have h1 : (eE - 1) / (4 * Real.sqrt 3) ≤ (eE - 1) * s3_hi := by
         rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left hs3_le (by linarith)
       dsimp only [A_c]; have : 0 ≤ s3_hi := by dsimp only [s3_hi]; norm_num
-      nlinarith
-    have hB_le : eE / 3 ≤ B_c := by dsimp only [B_c]; linarith
+      exact add_le_add (div_le_div_of_nonneg_right (add_le_add heE_le le_rfl) (by norm_num))
+        (h1.trans (mul_le_mul_of_nonneg_right (sub_le_sub heE_le le_rfl) this))
+    have hB_le : eE / 3 ≤ B_c := div_le_div_of_nonneg_right heE_le (by norm_num)
     have hrew : ((eE + 1) / 8 + (eE - 1) / (4 * Real.sqrt 3)) * ((lamHi + lamLo) / 2) +
         (eE / 3) * ((lamHi - lamLo) / 2) ≤ A_c * ((lamHi + lamLo) / 2) + B_c * ((lamHi - lamLo) / 2) :=
       add_le_add (mul_le_mul_of_nonneg_right hA_le (by linarith)) (mul_le_mul_of_nonneg_right hB_le (by linarith))
@@ -5915,9 +5919,9 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
         have hterm3 : (q_c * dc * y ^ 2) * (s_max ^ 2 + s_max * s + s ^ 2) ≤ 1 / 20 := by
           have ha : q_c * dc * y ^ 2 ≤ 16 / 1000 := by nlinarith
           have hb : 0 ≤ q_c * dc * y ^ 2 := by positivity
-          nlinarith
+          exact (mul_le_mul ha (hss.trans hsm2) (by positivity) (by norm_num)).trans (by norm_num)
         linarith
-      nlinarith
+      apply sub_nonneg.mp; rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hs_le) hfac
     have hmono_y : s_max * ((p_c - q_c) / 4 + q_c * s_max * y / 32 - q_c * dc * s_max ^ 2 * y ^ 2) ≤
         s_max * ((p_c - q_c) / 4 + q_c * s_max * 4 / 32 - q_c * dc * s_max ^ 2 * 16) := by
       refine mul_le_mul_of_nonneg_left ?_ (by dsimp only [s_max]; positivity)
@@ -5984,10 +5988,12 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
         have hc0_lo : (6 / 100 : ℝ) ≤ c0 := by dsimp only [c0]; rw [hp_val, hq_val]; norm_num
         have hfac : 0 ≤ c0 + c1 * (s_max + s) + c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
           have h1 : -(1 / 100 : ℝ) * (2 * s_max) ≤ c1 * (s_max + s) := by nlinarith
-          have h2 : -(1 / 50 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by nlinarith
+          have h2 : -(1 / 50 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
+            have hss : s_max ^ 2 + s_max * s + s ^ 2 ≤ 3 * s_max ^ 2 := by nlinarith
+            exact le_trans (mul_le_mul_of_nonpos_left hss (by norm_num)) (mul_le_mul_of_nonneg_right hc2_lo (by positivity))
           have hsm : s_max = 9 / 64 := by dsimp only [s_max]; norm_num
-          rw [hsm] at h1 h2; linarith
-        nlinarith
+          rw [hsm] at h1 h2 ⊢; linarith only [h1,h2,hc0_lo]
+        apply sub_nonneg.mp; rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hs_le) hfac
       have hpoly : s_max * (c0 + c1 * s_max + c2 * s_max ^ 2) ≤ C_slot := by
         set u : ℝ := rR - 2
         have hu_lo : -1 ≤ u := by dsimp only [u]; linarith
@@ -6022,13 +6028,17 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
               rw [abs_mul]; exact (mul_le_mul hb3a hu3 (abs_nonneg _) (by norm_num))
             linarith [(abs_le.mp hmul).1]
           have h2 : -(2 / 1000000 : ℝ) * u ^ 2 ≤ b4 * u ^ 4 := by
-            have : u ^ 4 ≤ u ^ 2 := by nlinarith [sq_nonneg u]
-            nlinarith [sq_nonneg u]
+            have : u ^ 4 ≤ u ^ 2 := by
+              have h : u ^ 2 ≤ 1 := by nlinarith only [hu_lo, hu_hi]
+              nlinarith only [mul_le_mul_of_nonneg_right h (sq_nonneg u)]
+            linarith only [this,mul_le_mul_of_nonneg_right hb4 (show 0 ≤ u ^ 4 by positivity)]
           linarith
         have hquad : 0 ≤ b0 + b1 * u + (b2 - 4 / 1000000) * u ^ 2 := by
           have hdisc : b1 ^ 2 ≤ 4 * b0 * (b2 - 4 / 1000000) := by nlinarith [hb0, hb1.1, hb1.2, hb2]
           nlinarith [sq_nonneg (2 * (b2 - 4 / 1000000) * u + b1)]
-        linarith
+        apply sub_nonneg.mp; rw [hexp]
+        change 0 ≤ b0 + b1 * u + b2 * u ^ 2 + b3 * u ^ 3 + b4 * u ^ 4
+        linear_combination hquad + htail
       linarith
     ·
       push Not at hR2
@@ -6073,10 +6083,12 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
         have hc0_lo : (6 / 100 : ℝ) ≤ c0 := by dsimp only [c0]; rw [hp_val, hq_val]; norm_num
         have hfac : 0 ≤ c0 + c1 * (s_max + s) + c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
           have h1 : -(1 / 20 : ℝ) * (2 * s_max) ≤ c1 * (s_max + s) := by nlinarith
-          have h2 : -(1 / 8 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by nlinarith
+          have h2 : -(1 / 8 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
+            have hss : s_max ^ 2 + s_max * s + s ^ 2 ≤ 3 * s_max ^ 2 := by nlinarith
+            exact le_trans (mul_le_mul_of_nonpos_left hss (by norm_num)) (mul_le_mul_of_nonneg_right hc2_lo (by positivity))
           have hsm : s_max = 9 / 64 := by dsimp only [s_max]; norm_num
-          rw [hsm] at h1 h2; linarith
-        nlinarith
+          rw [hsm] at h1 h2 ⊢; linarith only [h1,h2,hc0_lo]
+        apply sub_nonneg.mp; rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hs_le) hfac
       have hpoly : s_max * (c0 + c1 * s_max + c2 * s_max ^ 2) ≤ C_slot := by
         set u : ℝ := rR - 5 / 2
         have hu_nn : 0 ≤ u := by dsimp only [u]; linarith
@@ -6103,10 +6115,17 @@ theorem bhatia_davis_cert_periodic_3_8 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : �
         have hb3 : -(1 / 1000000 : ℝ) ≤ b3 := by dsimp only [b3, dl, dc, s_max]; rw [hp_val, hq_val]; norm_num
         have hb4 : -(1 / 1000000 : ℝ) ≤ b4 := by dsimp only [b4, dl, dc, s_max]; rw [hp_val, hq_val]; norm_num
         have htail : -(10 / 1000000 : ℝ) * u ^ 2 ≤ b3 * u ^ 3 + b4 * u ^ 4 := by
-          have hu3 : u ^ 3 ≤ (5 / 2 : ℝ) * u ^ 2 := by nlinarith [sq_nonneg u]
-          have hu4 : u ^ 4 ≤ (25 / 4 : ℝ) * u ^ 2 := by nlinarith [sq_nonneg u]
-          nlinarith [sq_nonneg u]
-        nlinarith [sq_nonneg u, mul_nonneg hb1 hu_nn]
+          have hu3 : u ^ 3 ≤ (5 / 2 : ℝ) * u ^ 2 := by nlinarith only [mul_le_mul_of_nonneg_right hu_hi (sq_nonneg u)]
+          have hu4 : u ^ 4 ≤ (25 / 4 : ℝ) * u ^ 2 := by
+            have h : u ^ 2 ≤ 25 / 4 := by nlinarith only [hu_nn,hu_hi]
+            nlinarith only [mul_le_mul_of_nonneg_right h (sq_nonneg u)]
+          linarith only [sq_nonneg u, hu3, hu4, mul_le_mul_of_nonneg_right hb3 (show 0 ≤ u ^ 3 by positivity), mul_le_mul_of_nonneg_right hb4 (show 0 ≤ u ^ 4 by positivity)]
+        apply sub_nonneg.mp; rw [hexp]
+        change 0 ≤ b0 + b1 * u + b2 * u ^ 2 + b3 * u ^ 3 + b4 * u ^ 4
+        have hmain := mul_le_mul_of_nonneg_right
+          (show (10 / 1000000 : ℝ) ≤ b2 from le_trans (by norm_num) hb2) (sq_nonneg u)
+        have hlin := mul_nonneg hb1 hu_nn
+        linear_combination hb0 + hlin + hmain + htail
       linarith
 
 def cSlotOpenBox41 : ℝ := 1 / 90 - 1 / 1000000
@@ -6138,19 +6157,19 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
         have hS_d : HasDerivAt Sf (8 / Sf t) t := by
           have hi : HasDerivAt (fun x : ℝ => 9 + 16 * x) 16 t := by
             simpa using ((hasDerivAt_id t).const_mul 16).const_add 9
-          convert (Real.hasDerivAt_sqrt hpos_in.ne').comp t hi using 1
-          field_simp [hSt_pos.ne']
+          convert (Real.hasDerivAt_sqrt hpos_in.ne').comp t hi using 1 <;> first | rfl | skip
+          dsimp only [Sf]; ring
         have hden_d : HasDerivAt (fun x => (Sf x + 3) * (1 + Sf x) ^ 2)
             ((3 * Sf t + 7) * (1 + Sf t) * (8 / Sf t)) t := by
           convert (hS_d.add_const 3).mul ((hS_d.const_add 1).pow 2) using 1; norm_num; ring
         have hnum_d : HasDerivAt (fun x : ℝ => 150 * x ^ 2) (300 * t) t := by
-          have h1 := ((hasDerivAt_id t).pow 2).const_mul (150 : ℝ)
+          have h1 := ((hasDerivAt_id' t).pow 2).const_mul (150 : ℝ)
           convert h1 using 1; norm_num; ring
         have hden_pos : 0 < (Sf t + 3) * (1 + Sf t) ^ 2 := by positivity
         convert hnum_d.div hden_d hden_pos.ne' using 1
         have h1S : 0 < 1 + Sf t := by linarith
         have hS3 : 0 < Sf t + 3 := by linarith
-        field_simp [hSt_pos.ne', h1S.ne', hS3.ne']
+        field_simp [hSt_pos.ne', h1S.ne', hS3.ne'] <;> ring
       have hm := monotoneOn_of_deriv_nonneg (convex_Icc 0 s_max)
         (fun t ht => (hderiv t ht).continuousAt.continuousWithinAt)
         (fun t ht => (hderiv t (interior_subset ht)).differentiableAt.differentiableWithinAt)
@@ -6180,7 +6199,7 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
     have h2 := exp_le_inv_cubic (x := 339 / 10000) (by norm_num) (by norm_num)
     have h3 : 1 / (1 - (339 / 10000 : ℝ) + (339 / 10000) ^ 2 / 2 - (339 / 10000) ^ 3 / 6) ≤ eE_hi := by
       dsimp only [eE_hi]; norm_num
-    linarith
+    exact h1.trans (h2.trans h3)
   set s3_hi : ℝ := 14434 / 100000
   have hs3_le : 1 / (4 * Real.sqrt 3) ≤ s3_hi := by
     rw [div_le_iff₀ (by positivity)]
@@ -6227,8 +6246,9 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
       have h1 : (eE - 1) / (4 * Real.sqrt 3) ≤ (eE - 1) * s3_hi := by
         rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left hs3_le (by linarith)
       dsimp only [A_c]; have : 0 ≤ s3_hi := by dsimp only [s3_hi]; norm_num
-      nlinarith
-    have hB_le : eE / 3 ≤ B_c := by dsimp only [B_c]; linarith
+      exact add_le_add (div_le_div_of_nonneg_right (add_le_add heE_le le_rfl) (by norm_num))
+        (h1.trans (mul_le_mul_of_nonneg_right (sub_le_sub heE_le le_rfl) this))
+    have hB_le : eE / 3 ≤ B_c := div_le_div_of_nonneg_right heE_le (by norm_num)
     have hrew : ((eE + 1) / 8 + (eE - 1) / (4 * Real.sqrt 3)) * ((lamHi + lamLo) / 2) +
         (eE / 3) * ((lamHi - lamLo) / 2) ≤ A_c * ((lamHi + lamLo) / 2) + B_c * ((lamHi - lamLo) / 2) :=
       add_le_add (mul_le_mul_of_nonneg_right hA_le (by linarith)) (mul_le_mul_of_nonneg_right hB_le (by linarith))
@@ -6285,9 +6305,9 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
         have hterm3 : (q_c * dc * y ^ 2) * (s_max ^ 2 + s_max * s + s ^ 2) ≤ 1 / 20 := by
           have ha : q_c * dc * y ^ 2 ≤ 16 / 1000 := by nlinarith
           have hb : 0 ≤ q_c * dc * y ^ 2 := by positivity
-          nlinarith
+          exact (mul_le_mul ha (hss.trans hsm2) (by positivity) (by norm_num)).trans (by norm_num)
         linarith
-      nlinarith
+      apply sub_nonneg.mp; rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hs_le) hfac
     have hmono_y : s_max * ((p_c - q_c) / 4 + q_c * s_max * y / 32 - q_c * dc * s_max ^ 2 * y ^ 2) ≤
         s_max * ((p_c - q_c) / 4 + q_c * s_max * 4 / 32 - q_c * dc * s_max ^ 2 * 16) := by
       refine mul_le_mul_of_nonneg_left ?_ (by dsimp only [s_max]; positivity)
@@ -6354,10 +6374,12 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
         have hc0_lo : (6 / 100 : ℝ) ≤ c0 := by dsimp only [c0]; rw [hp_val, hq_val]; norm_num
         have hfac : 0 ≤ c0 + c1 * (s_max + s) + c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
           have h1 : -(1 / 100 : ℝ) * (2 * s_max) ≤ c1 * (s_max + s) := by nlinarith
-          have h2 : -(1 / 50 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by nlinarith
+          have h2 : -(1 / 50 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
+            have hss : s_max ^ 2 + s_max * s + s ^ 2 ≤ 3 * s_max ^ 2 := by nlinarith
+            exact le_trans (mul_le_mul_of_nonpos_left hss (by norm_num)) (mul_le_mul_of_nonneg_right hc2_lo (by positivity))
           have hsm : s_max = 1681 / 10000 := by dsimp only [s_max]; norm_num
-          rw [hsm] at h1 h2; linarith
-        nlinarith
+          rw [hsm] at h1 h2 ⊢; linarith only [h1,h2,hc0_lo]
+        apply sub_nonneg.mp; rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hs_le) hfac
       have hpoly : s_max * (c0 + c1 * s_max + c2 * s_max ^ 2) ≤ C_slot := by
         set u : ℝ := rR - 2
         have hu_lo : -1 ≤ u := by dsimp only [u]; linarith
@@ -6392,13 +6414,17 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
               rw [abs_mul]; exact (mul_le_mul hb3a hu3 (abs_nonneg _) (by norm_num))
             linarith [(abs_le.mp hmul).1]
           have h2 : -(2 / 1000000 : ℝ) * u ^ 2 ≤ b4 * u ^ 4 := by
-            have : u ^ 4 ≤ u ^ 2 := by nlinarith [sq_nonneg u]
-            nlinarith [sq_nonneg u]
+            have : u ^ 4 ≤ u ^ 2 := by
+              have h : u ^ 2 ≤ 1 := by nlinarith only [hu_lo, hu_hi]
+              nlinarith only [mul_le_mul_of_nonneg_right h (sq_nonneg u)]
+            linarith only [this,mul_le_mul_of_nonneg_right hb4 (show 0 ≤ u ^ 4 by positivity)]
           linarith
         have hquad : 0 ≤ b0 + b1 * u + (b2 - 5 / 1000000) * u ^ 2 := by
           have hdisc : b1 ^ 2 ≤ 4 * b0 * (b2 - 5 / 1000000) := by nlinarith [hb0, hb1.1, hb1.2, hb2]
           nlinarith [sq_nonneg (2 * (b2 - 5 / 1000000) * u + b1)]
-        linarith
+        apply sub_nonneg.mp; rw [hexp]
+        change 0 ≤ b0 + b1 * u + b2 * u ^ 2 + b3 * u ^ 3 + b4 * u ^ 4
+        linear_combination hquad + htail
       linarith
     ·
       push Not at hR2
@@ -6443,10 +6469,12 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
         have hc0_lo : (6 / 100 : ℝ) ≤ c0 := by dsimp only [c0]; rw [hp_val, hq_val]; norm_num
         have hfac : 0 ≤ c0 + c1 * (s_max + s) + c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
           have h1 : -(1 / 20 : ℝ) * (2 * s_max) ≤ c1 * (s_max + s) := by nlinarith
-          have h2 : -(1 / 8 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by nlinarith
+          have h2 : -(1 / 8 : ℝ) * (3 * s_max ^ 2) ≤ c2 * (s_max ^ 2 + s_max * s + s ^ 2) := by
+            have hss : s_max ^ 2 + s_max * s + s ^ 2 ≤ 3 * s_max ^ 2 := by nlinarith
+            exact le_trans (mul_le_mul_of_nonpos_left hss (by norm_num)) (mul_le_mul_of_nonneg_right hc2_lo (by positivity))
           have hsm : s_max = 1681 / 10000 := by dsimp only [s_max]; norm_num
-          rw [hsm] at h1 h2; linarith
-        nlinarith
+          rw [hsm] at h1 h2 ⊢; linarith only [h1,h2,hc0_lo]
+        apply sub_nonneg.mp; rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hs_le) hfac
       have hpoly : s_max * (c0 + c1 * s_max + c2 * s_max ^ 2) ≤ C_slot := by
         set u : ℝ := rR - 5 / 2
         have hu_nn : 0 ≤ u := by dsimp only [u]; linarith
@@ -6473,10 +6501,17 @@ theorem bhatia_davis_cert_openbox_41_100_explicit {β : ℝ} (hβ_pos : 0 < β) 
         have hb3 : -(2 / 1000000 : ℝ) ≤ b3 := by dsimp only [b3, dl, dc, s_max]; rw [hp_val, hq_val]; norm_num
         have hb4 : -(2 / 1000000 : ℝ) ≤ b4 := by dsimp only [b4, dl, dc, s_max]; rw [hp_val, hq_val]; norm_num
         have htail : -(18 / 1000000 : ℝ) * u ^ 2 ≤ b3 * u ^ 3 + b4 * u ^ 4 := by
-          have hu3 : u ^ 3 ≤ (5 / 2 : ℝ) * u ^ 2 := by nlinarith [sq_nonneg u]
-          have hu4 : u ^ 4 ≤ (25 / 4 : ℝ) * u ^ 2 := by nlinarith [sq_nonneg u]
-          nlinarith [sq_nonneg u]
-        nlinarith [sq_nonneg u, mul_nonneg hb1 hu_nn]
+          have hu3 : u ^ 3 ≤ (5 / 2 : ℝ) * u ^ 2 := by nlinarith only [mul_le_mul_of_nonneg_right hu_hi (sq_nonneg u)]
+          have hu4 : u ^ 4 ≤ (25 / 4 : ℝ) * u ^ 2 := by
+            have h : u ^ 2 ≤ 25 / 4 := by nlinarith only [hu_nn,hu_hi]
+            nlinarith only [mul_le_mul_of_nonneg_right h (sq_nonneg u)]
+          linarith only [sq_nonneg u, hu3, hu4, mul_le_mul_of_nonneg_right hb3 (show 0 ≤ u ^ 3 by positivity), mul_le_mul_of_nonneg_right hb4 (show 0 ≤ u ^ 4 by positivity)]
+        apply sub_nonneg.mp; rw [hexp]
+        change 0 ≤ b0 + b1 * u + b2 * u ^ 2 + b3 * u ^ 3 + b4 * u ^ 4
+        have hmain := mul_le_mul_of_nonneg_right
+          (show (18 / 1000000 : ℝ) ≤ b2 from le_trans (by norm_num) hb2) (sq_nonneg u)
+        have hlin := mul_nonneg hb1 hu_nn
+        linear_combination hb0 + hlin + hmain + htail
       linarith
 
 theorem bhatia_davis_cert_openbox_41_100 {β : ℝ} (hβ_pos : 0 < β) (hβ_le : β ≤ 41 / 100) :
@@ -6569,7 +6604,7 @@ private lemma isChordalBoxRemLip_singleLinkCond_bd {L T : ℕ} [NeZero (2 * L)] 
       have hsum_R : ∑ k : Fin 6, Real.sqrt (qnormSq (RU k - RV k)) ≤
           (boxDecWeight4 hL1 hT1 f g : ℝ) * su2ChordDist (uR g) (uR' g) := by
         unfold boxDecWeight4; simp only [hgf, ↓reduceIte, Nat.cast_sum, Finset.sum_mul]
-        exact Finset.sum_le_sum fun k _ => boxSlotRtilde_diff_le_boxDecWeightSlot hL1 hT1 f g hgf uR uR' hUV k
+        exact Finset.sum_le_sum fun k _ => boxSlotRtilde_diff_le_boxDecWeightSlot hL1 hT1 f g hgf uR' uR (fun j hj => (hUV j hj).symm) k
       have hterm2 : |su2TiltedExpect ΦU fV - su2TiltedExpect ΦV fV| ≤
           boxDecMatrixBD hL1 hT1 C_slot f g * v f * su2ChordDist (uR g) (uR' g) := by
         unfold boxDecMatrixBD
@@ -6589,38 +6624,6 @@ def alphaOpenBox41 : ℝ := 90 * (1 / 90 - 1 / 1000000)
 
 lemma alphaOpenBox41_pos : 0 < alphaOpenBox41 := by unfold alphaOpenBox41; norm_num
 lemma alphaOpenBox41_lt_one : alphaOpenBox41 < 1 := by unfold alphaOpenBox41; norm_num
-
-private lemma continuous_boxDecStapleSum4_coord_sf {L T : ℕ} [NeZero (2 * L)] [NeZero (2 * T)]
-    (e : BoxDecLink4 L T) (k : Fin 4) :
-    Continuous (fun uR : BoxRemLink4 L T → SU2 => boxDecStapleSum4 uR e k) := by
-  unfold boxDecStapleSum4 boxOpenStapleSum4
-  have hm : Continuous (fun uR : BoxRemLink4 L T → SU2 => mergeBox4 (fun _ => 1) uR) :=
-    continuous_mergeBox4.comp ((continuous_const (y := (fun _ : BoxDecLink4 L T => (1 : SU2)))).prodMk continuous_id)
-  split_ifs
-  · refine continuous_finset_sum_dp _ fun ν _ => Continuous.add ?_ ?_
-    · split_ifs
-      · have h1 : Continuous (fun U : Config4 (2 * L) (2 * T) => U (e.1.1.1, ν)) :=
-          continuous_apply (e.1.1.1, ν)
-        have h2 : Continuous (fun U : Config4 (2 * L) (2 * T) => U (stepSite4 e.1.1.1 ν, e.1.1.2)) :=
-          continuous_apply (stepSite4 e.1.1.1 ν, e.1.1.2)
-        have h3 : Continuous (fun U : Config4 (2 * L) (2 * T) => (U (stepSite4 e.1.1.1 e.1.1.2, ν))⁻¹) :=
-          ContinuousInv.continuous_inv.comp (continuous_apply (stepSite4 e.1.1.1 e.1.1.2, ν))
-        have hfwd : Continuous (fun U : Config4 (2 * L) (2 * T) => (fwdStaple4 U e.1.1.1 e.1.1.2 ν).1 k) :=
-          (continuous_su2_coord_sf k).comp ((h1.mul h2).mul h3)
-        exact hfwd.comp hm
-      · exact continuous_const
-    · split_ifs
-      · have h1 : Continuous (fun U : Config4 (2 * L) (2 * T) => (U (backSite4 e.1.1.1 ν, ν))⁻¹) :=
-          ContinuousInv.continuous_inv.comp (continuous_apply (backSite4 e.1.1.1 ν, ν))
-        have h2 : Continuous (fun U : Config4 (2 * L) (2 * T) => U (backSite4 e.1.1.1 ν, e.1.1.2)) :=
-          continuous_apply (backSite4 e.1.1.1 ν, e.1.1.2)
-        have h3 : Continuous (fun U : Config4 (2 * L) (2 * T) => U (stepSite4 (backSite4 e.1.1.1 ν) e.1.1.2, ν)) :=
-          continuous_apply (stepSite4 (backSite4 e.1.1.1 ν) e.1.1.2, ν)
-        have hbwd : Continuous (fun U : Config4 (2 * L) (2 * T) => (bwdStaple4 U e.1.1.1 e.1.1.2 ν).1 k) :=
-          (continuous_su2_coord_sf k).comp ((h1.mul h2).mul h3)
-        exact hbwd.comp hm
-      · exact continuous_const
-  · exact continuous_const
 
 theorem openBox4_double_perfect_strong_coupling_decay_41_div_100 (L T : ℕ) [NeZero (2 * L)] [NeZero (2 * T)]
     (hL : 2 ≤ L) (hT : 2 ≤ T)
@@ -6650,7 +6653,7 @@ theorem openBox4_double_perfect_strong_coupling_decay_41_div_100 (L T : ℕ) [Ne
     bhatia_davis_cert_openbox_41_100_explicit hβ_pos hβ_le
   set S : (BoxRemLink4 L T → SU2) → ℝ := boxDecimatedAction4 β
   have hS_cont : Continuous S := continuous_finset_sum_dp _ fun e _ =>
-    (continuous_su2Z_of_continuous' fun k => continuous_const.mul (continuous_boxDecStapleSum4_coord_sf e k)).log
+    (continuous_su2Z_of_continuous' fun k => continuous_const.mul (YMMassGap.QuantumRigidity.DoublePerfect4DDecimationPush.continuous_boxDecStapleSum4_coord e k)).log
       fun uR => (su2Z_pos_local _).ne'
   have hS_meas : Measurable S := hS_cont.measurable
   have hS_bd : ∃ B0 : ℝ, ∀ U, |S U| ≤ B0 := by
