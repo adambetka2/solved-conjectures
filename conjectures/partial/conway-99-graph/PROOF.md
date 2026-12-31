@@ -108,6 +108,16 @@ The [endpoint witness](lean/Conway99/KernelBarrier.lean) takes $k=K$, $p=p_0=\ka
 
 These gaps are open. Only the specified scalar methods above have the stated impossibility results. Follow the [working rules](AGENTS.md). Use structural deductions, avoid exhaustive search and keep comparison experiments separate from proofs.
 
+### Trace estimates still needed
+
+For a thin matrix $B$, the [Schur calculation](https://github.com/adambetka2/solved-conjectures/blob/1f08d604fef222c5331da71b99bfc45cb3d2f8b9/conjectures/partial/conway-99-graph/docs/higher_moments.md) controls the combined energy of the two nonedge projections of $ABA$. A bound on their sum does not bound the opposed part sharply without a lower bound on the equal-diagonal part. Another loss comes from discarding the off-diagonal block. For an orthogonal projector $P$ and a self-adjoint operator $K$,
+$$
+\|PK(I-P)\|_F^2=\operatorname{tr}(PK^2)-\operatorname{tr}((PKP)^2).
+$$
+Both off-diagonal blocks contribute twice this quantity in total.
+
+The [fourth-moment calculation](https://github.com/adambetka2/solved-conjectures/blob/0ee1443affb191bcbb3f4e7738085b855e83bfd7/conjectures/partial/conway-99-graph/docs/spectral_defect.md#obstructions) separates parallel walks arriving at a dart and its reverse. The product of the two counts needs separate control. In the [cubic calculation](https://github.com/adambetka2/solved-conjectures/blob/c6ba28243f570d3ad442ab5a7cbe9c896c757620/conjectures/partial/conway-99-graph/docs/higher_order_rank.md), [`hm_cubic_identity`](lean/Conway99/TauCubicSplit.lean) rewrites a cubic trace using the averaged reflection and a correction term. The identity alone gives no upper estimate on that trace. The numerical examples in the linked derivations are diagnostics outside Lean.
+
 ## Paper arguments
 
 The [rank classification](docs/derivations/minimum_rank.md#classification-at-rank-two) holds even if the only eigenblock equation on signed square matrices is $P_E X P_E=0$, with $E$ the eigenspace at three. The nonzero matrices of ordinary rank at most four are exactly 231 lines of triangle rotations, even over $\mathbb C$. Each is [isolated to first order](docs/derivations/minimum_rank.md#first-order-deformations). These arguments use no trace or moment estimates. They are outside Lean and leave both numerical targets open.

@@ -49,6 +49,8 @@ An operator $\Phi \colon C^\infty(\mathbb{R}^n, \mathbb{R}^q) \to C^\infty(\math
 - **Regularity**: All theorems are in the $C^\infty$ category; Gromov's finite-regularity ($C^{r_k}$) questions on p. 67 remain open.
 - **Lower-bound scope**: Theorems 2 and 3 exclude linear differential right inverses with smooth coefficients for $q \le Q(n, m)$. They do not establish non-openness of the nonlinear operators $\Psi_m$ or $\Omega_m$ at equality $q = Q(n, m)$ (recall that for single-point finite jets, $q = Q(n, m)$ suffices by [gromov-74-higher-metric-dimension](../gromov-74-higher-metric-dimension/PROOF.md)).
 
+[Detailed proof sketch](docs/higher_openness.md)
+
 ## Verification
 
 Run `lake build HigherMetrics`. The [audit](lean/HigherMetrics/Audit.lean) checks the six declarations against their [statements](lean/HigherMetrics/Statement.lean) and prints their axiom dependencies.

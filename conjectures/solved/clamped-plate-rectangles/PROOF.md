@@ -36,6 +36,8 @@ The namespace is `ClampedPlate`.
 | `clampedPlate3D_isochoric` | [VibratingCuboid.lean](lean/ClampedPlate/VibratingCuboid.lean) | `ClampedPlate3DIsochoric`: $\Lambda_1^{(3)}(g,g,g) \le \Lambda_1^{(3)}(a,b,c)$ with equality iff $a = b = c$. |
 | `clampedPlate3D_isoperimetric` | [VibratingCuboid.lean](lean/ClampedPlate/VibratingCuboid.lean) | `ClampedPlate3DIsoperimetric`: $\Lambda_1^{(3)}(s,s,s) \le \Lambda_1^{(3)}(a,b,c)$ with equality iff $a = b = c$. |
 
+[Detailed proof sketch](docs/plate_estimates.md)
+
 ## Verification
 
 Run `lake build ClampedPlate` and `sh scripts/verify.sh clamped-plate` from the repository root. The axiom audit covers 10 registered declarations and permits only `propext`, `Classical.choice` and `Quot.sound`.

@@ -50,6 +50,8 @@ The namespace is `PearceyString`.
 | Uniform upper-half-plane asymptotics | [`PearceyAsymptotics.lean`](lean/PearceyString/PearceyAsymptotics.lean) | `pearceyLambda_bounds_upperHalfPlane (T : ℝ)` establishes uniform $O(\|Z\|^{1/3})$, $O(\|Z\|^{-2/3})$, and $O(\|Z\|^{-1})$ bounds on $\Lambda$, $\Lambda'$, $\Lambda''$ across $\operatorname{Im} Z \ge 0$, $\|Z\| \ge R_0$ |
 | Complex ODE & Wronskian identity | [`StringEquation.lean`](lean/PearceyString/StringEquation.lean) | `pearceyLambda_complex_ode` and `pearceyUV_wronskian_identity` |
 
+[Detailed proof sketch](docs/pearcey_asymptotics.md)
+
 ## Verification
 
 Run `lake build PearceyString` and `sh scripts/verify.sh pearcey-string` from the repository root. The axiom audit covers 9 registered declarations and permits only `propext`, `Classical.choice` and `Quot.sound`.

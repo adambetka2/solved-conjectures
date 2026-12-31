@@ -41,6 +41,8 @@ A constant shift would have to agree with the change in the minimum bulk energy.
 
 [`not_kruzikRivaConjecture`](lean/MembranePressure/KruzikRivaModel.lean) gives the disproof. [`not_kruzikRivaConjectureFor_isotropicDensity`](lean/MembranePressure/IsotropicModel.lean) gives an isotropic quartic example at every nonzero pressure.
 
+[The pressure-gap calculation and affine competitors](https://github.com/adambetka2/solved-conjectures/blob/fab21a14ccd53e8ca947eadc1c8bb86bb11f5e92/conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md#proof) are detailed in the original derivation.
+
 ## Papers
 
 The additional results in these manuscripts, including the clamped disk analysis, are paper arguments outside the Lean verification.
