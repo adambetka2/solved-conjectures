@@ -424,7 +424,7 @@ roots = ["Trace"]
 
 [[lean_lib]]
 name = "Conway99"
-srcDir = "conjectures/partial/conway-99-graph/lean"
+srcDir = "conway-99/lean"
 roots = ["Conway99"]
 globs = ["Conway99", "Conway99.+"]
 
@@ -542,7 +542,7 @@ roots = ["CubeDoubling"]
 
 [[lean_lib]]
 name = "Fusion"
-srcDir = "fusion/lean"
+srcDir = "frameworks/fusion/lean"
 roots = ["Fusion"]
 globs = ["Fusion", "Fusion.+"]
 

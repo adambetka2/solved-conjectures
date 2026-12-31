@@ -29,7 +29,7 @@ Theorems and counterexamples formalized in Lean. Read down the left half, then t
 | [DP coloring · Finite quotients and least quasiperiod 8](conjectures/partial/dong-yang-dp-undecidability/PROOF.md) | ✅ | SU(N) · [Holonomy](yang-mills/lean/MassGap/QuantumRigidity/GraphHolonomy.lean) and [Bianchi obstructions](yang-mills/lean/MassGap/QuantumRigidity/GTGRigidityFlexibility.lean) | ✅ |
 | [Reverse Burnett · Frequency selection and weak limits](conjectures/partial/huneau-luk-reverse-burnett/PROOF.md) | ✅ | SU(N) · [Coupling flow and plaquette Hessians](yang-mills/lean/MassGap/QuantumRigidity/CouplingFlowStrain.lean) | ✅ |
 | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ | [SU(N) · Single-link energy bounds](yang-mills/proofs/link-energy/PROOF.md) | ✅ |
-| [Fusion · Magnetic control of local heat deposition](fusion/) | ✅ | SU(N) · [Trace Poisson equation](yang-mills/lean/MassGap/QuantumRigidity/SUNPlaquettePoisson.lean) and [plaquette commutator](yang-mills/lean/MassGap/QuantumRigidity/SUNPlaquetteCommutator.lean) | ✅ |
+| [Fusion · Magnetic control of local heat deposition](frameworks/fusion/) | ✅ | SU(N) · [Trace Poisson equation](yang-mills/lean/MassGap/QuantumRigidity/SUNPlaquettePoisson.lean) and [plaquette commutator](yang-mills/lean/MassGap/QuantumRigidity/SUNPlaquetteCommutator.lean) | ✅ |
 | [Yang–Mills](yang-mills/README.md) · [4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.6](yang-mills/proofs/square-gap/) | ✅ | [SU(N) · Strong-coupling plaquette variance](yang-mills/proofs/plaquette-variance/PROOF.md) | ✅ |
 | [SU(2) · Wilson Gram bounds](yang-mills/proofs/wilson-gram/PROOF.md) | ✅ | [SU(N) · Periodic physical vacuum and compact resolvent](yang-mills/proofs/physical-vacuum/PROOF.md) | ✅ |
 | [SU(2) · Plaquette cutoff dimension](yang-mills/proofs/electric-packets/PROOF.md) | ✅ | SU(N) · [Multi-link energy](yang-mills/quantum/docs/weak_coupling_digitization.md#energy-on-a-set-of-links) and [charged matter](yang-mills/quantum/docs/weak_coupling_digitization.md#charged-matter) | ✅ |
@@ -42,14 +42,14 @@ Theorems and counterexamples formalized in Lean. Read down the left half, then t
 
 | Invariant | Lean bound | Method |
 | :--- | :--- | :--- |
-| [Mixed square-space dimension](conjectures/partial/conway-99-graph/PROOF.md#current-bounds) | 290 ≤ m ≤ 716 | [Period ranks](conjectures/partial/conway-99-graph/lean/Conway99/EdgeEight.lean) and [quadratic forms](conjectures/partial/conway-99-graph/lean/Conway99/TipCeiling.lean) |
-| [Primitive dimension](conjectures/partial/conway-99-graph/lean/Conway99/SquareSplit.lean) | 59 ≤ m − 231 ≤ 485 | Triangle rotations |
-| [Period and edge-kernel dimensions](conjectures/partial/conway-99-graph/lean/Conway99/BalancedPeriods.lean) | p ≤ 426, k ≤ 8 | Rank identity m + k = 298 + p |
-| [Triangular prisms](conjectures/partial/conway-99-graph/docs/archive/grid_trade.md) | P ≤ 849 | [Grid and uncovered-square counts](conjectures/partial/conway-99-graph/lean/Conway99/GridTrade.lean) |
+| [Mixed square-space dimension](conway-99/PROOF.md#current-bounds) | 290 ≤ m ≤ 716 | [Period ranks](conway-99/lean/Conway99/EdgeEight.lean) and [quadratic forms](conway-99/lean/Conway99/TipCeiling.lean) |
+| [Primitive dimension](conway-99/lean/Conway99/SquareSplit.lean) | 59 ≤ m − 231 ≤ 485 | Triangle rotations |
+| [Period and edge-kernel dimensions](conway-99/lean/Conway99/BalancedPeriods.lean) | p ≤ 426, k ≤ 8 | Rank identity m + k = 298 + p |
+| [Triangular prisms](conway-99/docs/archive/grid_trade.md) | P ≤ 849 | [Grid and uncovered-square counts](conway-99/lean/Conway99/GridTrade.lean) |
 
-The three prism inequalities alone allow every P from 0 to 849. [Prior work and the prism-free case](conjectures/partial/conway-99-graph/docs/literature_status.md#what-a-prism-bound-can-prove)
+The three prism inequalities alone allow every P from 0 to 849. [Prior work and the prism-free case](conway-99/docs/literature_status.md#what-a-prism-bound-can-prove)
 
-The [next target](conjectures/partial/conway-99-graph/PROOF.md#where-to-work) for the square space is 450 ≤ m ≤ 550.
+The [next target](conway-99/PROOF.md#where-to-work) for the square space is 450 ≤ m ≤ 550.
 
 ## Selected open problems
 
