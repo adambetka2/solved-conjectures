@@ -1,6 +1,6 @@
 # Spectral and register transfer
 
-**Analytical information theorem and conditional spectral implication, not Lean-verified.** The operational statement below is for a coherent quantum register without free preshared entanglement. It is not a statement about total implemented workspace, circuit complexity, or vacuum preparation. Applying the spectral implication to 3+1-dimensional interacting QCD still requires its actual cutoff-uniform physical heat trace.
+**[Lean verification](#lean-verification) covers the finite register bounds and the conditional fixed-error coefficient.** The operational statement below is for a coherent quantum register without free preshared entanglement. It is not a statement about total implemented workspace, circuit complexity, or vacuum preparation. Applying the spectral implication to 3+1-dimensional interacting QCD still requires its actual cutoff-uniform physical heat trace.
 
 ## Exact fixed-error register coefficient
 
@@ -36,6 +36,29 @@ $$
 \log_2 m(E,\epsilon)\sim \frac{K}{\log2}(E/p_\epsilon)^\alpha
 $$
 at fixed error, and $p_\epsilon\sim\epsilon^2$ as error tends to zero. This statement remains uniform for sufficiently resolved compatible refinements if the counting asymptotic is uniform there. It supplies no efficient encoding or decoding algorithm.
+
+## Lean verification
+
+The [finite model](../lean/Digitization/Capacity/CoherentStates.lean) uses a finite-dimensional complex system and an arbitrary finite reference. One family of Kraus maps $K_i$ must work simultaneously for all admissible inputs and tests. The family preserves total squared norm and each map has rank at most $m$.
+
+- [`register_protocol`](../lean/Digitization/Capacity/RegisterProtocol.lean) proves that, for $m\le\dim H$, these conditions are equivalent to a normalized encoding instrument into $\mathbb C^m$ and an isometric decoder selected by the classical branch label. Their composition on each branch is exactly $K_i$.
+- [`ensemble_tests`](../lean/Digitization/Capacity/RegisterProtocol.lean) absorbs the ensemble label into a larger untouched reference. Only the aggregate mean energy is bounded. [`trace_tests` and `trace_criterion`](../lean/Digitization/Capacity/TraceTests.lean) equate the effect bound with half the sum of absolute eigenvalues of the input minus output density operator. The equivalence quantifies over all finite references.
+- [`finite_register_upper`](../lean/Digitization/Capacity/ProjectionLoss.lean) uses projection and ground-state replacement. [`register_overlap` and `finite_register_lower`](../lean/Digitization/Capacity/CoherentCapacity.lean) derive the converse from the flagged input. The $D$ excited directions may have different energies, provided $p$ times their average energy is at most $E$. The overlap estimate uses preservation of the high reference weight.
+- [`spectral_register`](../lean/Digitization/Capacity/SpectralRegister.lean) proves the two bounds above for every nonnegative spectrum in an orthonormal eigenbasis with a chosen zero mode, $E>0$ and $0<\epsilon<1$. The count includes the cutoff and all multiplicities. Only the chosen zero mode is removed, even in a degenerate ground space.
+- [`register_growth`](../lean/Digitization/Capacity/RegisterGrowth.lean) takes an arbitrary sequence of these systems with $E_n>0$ tending to infinity. Fix $\epsilon\in(0,1)$ and $K,\alpha>0$. If for each fixed $p\in[p_\epsilon,1)$
+  $$\frac{\log N_n(E_n/p)}{(E_n/p)^\alpha}\longrightarrow K,$$
+  the **least** feasible $m_n$ satisfies
+  $$\frac{\log_2 m_n}{(E_n/p_\epsilon)^\alpha}\longrightarrow\frac{K}{\log 2}.$$
+  The proof first fixes $p>p_\epsilon$ so the logarithm of the converse prefactor is constant in $n$. It then lets $p$ approach $p_\epsilon$.
+
+This gives a specific input for the physical counting program. The pointwise limit is needed along the same sequence of regulated systems at each fixed rescaling. The Lean proof leaves that limit as a hypothesis. Infinite systems and references, general communication protocols, the small-error limit, and the thermal estimates below remain outside this formalization.
+
+Run these commands from the repository root to build the library and replay the [capacity audit](../lean/Digitization/Capacity/Audit.lean).
+
+```sh
+lake build Digitization
+./scripts/run.sh "Digitization.Capacity.RegisterGrowth Digitization.Capacity.TraceTests" yang-mills/quantum/lean/Digitization/Capacity none
+```
 
 ## Quantitative transfer of physical thermal error
 

@@ -4,7 +4,7 @@ Status on 1 January 2027. A checked box denotes a **paper-level analytical miles
 
 ## I. Mathematical foundations
 - [x] Verify all fixed-lattice spectral counting proofs: independent analytical audits for SU(N) 2+1/3+1 and compact connected G 3+1, fixed broad energy, joint accuracy law/matter. Formalization elsewhere.
-- [x] Verify general coherent compression theorem: reference marginal coherent high-energy test and projection upper; [exact fixed-error optimal register coefficient](spectral_transfer.md) for a given spectral counting asymptotic.
+- [x] Verify the coherent high-energy test, projection bound and [fixed-error register coefficient](spectral_transfer.md). The [Lean results](spectral_transfer.md#lean-verification) cover finite registers, references and ensembles. The coefficient theorem assumes the counting limit along a sequence of finite systems.
 - [x] Establish exact leading spectral coefficients: actual fixed-lattice low-field coefficient for pure compact connected $G$ in 3D, all $SU(N)$ in 2D and 3D, and fixed continuous Wilson matter with convergent dimensionless masses. Exact sequential high-energy correction terms in the central cases; [Leading spectral coefficients](spectral_coefficients.md). 
 - [x] Complete coupling-uniform propagation bounds in the physical energy-constrained scope: [Energy-constrained locality](energy_locality.md) gives arbitrary bounded even local readouts at fixed physical support, time and energy for subexponential inverse coupling under refinement. Norm-only coupling-uniform bound for arbitrary readouts is disproved. Pure weighted identities were checked in standalone Lean development; no new native formalization.
 ## II. Continuum SU(N) Yang–Mills (2+1D)

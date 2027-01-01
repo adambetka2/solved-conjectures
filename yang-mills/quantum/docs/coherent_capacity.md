@@ -1,6 +1,6 @@
 # Coherent energy-constrained capacity
 
-**Analytical theorem; not Lean-verified.** This note identifies the operational cost of an energy-limited quantum register in terms of actual spectral counting, including a reference system. It applies to the coupled QCD Hamiltonian as well as pure gauge Hamiltonians. It is not a proof of their continuum state count.
+**The [finite-dimensional fixed-error bounds](spectral_transfer.md#lean-verification) are formalized in Lean.** This note identifies the operational cost of an energy-limited quantum register in terms of actual spectral counting, including a reference system. It applies to the coupled QCD Hamiltonian as well as pure gauge Hamiltonians. It is not a proof of their continuum state count.
 
 ## Definition
 
@@ -9,6 +9,8 @@ $$
 N(\Lambda)=\operatorname{rank}{\bf1}_{[0,\Lambda]}(A).
 $$
 Assume the spectral projectors appearing below have finite rank. Write $d_*(E,\epsilon)$ for the least quantum register dimension of an encode–decode channel which preserves every system–reference state $\rho$ with $\operatorname{Tr}A\rho_S\le E$ to trace distance at most $\epsilon$. There is no preshared entanglement or alternative quantum channel; classical branch labels may be allowed in the lower bound. Trace distance means $\frac12\|\rho-\sigma\|_1$.
+
+The [finite register model](../lean/Digitization/Capacity/RegisterProtocol.lean) lets the decoder use a classical branch label. The [trace criterion](../lean/Digitization/Capacity/TraceTests.lean) handles every finite ensemble with a finite reference and a bound on its total mean energy. The small-error asymptotics and the infinite-dimensional formulation in this note remain analytical.
 
 ## Lower bound: coherent high-energy tails
 

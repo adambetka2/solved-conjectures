@@ -28,7 +28,11 @@
 
 [Wilson Gram bounds](../proofs/wilson-gram/PROOF.md) · [Electric packets](../proofs/electric-packets/PROOF.md) · [Spatial blocking](../proofs/vacuum-blocking/PROOF.md) · [Link energy](../proofs/link-energy/PROOF.md) · [Plaquette variance](../proofs/plaquette-variance/PROOF.md)
 
-**Physical information capacity (analytical results; not Lean-verified)**
+**Physical information capacity**
+
+[Finite-register Lean results and scope](docs/spectral_transfer.md#lean-verification) · [Statement and axiom checks](lean/Digitization/Capacity/Audit.lean)
+
+The physical counting and continuum arguments in the notes below remain analytical.
 
 [Original-link vacuum streaming](docs/vacuum_streaming.md) · [Coherent capacity](docs/coherent_capacity.md) · [Microscopic QCD capacity](docs/qcd_capacity.md) · [Physical QCD energy transfer](docs/qcd_energy_transfer.md) · [Gauge-covariant fermion blocks](docs/fermion_blocks.md)
 
