@@ -4,13 +4,17 @@
 
 ## Uniform one-step high-mode estimate
 
-Let $h(U)$ denote the Hermitian Wilson one-particle Hamiltonian on the three-dimensional lattice and $\gamma_0^2=1$ its spin mass matrix. With Wilson parameter $r_W>0$, the real part of $\gamma_0 h$ is the bare mass plus a positive multiple of $a^{-1}\sum_e T_e^*T_e$, where $T_e f=f_x-U_e f_y$; the symmetric Dirac derivative is anti-Hermitian after multiplication by $\gamma_0$. Treat each mass flavor separately. Partition into cubic $\ell$-site blocks, at compatible periods, and choose a rooted tree in each block. Let $T_x(U)$ be the unitary tree transport from root to site. The map $v\mapsto \ell^{-3/2}T_xv$ defines an isometry to the block-constant transported modes, with projection $P(U)$ commuting with spin $\gamma_0$. Set $Q=1-P$.
+Let $h(U)$ denote the Hermitian Wilson one-particle Hamiltonian on the three-dimensional lattice and $\gamma_0^2=1$ its spin mass matrix. With Wilson parameter $r_W>0$, the real part of $\gamma_0 h$ is the bare mass plus a positive multiple of $a^{-1}\sum_e T_e^*T_e$, where $T_e f=f_x-U_e f_y$; the symmetric Dirac derivative is anti-Hermitian after multiplication by $\gamma_0$. Treat each mass flavor separately. Partition into cubic $\ell$-site blocks, at compatible periods, and choose a breadth-first spanning tree in each block, rooted at a corner and using internal nearest-neighbor edges. Each vertex is at graph distance at most $3(\ell-1)$ from the root, so its unique tree path has length at most $3(\ell-1)$. Let $T_x(U)$ be the unitary tree transport from root to site. The map $v\mapsto \ell^{-3/2}T_xv$ defines an isometry to the block-constant transported modes, with projection $P(U)$ commuting with spin $\gamma_0$. Set $Q=1-P$.
 
 If $Q\phi=\phi$, then the mean of $T_x^{-1}\phi_x$ in each block is zero. Comparing with its root value and summing the telescoping path differences,
 $$
 \|\phi\|^2\le C_\ell\sum_{e\ {\rm in\ block\ trees}}\|T_e\phi\|^2,\qquad C_\ell\le C\ell^4 .
 $$
-Indeed the zero-mean squared norm is at most the sum of squared deviations from any fixed vector, and each path has length at most $3\ell$ and belongs to at most $\ell^3$ endpoint sums. The bound is valid for arbitrary unitary links. When the dimensionless bare mass $am\ge-c/(2C_\ell)$, it implies
+Indeed the zero-mean squared norm is at most the sum of squared deviations from any fixed vector, and in the root frame each path difference is a sum of unitarily transported edge differences. Cauchy–Schwarz costs at most $3(\ell-1)$ per path. Each edge occurs in at most $\ell^3$ endpoint sums, so one may take $C_\ell=3\ell^4$ for arbitrary unitary links.
+
+The depth restriction matters for this tree estimate. With identity links, a single nearest-neighbor path through all $m=\ell^3$ sites and centered data $\phi_j=(j-(m+1)/2)v$ for a unit vector $v$ give squared norm $m(m^2-1)/12$ and tree energy $m-1$. Their ratio grows as $\ell^6$.
+
+When the dimensionless bare mass $am\ge-c/(2C_\ell)$, it implies
 $$
 \operatorname{Re}(\gamma_0 QhQ)\ge \Delta I_Q,\qquad \Delta=c/(aC_\ell)>0 .
 $$

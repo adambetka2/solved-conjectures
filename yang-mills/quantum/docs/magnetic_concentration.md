@@ -56,7 +56,11 @@ The finite-time-circle measures converge on fixed path segments to this stationa
 
 ## Consequences and limits
 
-A connected cluster of $k$ distinct bad plaquettes with deficit at least $\delta$ in a fixed physical region has probability at most $e^{Ck-c k\delta^2/g^2}$ for a fixed choice of cluster, on any window state (Theorem 1) or in a unit vacuum Euclidean time interval (Theorem 2). The number of rooted connected sets of size $k$ is at most $C a^{-d}D^k$ for a fixed incidence degree $D$. If $g(a)^2\le C_0/\log(1/a)$, choosing $k>(d+\epsilon)C_0/(c\delta^2)$ rules out larger spatial clusters with probability tending to one. Covering a fixed Euclidean physical time interval incurs one further factor $a^{-1}$; this counts spatial clusters in each time slab, not spacetime connectivity. At $g(a)^2=O(a)$, the same union bound gives simultaneous deficits $O(\sqrt{a\log(1/a)})$ in a fixed bounded spacetime region.
+Fix a connected set of $k\ge1$ distinct plaquettes in a bounded physical region. For a normalized state in $\mathrm{ran}\,\Pi_E$, the probability that $\|U_p-I\|_F\ge\delta$ at every selected plaquette at a given time is at most
+$$
+2\exp\!\left(2C(E+k+1)-\frac{\eta k\delta^2}{Ng^2}\right).
+$$
+Indeed, take $u_p=\delta^2/(2Ng^2)$ in Theorem 1. The energy cost is necessary for a bound uniform in $E$. At fixed $g$, normalized spectral truncations of a vector supported on a positive-measure bad event converge to that vector as $E\to\infty$. For the unit vacuum Euclidean interval Theorem 2 gives $e^{Ck-ck\delta^2/g^2}$ with $R_p=\delta/g$. In the following spatial window estimates assume $E$ remains uniformly bounded as the grid is refined. The number of rooted connected sets of size $k$ is at most $C a^{-d}D^k$ for a fixed incidence degree $D$. If $g(a)^2\le C_0/\log(1/a)$, choosing $k>(d+\epsilon)C_0/(c\delta^2)$ rules out larger spatial clusters with probability tending to one. Covering a fixed Euclidean physical time interval incurs one further factor $a^{-1}$; this counts spatial clusters in each time slab, not spacetime connectivity. At $g(a)^2=O(a)$, the same union bound gives simultaneous deficits $O(\sqrt{a\log(1/a)})$ in a fixed bounded spacetime region.
 
 The estimate controls magnetic fields and energy-window readouts, independently of the companion electric estimates. It is not a joint classical law for noncommuting electric and magnetic measurements, a continuum construction, or a mass-gap estimate.
 

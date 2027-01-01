@@ -1,6 +1,6 @@
 # Finite-horizon compact normalization
 
-**Analytical proof draft; not Lean-verified.** This note assembles the compact-inclusive weak-coupling induction for the actual Wilson gauge–matter system. The argument has been reviewed at the level of its individual analytical derivations and their interfaces, but the complete proof requires line-by-line verification. It does not construct continuum QCD, establish the signed physical-temperature pressure, or give continuum spectral or memory bounds.
+**Conditional analytical proof draft.** This note assembles the compact-inclusive weak-coupling induction for the actual Wilson gauge–matter system. The argument has been reviewed at the level of its individual analytical derivations and their interfaces, but the complete proof requires line-by-line verification. It does not construct continuum QCD, establish the signed physical-temperature pressure, or give continuum spectral or memory bounds.
 
 ## Statement and regime
 
@@ -10,7 +10,13 @@ w_j=X+b(J-j),\qquad b>0,
 $$
 where $J$ is the finite blocking horizon, and take $X$ sufficiently large after the fixed local geometric and graph parameters. The stiffness $\lambda_j$ is comparable to $w_j$. The ordinary running uses the actual parameter family, not a separately fitted partition function at every scale.
 
-The finite-horizon statement is that the original normalized signed gauge–fermion partition and low-field coefficient algebra admit an exact compact-inclusive expansion at every $j\leq J$. There are constants $\kappa,C>0$, independent of the compatible volume and of $J$, for which the absolute rooted rare-carrier activities and the emitted analytic rare coefficient norm are bounded by
+The target is the following uniform statement for the actual Wilson family. The draft uses the following regular-sector hypotheses from [Coupled regular running](coupled_running.md#conditional-regular-recurrence) in a single scheme, with constants uniform in the compatible volume and horizon.
+
+1. The relative boundary and coarea calculation agrees with the reflection subcomplex. The regular determinant and inherited ultraviolet contributions give the coefficients of the actual local projector, including its endpoint terms.
+2. The projected regular contraction, marked estimates, ultraviolet initialization and analytic parameter bounds hold on a common parameter domain. At fixed parameters, each discrepant one-loop coefficient has uniformly bounded sums over every scale interval.
+3. The local coefficient maps and predicted increments satisfy the Lipschitz bounds used in the forward and backward estimates. The ordinary shooting map has the stated strict inward margin on the chosen finite-dimensional domain.
+
+Verifying these regular inputs for the actual parameter family remains open here. The compact estimates below address the additional rare terms. Subject to the regular inputs and the component estimates detailed below, the original normalized signed gauge–fermion partition and low-field coefficient algebra admit an exact compact-inclusive expansion at every $j\leq J$. There are constants $\kappa,C>0$, independent of the compatible volume and of $J$, for which the absolute rooted rare-carrier activities and the emitted analytic rare coefficient norm are bounded by
 $$
 \epsilon_j\leq C e^{-\kappa w_j}.
 $$
@@ -122,7 +128,9 @@ Analytic mature coefficients emit once into the ordinary graph. This is the root
 
 ## 5. Running and proof status
 
-The geometric label choices, local tie conventions, compact group kernels and ordinary projector preserve the exact gauge and lattice symmetries by normalized finite orbit averaging. Only fully analytic mature coefficients enter the allowed relevant jets; the actual scalar vacuum term is retained. The weak reference has separate nondegenerate flavour mass and velocity parameters ([Fermion regulator and flavour flow](fermion_regulator.md)). The backward mass and stiffness and forward relative-velocity/clock Green bounds of [Coupled regular running](coupled_running.md) are stable under the exponentially small rooted rare analytic forcing. The finite-horizon shooting map uses exact reference rebase factors and continuous compact bridge integrals, not derivatives of arbitrary rare measures. With the ordinary strict inward margin, a finite-dimensional continuous shooting map has a fixed point. This does not assert uniqueness or an infinite-horizon continuum limit.
+The geometric label choices, local tie conventions, compact group kernels and ordinary projector preserve the exact gauge and lattice symmetries by normalized finite orbit averaging. Only fully analytic mature coefficients enter the allowed relevant jets; the actual scalar vacuum term is retained. The weak reference has separate nondegenerate flavour mass and velocity parameters ([Fermion regulator and flavour flow](fermion_regulator.md)). Under the regular hypotheses in the statement, the backward mass and stiffness and forward relative-velocity/clock Green bounds of [Coupled regular running](coupled_running.md) are stable under the exponentially small rooted rare analytic forcing. The finite-horizon shooting map uses exact reference rebase factors and continuous compact bridge integrals, not derivatives of arbitrary rare measures. With the ordinary strict inward margin, a finite-dimensional continuous shooting map has a fixed point. This does not assert uniqueness or an infinite-horizon continuum limit.
+
+For clarity, the unweighted sum of the rare stiffness increments from $j$ to $J-1$ is at most $Ce^{-\kappa X}/(1-e^{-\kappa b})$. In a forward channel with bounded Green products, the sum up to $j$ is at most a constant times $e^{-\kappa w_j}/(1-e^{-\kappa b})$. Both follow by summing the geometric series. These estimates leave the ordinary discrepancy sums to be controlled separately. In the scalar recurrence $x_{j+1}=x_j-b-d$ with constant $d\ne0$, terminal $x_J=X$ and zero rare forcing, one has $x_j-w_j=d(J-j)$. This exceeds the logarithmic-squared bound as $J-j$ increases. Thus the rare bound alone cannot provide the required ordinary control.
 
 The proof draft now records the formerly missing interfaces explicitly: the raw age-zero ownership, common selected reference, hard-region cleanup, finite-window restoration, old-hard/live-pair absorption, normalized real-carrier coefficient graph and full-radius maturation. These arguments require mathematical verification of the component chart, energy, coefficient and symmetry derivations and their simultaneous use. The internal review is not a substitute for Lean verification or an external peer review.
 
