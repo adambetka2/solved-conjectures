@@ -1,9 +1,25 @@
-# Blueprint for Theorem 1 (`WeightedManifoldOpenness` & `ConformallyFlatManifoldOpenness`)
+# Weighted manifold openness and an obstruction to density
 
-This note records the worked-out proof architecture for the two global manifold targets in [Statement.lean](../lean/ConformalDecomposition/Statement.lean):
+The two [manifold predicates](../lean/ConformalDecomposition/Statement.lean) are auxiliary proposals. The first faces the obstruction below. The second remains open in this development.
 
 - `WeightedManifoldOpenness` (`2 ≤ n`, `Used c`, `symDim n 2 < a + d`, `n < d`, `GroupMin c 2 ∨ symDim n 2 + 1 < a + d`)
 - `ConformallyFlatManifoldOpenness` (`2 ≤ n`, `symDim n 2 < p * (n + 1)`)
+
+## A stable failure of immersion
+
+This is a mathematical counterexample to the proposed weighted density claim, pending Lean verification. Take $M=\mathbb R^2$, $n=a=2$, $d=3$ and $c=(0,0,1)$, with both weights used. Here $n<d$ and $s_2+1=4<5=a+d$. Thus the second disjunct in `WeightedManifoldOpenness` holds.
+
+Write $X=(w,z)$. If $dz_x(v)=0$ for a nonzero tangent vector $v$, then every term of `expWeightedLinearized` vanishes on $(v,v)$ at $x$, for every variation $Y$. The Euclidean metric has positive value there. Consequently `WeightedInfinitesimal` forces the potential map $z$ of each member of $U$ to be an immersion everywhere.
+
+Choose constant weights and $z(u,v)=(u,v^2,uv)$. Its two Jacobian minors involving the first row form the invertible linear map $A(u,v)=(2v,u)$. For any sufficiently $C^1$-close potential on the closed unit disk, the corresponding pair $F$ of minors satisfies
+$$
+\sup_{\|y\|\le1}\|A^{-1}(Ay-F(y))\|<1
+$$
+by continuity of the minors, and the first row stays nonzero. The map $y\mapsto y-A^{-1}F(y)$ sends the closed disk into itself. Brouwer's fixed point theorem gives a point where both minors vanish. The nonzero first row forces rank one there. A `Window` of order one with this disk in the identity chart and empty remaining compact sets imposes the required closeness. The density clause in `StrongGenericManifold` therefore fails.
+
+This example concerns a group of size one. It does not settle the conformal specialization or obstruct the local decompositions in [PROOF.md](../PROOF.md). The proposed argument below is retained to locate the failed implication. Its all-points step would have to rule out exactly this persistent rank loss.
+
+## Proposed construction
 
 The planned module structure is four modules under `ConformalDecomposition/`:
 
@@ -68,6 +84,8 @@ Given a minimal prime $P \in (\operatorname{idealW} c).\operatorname{minimalPrim
 3. Apply `Gromov.Curved.Poly.certificate_of` to obtain `b ∈ idealW c`, `S`, `G` with `Cover S G b`.
 4. Build `expMachineOfPlan : GenMachine (expOp c) k` by composing `Bridge.recipeT A b k slotMat` with the smooth diagonal rescaling `diagScale (X x)` (using $-\frac{1}{2}e^{-2\varphi_{a_0}}$ on weights and $e^{-2\varphi_{c(r)}}$ on potentials).
 
-## 4. Global Manifold Patching (`ManifoldOpen.lean`)
+## 4. Gap in global manifold patching
 
-Adapt `Gromov.Patching` (`Gromov/Place.lean`, `Gromov/Round.lean`, `Gromov/Rounds.lean`, `Gromov/Joint.lean` — ~200 lines total) from `metric` / `phi` / `localized` to `expWeightedMetric c` / `expOp c` / `HigherOrderPDE.Engine.localized_gen` using `expMachineOfPlan`, and combine with `Gromov.Curved.Poly.strong_dense` and `Cover.strong_open` to prove `WeightedManifoldOpenness` and deduce `ConformallyFlatManifoldOpenness` (`GroupMin (conformalAssignment n p) 2` holds for all $n \ge 2$, and $n < p n$ whenever $s_n < p(n+1)$).
+The proposed last step was to adapt `Gromov.Patching` (`Gromov/Place.lean`, `Gromov/Round.lean`, `Gromov/Rounds.lean`, `Gromov/Joint.lean` — ~200 lines total) from `metric` / `phi` / `localized` to `expWeightedMetric c` / `expOp c` / `HigherOrderPDE.Engine.localized_gen` using `expMachineOfPlan`, and combine with `Gromov.Curved.Poly.strong_dense` and `Cover.strong_open` to prove `WeightedManifoldOpenness` and deduce `ConformallyFlatManifoldOpenness` (`GroupMin (conformalAssignment n p) 2` holds for all $n \ge 2$, and $n < p n$ whenever $s_n < p(n+1)$).
+
+The density prerequisite fails for the general assignment above. A proof for conformal groups would need an independent argument for that assignment class.

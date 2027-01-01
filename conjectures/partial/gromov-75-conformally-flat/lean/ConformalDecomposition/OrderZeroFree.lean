@@ -1,17 +1,20 @@
 module
 
 public import ConformalDecomposition.QuantitativeNash
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import WeightedPullbacks.NormalShapes
 
 @[expose] public section
 
 set_option autoImplicit false
+set_option maxHeartbeats 600000
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
-open scoped ContDiff BigOperators
+open scoped ContDiff BigOperators Matrix Matrix.Norms.Elementwise
 open Filter Topology Set Metric
 open Gromov.Targets Gromov.Nash HigherOrderPDE HigherOrderPDE.Engine HigherOrderPDE.MongeAmpere
-open Wave3.Pullbacks Wave3.Pullbacks.Frame
+open Wave3.Pullbacks Wave3.Pullbacks.Frame HigherOrderPDE.Waring
 
 namespace ConformalDecomposition
 
@@ -30,21 +33,21 @@ def jet2 (z : Tower n 2 (R (a + d))) (i j : Fin n) : R (a + d) :=
 
 lemma contDiff_jet0 (idx : Fin (a + d)) :
     ContDiff ℝ ∞ (fun z : Tower n 2 (R (a + d)) => jet0 z idx) :=
-  ((contDiff_apply ℝ ℝ idx).comp
+  ((contDiff_apply ℝ (fun _ : Fin (a + d) => ℝ) idx).comp
     ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => R n) (R (a + d)) 0).contDiff.comp
-      (contDiff_apply ℝ _ ⟨0, by omega⟩)))
+      (contDiff_apply ℝ (fun j : Fin 3 => ContinuousMultilinearMap ℝ (fun _ : Fin j.val => R n) (R (a + d))) ⟨0, by omega⟩)))
 
 lemma contDiff_jet1 (i : Fin n) (idx : Fin (a + d)) :
     ContDiff ℝ ∞ (fun z : Tower n 2 (R (a + d)) => jet1 z i idx) :=
-  ((contDiff_apply ℝ ℝ idx).comp
+  ((contDiff_apply ℝ (fun _ : Fin (a + d) => ℝ) idx).comp
     ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 1 => R n) (R (a + d)) ![basisVector i]).contDiff.comp
-      (contDiff_apply ℝ _ ⟨1, by omega⟩)))
+      (contDiff_apply ℝ (fun j : Fin 3 => ContinuousMultilinearMap ℝ (fun _ : Fin j.val => R n) (R (a + d))) ⟨1, by omega⟩)))
 
 lemma contDiff_jet2 (i j : Fin n) (idx : Fin (a + d)) :
     ContDiff ℝ ∞ (fun z : Tower n 2 (R (a + d)) => jet2 z i j idx) :=
-  ((contDiff_apply ℝ ℝ idx).comp
+  ((contDiff_apply ℝ (fun _ : Fin (a + d) => ℝ) idx).comp
     ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 => R n) (R (a + d)) ![basisVector i, basisVector j]).contDiff.comp
-      (contDiff_apply ℝ _ ⟨2, by omega⟩)))
+      (contDiff_apply ℝ (fun j : Fin 3 => ContinuousMultilinearMap ℝ (fun _ : Fin j.val => R n) (R (a + d))) ⟨2, by omega⟩)))
 
 lemma jet0_apply (X : R n → R (a + d)) (x : R n) :
     jet0 (jet 2 X x) = X x := by
@@ -58,8 +61,7 @@ lemma jet2_apply {X : R n → R (a + d)} {x : R n} (hX : ContDiffAt ℝ ∞ X x)
     jet2 (jet 2 X x) i j = d2 i j X x := by
   rw [d2_eq_fderiv2 hX i j]
   simp only [jet2, jet]
-  have h2 := iteratedFDeriv_two_apply (𝕜 := ℝ) (f := X) (x := x)
-    (m := ![basisVector i, basisVector j])
+  have h2 := iteratedFDeriv_two_apply (𝕜 := ℝ) X x ![basisVector i, basisVector j]
   simpa using h2
 
 def w0Jet (c : Assignment a d) (z : Tower n 2 (R (a + d))) (r : Fin d) : ℝ :=
@@ -146,7 +148,7 @@ lemma contDiff_denom0 (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ F
         (Equiv.Perm.sign σ : ℝ) * ∏ i, sqSubMat c sel z (σ i) i by
     funext z; rw [Matrix.det_apply]; simp [Units.smul_def, zsmul_eq_mul]]
   exact ContDiff.sum fun σ _ => contDiff_const.mul
-    (ContDiff.prod fun i _ => contDiff_linMat0_entry c (σ i) (sel i))
+    (contDiff_prod fun i _ => contDiff_linMat0_entry c (σ i) (sel i))
 
 lemma contDiff_adjugate_entry {ι : Type} [Fintype ι] [DecidableEq ι]
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -159,7 +161,7 @@ lemma contDiff_adjugate_entry {ι : Type} [Fintype ι] [DecidableEq ι]
     rw [Matrix.adjugate_apply, Matrix.det_apply]
     simp [Units.smul_def, zsmul_eq_mul]
   rw [heq]
-  refine ContDiff.sum fun σ _ => contDiff_const.mul (ContDiff.prod fun k _ => ?_)
+  refine ContDiff.sum fun σ _ => contDiff_const.mul (contDiff_prod fun k _ => ?_)
   by_cases hk : σ k = j
   · simp [Matrix.updateRow_apply, hk]; exact contDiff_const
   · simp [Matrix.updateRow_apply, hk]; exact hM (σ k) k
@@ -172,10 +174,10 @@ def num0Linear (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fin (a +
         H ⟨0, by omega⟩ 0 (repT t 0) (repT t 1)
   map_add' H₁ H₂ := by
     funext idx
-    simp only [Pi.add_apply, ContinuousMultilinearMap.add_apply, mul_add, Finset.sum_add_distrib]
+    simp only [Pi.add_apply, add_apply, mul_add, Finset.sum_add_distrib]
   map_smul' s H := by
     funext idx
-    simp only [Pi.smul_apply, ContinuousMultilinearMap.smul_apply, RingHom.id_apply, smul_eq_mul,
+    simp only [Pi.smul_apply, smul_apply, RingHom.id_apply, smul_eq_mul,
       Finset.mul_sum]
     refine Finset.sum_congr rfl fun col _ => Finset.sum_congr rfl fun t _ => by ring
 
@@ -185,21 +187,13 @@ def num0 (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fin (a + d))
 
 lemma contDiff_num0 (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fin (a + d)) :
     ContDiff ℝ ∞ (num0 c sel) := by
-  let slotProj (t : SymSlotP n 2) : Tower n 2 (Mat n) →L[ℝ] ℝ :=
-    ((ContinuousLinearMap.proj (repT t 1)).comp (ContinuousLinearMap.proj (repT t 0))).comp
-      ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => R n) (Mat n) 0).comp
-        (ContinuousLinearMap.proj ⟨0, by omega⟩))
-  let L : (Fin (a + d) → Tower n 2 (Mat n) →L[ℝ] ℝ) ≃L[ℝ] (Tower n 2 (Mat n) →L[ℝ] R (a + d)) :=
-    ContinuousLinearMap.piEquivL ℝ (Tower n 2 (Mat n)) (fun _ : Fin (a + d) => ℝ)
-  have heq : num0 c sel = fun z => L (fun idx =>
-      ∑ col ∈ Finset.univ.filter (fun col : Fin n ⊕ SymSlotP n 2 => sel col = idx),
-        ∑ t : SymSlotP n 2, (sqSubMat c sel z).adjugate col (Sum.inr t) • slotProj t) := by
-    funext z
-    ext H idx
-    simp [L, num0, num0Linear, slotProj, ContinuousLinearMap.sum_apply]
-  rw [heq]
-  refine L.contDiff.comp (contDiff_pi.mpr fun idx => ContDiff.sum fun col _ => ContDiff.sum fun t _ => ?_)
-  exact (contDiff_adjugate_entry (fun r k => contDiff_linMat0_entry c r (sel k)) col (Sum.inr t)).smul
+  refine contDiff_clm_apply_iff.mpr fun H => contDiff_pi.mpr fun idx => ?_
+  change ContDiff ℝ ∞ fun z : Tower n 2 (R (a + d)) =>
+    ∑ col ∈ Finset.univ.filter (fun col : Fin n ⊕ SymSlotP n 2 => sel col = idx),
+      ∑ t : SymSlotP n 2, (sqSubMat c sel z).adjugate col (Sum.inr t) *
+        H ⟨0, by omega⟩ 0 (repT t 0) (repT t 1)
+  refine ContDiff.sum fun col _ => ContDiff.sum fun t _ => ?_
+  exact (contDiff_adjugate_entry (fun r k => contDiff_linMat0_entry c r (sel k)) col (Sum.inr t)).mul
     contDiff_const
 
 lemma sqSubMat_mul_num0 (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fin (a + d))
@@ -217,8 +211,10 @@ lemma sqSubMat_mul_num0 (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪
   have hsum_emb : ∑ idx : Fin (a + d), linMat0 c z row idx * num0 c sel z H idx =
       ∑ col : Fin n ⊕ SymSlotP n 2, sqSubMat c sel z row col * v col := by
     simp_rw [hnum, Finset.mul_sum]
-    rw [Finset.sum_fiberwise_of_maps_to (g := sel) (fun _ _ => Finset.mem_univ _)]
-    refine Finset.sum_congr rfl fun col _ => rfl
+    rw [← Finset.sum_fiberwise Finset.univ sel (fun col => sqSubMat c sel z row col * v col)]
+    refine Finset.sum_congr rfl fun idx _ => Finset.sum_congr rfl fun col hcol => ?_
+    rw [← (Finset.mem_filter.mp hcol).2]
+    rfl
   rw [hsum_emb]
   let rhs : (Fin n ⊕ SymSlotP n 2) → ℝ := fun r =>
     match r with
@@ -235,7 +231,7 @@ lemma sqSubMat_mul_num0 (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪
   rfl
 
 def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fin (a + d)) :
-    GenMachine (sqOp c) 2 where
+    GenMachine (sqOp (n := n) c) 2 where
   domain := {z : Tower n 2 (R (a + d)) | denom0 c sel z ≠ 0}
   coeff := fun z => (denom0 c sel z)⁻¹ • num0 c sel z
   isOpen := isOpen_ne_fun (contDiff_denom0 c sel).continuous continuous_const
@@ -250,10 +246,9 @@ def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fi
     let V : R n → R (a + d) := fun y => ((denom0 c sel (jet 2 X y))⁻¹ • num0 c sel (jet 2 X y)) (jet 2 h y)
     have hV_reg : Reg V x := by
       filter_upwards [eventually_eventually_nhds.mpr hX, eventually_eventually_nhds.mpr hh,
-        hdom_open.isOpen_iff_mem_nhds.mp hdom_open |> fun _ =>
-          eventually_eventually_nhds.mpr hdom_ev] with y hyX hyh hydom
-      have hX_y : ContDiffAt ℝ ∞ X y := hyX.atPt
-      have hh_y : ContDiffAt ℝ ∞ h y := hyh.atPt
+        eventually_eventually_nhds.mpr hdom_ev] with y hyX hyh hydom
+      have hX_y : ContDiffAt ℝ ∞ X y := hyX.self_of_nhds
+      have hh_y : ContDiffAt ℝ ∞ h y := hyh.self_of_nhds
       have hd_y : denom0 c sel (jet 2 X y) ≠ 0 := hydom.self_of_nhds
       have hc_at : ContDiffAt ℝ ∞ (fun z => (denom0 c sel z)⁻¹ • num0 c sel z) (jet 2 X y) :=
         ((contDiff_denom0 c sel).contDiffAt.inv hd_y).smul (contDiff_num0 c sel).contDiffAt
@@ -295,7 +290,7 @@ def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fi
         rw [d1_congr (horth_ev j) i]; simp [d1]
       have hterm_diff (r : Fin d) :
           DifferentiableAt ℝ (fun y => (wVal c X r y) ^ 2 * zDeriv X r j y * V y (Fin.natAdd a r)) x :=
-        ((((reg_wVal hX r).atPt.differentiableAt (by simp)).pow 2).mul
+        ((((reg_wVal (c := c) hX r).atPt.differentiableAt (by simp)).pow 2).mul
           ((reg_zDeriv hX r j).atPt.differentiableAt (by simp))).mul
           ((reg_coord hV_reg (Fin.natAdd a r)).atPt.differentiableAt (by simp))
       rw [d1_sum hterm_diff i] at hd0
@@ -304,10 +299,13 @@ def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fi
             (2 * wVal c X r x * d1 i (wVal c X r) x * zDeriv X r j x +
              (wVal c X r x) ^ 2 * d2 i j X x (Fin.natAdd a r)) * V x (Fin.natAdd a r) +
             (wVal c X r x) ^ 2 * zDeriv X r j x * zDeriv V r i x := by
-        have hw_d := (reg_wVal hX r).atPt.differentiableAt (by simp)
+        have hw_d := (reg_wVal (c := c) hX r).atPt.differentiableAt (by simp)
         have hz_d := (reg_zDeriv hX r j).atPt.differentiableAt (by simp)
         have hV_d := (reg_coord hV_reg (Fin.natAdd a r)).atPt.differentiableAt (by simp)
-        rw [d1_fun_mul ((hw_d.pow 2).mul hz_d) hV_d i, d1_fun_mul (hw_d.pow 2) hz_d i]
+        have hsq_d : DifferentiableAt ℝ (fun y => wVal c X r y ^ 2) x := hw_d.pow 2
+        have hmul_d : DifferentiableAt ℝ (fun y => wVal c X r y ^ 2 * zDeriv X r j y) x :=
+          hsq_d.mul hz_d
+        rw [d1_fun_mul hmul_d hV_d i, d1_fun_mul hsq_d hz_d i]
         have hsq : (fun y => wVal c X r y ^ 2) = fun y => wVal c X r y * wVal c X r y := by
           funext y; ring
         rw [hsq, d1_fun_mul hw_d hw_d i]
@@ -336,6 +334,7 @@ def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fi
       rcases indices i j with ⟨h0, h1⟩ | ⟨h0, h1⟩
       · rw [h0, h1]
       · rw [h0, h1, sqVar_symm c X V x i j]
+    change sqVar c X V x i j = h x i j
     rw [hsym_h, hsym_var]
     set p := repT t 0
     set q := repT t 1
@@ -364,7 +363,7 @@ def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fi
         have hsplit : ∑ r : Fin d, 2 • (wVal c X r x * wVar c V r x * (zDeriv X r p x * zDeriv X r q x)) =
             ∑ r ∈ Finset.univ.filter (fun r : Fin d => (c r).isSome),
               2 * wVal c X r x * wVar c V r x * (zDeriv X r p x * zDeriv X r q x) := by
-          rw [← Finset.sum_subset (Finset.filter_subset _ _)]
+          rw [← Finset.sum_subset (Finset.filter_subset (fun r : Fin d => (c r).isSome) Finset.univ)]
           · refine Finset.sum_congr rfl fun r _ => by simp [nsmul_eq_mul]; ring
           · intro r _ hnot
             rw [Finset.mem_filter] at hnot
@@ -379,7 +378,7 @@ def orderZeroMachine (c : Assignment a d) (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fi
           simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
           cases c r <;> simp
         · intro a₁ _ a₂ _ hne
-          rw [Finset.disjoint_left]
+          apply Finset.disjoint_left.mpr
           intro r hr1 hr2
           rw [Finset.mem_filter] at hr1 hr2
           exact hne (Option.some.inj (hr1.2.symm.trans hr2.2))
@@ -462,7 +461,7 @@ lemma jet2_rescaleMap_potential {r : ℝ} (hr : r ≠ 0) {X : R n → R (a + d)}
     (hf_diff.hasFDerivAt.comp x L.hasFDerivAt).fderiv
   change fderiv ℝ (f ∘ L) x (basisVector i) = r * fderiv ℝ f (r • x) (basisVector i)
   rw [hcomp]
-  simp [L, map_smul, smul_eq_mul]
+  simp [L, smul_eq_mul]
 
 lemma jet1_rescaleMap_weight (r : ℝ) {X : R n → R (a + d)} (hX : ContDiff ℝ ∞ X)
     (x : R n) (i : Fin n) (a₀ : Fin a) :
@@ -480,12 +479,12 @@ lemma jet1_rescaleMap_weight (r : ℝ) {X : R n → R (a + d)} (hX : ContDiff �
   let f : R n → ℝ := fun z => X z (Fin.castAdd d a₀)
   let L : R n →L[ℝ] R n := r • ContinuousLinearMap.id ℝ (R n)
   have hf_diff : DifferentiableAt ℝ f (r • x) :=
-    ((contDiff_apply ℝ ℝ (Fin.castAdd d a₀)).comp hX).differentiable (by simp) (r • x)
+    (contDiff_pi.mp hX (Fin.castAdd d a₀)).differentiable (by simp) (r • x)
   have hcomp : fderiv ℝ (f ∘ L) x = (fderiv ℝ f (r • x)).comp L :=
     (hf_diff.hasFDerivAt.comp x L.hasFDerivAt).fderiv
   change fderiv ℝ (f ∘ L) x (basisVector i) = r * fderiv ℝ f (r • x) (basisVector i)
   rw [hcomp]
-  simp [L, map_smul, smul_eq_mul]
+  simp [L, smul_eq_mul]
 
 lemma symDim_eq_card (n : ℕ) : Fintype.card (SymSlotP n 2) = symDim n 2 := by
   simp [SymSlotP, symDim, Sym.card_sym_eq_choose]
@@ -523,7 +522,7 @@ lemma denom0_rescaleMap {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2) ↪
         exact Subtype.ext (σ.injective (h1.trans ((congrArg Sum.inr heq).trans h2.symm)))
       have hcard := Fintype.card_le_of_injective f hf_inj
       rw [Fintype.card_coe, symDim_eq_card] at hcard
-      omega
+      exact (not_le_of_gt hgt) hcard
     obtain ⟨col, hlt, hleft⟩ := hex
     cases hσ : σ col with
     | inr _ => simp [hσ] at hleft
@@ -531,8 +530,9 @@ lemma denom0_rescaleMap {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2) ↪
       have hzero : sqSubMat c sel (jet 2 X 0) (σ col) col = 0 := by
         rw [hσ]
         have hcast : sel col = Fin.castAdd d ⟨(sel col).val, hlt⟩ := Fin.ext rfl
-        simp [sqSubMat, linMat0, hcast]
-      rw [Finset.prod_eq_zero (Finset.mem_univ col) hzero, smul_zero]
+        simp only [sqSubMat, Matrix.of_apply, linMat0]
+        rw [hcast, Fin.addCases_left]
+      rw [Finset.prod_eq_zero (f := fun i => sqSubMat c sel (jet 2 X 0) (σ i) i) (Finset.mem_univ col) hzero, smul_zero]
   refine ⟨hka_le, ?_⟩
   let rowScale : (Fin n ⊕ SymSlotP n 2) → ℝ := Sum.elim (fun _ => 1) (fun _ => r)
   let colScale : (Fin n ⊕ SymSlotP n 2) → ℝ := fun col => if (sel col).val < a then r⁻¹ else 1
@@ -560,15 +560,20 @@ lemma denom0_rescaleMap {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2) ↪
     | inl j =>
       by_cases hlt : (sel col).val < a
       · have hcast : sel col = Fin.castAdd d ⟨(sel col).val, hlt⟩ := Fin.ext rfl
-        simp [sqSubMat, linMat0, hcast, rowScale, colScale, hlt]
+        simp only [sqSubMat, Matrix.of_apply, rowScale, colScale, ite_eq_left hlt]
+        rw [hcast]; simp only [linMat0, Matrix.of_apply, Fin.addCases_left, mul_zero, zero_mul]
       · have hnat : sel col = Fin.natAdd a ⟨(sel col).val - a, by omega⟩ := Fin.ext (by simp; omega)
-        simp only [sqSubMat, Matrix.of_apply, linMat0, hnat, Fin.addCases_right, rowScale, Sum.elim_inl,
-          colScale, if_neg hlt, one_mul, mul_one, hw, hz1]
+        simp only [sqSubMat, Matrix.of_apply, colScale, ite_eq_right hlt]
+        rw [hnat]
+        simp only [linMat0, Matrix.of_apply, Fin.addCases_right, rowScale, Sum.elim_inl,
+          one_mul, mul_one, hw, hz1]
     | inr t =>
       by_cases hlt : (sel col).val < a
       · have hcast : sel col = Fin.castAdd d ⟨(sel col).val, hlt⟩ := Fin.ext rfl
-        simp only [sqSubMat, Matrix.of_apply, linMat0, hcast, Fin.addCases_left, rowScale, Sum.elim_inr,
-          colScale, if_pos hlt, jet0_apply, rescaleMap_weight]
+        simp only [sqSubMat, Matrix.of_apply, colScale, ite_eq_left hlt]
+        rw [hcast]
+        simp only [linMat0, Matrix.of_apply, Fin.addCases_left, rowScale, Sum.elim_inr,
+          jet0_apply, rescaleMap_weight]
         have hsum : ∑ k ∈ Finset.univ.filter (fun k : Fin d => c k = some ⟨(sel col).val, hlt⟩),
             jet1 (jet 2 (rescaleMap a d r X) x) (repT t 0) (Fin.natAdd a k) *
             jet1 (jet 2 (rescaleMap a d r X) x) (repT t 1) (Fin.natAdd a k) =
@@ -579,14 +584,15 @@ lemma denom0_rescaleMap {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2) ↪
         rw [hsum]
         field_simp [hr]
       · have hnat : sel col = Fin.natAdd a ⟨(sel col).val - a, by omega⟩ := Fin.ext (by simp; omega)
-        simp only [sqSubMat, Matrix.of_apply, linMat0, hnat, Fin.addCases_right, rowScale, Sum.elim_inr,
-          colScale, if_neg hlt, mul_one, hw, hdw, hz1, hz2]
+        simp only [sqSubMat, Matrix.of_apply, colScale, ite_eq_right hlt]
+        rw [hnat]
+        simp only [linMat0, Matrix.of_apply, Fin.addCases_right, rowScale, Sum.elim_inr,
+          mul_one, hw, hdw, hz1, hz2]
         ring
   have hmat_eq : sqSubMat c sel (jet 2 (rescaleMap a d r X) x) =
       Matrix.diagonal rowScale * sqSubMat c sel (jet 2 X (r • x)) * Matrix.diagonal colScale := by
     ext row col
     rw [Matrix.mul_diagonal, Matrix.diagonal_mul, hentry row col]
-    ring
   unfold denom0
   rw [hmat_eq, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal, Matrix.det_diagonal]
   have hprod_row : ∏ row : Fin n ⊕ SymSlotP n 2, rowScale row = r ^ symDim n 2 := by
@@ -595,15 +601,15 @@ lemma denom0_rescaleMap {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2) ↪
   have hprod_col : ∏ col : Fin n ⊕ SymSlotP n 2, colScale col = (r⁻¹) ^ k_a := by
     have h1 : ∏ col : Fin n ⊕ SymSlotP n 2, colScale col =
         ∏ col ∈ Finset.univ.filter (fun col : Fin n ⊕ SymSlotP n 2 => (sel col).val < a), r⁻¹ := by
-      rw [← Finset.prod_subset (Finset.filter_subset _ _)]
-      · refine Finset.prod_congr rfl fun col hcol => if_pos (Finset.mem_filter.mp hcol).2
+      rw [← Finset.prod_subset (Finset.filter_subset (fun col => (sel col).val < a) Finset.univ)]
+      · refine Finset.prod_congr rfl fun col hcol => ite_eq_left (Finset.mem_filter.mp hcol).2
       · intro col _ hnot
         rw [Finset.mem_filter] at hnot
-        exact if_neg (fun h => hnot ⟨Finset.mem_univ col, h⟩)
+        exact ite_eq_right (fun h => hnot ⟨Finset.mem_univ col, h⟩)
     rw [h1, Finset.prod_const]
   rw [hprod_row, hprod_col]
   have hpow : r ^ symDim n 2 * (r⁻¹) ^ k_a = r ^ (symDim n 2 - k_a) := by
-    rw [inv_pow, ← div_eq_mul_inv, pow_sub₀ r hr hka_le]
+    rw [inv_pow, ← div_eq_mul_inv, pow_sub₀ r hr hka_le, div_eq_mul_inv]
   calc
     r ^ symDim n 2 * (sqSubMat c sel (jet 2 X (r • x))).det * (r⁻¹) ^ k_a
         = (r ^ symDim n 2 * (r⁻¹) ^ k_a) * (sqSubMat c sel (jet 2 X (r • x))).det := by ring
@@ -620,7 +626,12 @@ lemma iteratedFDeriv_bilin_vanish {E F G H : Type}
     (hgq : ∀ l < q, iteratedFDeriv ℝ l g x = 0) :
     ∀ l < p + q, iteratedFDeriv ℝ l (fun y => L (f y) (g y)) x = 0 := by
   intro l hl
-  have hle := L.norm_iteratedFDeriv_le_of_bilinear hf hg (n := l) (by simp)
+  obtain ⟨u, hu, hfu⟩ := hf.contDiffOn (m := l) (by simp) (by simp)
+  obtain ⟨v, hv, hgv⟩ := hg.contDiffOn (m := l) (by simp) (by simp)
+  obtain ⟨w, hw, hwop, hzw⟩ := _root_.mem_nhds_iff.mp (inter_mem hu hv)
+  have hle := L.norm_iteratedFDerivWithin_le_of_bilinear
+    (hfu.mono fun y hy => (hw hy).1) (hgv.mono fun y hy => (hw hy).2) hwop.uniqueDiffOn hzw (n := l) le_rfl
+  simp only [iteratedFDerivWithin_of_isOpen _ hwop hzw] at hle
   have hsum : ∑ i ∈ Finset.range (l + 1), (l.choose i : ℝ) *
       ‖iteratedFDeriv ℝ i f x‖ * ‖iteratedFDeriv ℝ (l - i) g x‖ = 0 := by
     refine Finset.sum_eq_zero fun i hi => ?_
@@ -650,11 +661,12 @@ lemma iteratedFDeriv_d1_vanish {F : Type} [NormedAddCommGroup F] [NormedSpace �
   rw [norm_iteratedFDeriv_fderiv, hvan (l + 1) (by omega), norm_zero, mul_zero] at h1
   exact norm_eq_zero.mp (le_antisymm h1 (norm_nonneg _))
 
-lemma iteratedFDeriv_coord_vanish {q : ℕ} {f : R n → R q} (hf : ContDiffAt ℝ ∞ f 0)
+lemma iteratedFDeriv_coord_vanish {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {q : ℕ} {f : R n → Fin q → F} (hf : ContDiffAt ℝ ∞ f 0)
     {m : ℕ} (hvan : ∀ l < m, iteratedFDeriv ℝ l f 0 = 0) (idx : Fin q) :
     ∀ l < m, iteratedFDeriv ℝ l (fun y => f y idx) 0 = 0 := by
   intro l hl
-  have h1 := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin q => ℝ) idx).norm_iteratedFDeriv_comp_left
+  have h1 := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin q => F) idx).norm_iteratedFDeriv_comp_left
     hf (n := l) (by simp)
   rw [hvan l hl, norm_zero, mul_zero] at h1
   exact norm_eq_zero.mp (le_antisymm h1 (norm_nonneg _))
@@ -671,7 +683,7 @@ lemma iteratedFDeriv_sum_vanish {ι : Type} {F : Type} [NormedAddCommGroup F] [N
     rw [hz]
     cases l with
     | zero => ext; simp
-    | succ l => exact iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l)
+    | succ l => simp
   | @insert a s ha ih =>
     intro l hl
     have h1 := hf a (Finset.mem_insert_self a s)
@@ -694,7 +706,8 @@ lemma iteratedFDeriv_pi_vanish {ι : Type} [Fintype ι] {F : Type} [NormedAddCom
     hf (i := l) (by simp)
   have hev := congrArg (fun M => M v) hcomp
   change (iteratedFDeriv ℝ l f 0 v) i = 0
-  rw [← hev, hvan i l hl]
+  refine hev.symm.trans ?_
+  rw [show (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => F) i) ∘ f = (fun y => f y i) from rfl, hvan i l hl]
   rfl
 
 lemma sqRem_vanish_boost {c : Assignment a d} {X V : R n → R (a + d)}
@@ -708,7 +721,7 @@ lemma sqRem_vanish_boost {c : Assignment a d} {X V : R n → R (a + d)}
       intro l _
       cases l with
       | zero => ext; simp
-      | succ l => exact iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l)
+      | succ l => simp
     | some i =>
       intro l hl
       exact iteratedFDeriv_coord_vanish hV.contDiffAt hV_van (Fin.castAdd d i) l (by omega)
@@ -733,19 +746,19 @@ lemma sqRem_vanish_boost {c : Assignment a d} {X V : R n → R (a + d)}
       (reg_sqRemTerm (Reg.of_global hX) (Reg.of_global hV) r i j).atPt) fun j => ?_
   refine iteratedFDeriv_sum_vanish Finset.univ
     (fun r _ => (reg_sqRemTerm (Reg.of_global hX) (Reg.of_global hV) r i j).atPt) fun r _ => ?_
-  have rwX := (reg_wVal (c := c) (Reg.of_global hX) r).atPt
-  have rwV := (reg_wVar (c := c) (Reg.of_global hV) r).atPt
-  have rzXi := (reg_zDeriv (Reg.of_global hX) r i).atPt
-  have rzXj := (reg_zDeriv (Reg.of_global hX) r j).atPt
-  have rzVi := (reg_zDeriv (Reg.of_global hV) r i).atPt
-  have rzVj := (reg_zDeriv (Reg.of_global hV) r j).atPt
+  have rwX := (reg_wVal (c := c) (Reg.of_global (x := (0 : R n)) hX) r).atPt
+  have rwV := (reg_wVar (c := c) (Reg.of_global (x := (0 : R n)) hV) r).atPt
+  have rzXi := (reg_zDeriv (Reg.of_global (x := (0 : R n)) hX) r i).atPt
+  have rzXj := (reg_zDeriv (Reg.of_global (x := (0 : R n)) hX) r j).atPt
+  have rzVi := (reg_zDeriv (Reg.of_global (x := (0 : R n)) hV) r i).atPt
+  have rzVj := (reg_zDeriv (Reg.of_global (x := (0 : R n)) hV) r j).atPt
   have h1 := hprod_van rwV rwV (rzXi.mul rzXj) (hwV r) (hwV r)
-  have h2 := hprod_van rwV rzVj (contDiffAt_const.mul (rwX.mul rzXi)) (hwV r) (hzV r j)
-  have h3 := hprod_van rwV rzVi (contDiffAt_const.mul (rwX.mul rzXj)) (hwV r) (hzV r i)
+  have h2 := hprod_van rwV rzVj ((contDiffAt_const (c := (2 : ℝ))).mul (rwX.mul rzXi)) (hwV r) (hzV r j)
+  have h3 := hprod_van rwV rzVi ((contDiffAt_const (c := (2 : ℝ))).mul (rwX.mul rzXj)) (hwV r) (hzV r i)
   have h4 := hprod_van rzVi rzVj (rwX.mul rwX) (hzV r i) (hzV r j)
   have h5 := hprod_van rwV rwV (rzXi.mul rzVj) (hwV r) (hwV r)
   have h6 := hprod_van rwV rwV (rzVi.mul rzXj) (hwV r) (hwV r)
-  have h7 := hprod_van rwV rzVi (contDiffAt_const.mul (rwX.mul rzVj)) (hwV r) (hzV r i)
+  have h7 := hprod_van rwV rzVi ((contDiffAt_const (c := (2 : ℝ))).mul (rwX.mul rzVj)) (hwV r) (hzV r i)
   have h8 := hprod_van rwV rwV (rzVi.mul rzVj) (hwV r) (hwV r)
   intro l hl
   have hrew : sqRemTerm c X V r i j =
@@ -757,7 +770,7 @@ lemma sqRem_vanish_boost {c : Assignment a d} {X V : R n → R (a + d)}
       (fun y => (zDeriv V r i y * zDeriv X r j y) * (wVar c V r y * wVar c V r y)) +
       (fun y => (2 * (wVal c X r y * zDeriv V r j y)) * (wVar c V r y * zDeriv V r i y)) +
       (fun y => (zDeriv V r i y * zDeriv V r j y) * (wVar c V r y * wVar c V r y)) := by
-    funext y; unfold sqRemTerm; ring
+    funext y; simp only [sqRemTerm, Pi.add_apply]; ring
   rw [hrew]
   have add_van {u v : R n → ℝ} (hu : ContDiffAt ℝ ∞ u 0) (hv : ContDiffAt ℝ ∞ v 0)
       (h0u : iteratedFDeriv ℝ l u 0 = 0) (h0v : iteratedFDeriv ℝ l v 0 = 0) :
@@ -766,9 +779,9 @@ lemma sqRem_vanish_boost {c : Assignment a d} {X V : R n → R (a + d)}
   have c1 : ContDiffAt ℝ ∞ (fun y => (zDeriv X r i y * zDeriv X r j y) * (wVar c V r y * wVar c V r y)) 0 :=
     (rzXi.mul rzXj).mul (rwV.mul rwV)
   have c2 : ContDiffAt ℝ ∞ (fun y => (2 * (wVal c X r y * zDeriv X r i y)) * (wVar c V r y * zDeriv V r j y)) 0 :=
-    (contDiffAt_const.mul (rwX.mul rzXi)).mul (rwV.mul rzVj)
+    ((contDiffAt_const (c := (2 : ℝ))).mul (rwX.mul rzXi)).mul (rwV.mul rzVj)
   have c3 : ContDiffAt ℝ ∞ (fun y => (2 * (wVal c X r y * zDeriv X r j y)) * (wVar c V r y * zDeriv V r i y)) 0 :=
-    (contDiffAt_const.mul (rwX.mul rzXj)).mul (rwV.mul rzVi)
+    ((contDiffAt_const (c := (2 : ℝ))).mul (rwX.mul rzXj)).mul (rwV.mul rzVi)
   have c4 : ContDiffAt ℝ ∞ (fun y => (wVal c X r y * wVal c X r y) * (zDeriv V r i y * zDeriv V r j y)) 0 :=
     (rwX.mul rwX).mul (rzVi.mul rzVj)
   have c5 : ContDiffAt ℝ ∞ (fun y => (zDeriv X r i y * zDeriv V r j y) * (wVar c V r y * wVar c V r y)) 0 :=
@@ -776,7 +789,7 @@ lemma sqRem_vanish_boost {c : Assignment a d} {X V : R n → R (a + d)}
   have c6 : ContDiffAt ℝ ∞ (fun y => (zDeriv V r i y * zDeriv X r j y) * (wVar c V r y * wVar c V r y)) 0 :=
     (rzVi.mul rzXj).mul (rwV.mul rwV)
   have c7 : ContDiffAt ℝ ∞ (fun y => (2 * (wVal c X r y * zDeriv V r j y)) * (wVar c V r y * zDeriv V r i y)) 0 :=
-    (contDiffAt_const.mul (rwX.mul rzVj)).mul (rwV.mul rzVi)
+    ((contDiffAt_const (c := (2 : ℝ))).mul (rwX.mul rzVj)).mul (rwV.mul rzVi)
   have c8 : ContDiffAt ℝ ∞ (fun y => (zDeriv V r i y * zDeriv V r j y) * (wVar c V r y * wVar c V r y)) 0 :=
     (rzVi.mul rzVj).mul (rwV.mul rwV)
   exact add_van ((((((c1.add c2).add c3).add c4).add c5).add c6).add c7) c8
@@ -796,12 +809,13 @@ lemma newton_step_order_zero {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2
     ∃ X' : R n → R (a + d), ContDiff ℝ ∞ X' ∧
       jet 2 X' 0 = jet 2 X 0 ∧
       ∀ l < m + 1, iteratedFDeriv ℝ l (fun y => g₀ - sqPhi c X' y) 0 = 0 := by
+  classical
   let S := orderZeroMachine c sel
   have hdom_open : IsOpen S.domain := S.isOpen
   have hmem : jet 2 X 0 ∈ S.domain := hdom
-  have hcont : ContinuousAt (jet 2 X) 0 := (jet_smooth hX.contDiffAt 2).continuousAt
-  obtain ⟨ρ, hρ_pos, hρ_sub⟩ := Metric.isOpen_iff.mp (hdom_open.preimage (jet_smooth hX.contDiffAt 2 |> fun _ =>
-    continuous_iff_continuousAt.mpr fun y => (jet_smooth hX.contDiffAt 2).continuousAt)) 0 hmem
+  have hjcont : Continuous (jet 2 X) :=
+    continuous_iff_continuousAt.mpr fun y => (jet_smooth hX.contDiffAt 2).continuousAt
+  obtain ⟨ρ, hρ_pos, hρ_sub⟩ := Metric.isOpen_iff.mp (hdom_open.preimage hjcont) 0 hmem
   let χ : R n → ℝ := boxBump (ρ / 4) (ρ / 2) (by positivity) (by linarith)
   have hχ_sm : ContDiff ℝ ∞ χ := contDiff_boxBump (by positivity) (by linarith)
   let h_err : R n → Mat n := fun y => g₀ - sqPhi c X y
@@ -817,24 +831,24 @@ lemma newton_step_order_zero {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2
         rw [Metric.mem_ball, dist_zero_right]; linarith
       have hev : V =ᶠ[𝓝 y] fun z => χ z • S.coeff (jet 2 X z) (jet 2 h_err z) := by
         filter_upwards [Metric.isOpen_ball.eventually_mem hyb] with z hz
-        simp [V, hz]
+        simp only [V, ite_eq_left hz]
       have hcz : ContDiffAt ℝ ∞ (fun z => S.coeff (jet 2 X z) (jet 2 h_err z)) y :=
         ((S.coeff_reg (hρ_sub hyb)).atPt.comp y (jet_smooth hX.contDiffAt 2)).clm_apply
           (jet_smooth hh_sm.contDiffAt 2)
-      exact (hχ_sm.contDiffAt.smul hcz).congr_of_eventuallyEq hev.symm
+      exact (hχ_sm.contDiffAt.smul hcz).congr_of_eventuallyEq hev
     · have hev : V =ᶠ[𝓝 y] 0 := by
         filter_upwards [(boxBump_off (n := n) (rIn := ρ / 4) (rOut := ρ / 2)
           (by positivity) (by linarith)).near isClosed_closedBall hy] with z hz
         dsimp only [V]
         split <;> simp [χ, hz]
-      exact contDiffAt_const.congr_of_eventuallyEq hev.symm
+      exact contDiffAt_const.congr_of_eventuallyEq hev
   have hV_near : V =ᶠ[𝓝 0] fun y => S.coeff (jet 2 X y) (jet 2 h_err y) := by
     filter_upwards [Metric.isOpen_ball.eventually_mem (Metric.mem_ball_self (show 0 < ρ / 4 by positivity))]
       with y hy
     have hyb : y ∈ Metric.ball (0 : R n) ρ := by
       rw [Metric.mem_ball, dist_zero_right] at hy ⊢; linarith
     have hχ1 : χ y = 1 := boxBump_one (by positivity) (by linarith) (Metric.ball_subset_closedBall hy)
-    simp [V, hyb, hχ1]
+    simp only [V, ite_eq_left hyb, hχ1, one_smul]
   have hV_van : ∀ l < m, iteratedFDeriv ℝ l V 0 = 0 := by
     have hV_expr : V =ᶠ[𝓝 0] fun y idx =>
         ∑ col ∈ Finset.univ.filter (fun col : Fin n ⊕ SymSlotP n 2 => sel col = idx),
@@ -882,7 +896,7 @@ lemma newton_step_order_zero {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2
               ((contDiff_adjugate_entry (fun r k => contDiff_linMat0_entry c r (sel k)) col (Sum.inr t)).contDiffAt.comp 0
                 (jet_smooth hX.contDiffAt 2)))
             (((contDiff_apply ℝ _ (repT t 1)).comp ((contDiff_apply ℝ _ (repT t 0)).comp hh_sm)).contDiffAt)
-            (fun _ h => absurd h (Nat.not_lt_zero _)) (herr_entry (repT t 0) (repT t 1)))) l' hl'
+            (fun _ h => absurd h (Nat.not_lt_zero _)) (herr_entry (repT t 0) (repT t 1)))) l' (by omega)
   refine ⟨X + V, hX.add hV_sm, ?_, ?_⟩
   · rw [jet_add hX.contDiffAt hV_sm.contDiffAt 2]
     funext l
@@ -899,9 +913,9 @@ lemma newton_step_order_zero {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2
         have hwv : wVar c V r y = wVar c (S.correction X fun _ => g₀) r y := by
           unfold wVar; cases c r <;> simp [h0]
         have hzi : zDeriv V r i y = zDeriv (S.correction X fun _ => g₀) r i y := by
-          unfold zDeriv; rw [d1_congr hVy i]
+          unfold zDeriv; rw [d1_congr hVy i]; rfl
         have hzj : zDeriv V r j y = zDeriv (S.correction X fun _ => g₀) r j y := by
-          unfold zDeriv; rw [d1_congr hVy j]
+          unfold zDeriv; rw [d1_congr hVy j]; rfl
         rw [hwv, hzi, hzj]
       exact hvar_eq.trans hy
     have hrem_eq : (fun y => g₀ - sqPhi c (X + V) y) =ᶠ[𝓝 0] fun y => - sqRem c X V y := by
@@ -919,7 +933,9 @@ lemma newton_step_order_zero {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2
       change g₀ i j - sqPhi c (X + V) y i j = -(sqRem c X V y i j)
       rw [hexp, hyij]; ring
     intro l hl
-    rw [(hrem_eq.iteratedFDeriv ℝ l).eq_of_nhds, iteratedFDeriv_neg_apply,
+    rw [(hrem_eq.iteratedFDeriv ℝ l).eq_of_nhds]
+    change iteratedFDeriv ℝ l (-sqRem c X V) 0 = 0
+    rw [iteratedFDeriv_neg_apply,
       sqRem_vanish_boost hX hV_sm hm hV_van l hl, neg_zero]
 
 lemma newton_boost_order_zero {c : Assignment a d} (sel : (Fin n ⊕ SymSlotP n 2) ↪ Fin (a + d))

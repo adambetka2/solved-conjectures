@@ -7,9 +7,11 @@ public import Gromov.Selection
 @[expose] public section
 
 set_option autoImplicit false
+set_option maxHeartbeats 600000
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
-open scoped ContDiff BigOperators
+open scoped ContDiff BigOperators Matrix Matrix.Norms.Elementwise
 open Filter Topology Set Metric Matrix Module LinearMap
 open Gromov Gromov.Targets Gromov.Nash HigherOrderPDE HigherOrderPDE.Engine HigherOrderPDE.MongeAmpere
 open Wave3.Pullbacks Wave3.Pullbacks.Frame
@@ -62,7 +64,7 @@ lemma contDiff_flatPoly (U : Columns n d) (B : Shape n d) (R_inv : Vec n →ₗ[
           R_inv (compensate B i j k) r * x i * x j * x k :=
       funext fun x => flatPoly_potential U B R_inv x r
     rw [h1]
-    have hx (i : Fin n) : ContDiff ℝ ∞ (fun x : R n => x i) := contDiff_apply ℝ ℝ i
+    have hx (i : Fin n) : ContDiff ℝ ∞ (fun x : R n => x i) := contDiff_apply ℝ (fun _ : Fin n => ℝ) i
     refine ((ContDiff.sum fun i _ => contDiff_const.mul (hx i)).add
       (contDiff_const.mul (ContDiff.sum fun i _ => ContDiff.sum fun j _ =>
         (contDiff_const.mul (hx i)).mul (hx j)))).add
@@ -81,6 +83,13 @@ lemma compensate_symm23 {B : Shape n d} {Q : Submodule ℝ (Vec d)} (hB : Gauss 
     compensate B i j k = compensate B i k j := by
   rw [compensate_symm12 i j k, compensate_symm13 hB j i k, compensate_symm12 k i j]
 
+lemma d1_const (c : ℝ) (i : Fin n) (x : R n) : d1 i (fun _ => c) x = 0 := by
+  simp [d1]
+
+lemma d1_add_fn {f g : R n → ℝ} {x : R n} (hf : DifferentiableAt ℝ f x)
+    (hg : DifferentiableAt ℝ g x) (i : Fin n) :
+    d1 i (fun y => f y + g y) x = d1 i f x + d1 i g x := d1_add hf hg i
+
 lemma d1_coord_fn (i p : Fin n) (x : R n) :
     d1 p (fun y : R n => y i) x = if i = p then 1 else 0 := by
   unfold d1
@@ -88,8 +97,8 @@ lemma d1_coord_fn (i p : Fin n) (x : R n) :
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) i).fderiv
   rw [h1]
   simp only [ContinuousLinearMap.proj_apply, basisVector, Pi.single_apply]
-  by_cases h : i = p <;> simp [h, eq_comm]
 
+set_option maxHeartbeats 1600000 in
 lemma zDeriv_flatPoly {U : Columns n d} {B : Shape n d} {R_inv : Vec n →ₗ[ℝ] Vec d}
     (hB : Gauss (project U).ker B) (r : Fin d) (p : Fin n) (x : R n) :
     zDeriv (flatPoly a U B R_inv) r p x =
@@ -106,21 +115,21 @@ lemma zDeriv_flatPoly {U : Columns n d} {B : Shape n d} {R_inv : Vec n →ₗ[�
     funext fun y => flatPoly_potential U B R_inv y r
   rw [hfn]
   have hx (i : Fin n) : DifferentiableAt ℝ (fun y : R n => y i) x :=
-    (contDiff_apply ℝ ℝ i).differentiable (by simp) x
+    (contDiff_apply (n := ∞) ℝ (fun _ : Fin n => ℝ) i).differentiable (by simp) x
   have hd1 : DifferentiableAt ℝ (fun y : R n => ∑ i : Fin n, U r i * y i) x :=
-    DifferentiableAt.fun_sum fun i _ => (differentiableAt_const _).mul (hx i)
+    DifferentiableAt.fun_sum fun i _ => (differentiableAt_const _).fun_mul (hx i)
   have hd2 : DifferentiableAt ℝ (fun y : R n => (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n,
       B (slotOf i j) r * y i * y j) x :=
     (differentiableAt_const _).mul (DifferentiableAt.fun_sum fun i _ =>
-      DifferentiableAt.fun_sum fun j _ => ((differentiableAt_const _).mul (hx i)).mul (hx j))
+      DifferentiableAt.fun_sum fun j _ => ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j))
   have hd3 : DifferentiableAt ℝ (fun y : R n => (1 / 6 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
       R_inv (compensate B i j k) r * y i * y j * y k) x :=
     (differentiableAt_const _).mul (DifferentiableAt.fun_sum fun i _ =>
       DifferentiableAt.fun_sum fun j _ => DifferentiableAt.fun_sum fun k _ =>
-        (((differentiableAt_const _).mul (hx i)).mul (hx j)).mul (hx k))
+        (((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)).fun_mul (hx k))
   rw [d1_add (hd1.add hd2) hd3 p, d1_add hd1 hd2 p]
   have hL1 : d1 p (fun y : R n => ∑ i : Fin n, U r i * y i) x = U r p := by
-    rw [d1_sum (fun i => (differentiableAt_const _).mul (hx i)) p]
+    rw [d1_sum (fun i => (differentiableAt_const _).fun_mul (hx i)) p]
     have hterm (i : Fin n) : d1 p (fun y : R n => U r i * y i) x = if i = p then U r i else 0 := by
       rw [d1_fun_mul (differentiableAt_const _) (hx i) p, d1_const, zero_mul, zero_add, d1_coord_fn]
       split_ifs <;> ring
@@ -130,21 +139,21 @@ lemma zDeriv_flatPoly {U : Columns n d} {B : Shape n d} {R_inv : Vec n →ₗ[�
       B (slotOf i j) r * y i * y j) x = ∑ i : Fin n, B (slotOf p i) r * x i := by
     rw [d1_fun_mul (differentiableAt_const _)
       (DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ =>
-        ((differentiableAt_const _).mul (hx i)).mul (hx j)) p,
+        ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) p,
       d1_const, zero_mul, zero_add,
-      d1_sum (fun i => DifferentiableAt.fun_sum fun j _ => ((differentiableAt_const _).mul (hx i)).mul (hx j)) p]
+      d1_sum (fun i => DifferentiableAt.fun_sum fun j _ => ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) p]
     have hinner (i : Fin n) :
         d1 p (fun y : R n => ∑ j : Fin n, B (slotOf i j) r * y i * y j) x =
         (if i = p then ∑ j : Fin n, B (slotOf p j) r * x j else 0) + B (slotOf i p) r * x i := by
-      rw [d1_sum (fun j => ((differentiableAt_const _).mul (hx i)).mul (hx j)) p]
+      rw [d1_sum (fun j => ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) p]
       have hterm (j : Fin n) :
           d1 p (fun y : R n => B (slotOf i j) r * y i * y j) x =
           (if i = p then B (slotOf p j) r * x j else 0) +
           (if j = p then B (slotOf i p) r * x i else 0) := by
-        rw [d1_fun_mul ((differentiableAt_const _).mul (hx i)) (hx j) p,
+        rw [d1_fun_mul ((differentiableAt_const _).fun_mul (hx i)) (hx j) p,
           d1_fun_mul (differentiableAt_const _) (hx i) p, d1_const, zero_mul, zero_add,
           d1_coord_fn, d1_coord_fn]
-        by_cases hi : i = p <;> by_cases hj : j = p <;> subst_vars <;> simp <;> ring
+        by_cases hi : i = p <;> by_cases hj : j = p <;> simp [hi, hj]
       simp_rw [hterm, Finset.sum_add_distrib]
       congr 1
       · by_cases hi : i = p <;> simp [hi]
@@ -160,21 +169,21 @@ lemma zDeriv_flatPoly {U : Columns n d} {B : Shape n d} {R_inv : Vec n →ₗ[�
       (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, R_inv (compensate B p i j) r * x i * x j := by
     rw [d1_fun_mul (differentiableAt_const _)
       (DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ =>
-        DifferentiableAt.fun_sum fun k _ => (((differentiableAt_const _).mul (hx i)).mul (hx j)).mul (hx k)) p,
+        DifferentiableAt.fun_sum fun k _ => (((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)).fun_mul (hx k)) p,
       d1_const, zero_mul, zero_add,
       d1_sum (fun i => DifferentiableAt.fun_sum fun j _ => DifferentiableAt.fun_sum fun k _ =>
-        (((differentiableAt_const _).mul (hx i)).mul (hx j)).mul (hx k)) p]
+        (((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)).fun_mul (hx k)) p]
     have hterm (i j k : Fin n) :
         d1 p (fun y : R n => R_inv (compensate B i j k) r * y i * y j * y k) x =
         (if i = p then R_inv (compensate B p j k) r * x j * x k else 0) +
         (if j = p then R_inv (compensate B i p k) r * x i * x k else 0) +
         (if k = p then R_inv (compensate B i j p) r * x i * x j else 0) := by
-      rw [d1_fun_mul (((differentiableAt_const _).mul (hx i)).mul (hx j)) (hx k) p,
-        d1_fun_mul ((differentiableAt_const _).mul (hx i)) (hx j) p,
+      rw [d1_fun_mul (((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) (hx k) p,
+        d1_fun_mul ((differentiableAt_const _).fun_mul (hx i)) (hx j) p,
         d1_fun_mul (differentiableAt_const _) (hx i) p,
         d1_const, zero_mul, zero_add, d1_coord_fn, d1_coord_fn, d1_coord_fn]
       by_cases hi : i = p <;> by_cases hj : j = p <;> by_cases hk : k = p <;>
-        subst_vars <;> simp <;> ring
+        simp [hi, hj, hk] <;> ring
     have hsum1 (i : Fin n) :
         d1 p (fun y : R n => ∑ j : Fin n, ∑ k : Fin n,
           R_inv (compensate B i j k) r * y i * y j * y k) x =
@@ -182,13 +191,13 @@ lemma zDeriv_flatPoly {U : Columns n d} {B : Shape n d} {R_inv : Vec n →ₗ[�
         ∑ k : Fin n, R_inv (compensate B i p k) r * x i * x k +
         ∑ j : Fin n, R_inv (compensate B i j p) r * x i * x j := by
       rw [d1_sum (fun j => DifferentiableAt.fun_sum fun k _ =>
-        (((differentiableAt_const _).mul (hx i)).mul (hx j)).mul (hx k)) p]
+        (((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)).fun_mul (hx k)) p]
       have hsum2 (j : Fin n) :
           d1 p (fun y : R n => ∑ k : Fin n, R_inv (compensate B i j k) r * y i * y j * y k) x =
           (if i = p then ∑ k : Fin n, R_inv (compensate B p j k) r * x j * x k else 0) +
           (if j = p then ∑ k : Fin n, R_inv (compensate B i p k) r * x i * x k else 0) +
           R_inv (compensate B i j p) r * x i * x j := by
-        rw [d1_sum (fun k => (((differentiableAt_const _).mul (hx i)).mul (hx j)).mul (hx k)) p]
+        rw [d1_sum (fun k => (((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)).fun_mul (hx k)) p]
         simp_rw [hterm, Finset.sum_add_distrib]
         congr 1
         · congr 1
@@ -218,24 +227,24 @@ lemma jet2_flatPoly_potential {U : Columns n d} {B : Shape n d} {R_inv : Vec n �
     (hB : Gauss (project U).ker B) (r : Fin d) (p q : Fin n) :
     jet2 (jet 2 (flatPoly a U B R_inv) 0) p q (Fin.natAdd a r) = B (slotOf p q) r := by
   have hsm := contDiff_flatPoly (a := a) U B R_inv
-  rw [jet2_apply hsm.contDiffAt, ← d1_eval_coord ((reg_d1 (Reg.of_global hsm) q).atPt.differentiableAt (by simp)) p (Fin.natAdd a r)]
+  rw [jet2_apply hsm.contDiffAt, d2, ← d1_eval_coord ((reg_d1 (Reg.of_global hsm) q).atPt.differentiableAt (by simp)) p (Fin.natAdd a r)]
   have hfn : (fun y : R n => d1 q (flatPoly a U B R_inv) y (Fin.natAdd a r)) =
       fun y => U r q + ∑ i : Fin n, B (slotOf q i) r * y i +
         (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, R_inv (compensate B q i j) r * y i * y j :=
     funext fun y => zDeriv_flatPoly hB r q y
   rw [hfn]
   have hx (i : Fin n) : DifferentiableAt ℝ (fun y : R n => y i) 0 :=
-    (contDiff_apply ℝ ℝ i).differentiable (by simp) 0
+    (contDiff_apply (n := ∞) ℝ (fun _ : Fin n => ℝ) i).differentiable (by simp) 0
   have hd1 : DifferentiableAt ℝ (fun y : R n => U r q + ∑ i : Fin n, B (slotOf q i) r * y i) 0 :=
-    (differentiableAt_const _).add (DifferentiableAt.fun_sum fun i _ => (differentiableAt_const _).mul (hx i))
+    (differentiableAt_const _).add (DifferentiableAt.fun_sum fun i _ => (differentiableAt_const _).fun_mul (hx i))
   have hd2 : DifferentiableAt ℝ (fun y : R n => (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n,
       R_inv (compensate B q i j) r * y i * y j) 0 :=
     (differentiableAt_const _).mul (DifferentiableAt.fun_sum fun i _ =>
-      DifferentiableAt.fun_sum fun j _ => ((differentiableAt_const _).mul (hx i)).mul (hx j))
-  rw [d1_add hd1 hd2 p, d1_add (differentiableAt_const _)
-    (DifferentiableAt.fun_sum fun i _ => (differentiableAt_const _).mul (hx i)) p, d1_const, zero_add]
+      DifferentiableAt.fun_sum fun j _ => ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j))
+  rw [d1_add_fn hd1 hd2 p, d1_add_fn (differentiableAt_const _)
+    (DifferentiableAt.fun_sum fun i _ => (differentiableAt_const _).fun_mul (hx i)) p, d1_const, zero_add]
   have hL : d1 p (fun y : R n => ∑ i : Fin n, B (slotOf q i) r * y i) 0 = B (slotOf p q) r := by
-    rw [d1_sum (fun i => (differentiableAt_const _).mul (hx i)) p]
+    rw [d1_sum (fun i => (differentiableAt_const _).fun_mul (hx i)) p]
     have hterm (i : Fin n) : d1 p (fun y : R n => B (slotOf q i) r * y i) 0 =
         if i = p then B (slotOf q i) r else 0 := by
       rw [d1_fun_mul (differentiableAt_const _) (hx i) p, d1_const, zero_mul, zero_add, d1_coord_fn]
@@ -246,14 +255,14 @@ lemma jet2_flatPoly_potential {U : Columns n d} {B : Shape n d} {R_inv : Vec n �
       R_inv (compensate B q i j) r * y i * y j) 0 = 0 := by
     rw [d1_fun_mul (differentiableAt_const _)
       (DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ =>
-        ((differentiableAt_const _).mul (hx i)).mul (hx j)) p,
+        ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) p,
       d1_const, zero_mul, zero_add,
       d1_sum (fun i => DifferentiableAt.fun_sum fun j _ =>
-        ((differentiableAt_const _).mul (hx i)).mul (hx j)) p]
+        ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) p]
     have hzero (i : Fin n) : d1 p (fun y : R n => ∑ j : Fin n, R_inv (compensate B q i j) r * y i * y j) 0 = 0 := by
-      rw [d1_sum (fun j => ((differentiableAt_const _).mul (hx i)).mul (hx j)) p]
+      rw [d1_sum (fun j => ((differentiableAt_const _).fun_mul (hx i)).fun_mul (hx j)) p]
       refine Finset.sum_eq_zero fun j _ => ?_
-      rw [d1_fun_mul ((differentiableAt_const _).mul (hx i)) (hx j) p,
+      rw [d1_fun_mul ((differentiableAt_const _).fun_mul (hx i)) (hx j) p,
         d1_fun_mul (differentiableAt_const _) (hx i) p]
       simp
     simp_rw [hzero]
@@ -267,6 +276,7 @@ lemma coord_vanish1 (i : Fin n) : ∀ l < 1, iteratedFDeriv ℝ l (fun y : R n =
   ext v
   simp [iteratedFDeriv_zero_apply]
 
+set_option maxHeartbeats 3200000 in
 lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
     {R_inv : Vec n →ₗ[ℝ] Vec d}
     (hB : Gauss (project U).ker B) (hR : ∀ v : Vec n, project U (R_inv v) = v) :
@@ -288,7 +298,7 @@ lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
     have hw (r : Fin d) : wVal c (flatPoly a U B R_inv) r y = 1 := by
       unfold wVal; cases c r <;> simp [flatPoly_weight]
     have hnorm : normalMatrix U p q = ∑ r : Fin d, U r p * U r q := by
-      simp [normalMatrix, baseMetric, Finset.sum_apply, square_slot]
+      simp [Frame.normalMatrix, Frame.baseMetric, Finset.sum_apply, square_slot]
     have hlin (t : Fin n) (s : Fin n) : ∑ r : Fin d, U r t * B (slotOf s t) r = 0 := by
       have h0 := congrFun (hB.normal (slotOf s t)) t
       simpa [project] using h0
@@ -309,8 +319,8 @@ lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
       rw [hp1, hq1]
       simp only [compensate, dotProduct]
       have hcomm1 : B (slotOf q i) ⬝ᵥ B (slotOf j p) = B (slotOf p i) ⬝ᵥ B (slotOf q j) := by
-        rw [dotProduct_comm, slot_comm j p, hB.commute p j q i, slot_comm p q, slot_comm j i,
-          hB.commute q p i j, slot_comm q i, slot_comm p j, dotProduct_comm]
+        rw [dotProduct_comm, slot_comm j p, slot_comm q i, hB.commute p j i q, slot_comm j q]
+
       have hcomm2 : B (slotOf p i) ⬝ᵥ B (slotOf j q) = B (slotOf p i) ⬝ᵥ B (slotOf q j) := by
         rw [slot_comm j q]
       change (1 / 2 : ℝ) * -(B (slotOf q i) ⬝ᵥ B (slotOf j p)) +
@@ -338,7 +348,7 @@ lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
         (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, ∑ m : Fin n,
           ((1 / 4 : ℝ) * ∑ r : Fin d, R_inv (compensate B p i j) r * R_inv (compensate B q k m) r) *
             (y i * (y j * (y k * y m)))) := by
-      simp_rw [add_mul, mul_add, Finset.sum_add_distrib]
+      simp only [add_mul, mul_add, Finset.sum_add_distrib]
       have s1 : ∑ r : Fin d, U r p * ∑ i : Fin n, B (slotOf q i) r * y i =
           ∑ i : Fin n, (∑ r : Fin d, U r p * B (slotOf q i) r) * y i := by
         simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
@@ -347,25 +357,25 @@ lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
       have s2 : ∑ r : Fin d, (∑ i : Fin n, B (slotOf p i) r * y i) * U r q =
           ∑ i : Fin n, (∑ r : Fin d, U r q * B (slotOf p i) r) * y i := by
         simp_rw [Finset.sum_mul]; rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun i _ => ?_
         exact Finset.sum_congr rfl fun r _ => by ring
       have s3 : ∑ r : Fin d, U r p * ((1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, R_inv (compensate B q i j) r * y i * y j) =
           ∑ i : Fin n, ∑ j : Fin n, (1 / 2 : ℝ) * (∑ r : Fin d, U r p * R_inv (compensate B q i j) r) * (y i * y j) := by
-        simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
+        simp_rw [Finset.mul_sum, Finset.sum_mul]; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
         exact Finset.sum_congr rfl fun r _ => by ring
       have s4 : ∑ r : Fin d, ((1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, R_inv (compensate B p i j) r * y i * y j) * U r q =
           ∑ i : Fin n, ∑ j : Fin n, (1 / 2 : ℝ) * (∑ r : Fin d, R_inv (compensate B p i j) r * U r q) * (y i * y j) := by
         simp_rw [Finset.mul_sum, Finset.sum_mul]; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
         exact Finset.sum_congr rfl fun r _ => by ring
       have s5 : ∑ r : Fin d, (∑ i : Fin n, B (slotOf p i) r * y i) * (∑ j : Fin n, B (slotOf q j) r * y j) =
           ∑ i : Fin n, ∑ j : Fin n, (∑ r : Fin d, B (slotOf p i) r * B (slotOf q j) r) * (y i * y j) := by
         simp_rw [Finset.sum_mul, Finset.mul_sum]; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
         exact Finset.sum_congr rfl fun r _ => by ring
       have s6 : ∑ r : Fin d, (∑ i : Fin n, B (slotOf p i) r * y i) *
           ((1 / 2 : ℝ) * ∑ j : Fin n, ∑ k : Fin n, R_inv (compensate B q j k) r * y j * y k) =
@@ -374,74 +384,42 @@ lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
         simp_rw [Finset.sum_mul, Finset.mul_sum]; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun k _ => ?_; rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun k _ => ?_; rw [Finset.sum_mul]
         exact Finset.sum_congr rfl fun r _ => by ring
       have s7 : ∑ r : Fin d, ((1 / 2 : ℝ) * ∑ j : Fin n, ∑ k : Fin n, R_inv (compensate B p j k) r * y j * y k) *
           (∑ i : Fin n, B (slotOf q i) r * y i) =
           ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
             (1 / 2 : ℝ) * (∑ r : Fin d, R_inv (compensate B p j k) r * B (slotOf q i) r) * (y i * (y j * y k)) := by
-        simp_rw [Finset.mul_sum, Finset.sum_mul]
-        calc
-          ∑ r : Fin d, ∑ j : Fin n, ∑ k : Fin n, ∑ i : Fin n,
-              1 / 2 * (R_inv (compensate B p j k) r * y j * y k) * (B (slotOf q i) r * y i)
-              = ∑ r : Fin d, ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
-                  1 / 2 * (R_inv (compensate B p j k) r * B (slotOf q i) r) * (y i * (y j * y k)) := by
-                refine Finset.sum_congr rfl fun r _ => ?_
-                rw [Finset.sum_comm]
-                conv_lhs =>
-                  arg 2; ext k
-                  rw [Finset.sum_comm]
-                rw [Finset.sum_comm]
-                refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-                  Finset.sum_congr rfl fun k _ => by ring
-          _ = ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
-                (1 / 2 : ℝ) * (∑ r : Fin d, R_inv (compensate B p j k) r * B (slotOf q i) r) * (y i * (y j * y k)) := by
-                rw [Finset.sum_comm]
-                refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
-                refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.sum_comm]
-                refine Finset.sum_congr rfl fun k _ => ?_; rw [Finset.mul_sum, Finset.sum_mul]
-                exact Finset.sum_congr rfl fun r _ => by ring
+        conv_lhs =>
+          arg 2; ext r; rw [mul_comm]
+        simp_rw [Finset.sum_mul, Finset.mul_sum]; rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun k _ => ?_; rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun r _ => by ring
       have s8 : ∑ r : Fin d,
           ((1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, R_inv (compensate B p i j) r * y i * y j) *
           ((1 / 2 : ℝ) * ∑ k : Fin n, ∑ m : Fin n, R_inv (compensate B q k m) r * y k * y m) =
           ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, ∑ m : Fin n,
             (1 / 4 : ℝ) * (∑ r : Fin d, R_inv (compensate B p i j) r * R_inv (compensate B q k m) r) *
               (y i * (y j * (y k * y m))) := by
+        conv_lhs =>
+          arg 2; ext r; rw [mul_comm]
         simp_rw [Finset.mul_sum, Finset.sum_mul]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun i _ => ?_; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ => ?_; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun k _ => ?_; rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun m _ => ?_; rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun m _ => ?_
         exact Finset.sum_congr rfl fun r _ => by ring
       rw [s1, s2, s3, s4, s5, s6, s7, s8]
-      have hcomb2 :
-          (∑ i : Fin n, ∑ j : Fin n, (1 / 2 : ℝ) * (∑ r : Fin d, U r p * R_inv (compensate B q i j) r) * (y i * y j)) +
-          (∑ i : Fin n, ∑ j : Fin n, (1 / 2 : ℝ) * (∑ r : Fin d, R_inv (compensate B p i j) r * U r q) * (y i * y j)) +
-          (∑ i : Fin n, ∑ j : Fin n, (∑ r : Fin d, B (slotOf p i) r * B (slotOf q j) r) * (y i * y j)) =
-          ∑ i : Fin n, ∑ j : Fin n,
-            ((1 / 2 : ℝ) * (∑ r : Fin d, U r p * R_inv (compensate B q i j) r) +
-             (1 / 2 : ℝ) * (∑ r : Fin d, R_inv (compensate B p i j) r * U r q) +
-             (∑ r : Fin d, B (slotOf p i) r * B (slotOf q j) r)) * (y i * y j) := by
-        simp_rw [← Finset.sum_add_distrib, ← add_mul]
-      have hcomb3 :
-          (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
-            (1 / 2 : ℝ) * (∑ r : Fin d, B (slotOf p i) r * R_inv (compensate B q j k) r) * (y i * (y j * y k))) +
-          (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
-            (1 / 2 : ℝ) * (∑ r : Fin d, R_inv (compensate B p j k) r * B (slotOf q i) r) * (y i * (y j * y k))) =
-          ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
-            (1 / 2 : ℝ) * (∑ r : Fin d, B (slotOf p i) r * R_inv (compensate B q j k) r +
-              ∑ r : Fin d, R_inv (compensate B p j k) r * B (slotOf q i) r) * (y i * (y j * y k)) := by
-        simp_rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-          Finset.sum_congr rfl fun k _ => by ring
-      linarith [hcomb2, hcomb3]
+      ring
     rw [hexp, hnorm]
     simp_rw [hlin', hquad, zero_mul, Finset.sum_const_zero]
     ring
   change ∀ l < 3, iteratedFDeriv ℝ l (fun y : R n => normalMatrix U p q - sqPhi c (flatPoly a U B R_inv) y p q) 0 = 0
   rw [hdiff_eq]
-  have hx (i : Fin n) : ContDiffAt ℝ ∞ (fun y : R n => y i) 0 := (contDiff_apply ℝ ℝ i).contDiffAt
+  have hx (i : Fin n) : ContDiffAt ℝ ∞ (fun y : R n => y i) 0 := (contDiff_apply ℝ (fun _ : Fin n => ℝ) i).contDiffAt
   have hvan3 (i j k : Fin n) (c₀ : ℝ) :
       ∀ l < 3, iteratedFDeriv ℝ l (fun y : R n => c₀ * (y i * (y j * y k))) 0 = 0 := by
     have hjk := iteratedFDeriv_mul_vanish (hx j) (hx k) (coord_vanish1 j) (coord_vanish1 k)
@@ -512,7 +490,8 @@ lemma flatPoly_vanish_two (c : Assignment a d) {U : Columns n d} {B : Shape n d}
       (fun y : R n => ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, ∑ m : Fin n,
         ((1 / 4 : ℝ) * ∑ r : Fin d, R_inv (compensate B p i j) r * R_inv (compensate B q k m) r) *
           (y i * (y j * (y k * y m)))) := rfl
-  rw [hsub, iteratedFDeriv_sub_apply (hS3.neg.of_le (by simp)) (hS4.of_le (by simp)),
+  rw [hsub]
+  erw [iteratedFDeriv_sub_apply (hS3.neg.of_le (by simp)) (hS4.of_le (by simp)),
     iteratedFDeriv_neg_apply, hV3 l hl, hV4 l hl, neg_zero, sub_zero]
 
 end FlatPoly
@@ -620,7 +599,7 @@ lemma weightMap_pair (c : Assignment a d) (U V : Columns n d) :
 lemma exists_col_embedding_det_ne_zero {ι κ : Type} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (M : Matrix ι κ ℝ) (hsurj : Function.Surjective M.mulVec) :
-    ∃ sel : ι ↪ κ, (M.submatrix id sel).det ≠ 0 := by
+    ∃ sel : ι ↪ κ, (M.submatrix _root_.id sel).det ≠ 0 := by
   have hinj : Function.Injective Mᵀ.mulVec := by
     intro v₁ v₂ heq
     have h0 : Mᵀ.mulVec (v₁ - v₂) = 0 := by rw [Matrix.mulVec_sub, heq, sub_self]
@@ -628,13 +607,13 @@ lemma exists_col_embedding_det_ne_zero {ι κ : Type} [Fintype ι] [Fintype κ]
     have hdot : (v₁ - v₂) ⬝ᵥ (v₁ - v₂) = 0 := by
       calc
         (v₁ - v₂) ⬝ᵥ (v₁ - v₂) = (v₁ - v₂) ⬝ᵥ (M.mulVec u) := by rw [hu]
-        _ = (Mᵀ.mulVec (v₁ - v₂)) ⬝ᵥ u := by rw [Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+        _ = (Mᵀ.mulVec (v₁ - v₂)) ⬝ᵥ u := by rw [Matrix.dotProduct_mulVec, Matrix.mulVec_transpose]
         _ = 0 ⬝ᵥ u := by rw [h0]
         _ = 0 := zero_dotProduct u
     exact sub_eq_zero.mp (dotProduct_self_eq_zero.mp hdot)
   obtain ⟨r, hr⟩ := select_rows Mᵀ hinj
-  have hdet : (M.submatrix id r).det ≠ 0 := by
-    have ht : (Mᵀ.submatrix r id)ᵀ = M.submatrix id r := by ext i j; rfl
+  have hdet : (M.submatrix _root_.id r).det ≠ 0 := by
+    have ht : (Mᵀ.submatrix r _root_.id)ᵀ = M.submatrix _root_.id r := by ext i j; rfl
     rwa [← Matrix.det_transpose, ht] at hr
   have hr_inj : Function.Injective r := by
     intro i j hij
@@ -669,6 +648,7 @@ lemma linMat0_surjective_of_frame (c : Assignment a d) {U : Columns n d} {B : Sh
       cases c r with
       | none => rfl
       | some a₀ =>
+        change jet1 (jet 2 X 0) l (Fin.castAdd d a₀) = 0
         rw [jet1_apply, ← d1_eval_coord (hXsm.differentiable (by simp) 0) l (Fin.castAdd d a₀)]
         have hfn : (fun y : R n => X y (Fin.castAdd d a₀)) = fun _ => 1 :=
           funext fun y => flatPoly_weight U B R_inv y a₀
@@ -712,11 +692,12 @@ lemma linMat0_surjective_of_frame (c : Assignment a d) {U : Columns n d} {B : Sh
             ∑ r ∈ Finset.univ.filter (fun r : Fin d => (c r).isSome),
               coeff w (c r) * square (U r) t := by
           change ∑ r : Fin d, coeff w (c r) * square (U r) t = _
-          rw [← Finset.sum_subset (Finset.filter_subset _ _)]
+          symm
+          apply Finset.sum_subset (Finset.filter_subset _ _)
           intro r _ hnot
           rw [Finset.mem_filter] at hnot
           cases hcr : c r with
-          | none => simp [coeff, hcr]
+          | none => simp [coeff]
           | some a₀ => exact False.elim (hnot ⟨Finset.mem_univ r, by simp [hcr]⟩)
         rw [hsplit]
         rw [← Finset.sum_biUnion]
@@ -725,13 +706,13 @@ lemma linMat0_surjective_of_frame (c : Assignment a d) {U : Columns n d} {B : Sh
           simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
           cases c r <;> simp
         · intro a₁ _ a₂ _ hne
-          rw [Finset.disjoint_left]
+          apply Finset.disjoint_left.mpr
           intro r hr1 hr2
           rw [Finset.mem_filter] at hr1 hr2
           exact hne (Option.some.inj (hr1.2.symm.trans hr2.2))
       have hright : ∑ r : Fin d, linMat0 c (jet 2 X 0) (Sum.inr t) (Fin.natAdd a r) *
           vec (Fin.natAdd a r) = -2 * traceForm B v₀ t + traceForm B v₁ t := by
-        simp only [linMat0, Matrix.of_apply, Fin.addCases_right, hw0, hdw0, hz1, hz2, slot, vec]
+        simp only [linMat0, Matrix.of_apply, Fin.addCases_right, hw0, hdw0, hz1, hz2, Frame.slot, vec]
         simp only [traceForm, LinearMap.coe_mk, AddHom.coe_mk, dotProduct]
         rw [Finset.mul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun r _ => by ring
@@ -767,7 +748,7 @@ lemma flat_base_of_orderZero (c : Assignment a d) {U : Columns n d} {B : Shape n
   have hg₀_symm : IsSymMat (fun i j => normalMatrix U i j) := by
     intro i j
     have hs := hg₀_pd.isHermitian.isSymm.eq
-    exact (congrFun (congrFun hs j) i).symm
+    exact congrFun (congrFun hs j) i
   let k_a := (Finset.univ.filter (fun col : Fin n ⊕ SymSlotP n 2 => (sel col).val < a)).card
   let d₀ := symDim n 2 - k_a
   let M := rescaledOrder 2 1 d₀
@@ -788,13 +769,13 @@ lemma flat_base_of_orderZero (c : Assignment a d) {U : Columns n d} {B : Shape n
     (continuous_abs.comp ((contDiff_denom0 c sel).continuous)).continuousAt.comp
       (jet_smooth hX'_sm.contDiffAt 2).continuousAt
   have hnbhd_d : ∀ᶠ y in 𝓝 (0 : R n), c₀ ≤ |denom0 c sel (jet 2 X' y)| :=
-    hcont_d.eventually (ge_mem_nhds (by dsimp only [c₀]; linarith [abs_pos.mpr hdetX']))
+    hcont_d.eventually (le_mem_nhds (half_lt_self (abs_pos.mpr hdetX')))
   obtain ⟨ρ_d, hρ_d_pos, hρ_d⟩ := Metric.eventually_nhds_iff.mp hnbhd_d
   have hnbhd_w : ∀ᶠ y in 𝓝 (0 : R n), ∀ i : Fin a, (1 / 2 : ℝ) ≤ X' y (Fin.castAdd d i) := by
     have hper (i : Fin a) : ∀ᶠ y in 𝓝 (0 : R n), (1 / 2 : ℝ) ≤ X' y (Fin.castAdd d i) := by
       have hc : ContinuousAt (fun y => X' y (Fin.castAdd d i)) 0 :=
         ((continuous_apply (Fin.castAdd d i)).comp hX'_sm.continuous).continuousAt
-      exact hc.eventually (ge_mem_nhds (by rw [hX'_w0 i]; norm_num))
+      exact hc.eventually (le_mem_nhds (show (1 / 2 : ℝ) < X' 0 (Fin.castAdd _ i) by rw [hX'_w0 i]; norm_num))
     exact Filter.eventually_all.mpr hper
   obtain ⟨ρ_w, hρ_w_pos, hρ_w⟩ := Metric.eventually_nhds_iff.mp hnbhd_w
   let r₀ : ℝ := min r_cap (min (ρ_d / 4) (ρ_w / 4))
@@ -910,6 +891,8 @@ theorem universal_local_weighted_pullbacks : UniversalLocalWeightedPullbacks := 
     refine le_antisymm (Submodule.finrank_le _) (le_trans ?_ hBrank)
     rw [dim_form]
     have hP : min a (symDim n 2) ≤ finrank ℝ P := hVrank.trans hUrank
+    apply le_min _ le_rfl
+    change n + finrank ℝ Q = _ at hker
     omega
   obtain ⟨R_inv, hR_inv⟩ := (project U).exists_rightInverse_of_surjective (range_eq_top.mpr hu)
   have hR (v : Vec n) : project U (R_inv v) = v := LinearMap.congr_fun hR_inv v
@@ -921,16 +904,16 @@ theorem universal_local_weighted_pullbacks : UniversalLocalWeightedPullbacks := 
   obtain ⟨O, A, lam, u, hO_open, hx₀_O, hlam_pos, hu_sm, _, _, hw_pos_O, hreal⟩ :=
     local_realization_of_flat_base (orderZeroMachine c sel) hXf_sm (positive_normal hu)
       hflat hdom hw_pos zero_lt_one hg hg_symm hg_pd
-  let invAff : R n → R n := fun z => lam⁻¹ • (A⁻¹.val).mulVec (z - x₀)
-  have hinv_sm : ContDiff ℝ ∞ invAff :=
-    contDiff_const.smul ((Matrix.mulVecLin A⁻¹.val).toContinuousLinearMap.contDiff.comp
-      (contDiff_id.sub contDiff_const))
+  let invAff : R n → R n := fun z => lam⁻¹ • ((A⁻¹).val).mulVec (z - x₀)
+  have hinv_sm : ContDiff ℝ ∞ invAff := by
+    change ContDiff ℝ ∞ (fun z : R n => lam⁻¹ • (Matrix.mulVecLin (A⁻¹).val).toContinuousLinearMap (z - x₀))
+    fun_prop
   let w : R n → R a := fun z i => (X_flat + u) (invAff z) (Fin.castAdd d i)
   let zf : R n → R d := fun z k => lam * (X_flat + u) (invAff z) (Fin.natAdd a k)
   refine ⟨O, hO_open, hx₀_O, w, zf, ?_, ?_, hw_pos_O, hreal⟩
-  · exact contDiff_pi.mpr fun i => ((contDiff_apply ℝ ℝ (Fin.castAdd d i)).comp (hXf_sm.add hu_sm)).comp hinv_sm
+  · exact contDiff_pi.mpr fun i => ((contDiff_apply ℝ (fun _ => ℝ) (Fin.castAdd d i)).comp (hXf_sm.add hu_sm)).comp hinv_sm
   · exact contDiff_pi.mpr fun k => contDiff_const.mul
-      (((contDiff_apply ℝ ℝ (Fin.natAdd a k)).comp (hXf_sm.add hu_sm)).comp hinv_sm)
+      (((contDiff_apply ℝ (fun _ => ℝ) (Fin.natAdd a k)).comp (hXf_sm.add hu_sm)).comp hinv_sm)
 
 def blockIdx (n p : ℕ) (ν : Fin p) (k : Fin n) : Fin (p * n) :=
   ⟨ν.val * n + k.val, by
@@ -947,20 +930,20 @@ lemma conformalAssignment_blockIdx (n p : ℕ) (ν : Fin p) (k : Fin n) :
   unfold conformalAssignment blockIdx
   congr 1
   ext
-  simp [Nat.mul_add_div hn, Nat.div_eq_of_lt k.isLt]
+  simp [Nat.mul_comm ν.val n, Nat.mul_add_div hn, Nat.div_eq_of_lt k.isLt]
 
 def blockEquiv (n p : ℕ) (hn : 0 < n) : Fin p × Fin n ≃ Fin (p * n) where
   toFun x := blockIdx n p x.1 x.2
-  invFun r := (⟨r.val / n, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact r.isLt)⟩, ⟨r.val % n, Nat.mod_lt _ hn⟩)
+  invFun r := (⟨r.val / n, Nat.div_lt_of_lt_mul (r.isLt.trans_eq (Nat.mul_comm p n))⟩, ⟨r.val % n, Nat.mod_lt _ hn⟩)
   left_inv x := by
     ext
-    · simp [blockIdx, Nat.mul_add_div hn, Nat.div_eq_of_lt x.2.isLt]
-    · simp [blockIdx, Nat.mul_add_mod, Nat.mod_eq_of_lt x.2.isLt]
+    · simp [blockIdx, Nat.mul_comm x.1.val n, Nat.mul_add_div hn, Nat.div_eq_of_lt x.2.isLt]
+    · simp [blockIdx, Nat.mul_comm x.1.val n, Nat.mod_eq_of_lt x.2.isLt]
   right_inv r := by
     ext
     simp [blockIdx, Nat.div_add_mod']
 
-def blockMat (U : Columns n (p * n)) (ν : Fin p) : Matrix (Fin n) (Fin n) ℝ :=
+def blockMat {p : ℕ} (U : Columns n (p * n)) (ν : Fin p) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun k i => U (blockIdx n p ν k) i
 
 lemma used_conformalAssignment {n p : ℕ} (hn : 0 < n) : Used (conformalAssignment n p) := by
@@ -977,7 +960,7 @@ lemma perturb_conformal_blocks {n p : ℕ} (hn : 0 < n) (hp : 0 < p) (V : Column
   have hI_block (ν : Fin p) : blockMat I_all ν = (1 : Matrix (Fin n) (Fin n) ℝ) := by
     ext k i
     simp only [blockMat, Matrix.of_apply, I_all, blockIdx, Matrix.one_apply,
-      Nat.mul_add_mod, Nat.mod_eq_of_lt k.isLt]
+      Nat.mul_comm ν.val n, Nat.mul_add_mod, Nat.mod_eq_of_lt k.isLt]
     by_cases h : k = i
     · subst h; simp
     · have hne : k.val ≠ i.val := fun hv => h (Fin.ext hv)
@@ -1001,7 +984,7 @@ lemma perturb_conformal_blocks {n p : ℕ} (hn : 0 < n) (hp : 0 < p) (V : Column
       rw [Algebra.algebraMap_eq_smul_one, show B = -(Matrix.mulVecLin (blockMat V ν)) from rfl,
         sub_neg_eq_add, hmat_eq]
       ext v k
-      simp [Matrix.add_mulVec, Matrix.smul_mulVec, add_comm]
+      simp [add_comm]
     rw [hlin_eq] at hunit
     have hsurj : Function.Surjective (blockMat (V + t • I_all) ν).mulVec :=
       ((Module.End.isUnit_iff _).mp hunit).2
@@ -1034,7 +1017,7 @@ lemma perturb_conformal_blocks {n p : ℕ} (hn : 0 < n) (hp : 0 < p) (V : Column
     · refine Finset.sum_congr rfl fun k _ => ?_
       have hk : (blockIdx n p ν₀ k).val = k.val := by simp [blockIdx, ν₀]
       have hlt : (blockIdx n p ν₀ k).val < n := hk ▸ k.isLt
-      simp only [blockEquiv, Equiv.coe_fn_mk, v, dif_pos hlt, blockMat, Matrix.transpose_apply,
+      simp only [blockEquiv, Equiv.coe_fn_mk, v, dite_eq_left hlt, blockMat, Matrix.transpose_apply,
         Matrix.of_apply]
       congr 2
       exact Fin.ext hk
@@ -1044,7 +1027,7 @@ lemma perturb_conformal_blocks {n p : ℕ} (hn : 0 < n) (hp : 0 < p) (V : Column
         have hν1 : 1 ≤ ν.val := Nat.pos_of_ne_zero fun h0 => hν (Fin.ext h0)
         simp only [blockIdx]
         nlinarith
-      simp [blockEquiv, v, dif_neg hge]
+      simp [blockEquiv, v, dite_eq_right hge]
     · intro h; exact absurd (Finset.mem_univ ν₀) h
   rw [hsum]
   change ((blockMat (V + t • I_all) ν₀)ᵀ.mulVec (((blockMat (V + t • I_all) ν₀)ᵀ)⁻¹.mulVec w)) i = w i
@@ -1093,6 +1076,8 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
     refine le_antisymm (Submodule.finrank_le _) (le_trans ?_ hBrank)
     rw [dim_form]
     have hP : min p (symDim n 2) ≤ finrank ℝ P := hVrank.trans hUrank
+    apply le_min _ le_rfl
+    change n + finrank ℝ Q = _ at hker
     omega
   obtain ⟨R_inv, hR_inv⟩ := (project U).exists_rightInverse_of_surjective (range_eq_top.mpr hu)
   have hR (v : Vec n) : project U (R_inv v) = v := LinearMap.congr_fun hR_inv v
@@ -1122,7 +1107,7 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
   have hg₀_pd : (normalMatrix U).PosDef := positive_normal hu
   have hg₀_symm : IsSymMat (fun i j => normalMatrix U i j) := by
     intro i j
-    exact (congrFun (congrFun hg₀_pd.isHermitian.isSymm.eq j) i).symm
+    exact congrFun (congrFun hg₀_pd.isHermitian.isSymm.eq j) i
   obtain ⟨X', hX'_sm, hjetX', hvanM⟩ := newton_boost_order_zero sel hX₀_sm hg₀_symm hsel
     (flatPoly_vanish_two c hB hR) M_ord
   have hX'_z1 (k : Fin (p * n)) (i : Fin n) : zDeriv X' k i 0 = U k i := by
@@ -1135,10 +1120,9 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
       |zDeriv X' k i y - U k i| ≤ δ_det / 2 := by
     refine Filter.eventually_all.mpr fun k => Filter.eventually_all.mpr fun i => ?_
     have hc_z : ContinuousAt (fun y => |zDeriv X' k i y - U k i|) 0 :=
-      (continuous_abs.comp (((reg_zDeriv (Reg.of_global hX'_sm) k i).atPt.continuousAt).sub
-        continuousAt_const)).continuousAt
+      ((reg_zDeriv (Reg.of_global hX'_sm) k i).atPt.continuousAt.sub continuousAt_const).abs
     have h0 : |zDeriv X' k i 0 - U k i| = 0 := by rw [hX'_z1, sub_self, abs_zero]
-    exact hc_z.eventually (le_mem_nhds (by rw [h0]; positivity))
+    exact hc_z.eventually (ge_mem_nhds (show |zDeriv X' k i 0 - U k i| < δ_det / 2 by rw [h0]; positivity))
   obtain ⟨ρ_z, hρ_z_pos, hρ_z⟩ := Metric.eventually_nhds_iff.mp hnbhd_z
   have hX'_zero : ∀ k : Fin (p * n), X' 0 (Fin.natAdd p k) = 0 := by
     intro k
@@ -1155,11 +1139,11 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
     (continuous_abs.comp ((contDiff_denom0 c sel).continuous)).continuousAt.comp
       (jet_smooth hX'_sm.contDiffAt 2).continuousAt
   obtain ⟨ρ_d, hρ_d_pos, hρ_d⟩ := Metric.eventually_nhds_iff.mp
-    (hcont_d.eventually (ge_mem_nhds (by dsimp only [c₀]; linarith [abs_pos.mpr hdetX'])))
+    (hcont_d.eventually (le_mem_nhds (half_lt_self (abs_pos.mpr hdetX'))))
   have hnbhd_w : ∀ᶠ y in 𝓝 (0 : R n), ∀ i : Fin p, (1 / 2 : ℝ) ≤ X' y (Fin.castAdd (p * n) i) :=
     Filter.eventually_all.mpr fun i =>
       (((continuous_apply (Fin.castAdd (p * n) i)).comp hX'_sm.continuous).continuousAt).eventually
-        (ge_mem_nhds (by rw [hX'_w0 i]; norm_num))
+        (le_mem_nhds (show (1 / 2 : ℝ) < X' 0 (Fin.castAdd _ i) by rw [hX'_w0 i]; norm_num))
   obtain ⟨ρ_w, hρ_w_pos, hρ_w⟩ := Metric.eventually_nhds_iff.mp hnbhd_w
   let r₀ : ℝ := min 1 (min (ρ_z / 4) (min (ρ_d / 4) (ρ_w / 4)))
   have hr₀_pos : 0 < r₀ := by dsimp only [r₀]; positivity
@@ -1207,19 +1191,19 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
   obtain ⟨O, A, lam, u, hO_open, hx₀_O, hlam_pos, hu_sm, hu_small, hO_ball, hw_pos_O, hreal⟩ :=
     local_realization_of_flat_base (orderZeroMachine c sel) hXf_sm hg₀_pd
       hflat hdom hw_pos (show 0 < δ_det / 4 by positivity) hg hg_symm hg_pd
-  let invAff : R n → R n := fun z => lam⁻¹ • (A⁻¹.val).mulVec (z - x₀)
-  have hinv_sm : ContDiff ℝ ∞ invAff :=
-    contDiff_const.smul ((Matrix.mulVecLin A⁻¹.val).toContinuousLinearMap.contDiff.comp
-      (contDiff_id.sub contDiff_const))
+  let invAff : R n → R n := fun z => lam⁻¹ • ((A⁻¹).val).mulVec (z - x₀)
+  have hinv_sm : ContDiff ℝ ∞ invAff := by
+    change ContDiff ℝ ∞ (fun z : R n => lam⁻¹ • (Matrix.mulVecLin (A⁻¹).val).toContinuousLinearMap (z - x₀))
+    fun_prop
   let ψ : Fin p → R n → ℝ := fun ν z => (X_flat + u) (invAff z) (Fin.castAdd (p * n) ν)
   let f : Fin p → R n → R n := fun ν z k => lam * (X_flat + u) (invAff z) (Fin.natAdd p (blockIdx n p ν k))
   let gs : Fin p → R n → Matrix (Fin n) (Fin n) ℝ := fun ν z => (ψ ν z) ^ 2 • pullbackMat (f ν) z
   refine ⟨O, hO_open, hx₀_O, gs, ?_, ?_⟩
   · intro ν
     refine ⟨ψ ν, f ν, ?_, ?_, fun x hx => hw_pos_O x hx ν, ?_, fun _ _ => rfl⟩
-    · exact ((contDiff_apply ℝ ℝ (Fin.castAdd (p * n) ν)).comp (hXf_sm.add hu_sm)).comp hinv_sm
+    · exact ((contDiff_apply ℝ (fun _ => ℝ) (Fin.castAdd (p * n) ν)).comp (hXf_sm.add hu_sm)).comp hinv_sm
     · exact contDiff_pi.mpr fun k => contDiff_const.mul
-        (((contDiff_apply ℝ ℝ (Fin.natAdd p (blockIdx n p ν k))).comp (hXf_sm.add hu_sm)).comp hinv_sm)
+        (((contDiff_apply ℝ (fun _ => ℝ) (Fin.natAdd p (blockIdx n p ν k))).comp (hXf_sm.add hu_sm)).comp hinv_sm)
     · intro x hx
       let y := invAff x
       have hy_half : y ∈ Metric.closedBall (0 : R n) (1 / 2 : ℝ) := hO_ball x hx
@@ -1227,22 +1211,22 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
         rw [Metric.mem_closedBall, dist_zero_right] at hy_half ⊢; linarith
       let M_loc : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun k i =>
         zDeriv (X_flat + u) (blockIdx n p ν k) i y
-      have hjac_eq : jacobianMat (f ν) x = M_loc * A⁻¹.val := by
+      have hjac_eq : jacobianMat (f ν) x = M_loc * (A⁻¹).val := by
         ext k i
         unfold jacobianMat M_loc
         simp only [Matrix.of_apply, Matrix.mul_apply, f]
         have hdiff : Differentiable ℝ (fun z => (X_flat + u) z (Fin.natAdd p (blockIdx n p ν k))) :=
-          ((contDiff_apply ℝ ℝ (Fin.natAdd p (blockIdx n p ν k))).comp (hXf_sm.add hu_sm)).differentiable (by simp)
-        rw [partialDeriv_affine_pullback hdiff x₀ A⁻¹.val lam x i, if_neg hlam_pos.ne']
+          ((contDiff_apply ℝ (fun _ => ℝ) (Fin.natAdd p (blockIdx n p ν k))).comp (hXf_sm.add hu_sm)).differentiable (by simp)
+        rw [partialDeriv_affine_pullback hdiff x₀ (A⁻¹).val lam x i, ite_eq_right hlam_pos.ne']
         refine Finset.sum_congr rfl fun l _ => ?_
-        have hd := (hXf_sm.add hu_sm).differentiable (by simp) y
+        have hd : DifferentiableAt ℝ (X_flat + u) y := (hXf_sm.add hu_sm).differentiable (by simp) y
         have hpd : partialDeriv (fun z => (X_flat + u) z (Fin.natAdd p (blockIdx n p ν k))) l y =
             zDeriv (X_flat + u) (blockIdx n p ν k) l y := by
-          simpa [partialDeriv, zDeriv, d1] using d1_eval_coord hd l (Fin.natAdd p (blockIdx n p ν k))
+          exact d1_eval_coord hd l (Fin.natAdd p (blockIdx n p ν k))
         rw [hpd, mul_comm]
       rw [hjac_eq, Matrix.det_mul]
-      have hAinv_det : (A⁻¹.val).det ≠ 0 := by
-        have h1 : A.val.det * (A⁻¹.val).det = 1 := by
+      have hAinv_det : ((A⁻¹).val).det ≠ 0 := by
+        have h1 : A.val.det * ((A⁻¹).val).det = 1 := by
           rw [← Matrix.det_mul, Units.mul_inv, Matrix.det_one]
         exact right_ne_zero_of_mul_eq_one h1
       have hM_det : M_loc.det ≠ 0 := by
@@ -1286,7 +1270,7 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
               d1 i u_flat y (Fin.natAdd p (blockIdx n p ν k)) +
               d1 i u y (Fin.natAdd p (blockIdx n p ν k)) := by ring
           rw [heq]
-          exact (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+          exact (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
         have hle := hδ_det_le ν
         linarith
       exact mul_ne_zero hM_det hAinv_det
@@ -1297,7 +1281,7 @@ theorem universal_local_conformally_flat : UniversalLocalConformallyFlat := by
     simp only [Matrix.of_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
     rw [← Equiv.sum_comp (blockEquiv n p hn), Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun ν _ => Finset.sum_congr rfl fun k _ => ?_
-    simp only [blockEquiv, Equiv.coe_fn_mk, conformalAssignment_blockIdx, ψ, f]
+    simp only [blockEquiv, Equiv.coe_fn_mk, c, conformalAssignment_blockIdx, ψ, f, invAff]
 
 theorem universal_local_grouped_pullbacks : UniversalLocalGroupedPullbacks := by
   intro n p q hn hq hdim g x₀ hg hg_symm hg_pd
@@ -1316,8 +1300,8 @@ theorem universal_local_grouped_pullbacks : UniversalLocalGroupedPullbacks := by
   let ψ : Fin p → R n → ℝ := fun ν x => w x ν
   let f : ∀ ν : Fin p, R n → R (q ν) := fun ν x k => z x (e ⟨ν, k⟩)
   refine ⟨O, hO_open, hx₀_O, ψ, f, ?_, ?_, fun ν x hx => hw_pos x hx ν, ?_⟩
-  · intro ν; exact (contDiff_apply ℝ ℝ ν).comp hw_sm
-  · intro ν; exact contDiff_pi.mpr fun k => (contDiff_apply ℝ ℝ (e ⟨ν, k⟩)).comp hz_sm
+  · intro ν; exact contDiff_pi.mp hw_sm ν
+  · intro ν; exact contDiff_pi.mpr fun k => (contDiff_apply ℝ (fun _ => ℝ) (e ⟨ν, k⟩)).comp hz_sm
   · intro x hx
     rw [hreal x hx]
     ext i j
@@ -1337,8 +1321,8 @@ theorem universal_local_nash_decomposition : UniversalLocalNashDecomposition := 
   let ψ : Fin q → R n → ℝ := fun ν x => w x ν
   let φ : Fin q → R n → ℝ := fun ν x => z x ν
   refine ⟨O, hO_open, hx₀_O, ψ, φ, ?_, ?_, fun ν x hx => hw_pos x hx ν, ?_⟩
-  · intro ν; exact (contDiff_apply ℝ ℝ ν).comp hw_sm
-  · intro ν; exact (contDiff_apply ℝ ℝ ν).comp hz_sm
+  · intro ν; exact contDiff_pi.mp hw_sm ν
+  · intro ν; exact contDiff_pi.mp hz_sm ν
   · intro x hx
     rw [hreal x hx]
     ext i j

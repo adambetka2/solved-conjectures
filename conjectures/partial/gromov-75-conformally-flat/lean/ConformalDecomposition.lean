@@ -2,6 +2,7 @@ module
 
 public import ConformalDecomposition.Statement
 public import ConformalDecomposition.WeightedOp
+public import ConformalDecomposition.ExponentialWeights
 public import ConformalDecomposition.QuantitativeNash
 public import ConformalDecomposition.OrderZeroFree
 public import ConformalDecomposition.LocalRealization
