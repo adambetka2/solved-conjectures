@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.SmallFieldBlock
 public import DPHolonomy
 public import DualThomsonOneLoop
 public import MassGap.QuantumRigidity.SmallFieldBlock
@@ -58,12 +59,6 @@ private lemma isWalk_step_ite {L T : ℕ} [NeZero L] [NeZero T]
   · exact IsWalk.cons ((s, μ), true) [] rfl rfl (IsWalk.nil _)
   · exact IsWalk.nil s
 
-private lemma finSuccMod_even_val_fv {n : ℕ} [NeZero n] (a : Fin (2 * n)) (heven : a.val % 2 = 0) :
-    (finSuccMod a).val = a.val + 1 := by
-  change (a.val + 1) % (2 * n) = a.val + 1
-  have ha := a.isLt
-  exact Nat.mod_eq_of_lt (by omega)
-
 private lemma site_eq_blockOrigin_steps_fv {L T : ℕ} [NeZero L] [NeZero T]
     (x : Site4 (2 * L) (2 * T)) :
     let s0 := blockOrigin4 x
@@ -79,7 +74,7 @@ private lemma site_eq_blockOrigin_steps_fv {L T : ℕ} [NeZero L] [NeZero T]
     split_ifs with h1
     · apply Fin.ext
       have heven : (⟨2 * (a.val / 2), by have := a.isLt; omega⟩ : Fin (2 * n)).val % 2 = 0 := by simp
-      rw [finSuccMod_even_val_fv _ heven]; dsimp only; omega
+      rw [YMMassGap.QuantumRigidity.SmallFieldBlock.finSuccMod_even_val _ heven]; dsimp only; omega
     · apply Fin.ext; dsimp only; omega
   rcases x with ⟨a0, a1, a2, a3⟩
   have h0 := hstep_coord L a0

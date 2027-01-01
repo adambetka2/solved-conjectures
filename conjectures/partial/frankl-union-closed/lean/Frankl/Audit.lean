@@ -15,6 +15,8 @@ import Frankl.ActiveMass
 import Frankl.LocalDefect
 import Frankl.PairTransfer
 import Frankl.EqualDegrees
+import Frankl.TagExchange
+import Frankl.SignedExample
 
 #print axioms Frankl.conjecture_iff
 #print axioms Frankl.trim
@@ -300,3 +302,70 @@ import Frankl.EqualDegrees
 #print axioms Frankl.Twin.Failure.refutes
 #print axioms Frankl.EqualCriterion.cross
 #print axioms Frankl.conjecture_iff_equal
+#print axioms Frankl.EqualPair.power
+#print axioms Frankl.label_gap
+#print axioms Frankl.conjecture_iff_bit
+#print axioms Frankl.copies_subset
+#print axioms Frankl.Retaining.capacity
+#print axioms Frankl.Retaining.power_capacity
+#print axioms Frankl.TagExample.balanced
+#print axioms Frankl.TagExample.cover
+#print axioms Frankl.TagExample.three_blocks
+#print axioms Frankl.TagExample.finite_labels
+#print axioms Frankl.Exchange.Rule.oriented
+#print axioms Frankl.Exchange.route
+#print axioms Frankl.Exchange.Rule.code
+#print axioms Frankl.Exchange.Code.card
+#print axioms Frankl.Exchange.sufficient
+#print axioms Frankl.TagExample.exchange
+#print axioms Frankl.TagExample.shared
+#print axioms Frankl.Exchange.two_positions
+#print axioms Frankl.Window.masks
+#print axioms Frankl.Window.weights
+#print axioms Frankl.Window.box_card
+#print axioms Frankl.Window.box_degree
+#print axioms Frankl.Window.source_inter
+#print axioms Frankl.Window.left_closed
+#print axioms Frankl.Window.inputs_card
+#print axioms Frankl.Window.source_card
+#print axioms Frankl.Window.left_card
+#print axioms Frankl.Window.right_closed
+#print axioms Frankl.Window.same_size
+#print axioms Frankl.Window.matching
+#print axioms Frankl.Window.balanced
+#print axioms Frankl.Window.single_gap
+#print axioms Frankl.Window.thin
+#print axioms Frankl.Window.total
+#print axioms Frankl.Window.tight_count
+#print axioms Frankl.Window.wide_count
+#print axioms Frankl.Window.no_flip
+#print axioms Frankl.Window.unrestricted
+#print axioms Frankl.Exchange.escape
+#print axioms Frankl.EqualPair.mirror
+#print axioms Frankl.Exchange.cover_up
+#print axioms Frankl.Exchange.product_up
+#print axioms Frankl.Exchange.symmetric_escape
+#print axioms Frankl.Window.symmetric
+#print axioms Frankl.Window.neither_empty
+#print axioms Frankl.Window.symmetric_size
+#print axioms Frankl.Window.both_escape
+#print axioms Frankl.TripleTags.size
+#print axioms Frankl.TripleTags.subset_size
+#print axioms Frankl.TripleTags.closed
+#print axioms Frankl.TripleTags.balanced
+#print axioms Frankl.TripleTags.broad_size
+#print axioms Frankl.TripleTags.scarce_size
+#print axioms Frankl.TripleTags.total
+#print axioms Frankl.TripleTags.restricted
+#print axioms Frankl.EqualPair.product
+#print axioms Frankl.Limits.capacity
+#print axioms Frankl.Limits.power
+#print axioms Frankl.Limits.obstruction
+#print axioms Frankl.limit_product
+#print axioms Frankl.limit_blocks
+#print axioms Frankl.SignedExample.balanced
+#print axioms Frankl.SignedExample.limited
+#print axioms Frankl.SignedExample.product_exclude
+#print axioms Frankl.SignedExample.unrestricted
+#print axioms Frankl.SignedExample.one_bit
+#print axioms Frankl.SignedExample.finite_labels

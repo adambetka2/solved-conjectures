@@ -183,6 +183,7 @@ lemma corner_lin (i : Fin n) (w : Fin n → R) : corner i (lin w) = w i := by
 theorem mixed_decomposition (hd : 0 < d) {f : MvPolynomial (Fin n) R} (hf : f.IsHomogeneous d) :
     f - ∑ i, corner i f • (X i : MvPolynomial (Fin n) R) ^ d ∈ mixed R n d := by
   have h := span_words hf
+  clear hf
   induction h using Submodule.span_induction with
   | mem f h =>
     obtain ⟨I, rfl⟩ := h
@@ -279,6 +280,8 @@ lemma mixed_le (σ : (Σ a, Fin (c a)) → Fin m) :
     exact hpow J
   change word ℝ I ∈ _
   rw [hw]
+  clear hw hg
+  generalize g = u at hgs ⊢
   induction hgs using Submodule.span_induction with
   | mem f hf =>
     obtain ⟨b, rfl⟩ := hf

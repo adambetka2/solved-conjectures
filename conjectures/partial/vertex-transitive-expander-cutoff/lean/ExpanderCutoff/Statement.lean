@@ -23,7 +23,7 @@ def Peres : Prop :=
     (∀ n, (G n).Connected) →
     (∀ n, ∀ x y : V n, ∃ σ : G n ≃g G n, σ x = y) →
     (∃ d : ℕ, ∀ n, ∀ x : V n, (G n).degree x ≤ d) →
-    (∀ n, ∀ x y : V n, (K n).P x y = if (G n).Adj x y then 1 / (G n).degree x else 0) →
+    (∀ n, ∀ x y : V n, (K n).P x y = if (G n).Adj x y then 1 / ((G n).degree x : ℝ) else 0) →
     (∃ γ : ℝ, 0 < γ ∧ ∀ n, ∀ f : V n → ℝ, ∑ x, f x = 0 →
       γ * ∑ x, f x ^ 2 ≤ dirichlet (K n).P (fun _ => 1) f f) →
     ∀ ε ε' : ℝ, 0 < ε → ε < 1 → 0 < ε' → ε' < 1 →

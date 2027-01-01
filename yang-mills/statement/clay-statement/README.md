@@ -60,16 +60,12 @@ lake env lean ClayProblem.lean
 The last commands in the file report the axioms of the statement and two
 consequences. They do not assert the proposition.
 
-### Verification on 20 December 2026
+### Verification
 
-Lean 4.32.0 checked the entire file with Mathlib
-`81a5d257c8e410db227a6665ed08f64fea08e997`. The verification used local
-copies of the pinned dependency sources in a temporary build directory.
-The distributed manifest uses Git sources. The checked file has SHA-256
-`c2a30c1f60f989d71a6f13caa756e657bf6150fd405f7795a8c0c25b89ef0cb4`.
-
+Lean 4.32.0 with Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997` checked [ClayProblem.lean](ClayProblem.lean) with SHA-256
+`9d3e126937d83a23f408ab01a9463770e740d00fa3beab0c5335a730ca2b16f9`.
 Each of `Problem`, `above_edge` and `audit` reported exactly
-`propext`, `Classical.choice` and `Quot.sound`. The source has no proof
-placeholders. All 330 input modules were checked against their Git blobs.
-Aside from combining imports and delimiting scopes, the adaptations quote
-the identifier `«over»` and mark `YM.Lattice.box` noncomputable.
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The [attribution and modification notice](NOTICE) identifies the upstream work.
+The check on 20 December 2026 compared all 330 input modules with their Git blobs before the notice moved to its own file.

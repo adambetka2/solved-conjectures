@@ -1,5 +1,6 @@
 module
 
+import all ExpanderCutoff.Advanced
 public import ExpanderCutoff.Basic
 public import ExpanderCutoff.FisherHarnack
 public import ExpanderCutoff.LeftRight
@@ -485,22 +486,6 @@ theorem vt_entropy_deriv_antitone {Γ : Type*} [Group Γ] [Fintype Γ] [Decidabl
     (fun y => hpos (u₂ + h) (by linarith) A.o y)
   exact div_le_div_of_nonneg_right hinc hh'.le
 
-private lemma heatKernel_hasDerivAt_genApply' (K : RevKernel V) (o : V) (t : ℝ) (x : V) :
-    HasDerivAt (fun s => K.heatKernel s o x) (genApply K.P (fun z => K.heatKernel t o z) x) t := by
-  have h1 := K.heatKernel_hasDerivAt_right t o x
-  refine h1.congr_deriv ?_
-  rw [Matrix.mul_apply]
-  unfold genApply RevKernel.gen
-  simp only [Matrix.sub_apply, Matrix.one_apply, mul_sub, Finset.sum_sub_distrib]
-  have h1x : ∑ y : V, K.heatKernel t o y * (if y = x then (1 : ℝ) else 0) = K.heatKernel t o x := by
-    rw [Finset.sum_eq_single x]
-    · simp
-    · intro y _ hyx; simp [hyx]
-    · intro hm; exact absurd (Finset.mem_univ x) hm
-  rw [h1x, ← Finset.sum_mul, K.row_sum x, one_mul]
-  congr 1
-  refine Finset.sum_congr rfl fun y _ => by rw [K.symm x y]; ring
-
 theorem ent_second_hasDerivAt (K : RevKernel V) (o : V) {u : ℝ}
     (hpos : ∀ x, 0 < K.heatKernel u o x) :
     let p : V → ℝ := fun x => K.heatKernel u o x
@@ -512,7 +497,7 @@ theorem ent_second_hasDerivAt (K : RevKernel V) (o : V) {u : ℝ}
       ((∑ x, p x * (psi x * Phi x)) - ∑ x, p x * (psi x) ^ 2) u := by
   intro p ell psi Phi
   have hdp : ∀ x, HasDerivAt (fun s => K.heatKernel s o x) (genApply K.P p x) u :=
-    fun x => heatKernel_hasDerivAt_genApply' K o u x
+    fun x => ExpanderCutoff.heatKernel_hasDerivAt_genApply K o u x
   have hd_ell : ∀ x, HasDerivAt (fun s => -Real.log (K.heatKernel s o x)) (-psi x) u :=
     fun x => ((hdp x).log (hpos x).ne').neg
   have hd_Phi : ∀ x, HasDerivAt
@@ -764,18 +749,6 @@ theorem dirichlet_sub_four_entDeriv_nonpos_of_ratio (K : RevKernel V) {p : V →
       rw [hrew]
       exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (hpos x).le hs0) (by linarith)
 
-private lemma continuousOn_sum_finset' {ι : Type*} (s : Finset ι) (φ : ι → ℝ → ℝ) {S : Set ℝ}
-    (hφ : ∀ a ∈ s, ContinuousOn (φ a) S) : ContinuousOn (fun r => ∑ a ∈ s, φ a r) S := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using continuousOn_const
-  | insert a s ha ih =>
-    have hfun : (fun r => ∑ b ∈ insert a s, φ b r) = fun r => φ a r + ∑ b ∈ s, φ b r := by
-      funext r; exact Finset.sum_insert ha
-    rw [hfun]
-    exact (hφ a (Finset.mem_insert_self a s)).add
-      (ih fun b hb => hφ b (Finset.mem_insert_of_mem hb))
-
 theorem varentropy_le_local_kl_bihari (K : RevKernel V) (o : V) {t₀ t : ℝ} (ht : t₀ ≤ t)
     (hpos : ∀ u ∈ Set.Icc t₀ t, ∀ x, 0 < K.heatKernel u o x) :
     let drift : ℝ → ℝ := fun u =>
@@ -812,12 +785,12 @@ theorem varentropy_le_local_kl_bihari (K : RevKernel V) (o : V) {t₀ t : ℝ} (
   have hLell_cont : ∀ x : V, ContinuousOn
       (fun u => genApply K.P (fun z => -Real.log (K.heatKernel u o z)) x) (Set.Icc t₀ t) := by
     intro x; unfold genApply
-    exact continuousOn_sum_finset' Finset.univ _ fun y _ =>
+    exact ExpanderCutoff.continuousOn_sum_finset Finset.univ _ fun y _ =>
       continuousOn_const.mul ((hell_cont y).sub (hell_cont x))
   have hLp_cont : ∀ x : V, ContinuousOn
       (fun u => genApply K.P (fun z => K.heatKernel u o z) x) (Set.Icc t₀ t) := by
     intro x; unfold genApply
-    exact continuousOn_sum_finset' Finset.univ _ fun y _ =>
+    exact ExpanderCutoff.continuousOn_sum_finset Finset.univ _ fun y _ =>
       continuousOn_const.mul ((hp_cont y).sub (hp_cont x))
   have hR_cont : ∀ x : V, ContinuousOn
       (fun u => localKLProd K.P (fun z => K.heatKernel u o z) x) (Set.Icc t₀ t) :=
@@ -825,15 +798,15 @@ theorem varentropy_le_local_kl_bihari (K : RevKernel V) (o : V) {t₀ t : ℝ} (
   have hHp_cont : ContinuousOn
       (fun u => ∑ x, K.heatKernel u o x *
         genApply K.P (fun z => -Real.log (K.heatKernel u o z)) x) (Set.Icc t₀ t) :=
-    continuousOn_sum_finset' Finset.univ _ fun x _ => (hp_cont x).mul (hLell_cont x)
+    ExpanderCutoff.continuousOn_sum_finset Finset.univ _ fun x _ => (hp_cont x).mul (hLell_cont x)
   have hA_cont : ContinuousOn drift (Set.Icc t₀ t) := by
     have hdir_cont : ContinuousOn
         (fun u => dirichlet K.P (fun x => K.heatKernel u o x)
           (fun x => -Real.log (K.heatKernel u o x)) (fun x => -Real.log (K.heatKernel u o x)))
         (Set.Icc t₀ t) := by
       unfold dirichlet
-      refine continuousOn_const.mul (continuousOn_sum_finset' Finset.univ _ fun x _ =>
-        continuousOn_sum_finset' Finset.univ _ fun y _ => ?_)
+      refine continuousOn_const.mul (ExpanderCutoff.continuousOn_sum_finset Finset.univ _ fun x _ =>
+        ExpanderCutoff.continuousOn_sum_finset Finset.univ _ fun y _ => ?_)
       exact (((hp_cont x).mul continuousOn_const).mul ((hell_cont y).sub (hell_cont x))).mul
         ((hell_cont y).sub (hell_cont x))
     have hraw : ContinuousOn (fun u =>
@@ -863,7 +836,7 @@ theorem varentropy_le_local_kl_bihari (K : RevKernel V) (o : V) {t₀ t : ℝ} (
     exact (hraw.add hraw.abs).div_const 2
   have hB_cont : ContinuousOn (fun u => Real.sqrt (varR u)) (Set.Icc t₀ t) := by
     refine ContinuousOn.sqrt ?_
-    exact continuousOn_sum_finset' Finset.univ _ fun x _ =>
+    exact ExpanderCutoff.continuousOn_sum_finset Finset.univ _ fun x _ =>
       (hp_cont x).mul (((hR_cont x).sub hHp_cont).pow 2)
   have hineq : ∀ u ∈ Set.Icc t₀ t,
       V' u ≤ drift u + 2 * Real.sqrt (varR u) * Real.sqrt (Vfn u) := by

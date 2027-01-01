@@ -1,5 +1,6 @@
 module
 
+import all Gromov.Physics.YangMills.Nonlinear
 public import Gromov.Physics.YangMills.Prolonged.Covariance
 
 @[expose] public section
@@ -656,12 +657,6 @@ section NonlinearProlonged
 
 variable {n d : ℕ}
 
-private lemma bracket_contDiff_gen' (L : MetricLieAlg d) {E : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {f g : E → Vec d} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
-    ContDiff ℝ ∞ (fun z => L.bracket (f z) (g z)) := by
-  have h := (L.bracketCLM.contDiff.comp hf).clm_apply hg
-  simpa only [Function.comp_apply, MetricLieAlg.bracketCLM_apply] using h
-
 theorem ym_prolonged_nonlinear_localized_correction (L : MetricLieAlg d)
     {U K : Set (Vec n)} (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
     {A E a : YMField n d} {ρ : YMGauge n d}
@@ -759,7 +754,7 @@ lemma ymCurvDeriv2Jet3_contDiff (L : MetricLieAlg d) (s r m k : Fin n) :
       ymCurvDerivJet2 L r m k (truncateTower (Nat.le_succ 2) z)) :=
     (ymCurvDerivJet2_contDiff L r m k).comp
       (ContinuousLinearMap.contDiff (truncateTower (n := n) (F := Fin n → Vec d) (Nat.le_succ 2)))
-  exact h1.add (bracket_contDiff_gen' L h0s hDF)
+  exact h1.add (Gromov.Physics.YangMills.bracket_contDiff_gen L h0s hDF)
 
 lemma ymCurvDeriv2Jet3_jet (L : MetricLieAlg d) (s r m k : Fin n) {A : YMField n d} {x : Vec n}
     (hA : Reg A x) :
@@ -791,8 +786,8 @@ lemma ymGram2Jet_contDiff (L : MetricLieAlg d) :
       a) b
   refine hG1.add (ContDiff.sum fun s _ => ContDiff.sum fun r _ =>
     ContDiff.sum fun m _ => ContDiff.sum fun k _ => ContDiff.sum fun c _ => ?_)
-  exact (contDiff_pi.mp (bracket_contDiff_gen' L (ymCurvDeriv2Jet3_contDiff L s r m k) contDiff_const) c).mul
-    (contDiff_pi.mp (bracket_contDiff_gen' L (ymCurvDeriv2Jet3_contDiff L s r m k) contDiff_const) c)
+  exact (contDiff_pi.mp (Gromov.Physics.YangMills.bracket_contDiff_gen L (ymCurvDeriv2Jet3_contDiff L s r m k) contDiff_const) c).mul
+    (contDiff_pi.mp (Gromov.Physics.YangMills.bracket_contDiff_gen L (ymCurvDeriv2Jet3_contDiff L s r m k) contDiff_const) c)
 
 lemma ymGram2Jet_eq (L : MetricLieAlg d) {A : YMField n d} {x : Vec n} (hA : Reg A x) :
     ymGram2Jet L (jet 3 A x) = fun a b => ymGram2 L A x a b := by

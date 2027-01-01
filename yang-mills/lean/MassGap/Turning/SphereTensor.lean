@@ -1,5 +1,6 @@
 module
 
+import all MassGap.Bending.GaussCost.MatrixValley
 public import MassGap.Turning.Rotor
 public import MassGap.Bending.GaussCost.MatrixValley
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -22,76 +23,6 @@ open YMMassGap.Turning
 
 namespace YMMassGap.Turning.SphereTensor
 
-private lemma polyGrowth_dot3' (a : Fin 3 → ℝ) : PolyGrowth (fun v : Fin 3 → ℝ => dot3 a v) := by
-  unfold dot3
-  exact polyGrowth_add (polyGrowth_add (polyGrowth_const_mul _ (polyGrowth_coord 0))
-    (polyGrowth_const_mul _ (polyGrowth_coord 1))) (polyGrowth_const_mul _ (polyGrowth_coord 2))
-
-private lemma polyGrowth_normSq3' : PolyGrowth (fun v : Fin 3 → ℝ => normSq3 v) := by
-  unfold normSq3 dot3
-  exact polyGrowth_add (polyGrowth_add (polyGrowth_mul (polyGrowth_coord 0) (polyGrowth_coord 0))
-    (polyGrowth_mul (polyGrowth_coord 1) (polyGrowth_coord 1)))
-    (polyGrowth_mul (polyGrowth_coord 2) (polyGrowth_coord 2))
-
-private lemma dot3_hasDerivAt' (a v : Fin 3 → ℝ) (k : Fin 3) :
-    HasDerivAt (fun t : ℝ => dot3 a (Function.update v k t)) (a k) (v k) := by
-  fin_cases k
-  · have hfun : (fun t : ℝ => dot3 a (Function.update v 0 t)) = fun t => a 0 * t + a 1 * v 1 + a 2 * v 2 := by
-      funext t; simp [dot3]
-    change HasDerivAt (fun t : ℝ => dot3 a (Function.update v 0 t)) (a 0) (v 0)
-    rw [hfun]
-    convert (((hasDerivAt_id' (v 0)).const_mul (a 0)).add_const (a 1 * v 1)).add_const (a 2 * v 2) using 1
-    ring
-  · have hfun : (fun t : ℝ => dot3 a (Function.update v 1 t)) = fun t => a 0 * v 0 + a 1 * t + a 2 * v 2 := by
-      funext t; simp [dot3]
-    change HasDerivAt (fun t : ℝ => dot3 a (Function.update v 1 t)) (a 1) (v 1)
-    rw [hfun]
-    convert ((hasDerivAt_const (v 1) (a 0 * v 0)).fun_add ((hasDerivAt_id' (v 1)).const_mul (a 1))).add_const (a 2 * v 2) using 1
-    ring
-  · have hfun : (fun t : ℝ => dot3 a (Function.update v 2 t)) = fun t => a 0 * v 0 + a 1 * v 1 + a 2 * t := by
-      funext t; simp [dot3]
-    change HasDerivAt (fun t : ℝ => dot3 a (Function.update v 2 t)) (a 2) (v 2)
-    rw [hfun]
-    convert (hasDerivAt_const (v 2) (a 0 * v 0 + a 1 * v 1)).fun_add ((hasDerivAt_id' (v 2)).const_mul (a 2)) using 1
-    ring
-
-private lemma normSq3_hasDerivAt' (v : Fin 3 → ℝ) (k : Fin 3) :
-    HasDerivAt (fun t : ℝ => normSq3 (Function.update v k t)) (2 * v k) (v k) := by
-  fin_cases k
-  · have hfun : (fun t : ℝ => normSq3 (Function.update v 0 t)) = fun t => t * t + v 1 * v 1 + v 2 * v 2 := by
-      funext t; simp [normSq3, dot3]
-    change HasDerivAt (fun t : ℝ => normSq3 (Function.update v 0 t)) (2 * v 0) (v 0)
-    rw [hfun]
-    convert (((hasDerivAt_id' (v 0)).fun_mul (hasDerivAt_id' (v 0))).add_const (v 1 * v 1)).add_const (v 2 * v 2) using 1
-    ring
-  · have hfun : (fun t : ℝ => normSq3 (Function.update v 1 t)) = fun t => v 0 * v 0 + t * t + v 2 * v 2 := by
-      funext t; simp [normSq3, dot3]
-    change HasDerivAt (fun t : ℝ => normSq3 (Function.update v 1 t)) (2 * v 1) (v 1)
-    rw [hfun]
-    convert ((hasDerivAt_const (v 1) (v 0 * v 0)).fun_add
-      ((hasDerivAt_id' (v 1)).fun_mul (hasDerivAt_id' (v 1)))).add_const (v 2 * v 2) using 1
-    ring
-  · have hfun : (fun t : ℝ => normSq3 (Function.update v 2 t)) = fun t => v 0 * v 0 + v 1 * v 1 + t * t := by
-      funext t; simp [normSq3, dot3]
-    change HasDerivAt (fun t : ℝ => normSq3 (Function.update v 2 t)) (2 * v 2) (v 2)
-    rw [hfun]
-    convert (hasDerivAt_const (v 2) (v 0 * v 0 + v 1 * v 1)).fun_add
-      ((hasDerivAt_id' (v 2)).fun_mul (hasDerivAt_id' (v 2))) using 1
-    ring
-
-private lemma gauss3_dot_ibp' (a : Fin 3 → ℝ) {F : (Fin 3 → ℝ) → ℝ} {F' : Fin 3 → (Fin 3 → ℝ) → ℝ}
-    (hd : ∀ k v, HasDerivAt (fun t : ℝ => F (Function.update v k t)) (F' k v) (v k))
-    (hF : PolyGrowth F) (hF' : ∀ k, PolyGrowth (F' k)) :
-    ∫ v, dot3 a v * F v ∂gauss3 = ∑ k : Fin 3, a k * ∫ v, F' k v ∂gauss3 := by
-  have hsplit : (fun v : Fin 3 → ℝ => dot3 a v * F v) =
-      fun v => ∑ k : Fin 3, a k * (v k * F v) := by
-    funext v; rw [Fin.sum_univ_three]; unfold dot3; ring
-  rw [hsplit, integral_finsetSum _ fun k _ =>
-    (polyGrowth_const_mul _ (polyGrowth_mul (polyGrowth_coord k) hF)).integrable]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [integral_const_mul, gaussPi_ibp k (hd k) hF.integrable
-    (polyGrowth_mul (polyGrowth_coord k) hF).integrable (hF' k).integrable]
-
 private lemma oddDoubleFact_succ (m : ℕ) :
     ((Nat.doubleFactorial (2 * m + 1) : ℕ) : ℝ) =
       (2 * (m : ℝ) + 1) * ((Nat.doubleFactorial (2 * m - 1) : ℕ) : ℝ) := by
@@ -111,13 +42,13 @@ theorem gauss3_dot_pow_even (v : Fin 3 → ℝ) : ∀ m : ℕ,
     have heq : (fun x : Fin 3 → ℝ => (dot3 v x) ^ (2 * (m + 1))) =
         fun x => dot3 v x * (dot3 v x) ^ (2 * m + 1) := by
       funext x; rw [show 2 * (m + 1) = (2 * m + 1) + 1 by omega, pow_succ']
-    rw [heq, gauss3_dot_ibp' v
+    rw [heq, YMMassGap.Bending.GaussCost.MatrixValley.gauss3_dot_ibp v
       (F' := fun k x => (((2 * m + 1 : ℕ) : ℝ) * v k) * (dot3 v x) ^ (2 * m))
       (fun k x => by
-        convert (dot3_hasDerivAt' v x k).pow (2 * m + 1) using 1
+        convert (YMMassGap.Bending.GaussCost.MatrixValley.dot3_hasDerivAt v x k).pow (2 * m + 1) using 1
         simp only [Function.update_eq_self, Nat.add_sub_cancel]; ring)
-      (polyGrowth_pow (polyGrowth_dot3' v) (2 * m + 1))
-      (fun k => polyGrowth_const_mul _ (polyGrowth_pow (polyGrowth_dot3' v) (2 * m)))]
+      (polyGrowth_pow (YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_dot3 v) (2 * m + 1))
+      (fun k => polyGrowth_const_mul _ (polyGrowth_pow (YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_dot3 v) (2 * m)))]
     simp_rw [integral_const_mul, gauss3_dot_pow_even v m]
     have hsum : ∑ k : Fin 3, v k * ((((2 * m + 1 : ℕ) : ℝ) * v k) *
           (((Nat.doubleFactorial (2 * m - 1) : ℕ) : ℝ) * (normSq3 v) ^ m)) =
@@ -139,7 +70,7 @@ theorem gauss3_normSq_pow : ∀ m : ℕ,
       (G' := fun k x => (2 * (m : ℝ)) * x k * (normSq3 x) ^ (m - 1))
       (2 * (m : ℝ))
       (fun k x => by
-        convert (normSq3_hasDerivAt' x k).pow m using 1
+        convert (YMMassGap.Bending.GaussCost.MatrixValley.normSq3_hasDerivAt x k).pow m using 1
         simp only [Function.update_eq_self]; ring)
       (fun x => by
         have hsum : ∑ k : Fin 3, x k * (2 * (m : ℝ) * x k * (normSq3 x) ^ (m - 1)) =
@@ -149,9 +80,9 @@ theorem gauss3_normSq_pow : ∀ m : ℕ,
         cases m with
         | zero => simp
         | succ k => simp only [Nat.add_sub_cancel, pow_succ]; ring)
-      (polyGrowth_pow polyGrowth_normSq3' m)
+      (polyGrowth_pow YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_normSq3 m)
       (fun k => polyGrowth_mul (polyGrowth_const_mul _ (polyGrowth_coord k))
-        (polyGrowth_pow polyGrowth_normSq3' (m - 1)))
+        (polyGrowth_pow YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_normSq3 (m - 1)))
     have hlhs : (fun x : Fin 3 → ℝ => normSq3 x * (normSq3 x) ^ m) = fun x => (normSq3 x) ^ (m + 1) := by
       funext x; rw [pow_succ']
     rw [hlhs, gauss3_normSq_pow m] at h
@@ -290,24 +221,24 @@ private lemma sphere_radial_step {v : Fin 3 → ℝ} (hv : normSq3 v = 1) (m j :
     let G' : Fin 3 → (Fin 3 → ℝ) → ℝ := fun k x =>
       ((2 * m : ℕ) : ℝ) * v k * (dot3 v x) ^ (2 * m - 1) * ((R x) ^ d)⁻¹ -
       (2 * (d : ℝ)) * x k * (dot3 v x) ^ (2 * m) * ((R x) ^ (d + 1))⁻¹
-    have hG_pg : PolyGrowth G := polyGrowth_mul (polyGrowth_pow (polyGrowth_dot3' v) (2 * m)) (hpg_invR d)
+    have hG_pg : PolyGrowth G := polyGrowth_mul (polyGrowth_pow (YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_dot3 v) (2 * m)) (hpg_invR d)
     have hG'_pg : ∀ k : Fin 3, PolyGrowth (G' k) := fun k =>
       polyGrowth_sub
-        (polyGrowth_mul (polyGrowth_const_mul _ (polyGrowth_pow (polyGrowth_dot3' v) (2 * m - 1))) (hpg_invR d))
+        (polyGrowth_mul (polyGrowth_const_mul _ (polyGrowth_pow (YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_dot3 v) (2 * m - 1))) (hpg_invR d))
         (polyGrowth_mul (polyGrowth_mul (polyGrowth_const_mul _ (polyGrowth_coord k))
-          (polyGrowth_pow (polyGrowth_dot3' v) (2 * m))) (hpg_invR (d + 1)))
+          (polyGrowth_pow (YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_dot3 v) (2 * m))) (hpg_invR (d + 1)))
     have hterm : ∀ k : Fin 3,
         ∫ x, (x k) ^ 2 * G x ∂gauss3 = (∫ x, G x ∂gauss3) + (∫ x, x k * G' k x ∂gauss3) := fun k => by
       have hd_G : ∀ x : Fin 3 → ℝ, HasDerivAt (fun t : ℝ => G (Function.update x k t)) (G' k x) (x k) := fun x => by
         have h1 : HasDerivAt (fun t : ℝ => (dot3 v (Function.update x k t)) ^ (2 * m))
             (((2 * m : ℕ) : ℝ) * v k * (dot3 v x) ^ (2 * m - 1)) (x k) := by
-          convert (dot3_hasDerivAt' v x k).pow (2 * m) using 1
+          convert (YMMassGap.Bending.GaussCost.MatrixValley.dot3_hasDerivAt v x k).pow (2 * m) using 1
           simp only [Function.update_eq_self]; ring
         have h2 : HasDerivAt (fun t : ℝ => ((R (Function.update x k t)) ^ d)⁻¹)
             (-((2 * (d : ℝ)) * x k * ((R x) ^ (d + 1))⁻¹)) (x k) := by
           have hRd : HasDerivAt (fun t : ℝ => (R (Function.update x k t)) ^ d)
               ((d : ℝ) * (R x) ^ (d - 1) * (2 * x k)) (x k) := by
-            convert ((normSq3_hasDerivAt' x k).add_const ε).pow d using 1
+            convert ((YMMassGap.Bending.GaussCost.MatrixValley.normSq3_hasDerivAt x k).add_const ε).pow d using 1
             simp only [Function.update_eq_self]; rfl
           have hinv := hRd.inv (by rw [Function.update_eq_self]; exact (pow_pos (hR_pos x) d).ne')
           convert hinv using 1
@@ -393,7 +324,7 @@ private lemma sphere_radial_step {v : Fin 3 → ℝ} (hv : normSq3 v = 1) (m j :
     have hpg_err : PolyGrowth (fun x : Fin 3 → ℝ => ε * (dot3 v x) ^ (2 * m) / (R x) ^ (d + 1)) := by
       have : (fun x : Fin 3 → ℝ => ε * (dot3 v x) ^ (2 * m) / (R x) ^ (d + 1)) =
           fun x => ε * ((dot3 v x) ^ (2 * m) * ((R x) ^ (d + 1))⁻¹) := by funext x; ring
-      rw [this]; exact polyGrowth_const_mul ε (polyGrowth_mul (polyGrowth_pow (polyGrowth_dot3' v) (2 * m)) (hpg_invR (d + 1)))
+      rw [this]; exact polyGrowth_const_mul ε (polyGrowth_mul (polyGrowth_pow (YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_dot3 v) (2 * m)) (hpg_invR (d + 1)))
     rw [integral_add (polyGrowth_const_mul _ hG_pg).integrable (polyGrowth_const_mul _ hpg_err).integrable,
       integral_const_mul, integral_const_mul]
     simp only [Nat.cast_ofNat]
@@ -420,7 +351,7 @@ private lemma sphere_radial_step {v : Fin 3 → ℝ} (hv : normSq3 v = 1) (m j :
             nlinarith [sq_nonneg (x 0), sq_nonneg (x 1), sq_nonneg (x 2)]
           exact (pow_pos h1 d).ne'
         exact hc.aestronglyMeasurable)
-      (polyGrowth_pow polyGrowth_normSq3' (j + 1)).integrable
+      (polyGrowth_pow YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_normSq3 (j + 1)).integrable
       (fun n => ae_of_all _ fun x => by
         have hε : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
         have hnn : 0 ≤ normSq3 x * ((dot3 v x) ^ (2 * m) / (normSq3 x + 1 / ((n : ℝ) + 1)) ^ d) :=
@@ -465,7 +396,7 @@ private lemma sphere_radial_step {v : Fin 3 → ℝ} (hv : normSq3 v = 1) (m j :
             nlinarith [sq_nonneg (x 0), sq_nonneg (x 1), sq_nonneg (x 2)]
           exact (pow_pos h1 d).ne'
         exact hc.aestronglyMeasurable)
-      (polyGrowth_pow polyGrowth_normSq3' j).integrable
+      (polyGrowth_pow YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_normSq3 j).integrable
       (fun n => ae_of_all _ fun x => by
         have hε : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
         have hnn : 0 ≤ (dot3 v x) ^ (2 * m) / (normSq3 x + 1 / ((n : ℝ) + 1)) ^ d :=
@@ -496,7 +427,7 @@ private lemma sphere_radial_step {v : Fin 3 → ℝ} (hv : normSq3 v = 1) (m j :
             nlinarith [sq_nonneg (x 0), sq_nonneg (x 1), sq_nonneg (x 2)]
           exact (pow_pos h1 (d + 1)).ne'
         exact hc.aestronglyMeasurable)
-      (polyGrowth_pow polyGrowth_normSq3' j).integrable
+      (polyGrowth_pow YMMassGap.Bending.GaussCost.MatrixValley.polyGrowth_normSq3 j).integrable
       (fun n => ae_of_all _ fun x => by
         have hε : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
         have hR_pos : 0 < normSq3 x + 1 / ((n : ℝ) + 1) := by linarith [normSq3_nonneg x]

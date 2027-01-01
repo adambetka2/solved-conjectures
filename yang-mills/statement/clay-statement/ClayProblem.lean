@@ -1,17 +1,3 @@
-/-
-Yang–Mills existence and mass gap | Clay problem statement
-Search for "namespace YangMills.ClayProblem" at the end of this file.
-
-Jaffe and Witten, Quantum Yang–Mills Theory, §§3–4
-https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
-
-Adapted under Apache-2.0 from the public matching specification at
-https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean
-See LICENSE and NOTICE. The 330 source modules of the statement at that
-commit are combined in dependency order, with
-imports consolidated and scopes delimited. The identifier «over» is quoted
-and YM.Lattice.box marked noncomputable. No solution is imported.
--/
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma

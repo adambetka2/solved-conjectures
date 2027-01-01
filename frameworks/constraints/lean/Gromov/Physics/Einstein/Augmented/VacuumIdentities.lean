@@ -1,5 +1,6 @@
 module
 
+import all Gromov.Physics.Einstein.Augmented.VacuumExample
 public import Gromov.Physics.Einstein.Augmented.VacuumExample
 public import Gromov.Physics.Einstein.SharpCost.Pencil
 
@@ -78,36 +79,11 @@ private lemma sum_fin10' (f : Fin 10 → ℝ) :
       f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 := by
   simp [Fin.sum_univ_succ]; ring
 
-private lemma v10_0' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 0 = a0 := rfl
-private lemma v10_1' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 1 = a1 := rfl
-private lemma v10_2' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 2 = a2 := rfl
-private lemma v10_3' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 3 = a3 := rfl
-private lemma v10_4' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 4 = a4 := rfl
-private lemma v10_5' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 5 = a5 := rfl
-private lemma v10_6' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 6 = a6 := rfl
-private lemma v10_7' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 7 = a7 := rfl
-private lemma v10_8' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 8 = a8 := rfl
-private lemma v10_9' {α} (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : α) : ![a0,a1,a2,a3,a4,a5,a6,a7,a8,a9] 9 = a9 := rfl
-
 private lemma vec10_dot'' (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : ℝ) (v : Fin 10 → ℝ) :
     dotProduct ![a0, a1, a2, a3, a4, a5, a6, a7, a8, a9] v =
       a0 * v 0 + a1 * v 1 + a2 * v 2 + a3 * v 3 + a4 * v 4 +
       a5 * v 5 + a6 * v 6 + a7 * v 7 + a8 * v 8 + a9 * v 9 := by
   unfold dotProduct; rw [sum_fin10']; rfl
-
-private lemma vec10_mulVec' (r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 : Fin 10 → ℝ) (v : Fin 10 → ℝ) :
-    (![r0, r1, r2, r3, r4, r5, r6, r7, r8, r9] : Matrix (Fin 10) (Fin 10) ℝ) *ᵥ v =
-      ![dotProduct r0 v, dotProduct r1 v, dotProduct r2 v, dotProduct r3 v, dotProduct r4 v,
-        dotProduct r5 v, dotProduct r6 v, dotProduct r7 v, dotProduct r8 v, dotProduct r9 v] := by
-  ext i; fin_cases i <;> rfl
-
-private lemma vec10_eq' {α : Type*}
-    {a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 : α}
-    (h0 : a0 = b0) (h1 : a1 = b1) (h2 : a2 = b2) (h3 : a3 = b3) (h4 : a4 = b4)
-    (h5 : a5 = b5) (h6 : a6 = b6) (h7 : a7 = b7) (h8 : a8 = b8) (h9 : a9 = b9) :
-    (![a0, a1, a2, a3, a4, a5, a6, a7, a8, a9] : Fin 10 → α) =
-      ![b0, b1, b2, b3, b4, b5, b6, b7, b8, b9] := by
-  subst h0 h1 h2 h3 h4 h5 h6 h7 h8 h9; rfl
 
 private lemma fin10_all {P : Fin 10 → Prop}
     (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (h4 : P 4)
@@ -123,14 +99,6 @@ private lemma fin10_all {P : Fin 10 → Prop}
   · exact h7
   · exact h8
   · exact h9
-
-private lemma mat10_eq_of_apply_eq {A : Matrix (Fin 10) (Fin 10) ℝ}
-    {F : (KIDIdx 3 → ℝ) → KIDIdx 3 → ℝ}
-    (h : ∀ W r, F W (kidIdxEquiv3 r) = (A *ᵥ fun c => W (kidIdxEquiv3 c)) r) :
-    (fun r c => F (Pi.single (M := fun _ : KIDIdx 3 => ℝ) (kidIdxEquiv3 c) (1 : ℝ)) (kidIdxEquiv3 r)) = A := by
-  ext r c
-  rw [h]
-  simp [Matrix.mulVec, dotProduct, Pi.single_apply]
 
 private lemma mat10_eq_of_mulVec {A B : Matrix (Fin 10) (Fin 10) ℝ}
     (h : ∀ v : Fin 10 → ℝ, A *ᵥ v = B *ᵥ v) : A = B := by
@@ -237,8 +205,8 @@ private lemma vacM0_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
     vacM0_0 t *ᵥ v =
       ![v 1, -t * v 6, -v 6 + 2 * v 7 - v 8, v 5 - v 7 + (1 / 2) * v 8,
         0, v 7, v 8, 0, t * v 0, 2 * v 0] := by
-  unfold vacM0_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacM0_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacM1_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
@@ -246,8 +214,8 @@ private lemma vacM1_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
       ![v 2, -v 6 + 2 * v 7 - v 8, 5 * v 0 + t * v 6 - 2 * v 9,
         (-5 / 2) * v 0 - (3 / 2) * v 9, -v 7, 2 * v 0, -v 0 + v 9,
         2 * v 1, v 0 - v 1, -t * v 0 - v 2 - 2 * v 3] := by
-  unfold vacM1_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacM1_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacM2_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
@@ -255,44 +223,44 @@ private lemma vacM2_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
       ![v 3, v 5 - v 7 + (1 / 2) * v 8, (-5 / 2) * v 0 - (3 / 2) * v 9,
         (5 / 4) * v 0 + t * v 6 + 2 * v 9, -v 8, -v 0 - v 9,
         (1 / 2) * v 0, -v 0 - v 1, (1 / 2) * v 1, (1 / 2) * v 2 + v 3] := by
-  unfold vacM2_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacM2_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacDM02_0_mulVec (v : Fin 10 → ℝ) :
     vacDM02_0 *ᵥ v = ![0, -v 5, 0, 0, 0, 0, 0, v 0, 0, 0] := by
-  unfold vacDM02_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacDM02_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacDM10_0_mulVec (v : Fin 10 → ℝ) :
     vacDM10_0 *ᵥ v =
       ![0, 2 * v 8, v 9, 5 / 2 * v 0 - v 4, 0, 0, v 0, 0, -v 0 + v 1, v 2] := by
-  unfold vacDM10_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacDM10_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacDM12_0_mulVec (v : Fin 10 → ℝ) :
     vacDM12_0 *ᵥ v =
       ![0, 5 / 2 * v 0 - v 4, v 5 - v 7, -2 * v 8, v 0, 0, 0, -v 2, -v 3, 0] := by
-  unfold vacDM12_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacDM12_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacDM20_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
     vacDM20_0 t *ᵥ v =
       ![0, -5 / 2 * t * v 0 - 2 * v 7, -5 / 2 * v 0 + 2 * t * v 7, 2 * t * v 8 + v 9,
         -t * v 0, -v 0, 0, -v 1 + t * v 2, t * v 3, v 3] := by
-  unfold vacDM20_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacDM20_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacDM21_0_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
     vacDM21_0 t *ᵥ v =
       ![0, -5 / 2 * v 0 + 2 * t * v 7, 9 / 2 * t * v 0 + 2 * v 7, -t * v 0 + v 8,
         -v 0, t * v 0, 0, t * v 1 + v 2, v 3, -t * v 3] := by
-  unfold vacDM21_0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacDM21_0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacSampleMat_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
@@ -307,118 +275,118 @@ private lemma vacSampleMat_mulVec (t : ℝ) (v : Fin 10 → ℝ) :
         2 * v 0 - 2 * t * v 7,
         -2 * t * v 3 - t / 2 * v 6,
         -3 * v 3 + v 5 - 1 / 2 * v 6] := by
-  unfold vacSampleMat; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacSampleMat; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacConstBlk0_mulVec (v : Fin 10 → ℝ) :
     vacConstBlk0 *ᵥ v = ![0, v 0, v 1, v 2, 0, 0, 0, v 3, v 4, v 5] := by
-  unfold vacConstBlk0; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacConstBlk0; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacConstBlk1_mulVec (v : Fin 10 → ℝ) :
     vacConstBlk1 *ᵥ v = ![0, v 6, v 7, -v 1, 0, 0, 0, v 4, v 8, v 9] := by
-  unfold vacConstBlk1; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacConstBlk1; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacConstBlk2_mulVec (v : Fin 10 → ℝ) :
     vacConstBlk2 *ᵥ v = ![0, -v 2 + v 7, -v 6, v 0, 0, 0, 0, v 5, v 9, -v 3 - v 8] := by
-  unfold vacConstBlk2; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacConstBlk2; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacM0_at0 (t : ℝ) :
     kidConnMatFlat vacK_axis (vacDK_axis t 1) 0 = vacM0_0 t :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacM0_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlat, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, Fin.sum_univ_three]
     all_goals ring
 
 private lemma vacM1_at0 (t : ℝ) :
     kidConnMatFlat vacK_axis (vacDK_axis t 1) 1 = vacM1_0 t :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacM1_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlat, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, Fin.sum_univ_three]
     all_goals ring
 
 private lemma vacM2_at0 (t : ℝ) :
     kidConnMatFlat vacK_axis (vacDK_axis t 1) 2 = vacM2_0 t :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacM2_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlat, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, Fin.sum_univ_three]
     all_goals ring
 
 private lemma vacDM01_at0 (t : ℝ) :
     kidConnMatFlatDeriv vacK_axis (vacDK_axis t 1 0) (vacDK_axis t 1) (vacDDK_axis 0 t 1) 1 = 0 :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       simp [kidConnApplyFlatDeriv, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, vacDDK_axis, Fin.sum_univ_three]
 
 private lemma vacDM02_at0 (t : ℝ) :
     kidConnMatFlatDeriv vacK_axis (vacDK_axis t 1 0) (vacDK_axis t 1) (vacDDK_axis 0 t 1) 2 = vacDM02_0 :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacDM02_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlatDeriv, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, vacDDK_axis, Fin.sum_univ_three]
 
 private lemma vacDM10_at0 (t : ℝ) :
     kidConnMatFlatDeriv vacK_axis (vacDK_axis t 1 1) (vacDK_axis t 1) (vacDDK_axis 1 t 1) 0 = vacDM10_0 :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacDM10_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlatDeriv, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, vacDDK_axis, Fin.sum_univ_three]
     all_goals ring
 
 private lemma vacDM12_at0 (t : ℝ) :
     kidConnMatFlatDeriv vacK_axis (vacDK_axis t 1 1) (vacDK_axis t 1) (vacDDK_axis 1 t 1) 2 = vacDM12_0 :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacDM12_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlatDeriv, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, vacDDK_axis, Fin.sum_univ_three]
     all_goals ring
 
 private lemma vacDM20_at0 (t : ℝ) :
     kidConnMatFlatDeriv vacK_axis (vacDK_axis t 1 2) (vacDK_axis t 1) (vacDDK_axis 2 t 1) 0 = vacDM20_0 t :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacDM20_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlatDeriv, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, vacDDK_axis, Fin.sum_univ_three]
     all_goals ring
 
 private lemma vacDM21_at0 (t : ℝ) :
     kidConnMatFlatDeriv vacK_axis (vacDK_axis t 1 2) (vacDK_axis t 1) (vacDDK_axis 2 t 1) 1 = vacDM21_0 t :=
-  mat10_eq_of_apply_eq fun W => by
+  Gromov.Physics.Einstein.Augmented.mat_eq_of_apply_eq fun W => by
     rw [vacDM21_0_mulVec]
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals
-      simp only [v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      simp only [v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
       simp [kidConnApplyFlatDeriv, kidIdxEquiv3, kidIdxOfFin10, omegaEntry,
         vacK_axis, vacDK_axis, vacDDK_axis, Fin.sum_univ_three]
     all_goals ring
@@ -435,7 +403,7 @@ private lemma vacF_axis_01_at0 (t : ℝ) :
   funext r; revert r
   refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     (simp only [Pi.add_apply, Pi.sub_apply, Pi.neg_apply,
-      v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']; ring)
+      v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]; ring)
 
 private lemma vacF_axis_02_at0 (t : ℝ) :
     vacF_axis t 1 0 2 = vacConstBlk1 * vacSampleMat t := by
@@ -449,7 +417,7 @@ private lemma vacF_axis_02_at0 (t : ℝ) :
   funext r; revert r
   refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     (simp only [Pi.add_apply, Pi.sub_apply,
-      v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']; ring)
+      v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]; ring)
 
 private lemma vacF_axis_12_at0 (t : ℝ) :
     vacF_axis t 1 1 2 = vacConstBlk2 * vacSampleMat t := by
@@ -463,7 +431,7 @@ private lemma vacF_axis_12_at0 (t : ℝ) :
   funext r; revert r
   refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     (simp only [Pi.add_apply, Pi.sub_apply,
-      v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']; ring)
+      v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]; ring)
 
 theorem vacK3_origStack_eq_mul_sampleMat (t : ℝ) :
     origStack3 vacMetric3 (vacK3 t) 0 = vacConstFactor * vacSampleMat t := by
@@ -506,17 +474,17 @@ theorem vacK3_sample_rows_eq (t : ℝ) (w : SharpCost.State) :
   refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   all_goals
     simp only [SharpCost.sample,
-      v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']
+      v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]
   all_goals ring
 
 theorem vacK3_augmented_rows_eq (t : ℝ) (w : SharpCost.State) :
     augMinor3 vacMetric3 (vacK3 t) vacRows 0 *ᵥ w = SharpCost.augmented t w := by
   rw [augMinor3_vacK3_zero_eq]
-  unfold vacMinorAtZeroMat; rw [vec10_mulVec']; simp only [vec10_dot'']
+  unfold vacMinorAtZeroMat; rw [vec10_mulVec]; simp only [vec10_dot'']
   funext i; revert i
   refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     (simp only [SharpCost.augmented, SharpCost.sample,
-      v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']; ring)
+      v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]; ring)
 
 private def sampleA3 (t : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   ![ ![-2 * t, 0, 0],
@@ -656,8 +624,8 @@ private lemma vacConstBlk2T_mulVec (v : Fin 10 → ℝ) :
 private lemma vacGramL_mulVec (v : Fin 10 → ℝ) :
     vacGramL *ᵥ v =
       ![v 0, v 1, v 2, v 3, v 4, v 5, v 6, -(1 / 2) * v 2 + v 7, (1 / 2) * v 3 + v 8, v 9] := by
-  unfold vacGramL; rw [vec10_mulVec']; simp only [vec10_dot'']
-  exact vec10_eq' (by ring) (by ring) (by ring) (by ring) (by ring)
+  unfold vacGramL; rw [vec10_mulVec]; simp only [vec10_dot'']
+  exact vec10_eq (by ring) (by ring) (by ring) (by ring) (by ring)
     (by ring) (by ring) (by ring) (by ring) (by ring)
 
 private lemma vacGramLT_mulVec (v : Fin 10 → ℝ) :
@@ -712,7 +680,7 @@ theorem vacConstFactor_gram_det :
     funext i; revert i
     refine fin10_all ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       (simp only [Pi.smul_apply, smul_eq_mul, Pi.add_apply,
-        v10_0', v10_1', v10_2', v10_3', v10_4', v10_5', v10_6', v10_7', v10_8', v10_9']; ring)
+        v10_0, v10_1, v10_2, v10_3, v10_4, v10_5, v10_6, v10_7, v10_8, v10_9]; ring)
   have hL_tri : vacGramL.IsLowerTriangular := by
     intro i j hij
     have hlt : i.val < j.val := hij

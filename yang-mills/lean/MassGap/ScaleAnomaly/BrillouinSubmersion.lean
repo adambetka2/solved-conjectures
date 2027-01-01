@@ -1,5 +1,7 @@
 module
 
+import all MassGap.Verified.GreenKuboPeierls
+import all MassGap.Verified.UVBlockingBalaban
 public import MassGap.ScaleAnomaly.SubmersionDualThomson
 public import MassGap.ScaleAnomaly.TwoLoopGreenKubo
 public import MassGap.Verified.UVBlockingBalaban
@@ -34,10 +36,6 @@ def cellPerronWeight (s : Cell4) : ℝ :=
   | 3 => 13874
   | _ => 14663
 
-private lemma norm_phP_eq_one (k : Fin 4 → ℝ) (μ : Fin 4) : ‖phP k μ‖ = 1 := by
-  unfold phP
-  rw [mul_comm, Complex.norm_exp_ofReal_mul_I]
-
 private def flipBit4Equiv (μ : Fin 4) : Cell4 ≃ Cell4 where
   toFun s := flipBit4 s μ
   invFun s := flipBit4 s μ
@@ -58,12 +56,6 @@ private lemma sum_flipBit4_cell (μ : Fin 4) {M : Type*} [AddCommMonoid M] (f : 
 
 private lemma flipBit4_invol_cell (s : Cell4) (μ : Fin 4) : flipBit4 (flipBit4 s μ) μ = s :=
   (flipBit4Equiv μ).left_inv s
-
-private lemma flipBit4_ne_self_cell (s : Cell4) (μ : Fin 4) : flipBit4 s μ ≠ s := by
-  intro h
-  have hμ := congr_fun h μ
-  simp only [flipBit4, Function.update_self] at hμ
-  cases hs : s μ <;> simp [hs] at hμ
 
 private lemma cellPerronWeight_origin : cellPerronWeight cellOrigin = 0 := by
   unfold cellPerronWeight cellHamming cellOrigin
@@ -104,7 +96,7 @@ theorem submersion_bloch_diamagnetic_lower (k : Fin 4 → ℝ) (φ : Cell4 → �
   unfold fbGrad
   have htri : |‖φ s‖ - ‖phP k μ * φ (flipBit4 s μ)‖| ≤ ‖φ s - phP k μ * φ (flipBit4 s μ)‖ :=
     abs_norm_sub_norm_le _ _
-  rw [norm_mul, norm_phP_eq_one, one_mul] at htri
+  rw [norm_mul, YMMassGap.FrontierVerified.norm_phP, one_mul] at htri
   have hsq := pow_le_pow_left₀ (abs_nonneg _) htri 2
   rwa [sq_abs] at hsq
 
@@ -124,7 +116,7 @@ theorem submersion_bloch_dirichlet_gap_all_k (k : Fin 4 → ℝ) (φ : Cell4 →
     intro s μ
     set t := flipBit4 s μ
     by_cases hs : s = cellOrigin
-    · have ht : t ≠ cellOrigin := by rw [← hs]; exact flipBit4_ne_self_cell s μ
+    · have ht : t ≠ cellOrigin := by rw [← hs]; exact YMMassGap.FrontierVerified.flipBit4_ne_self s μ
       have hw0 : w s = 0 := by rw [hs]; exact cellPerronWeight_origin
       have hwt : 0 < w t := cellPerronWeight_pos ht
       have hrs : r s = 0 := by rw [hs]; exact hr0
@@ -216,7 +208,7 @@ theorem submersion_bloch_dirichlet_gap_all_k (k : Fin 4 → ℝ) (φ : Cell4 →
       have htri : ‖φ s - phP k μ * φ (flipBit4 s μ)‖ ≤ r s + r (flipBit4 s μ) := by
         calc ‖φ s - phP k μ * φ (flipBit4 s μ)‖
             ≤ ‖φ s‖ + ‖phP k μ * φ (flipBit4 s μ)‖ := norm_sub_le _ _
-          _ = r s + r (flipBit4 s μ) := by rw [norm_mul, norm_phP_eq_one, one_mul]
+          _ = r s + r (flipBit4 s μ) := by rw [norm_mul, YMMassGap.FrontierVerified.norm_phP, one_mul]
       have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
       have ham : (r s + r (flipBit4 s μ)) ^ 2 ≤ 2 * r s ^ 2 + 2 * r (flipBit4 s μ) ^ 2 := by
         nlinarith [sq_nonneg (r s - r (flipBit4 s μ))]
@@ -307,41 +299,6 @@ theorem dual_thomson_neumann_flow_telescoping
 end SharpDualThomsonCollapse
 
 section SharpContinuumAndUVRG
-
-private lemma sum_inv_sq_linear_le_gen {A δ : ℝ} (hA : 0 < A) (hδ : 0 < δ) (K : ℕ) :
-    ∑ j ∈ Finset.range K, 1 / (A + δ * (j : ℝ)) ^ 2 ≤ 1 / A ^ 2 + 1 / (δ * A) := by
-  cases K with
-  | zero => simp; positivity
-  | succ m =>
-    rw [Finset.sum_range_succ']
-    simp only [Nat.cast_zero, mul_zero, add_zero]
-    have htele : ∀ j : ℕ, 1 / (A + δ * ((j + 1 : ℕ) : ℝ)) ^ 2 ≤
-        (1 / δ) * (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) := fun j => by
-      have ha : 0 < A + δ * (j : ℝ) := by positivity
-      have hb : 0 < A + δ * ((j + 1 : ℕ) : ℝ) := by positivity
-      have hdiff : (A + δ * ((j + 1 : ℕ) : ℝ)) - (A + δ * (j : ℝ)) = δ := by push_cast; ring
-      have hrhs : (1 / δ) * (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) =
-          1 / ((A + δ * (j : ℝ)) * (A + δ * ((j + 1 : ℕ) : ℝ))) := by
-        field_simp [hδ.ne', ha.ne', hb.ne']; linarith
-      rw [hrhs]
-      exact one_div_le_one_div_of_le (mul_pos ha hb) (by nlinarith)
-    have hsum : ∑ j ∈ Finset.range m, 1 / (A + δ * ((j + 1 : ℕ) : ℝ)) ^ 2 ≤ 1 / (δ * A) := by
-      calc ∑ j ∈ Finset.range m, 1 / (A + δ * ((j + 1 : ℕ) : ℝ)) ^ 2
-          ≤ ∑ j ∈ Finset.range m,
-              (1 / δ) * (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) :=
-            Finset.sum_le_sum fun j _ => htele j
-        _ = (1 / δ) * ∑ j ∈ Finset.range m,
-              (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) := (Finset.mul_sum ..).symm
-        _ = (1 / δ) * (1 / (A + δ * (0 : ℝ)) - 1 / (A + δ * (m : ℝ))) := by
-            congr 1
-            have h := Finset.sum_range_sub' (fun j => 1 / (A + δ * (j : ℝ))) m
-            simpa using h
-        _ ≤ (1 / δ) * (1 / A) := by
-            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-            simp only [mul_zero, add_zero, sub_le_self_iff]
-            positivity
-        _ = 1 / (δ * A) := by ring
-    linarith
 
 private lemma neg_log_one_sub_bounds_gen {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
     x ≤ -Real.log (1 - x) ∧ -Real.log (1 - x) ≤ x + 2 * x ^ 2 := by

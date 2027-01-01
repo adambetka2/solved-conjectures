@@ -1,5 +1,6 @@
 module
 
+import all MassGap.NonabelianRigidity.SU2ChordalW1
 public import MassGap.NonabelianRigidity.SU2ChordalW1
 
 @[expose] public section
@@ -13,19 +14,6 @@ open scoped BigOperators
 namespace YMMassGap.NonabelianRigidity
 
 section PerfectCubeSubsolution
-
-private lemma deriv_nonpos_of_isMinOn_Icc' {f : ℝ → ℝ} {κ₁ c f' : ℝ}
-    (hc0 : 0 < c) (hc1 : c ≤ κ₁)
-    (hmin : ∀ x ∈ Icc 0 κ₁, f c ≤ f x)
-    (hderiv : HasDerivAt f f' c) : f' ≤ 0 := by
-  have htend := hderiv.tendsto_slope_zero_left
-  refine le_of_tendsto htend ?_
-  filter_upwards [Ioo_mem_nhdsLT (neg_lt_zero.mpr hc0)] with h hh
-  have hmem : c + h ∈ Icc 0 κ₁ := ⟨by linarith [hh.1], by linarith [hh.2]⟩
-  have hfc : f c ≤ f (c + h) := hmin (c + h) hmem
-  have hneg : h⁻¹ < 0 := inv_lt_zero.mpr hh.2
-  have hdiff : 0 ≤ f (c + h) - f c := sub_nonneg.mpr hfc
-  simpa [smul_eq_mul] using mul_nonpos_of_nonpos_of_nonneg hneg.le hdiff
 
 theorem su2MeanCos_cubic_lower {κ : ℝ} (hκ : 0 < κ) :
     κ / Real.sqrt (16 + (4 / 3) * κ ^ 2) ≤ su2MeanCos κ := by
@@ -64,7 +52,7 @@ theorem su2MeanCos_cubic_lower {κ : ℝ} (hκ : 0 < κ) :
   have he_deriv := (hasDerivAt_su2MeanCos hc_pos).sub (hy2_deriv c hc_pos)
   have hdn : (1 - 3 * su2MeanCos c / c - (su2MeanCos c) ^ 2) -
       16 / Real.sqrt (16 + (4 / 3) * c ^ 2) ^ 3 ≤ 0 :=
-    deriv_nonpos_of_isMinOn_Icc' hc_pos hc_mem.2 (fun x hx => hc_min hx) he_deriv
+    YMMassGap.NonabelianRigidity.deriv_nonpos_of_isMinOn_Icc hc_pos hc_mem.2 (fun x hx => hc_min hx) he_deriv
   set w : ℝ := Real.sqrt (16 + (4 / 3) * c ^ 2)
   have hw_pos : 0 < w := Real.sqrt_pos.mpr (by positivity)
   have hw_sq : w ^ 2 = 16 + (4 / 3) * c ^ 2 := Real.sq_sqrt (by positivity)

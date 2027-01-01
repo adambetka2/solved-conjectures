@@ -1,5 +1,6 @@
 module
 
+import all Gromov.Physics.YangMills.Nonlinear
 public import MassGap.Defs
 public import Gromov.Physics.YangMills.Nonlinear
 
@@ -638,16 +639,10 @@ theorem ym_nonlinear_vacuum_barrier (L : MetricLieAlg d) {Lset : Set (Vec n)} (h
 
 section JetBounds
 
-private lemma bracket_contDiff_gen' (L : MetricLieAlg d) {E : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {f g : E → Vec d} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
-    ContDiff ℝ ∞ (fun z => L.bracket (f z) (g z)) := by
-  have h := (L.bracketCLM.contDiff.comp hf).clm_apply hg
-  simpa only [Function.comp_apply, MetricLieAlg.bracketCLM_apply] using h
-
 private lemma adMat_entry_contDiff (L : MetricLieAlg d) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : E → Vec d} (hf : ContDiff ℝ ∞ f) (a b : Fin d) :
     ContDiff ℝ ∞ (fun z => L.adMat (f z) a b) :=
-  contDiff_pi.mp (bracket_contDiff_gen' L hf contDiff_const) a
+  contDiff_pi.mp (Gromov.Physics.YangMills.bracket_contDiff_gen L hf contDiff_const) a
 
 def ymCurvOpJet1 (L : MetricLieAlg d) (m k : Fin n) :
     DiffOp2Jet n 1 (Fin n → Vec d) (Fin n × Fin d) (Fin d) where
