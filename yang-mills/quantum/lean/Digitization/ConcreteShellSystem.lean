@@ -1387,19 +1387,14 @@ theorem continuous_basisProd {M B : ℕ} (α : Fin M → Fin (polyDim N B)) :
   continuous_finset_prod _ fun e _ =>
     (polySubmodule_continuous (polyEigBasis N B (α e)).mem).comp (continuous_apply e)
 
-theorem basisProd_orthonormal {M B : ℕ} (α β : Fin M → Fin (polyDim N B)) :
-    ∫ x : Cfg N M, star (basisProd (N := N) α x) * basisProd (N := N) β x ∂cfgHaar N M =
+theorem basis_pair_integral {ι : Type} [Fintype ι] {B : ℕ} (α β : ι → Fin (polyDim N B)) :
+    ∫ x : ι → SUN N, (∏ e, star ((polyEigBasis N B (α e)).fn (x e)) *
+      (polyEigBasis N B (β e)).fn (x e)) ∂Measure.pi (fun _ => sunHaar N) =
       if α = β then 1 else 0 := by
-  have hrew : (fun x : Cfg N M => star (basisProd (N := N) α x) * basisProd (N := N) β x) =
-      fun x => ∏ e : Fin M, star ((polyEigBasis N B (α e)).fn (x e)) *
-        (polyEigBasis N B (β e)).fn (x e) := by
-    funext x; unfold basisProd; rw [star_prod, ← Finset.prod_mul_distrib]
-  rw [hrew]
-  unfold cfgHaar
   rw [MeasureTheory.integral_fintype_prod_eq_prod
-    (f := fun (e : Fin M) (u : SUN N) => star ((polyEigBasis N B (α e)).fn u) *
+    (f := fun (e : ι) (u : SUN N) => star ((polyEigBasis N B (α e)).fn u) *
       (polyEigBasis N B (β e)).fn u)]
-  have heach (e : Fin M) :
+  have heach (e : ι) :
       ∫ u : SUN N, star ((polyEigBasis N B (α e)).fn u) * (polyEigBasis N B (β e)).fn u ∂sunHaar N =
         if α e = β e then 1 else 0 := by
     change ⟪polyEigBasis N B (α e), polyEigBasis N B (β e)⟫_ℂ = _
@@ -1408,10 +1403,20 @@ theorem basisProd_orthonormal {M B : ℕ} (α β : Fin M → Fin (polyDim N B)) 
   by_cases hab : α = β
   · subst hab; simp
   · simp only [hab, ↓reduceIte]
-    have hex : ∃ e : Fin M, α e ≠ β e := by
+    have hex : ∃ e : ι, α e ≠ β e := by
       by_contra h; push Not at h; exact hab (funext h)
     obtain ⟨e, he⟩ := hex
     exact Finset.prod_eq_zero (Finset.mem_univ e) (by simp [he])
+
+theorem basisProd_orthonormal {M B : ℕ} (α β : Fin M → Fin (polyDim N B)) :
+    ∫ x : Cfg N M, star (basisProd (N := N) α x) * basisProd (N := N) β x ∂cfgHaar N M =
+      if α = β then 1 else 0 := by
+  have hrew : (fun x : Cfg N M => star (basisProd (N := N) α x) * basisProd (N := N) β x) =
+      fun x => ∏ e : Fin M, star ((polyEigBasis N B (α e)).fn (x e)) *
+        (polyEigBasis N B (β e)).fn (x e) := by
+    funext x; unfold basisProd; rw [star_prod, ← Finset.prod_mul_distrib]
+  rw [hrew]
+  exact basis_pair_integral α β
 
 def evalMultiPoly {M B : ℕ} (v : MultiPolySpace N M B) (x : Cfg N M) : ℂ :=
   ∑ α : Fin M → Fin (polyDim N B), v.ofLp α * basisProd (N := N) α x
@@ -1708,6 +1713,32 @@ def multiShellProj {M B : ℕ} (j : Fin M → ℕ) : MultiPolySpace N M B →L[�
     { toFun := fun v => WithLp.toLp 2 fun α => if multiShellOf α = j then v.ofLp α else 0
       map_add' := fun u v => by ext α; by_cases h : multiShellOf α = j <;> simp [h]
       map_smul' := fun c v => by ext α; by_cases h : multiShellOf α = j <;> simp [h] }
+
+private lemma shell_sum {M B : ℕ} {ι : Type} (s : Finset ι) (F : ι → MultiPolySpace N M B)
+    (b : Fin M → Fin (polyDim N B)) :
+    (∑ j ∈ s, F j).ofLp b = ∑ j ∈ s, (F j).ofLp b := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert j s hj ih =>
+    rw [sum_insert hj, sum_insert hj, ← ih]
+    rfl
+
+theorem weighted_shell_apply {M B : ℕ} (s : Finset (Fin M → ℕ)) (w : (Fin M → ℕ) → ℝ)
+    (φ : MultiPolySpace N M B) (b : Fin M → Fin (polyDim N B)) :
+    ((∑ j ∈ s, (w j : ℂ) • multiShellProj j) φ).ofLp b =
+      if multiShellOf b ∈ s then (w (multiShellOf b) : ℂ) * φ.ofLp b else 0 := by
+  rw [clm_sum_apply, shell_sum]
+  change (∑ j ∈ s, (w j : ℂ) * (if multiShellOf b = j then φ.ofLp b else 0)) = _
+  by_cases h : multiShellOf b ∈ s
+  · rw [sum_eq_single_of_mem (multiShellOf b) h]
+    · simp [h]
+    · intro j _ hj
+      simp [Ne.symm hj]
+  · rw [ite_eq_right h]
+    exact sum_eq_zero fun j hj => by
+      have hn : multiShellOf b ≠ j := by rintro rfl; contradiction
+      simp [hn]
 
 def multiKinOp {M B : ℕ} (coeff : ℝ) (e : Fin M) : MultiPolySpace N M B →L[ℂ] MultiPolySpace N M B :=
   LinearMap.toContinuousLinearMap

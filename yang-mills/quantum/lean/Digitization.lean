@@ -13,3 +13,6 @@ public import Digitization.ChargedMatter
 public import Digitization.CoreEquivalence
 public import Digitization.ConcreteShellSystem
 public import Digitization.OperatorLiebRobinson
+public import Digitization.HiggsTail
+public import Digitization.TermPrediction
+public import Digitization.GalerkinLocality

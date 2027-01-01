@@ -1177,4 +1177,10 @@ example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSp
       (S : ℝ) * (2 * (1 / 2 : ℝ) ^ m) * (1 + 2 * (1 / 2 : ℝ) ^ m) ^ S :=
   low_wiebe_dyson_segment_error G hG hG_sa hM hG_bdd T hT S m hS hm
 
+example : HiggsKineticBounds := higgs_kinetic_bounds
+
+example : LocalTermPrediction := noncommuting_local_prediction
+
+example : GalerkinLocality := galerkin_locality
+
 end Digitization.StatementAudit

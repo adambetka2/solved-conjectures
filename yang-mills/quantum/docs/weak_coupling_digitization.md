@@ -37,7 +37,15 @@ Here $b$ is arbitrary and `agmonAlpha` fixes $\alpha>0$ from the bandwidth and d
 
 The witnesses of `plaquetteModel_shellSystem` and `higgsLattice_shellSystem` carry the identities in `PlaquetteGalerkin` and `HiggsGalerkin`. These identify the supports, shells, projections, kinetic operators, potentials and shifted Hamiltonians. In the Higgs case they also fix the kinetic and interaction coefficients and the degree, kinetic and coupling bounds used by the exponential rate.
 
-For any invariant subspace on which the shifted Hamiltonian has norm at most $E$, `plaquetteModel_concrete_agmon_bound` gives the weighted estimate, the one-link kinetic moment and the excess-tail estimate for `plaquetteHamiltonian`. The corresponding `higgsLattice_concrete_agmon_bound` gives the weighted estimate for `higgsHamiltonian`. The Higgs excess-tail estimate remains open in this formalization.
+For any invariant subspace on which the shifted Hamiltonian has norm at most $E$, `plaquetteModel_concrete_agmon_bound` gives the weighted estimate, the one-link kinetic moment and the excess-tail estimate for `plaquetteHamiltonian`. The corresponding `higgsLattice_concrete_agmon_bound` gives the weighted estimate for `higgsHamiltonian`.
+
+[`higgs_kinetic_bounds`](../lean/Digitization/HiggsTail.lean) adds the following bounds for each site or link of a `HiggsGalerkin` witness. Write $a=$ `higgsRate sys`, $k=\gamma/J$ at a site and $k=g^2$ at a link. Put $r=\sqrt k$, let $T$ be that variable's kinetic operator and let $Q$ select whole shells with $r(j_e+1)>R$. For $R\ge0$ and every $\phi$ in the window,
+```math
+L=\sqrt2(2k+12/a+576k/a^2)e^{2a(E+C_0+1)}\|\phi\|,\qquad
+\|T\phi\|\le L,\qquad
+\|(T-R^2I)Q\phi\|\le L\exp\!\left[-\frac{a}{2k}F(r\max(R-r,0))\right].
+```
+The upper kinetic bound comes from the concrete Casimir eigenvalues. The abstract Higgs shell assumptions supply only a lower bound. Keeping $k$ in the prefactor allows $\gamma/J>1$.
 
 [`hard_wall_form_error`](../lean/Digitization/HardWall.lean) bounds the error of a supplied shifted-form projection using a product taper. `hard_wall_duhamel_error` propagates a projection estimate given bounded generators, group and intertwining data. `peter_weyl_dim_bound` bounds a sum of squared Weyl dimensions and `weylCasimir_ge_half_sq` gives the quadratic lower bound $\lambda_1^2/2\le c(\lambda)$.
 
@@ -47,6 +55,13 @@ For any invariant subspace on which the shifted Hamiltonian has norm at most $E$
 
 For example, consider two $SU(2)$ plaquettes sharing one link $x$ and otherwise disjoint, at degree $B=1$ per link. Write $y,z$ for the inverse products of the other triples so that the normalized traces in unit quaternion coordinates are $x\cdot y,x\cdot z$. Haar projection of $x_i x_j$ onto the constants and linear functions gives $\delta_{ij}/4$ by symmetry and parity. The commutator of the compressed deficits applied to $x_0$ is therefore $((x\cdot y)z_0-(x\cdot z)y_0)/4$, which equals $1/4$ at $x=y=\mathbf i$, $z=1$. This example is a direct calculation outside Lean.
 
+## Local prediction with overlapping plaquettes
+
+[`galerkin_locality`](../lean/Digitization/GalerkinLocality.lean) assigns each plaquette to its first link. A group contains that link and the supports of all plaquettes assigned to it. Two groups are adjacent when they share a link. If each link meets at most $k$ plaquettes, the degree, including the group itself, is at most $(1+4k)(1+k)$. Product Haar integration makes the compressed plaquette matrix the identity on the complementary tensor factors. Off this graph, a full group commutes with a capped group, and two capped groups commute. The same graph works at every cap.
+
+[`noncommuting_local_prediction`](../lean/Digitization/TermPrediction.lean) uses these two commutation relations. Write $T_e$ for a kinetic term plus its assigned magnetic terms, $C_e$ for the group with the kinetic cap, and $B_n=\{e:d(e)\le n\}$. The comparison evolves the full sum of $T_e$ against the sum of $C_e$ on $B_{n+1}$, so it also drops magnetic terms assigned outside that ball. It applies for $t,R\ge0$, a unit vector in the invariant energy window and a self-adjoint observable of norm at most one. Both types of group must commute with the observable at positive distance, and $d(e)\le d(f)+1$ along each edge.
+
+The error uses the kinetic excess on $B_{n+1}$ and a boundary term on $B_{n+2}\setminus B_{n+1}$. The propagation rate uses $J=R^2+2k/g^2$ and the graph degree. This leaves the coupling-independent estimate open for overlapping Galerkin plaquettes. The plaquette construction identifies `sys.g` and `sys.kMax` with $g$ and $k$. The chosen observable, distance labels and energy window still require their own checks.
 
 ## Matrix geometry
 

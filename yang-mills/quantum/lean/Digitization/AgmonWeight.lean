@@ -1560,10 +1560,10 @@ private theorem agmonF_half_ge_quarter {q : ℝ} (hq : 0 ≤ q) :
   simp only [zero_div, agmonF_zero, sub_self] at h0
   linarith
 
-private theorem shell_energy_le_exp_half_agmonPhi {α g : ℝ} (hα : 0 < α) (hg0 : 0 < g) (hg1 : g ≤ 1)
+theorem shell_energy_le_exp_half_variable {α g : ℝ} (hα : 0 < α) (hg0 : 0 < g)
     (j : ℕ) :
     g ^ 2 * ((j : ℝ) + 1) ^ 2 ≤
-      (2 + 12 / α + 576 / α ^ 2) * Real.exp ((1 / 2 : ℝ) * agmonPhi α g j) := by
+      (2 * g ^ 2 + 12 / α + 576 * g ^ 2 / α ^ 2) * Real.exp ((1 / 2 : ℝ) * agmonPhi α g j) := by
   set x : ℝ := (1 / 2 : ℝ) * agmonPhi α g j
   have hq_nn : 0 ≤ g ^ 2 * (j : ℝ) := by positivity
   have hx_nn : 0 ≤ x := by
@@ -1573,7 +1573,7 @@ private theorem shell_energy_le_exp_half_agmonPhi {α g : ℝ} (hα : 0 < α) (h
   have hexp_lin : x ≤ Real.exp x := by linarith [Real.add_one_le_exp x]
   have hexp_sq : x ^ 2 / 2 ≤ Real.exp x := by
     simpa [Nat.factorial] using Real.pow_div_factorial_le_exp x hx_nn 2
-  have hterm : g ^ 2 * (j : ℝ) ^ 2 ≤ (6 / α + 288 / α ^ 2) * Real.exp x := by
+  have hterm : g ^ 2 * (j : ℝ) ^ 2 ≤ (6 / α + 288 * g ^ 2 / α ^ 2) * Real.exp x := by
     rcases le_or_gt (g ^ 2 * (j : ℝ)) 1 with hle | hgt
     · have hf := agmonF_ge_small hq_nn hle
       have hsq2 : 2 * Real.sqrt 2 ≤ 3 := by
@@ -1596,8 +1596,8 @@ private theorem shell_energy_le_exp_half_agmonPhi {α g : ℝ} (hα : 0 < α) (h
         linarith
       have h2 : (6 / α) * x ≤ (6 / α) * Real.exp x :=
         mul_le_mul_of_nonneg_left hexp_lin (by positivity)
-      have h3 : (6 / α) * Real.exp x ≤ (6 / α + 288 / α ^ 2) * Real.exp x :=
-        mul_le_mul_of_nonneg_right (by linarith [show (0 : ℝ) ≤ 288 / α ^ 2 by positivity]) (Real.exp_pos x).le
+      have h3 : (6 / α) * Real.exp x ≤ (6 / α + 288 * g ^ 2 / α ^ 2) * Real.exp x :=
+        mul_le_mul_of_nonneg_right (by linarith [show (0 : ℝ) ≤ 288 * g ^ 2 / α ^ 2 by positivity]) (Real.exp_pos x).le
       exact hmul.trans (h2.trans h3)
     · have hf := agmonF_ge_large hgt.le
       have hlog : (2 : ℝ) / 3 ≤ Real.log (1 + g ^ 2 * (j : ℝ)) := by
@@ -1620,22 +1620,25 @@ private theorem shell_energy_le_exp_half_agmonPhi {α g : ℝ} (hα : 0 < α) (h
         have hrew : (288 / α ^ 2) * (((α / 12) * (j : ℝ)) ^ 2 / 2) = (j : ℝ) ^ 2 := by
           field_simp [hα.ne']; ring
         linarith
-      have hg2 : g ^ 2 ≤ 1 := by nlinarith
-      have hgj2 : g ^ 2 * (j : ℝ) ^ 2 ≤ (j : ℝ) ^ 2 := by nlinarith [sq_nonneg (j : ℝ)]
-      have h2 : (288 / α ^ 2) * (x ^ 2 / 2) ≤ (288 / α ^ 2) * Real.exp x :=
-        mul_le_mul_of_nonneg_left hexp_sq (by positivity)
-      have h3 : (288 / α ^ 2) * Real.exp x ≤ (6 / α + 288 / α ^ 2) * Real.exp x :=
-        mul_le_mul_of_nonneg_right (by linarith [show (0 : ℝ) ≤ 6 / α by positivity]) (Real.exp_pos x).le
-      exact hgj2.trans (hj2.trans (h2.trans h3))
-  have hsq : g ^ 2 * ((j : ℝ) + 1) ^ 2 ≤ 2 * (g ^ 2 * (j : ℝ) ^ 2) + 2 := by
-    have hg2 : g ^ 2 ≤ 1 := by nlinarith
-    have h1 : ((j : ℝ) + 1) ^ 2 ≤ 2 * (j : ℝ) ^ 2 + 2 := by nlinarith [sq_nonneg ((j : ℝ) - 1)]
-    nlinarith [sq_nonneg g]
-  have h2 : 2 * (g ^ 2 * (j : ℝ) ^ 2) + 2 ≤ 2 * ((6 / α + 288 / α ^ 2) * Real.exp x) + 2 * Real.exp x := by
-    linarith
-  have hrew : 2 * ((6 / α + 288 / α ^ 2) * Real.exp x) + 2 * Real.exp x =
-      (2 + 12 / α + 576 / α ^ 2) * Real.exp x := by ring
-  linarith
+      have h2 := hj2.trans (mul_le_mul_of_nonneg_left hexp_sq (by positivity : 0 ≤ 288 / α ^ 2))
+      calc
+        _ ≤ g ^ 2 * (288 / α ^ 2 * Real.exp x) := mul_le_mul_of_nonneg_left h2 (sq_nonneg _)
+        _ = 288 * g ^ 2 / α ^ 2 * Real.exp x := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (Real.exp_pos _).le
+  have h1 : ((j : ℝ) + 1) ^ 2 ≤ 2 * (j : ℝ) ^ 2 + 2 := by nlinarith [sq_nonneg ((j : ℝ) - 1)]
+  have h2 := mul_le_mul_of_nonneg_left hexp1 (sq_nonneg g)
+  rw [show (2 * g ^ 2 + 12 / α + 576 * g ^ 2 / α ^ 2) * Real.exp x =
+    2 * (g ^ 2 * Real.exp x) + 2 * ((6 / α + 288 * g ^ 2 / α ^ 2) * Real.exp x) by ring]
+  linarith [mul_le_mul_of_nonneg_left h1 (sq_nonneg g)]
+
+private theorem shell_energy_le_exp_half_agmonPhi {α g : ℝ} (hα : 0 < α) (hg0 : 0 < g) (hg1 : g ≤ 1)
+    (j : ℕ) :
+    g ^ 2 * ((j : ℝ) + 1) ^ 2 ≤
+      (2 + 12 / α + 576 / α ^ 2) * Real.exp ((1 / 2 : ℝ) * agmonPhi α g j) := by
+  refine (shell_energy_le_exp_half_variable hα hg0 j).trans ?_
+  have h : g ^ 2 ≤ 1 := by nlinarith
+  refine mul_le_mul_of_nonneg_right (add_le_add (by linarith) ?_) (Real.exp_pos _).le
+  exact div_le_div_of_nonneg_right (by linarith) (sq_nonneg _)
 
 theorem ShellSystem.single_link_moment_and_excess_tail (sys : ShellSystem H M P)
     (Win : Submodule ℂ H) [FiniteDimensional ℂ Win]
