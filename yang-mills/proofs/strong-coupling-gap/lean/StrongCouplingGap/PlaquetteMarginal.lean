@@ -1,5 +1,6 @@
 module
 
+import all StrongCouplingGap.PlaquetteCertificate
 public import MassGap.QuantumRigidity.WassersteinBessel
 public import PlaquetteDobrushin
 public import StrongCouplingGap.PlaquetteCertificate
@@ -21,18 +22,6 @@ open Results.YMSU2PlaquetteDobrushin
 namespace Results.YMLiteral4DSU2
 
 section LiteralSU2Moments
-
-private lemma su2Z_pos_m (v : Fin 4 → ℝ) : 0 < su2Z v := by
-  unfold su2Z
-  have hM : ∀ u : SU2, Real.exp (-Real.sqrt (qnormSq v)) ≤ Real.exp (qdot u.1 v) := fun u => by
-    apply Real.exp_monotone
-    have hsq : qdot u.1 v ^ 2 ≤ qnormSq v := by simpa [qnormSq_su2] using qdot_sq_le u.1 v
-    exact neg_le_of_abs_le ((Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg v)).mpr (by rwa [sq_abs]))
-  have hcont : Continuous (fun u : SU2 => Real.exp (qdot u.1 v)) := (continuous_qdot_su2 v).rexp
-  have hle := integral_mono (integrable_const (μ := su2Haar) _)
-    (hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) hM
-  rw [integral_const, probReal_univ, one_smul] at hle
-  exact lt_of_lt_of_le (Real.exp_pos _) hle
 
 private lemma qdot_e0_vec (v : Fin 4 → ℝ) (r : ℝ) : qdot v (fun k => r * e0Vec k) = r * v 0 := by
   unfold qdot e0Vec; simp; ring
@@ -268,7 +257,7 @@ lemma su2Expect_e0_long_sq (κ : ℝ) :
       (∫ u : SU2, u.1 2 ^ 2 * Real.exp (qdot u.1 (fun l => κ * e0Vec l)) ∂su2Haar) +
       (∫ u : SU2, u.1 3 ^ 2 * Real.exp (qdot u.1 (fun l => κ * e0Vec l)) ∂su2Haar)) /
       su2Z (fun l => κ * e0Vec l) = 1 := by
-    rw [← htot]; exact div_self (su2Z_pos_m _).ne'
+    rw [← htot]; exact div_self (Results.YMLiteral4DSU2.su2Z_pos' _).ne'
   simp only [add_div] at hdiv
   linarith
 
@@ -497,7 +486,7 @@ theorem su2_vmf_quad_qdot_eq (V w : Fin 4 → ℝ) :
         funext u; ring
       rw [hrew, integral_sub h1 h2, integral_const_mul, sub_div, mul_div_assoc,
         show (∫ a : SU2, Real.exp (qdot a.1 (fun l => κ * e0Vec l)) ∂su2Haar) = su2Z (fun l => κ * e0Vec l) from rfl,
-        div_self (su2Z_pos_m _).ne', mul_one]
+        div_self (Results.YMLiteral4DSU2.su2Z_pos' _).ne', mul_one]
     rw [hsub, hexp_sq]
     unfold su2Aniso2 qnormSq qdot
     ring
@@ -845,7 +834,7 @@ theorem plaq_psi_decomp {β M : ℝ} (hβ : 0 ≤ β) (hM : 0 ≤ M)
     have h1 : ∀ V : Fin 4 → ℝ, (∫ u : SU2, c * Real.exp (qdot u.1 V) ∂su2Haar) / su2Z V = c := fun V => by
       rw [integral_const_mul,
         show (∫ a : SU2, Real.exp (qdot a.1 V) ∂su2Haar) = su2Z V from rfl,
-        mul_div_cancel_right₀ c (su2Z_pos_m V).ne']
+        mul_div_cancel_right₀ c (Results.YMLiteral4DSU2.su2Z_pos' V).ne']
     simp_rw [h1]
   have hE_const_mul : ∀ (c : ℝ) (F : SU2 → SU2 → SU2 → ℝ),
       su2Expect3 V₁ V₂ V₃ (fun u₁ u₂ u₃ => c * F u₁ u₂ u₃) = c * su2Expect3 V₁ V₂ V₃ F := fun c F => by
@@ -904,7 +893,7 @@ theorem plaq_psi_decomp {β M : ℝ} (hβ : 0 ≤ β) (hM : 0 ≤ M)
     have habs1 : ∀ (V : Fin 4 → ℝ) (f : SU2 → ℝ), Continuous f → (∀ u, |f u| ≤ C) →
         |su2Expect V f| ≤ C := fun V f hf hfb => by
       unfold su2Expect
-      rw [abs_div, abs_of_pos (su2Z_pos_m V), div_le_iff₀ (su2Z_pos_m V)]
+      rw [abs_div, abs_of_pos (Results.YMLiteral4DSU2.su2Z_pos' V), div_le_iff₀ (Results.YMLiteral4DSU2.su2Z_pos' V)]
       have hint1 : Integrable (fun u : SU2 => |f u * Real.exp (qdot u.1 V)|) su2Haar :=
         (hf.mul (continuous_qdot_su2 V).rexp).abs.integrable_of_hasCompactSupport
           (HasCompactSupport.of_compactSpace _)
@@ -1062,9 +1051,9 @@ instance su2VmfMeasure_isProb (V : Fin 4 → ℝ) : IsProbabilityMeasure (su2Vmf
     (((continuous_qdot_su2 V).rexp).div_const _).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   rw [← ofReal_integral_eq_lintegral_ofReal hint
-    (Filter.Eventually.of_forall fun u => div_nonneg (Real.exp_pos _).le (su2Z_pos_m V).le)]
+    (Filter.Eventually.of_forall fun u => div_nonneg (Real.exp_pos _).le (Results.YMLiteral4DSU2.su2Z_pos' V).le)]
   rw [integral_div, show (∫ u : SU2, Real.exp (qdot u.1 V) ∂su2Haar) = su2Z V from rfl,
-    div_self (su2Z_pos_m V).ne', ENNReal.ofReal_one]
+    div_self (Results.YMLiteral4DSU2.su2Z_pos' V).ne', ENNReal.ofReal_one]
 
 theorem integral_su2VmfMeasure (V : Fin 4 → ℝ) (f : SU2 → ℝ) :
     ∫ u : SU2, f u ∂(su2VmfMeasure V) = su2Expect V f := by
@@ -1072,7 +1061,7 @@ theorem integral_su2VmfMeasure (V : Fin 4 → ℝ) (f : SU2 → ℝ) :
   rw [integral_withDensity_eq_integral_toReal_smul
     ((((continuous_qdot_su2 V).rexp).div_const _).measurable.ennreal_ofReal)
     (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
-  simp_rw [ENNReal.toReal_ofReal (div_nonneg (Real.exp_pos _).le (su2Z_pos_m V).le), smul_eq_mul]
+  simp_rw [ENNReal.toReal_ofReal (div_nonneg (Real.exp_pos _).le (Results.YMLiteral4DSU2.su2Z_pos' V).le), smul_eq_mul]
   rw [← integral_div]
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => by ring)
 
@@ -1159,7 +1148,7 @@ theorem plaq_marginal_ratio_le {β M : ℝ} (hβ : 0 ≤ β) (hM : 0 ≤ M)
       refine integral_congr_ae (Filter.Eventually.of_forall fun u₀ => by
         dsimp only; rw [mul_assoc (f u₀), hΨ_eq u₀]; ring)
     rw [hrew]
-    field_simp [(su2Z_pos_m Veff).ne', hZ_pos.ne']
+    field_simp [(Results.YMLiteral4DSU2.su2Z_pos' Veff).ne', hZ_pos.ne']
     rw [mul_div_cancel_right₀ _ hZ_pos.ne']
   have hden : (∫ u₀ : SU2, Ψ u₀ * Real.exp (qdot u₀.1 V₀) ∂su2Haar) =
       c0 β * su2Z Veff * Z_W := by
@@ -1170,10 +1159,10 @@ theorem plaq_marginal_ratio_le {β M : ℝ} (hβ : 0 ≤ β) (hM : 0 ≤ M)
       rw [← integral_const_mul]
       refine integral_congr_ae (Filter.Eventually.of_forall fun u₀ => by dsimp only; exact hΨ_eq u₀)
     rw [hrew, hZeq]
-    field_simp [(su2Z_pos_m Veff).ne']
+    field_simp [(Results.YMLiteral4DSU2.su2Z_pos' Veff).ne']
   rw [hnum, hden]
   have hden_ne : c0 β * su2Z Veff * Z_W ≠ 0 :=
-    mul_ne_zero (mul_ne_zero hc0_pos.ne' (su2Z_pos_m Veff).ne') hZ_pos.ne'
+    mul_ne_zero (mul_ne_zero hc0_pos.ne' (Results.YMLiteral4DSU2.su2Z_pos' Veff).ne') hZ_pos.ne'
   rw [mul_div_cancel_left₀ _ hden_ne]
 
 end Plaq3Marginal

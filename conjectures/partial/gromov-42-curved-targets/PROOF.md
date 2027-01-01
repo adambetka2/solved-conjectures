@@ -2,9 +2,9 @@
 
 The [proof of Conjecture 42 in all dimensions](../../solved/gromov-42-infinitesimal-inversion/PROOF.md) uses the definitions and the finite-test criterion of this library. This page records the earlier special cases and reductions.
 
-[Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks whether, for $q>s_n=n(n+1)/2$ and every smooth target metric $h$, the linearization of $X\mapsto X^*h$ has a differential right inverse on generic maps $M^n\to N^q$.
+[Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks whether, for $q>s_n=n(n+1)/2$ and every smooth target metric $h$, the linearization of $`X\mapsto X^*h`$ has a differential right inverse on generic maps $M^n\to N^q$.
 
-Statement. Let $n\ge1$ and $q>s_n$. Let $M^n$ and $N^q$ be nonempty, Hausdorff, second-countable smooth manifolds and $h$ a smooth symmetric nondegenerate $2$-tensor on $N$ of any signature. Put $\Phi_h(X)=X^*h$. Case $(n,q)$ of item 42 asks for a set $\mathcal U$ of smooth maps $M\to N$, open and dense in the strong Whitney topology, orders $a,b$, and in each pair of charts a smooth rule $r$ on an open set of $a$-jets of maps, linear in $b$-jets of symmetric tensors, such that for every $X\in\mathcal U$ and every smooth symmetric $2$-tensor $g$ on $M$ the field $V=r(x,j^aX)(j^bg)$ transforms as a tangent vector along $X$ in all target charts and
+Statement. Let $n\ge1$ and $q>s_n$. Let $M^n$ and $N^q$ be nonempty, Hausdorff, second-countable smooth manifolds and $h$ a smooth symmetric nondegenerate $2$-tensor on $N$ of any signature. Put $`\Phi_h(X)=X^*h`$. Case $(n,q)$ of item 42 asks for a set $\mathcal U$ of smooth maps $M\to N$, open and dense in the strong Whitney topology, orders $a,b$, and in each pair of charts a smooth rule $r$ on an open set of $a$-jets of maps, linear in $b$-jets of symmetric tensors, such that for every $X\in\mathcal U$ and every smooth symmetric $2$-tensor $g$ on $M$ the field $V=r(x,j^aX)(j^bg)$ transforms as a tangent vector along $X$ in all target charts and
 ```math
 d\Phi_h(X)[V]=g .
 ```
@@ -57,7 +57,7 @@ For each pair $(i,j)$ two explicit candidates produce $F=w\cdot Z$ and $H=u_iw'\
 ## Limits of the methods
 
 * The scalar gauge fails for $h=(1+y_1+y_1^2)I$ and for $h=e^{y_1}I$ at $n=2$, $q=4$. (`Conformal.at_threshold`, `Exponential.four`)
-* If $q<n+s_n$, every replacement determinant of Step 5 vanishes identically, and at a double dependence every first variation vanishes, so that test cannot repair the rank. (`Minor.narrow_fails`, `Minor.double_fails`)
+* If $q< n+s_n$, every replacement determinant of Step 5 vanishes identically, and at a double dependence every first variation vanishes, so that test cannot repair the rank. (`Minor.narrow_fails`, `Minor.double_fails`)
 * At $dX=0$, every multiplier of Step 9 vanishes for all higher jets, so specialization cannot be commuted with the construction. (`Poly.degeneracy`)
 * `Round.hemisphere` is stated for the explicit metric on $\mathbb R^q$, not for maps crossing the boundary of the hemisphere.
 

@@ -4,7 +4,7 @@
 
 This folder proves the algebraic and linear ingredients without symmetry. The nonlinear vacuum construction beyond $U(1)$ symmetry is not proved.
 
-**Result 1 (finite selection).** Let $I$ and $J$ be finite, $\delta>0$, $d\ge1$ and $d\delta>4$. For each $j\in J$ let $F_j$ be a function of weights $x\in\mathbb R^I$ of one of two kinds: $F_j=L(Ax)$ with $A$ linear, $L$ a linear form and $|L(Ae_i)|\ge\delta$ for some $i$; or $F_j=B(Ax,Ax)$ with $B$ bilinear, $B(Ae_i,Ae_i)=0$ and $|B(Ae_i,Ae_j)+B(Ae_j,Ae_i)|\ge\delta$ for some $i,j$. Then there are weights $`x_i\in[d,\,d(2|J|+1)]`$ with $|F_j(x)|>1$ for all $j$. The threshold $1$ can be replaced by any $\mu>0$ with $4\mu<d\delta$.
+**Result 1 (finite selection).** Let $I$ and $J$ be finite, $\delta>0$, $d\ge1$ and $d\delta>4$. For each $j\in J$ let $F_j$ be a function of weights $x\in\mathbb R^I$ of one of two kinds: $F_j=L(Ax)$ with $A$ linear, $L$ a linear form and $|L(Ae_i)|\ge\delta$ for some $i$; or $F_j=B(Ax,Ax)$ with $B$ bilinear, $B(Ae_i,Ae_i)=0$ and $|B(Ae_i,Ae_j)+B(Ae_j,Ae_i)|\ge\delta$ for some $i,j$. Then there are weights $`x_i\in[d,\,d(2|J|+1)]`$ with $|F_j(x)|>1$ for all $j$. The threshold $1$ can be replaced by any $\mu>0$ with $4\mu< d\delta$.
 
 **Result 2 (continuum of points).** If such families depend on a point $x$ of a compact set $S$, separation at the points of a finite $\varepsilon$-net together with an oscillation bound gives one choice of weights that separates at every point of $S$; on a ball a Lipschitz bound suffices, with the weight box still of size linear in $|J|$.
 

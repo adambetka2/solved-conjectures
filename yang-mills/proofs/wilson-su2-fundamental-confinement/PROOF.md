@@ -23,7 +23,7 @@ The screening estimate of item 2 is not proved. The precise target, which concer
 
 **Step 3. Larger boxes.** By the tower property, $m_R(U)$ is the average over the box kernel of $m_1$, so $m_R(U)_i^2\le\mathbb E[m_1(V)_i^2]$ for each coordinate and $|m_R(U)|\le b$ for all $R\ge1$. (`tower_norm`, `uniform_contraction`) With Step 1 this proves item 1. (`time_decay`)
 
-**Step 4. Screening.** Suppose $\sup_U|m_R(U)|\le e^{-aR}$ for $R\ge K$, and put $c=\min\big(a,(1-b)/(K+1)\big)$. For $R\ge K$, $e^{-aR}\le e^{-cR}$. For $R<K$, $b\le1-cR\le e^{-cR}$. So $\sup_U|m_R(U)|\le e^{-cR}$ for all $R\ge1$, and Step 1 gives $|\mathbb E_\mu W_{R,T}|\le e^{-cRT}$. $\qquad\blacksquare$ (`screening_area`)
+**Step 4. Screening.** Suppose $\sup_U|m_R(U)|\le e^{-aR}$ for $R\ge K$, and put $c=\min\big(a,(1-b)/(K+1)\big)$. For $R\ge K$, $e^{-aR}\le e^{-cR}$. For $R< K$, $b\le1-cR\le e^{-cR}$. So $\sup_U|m_R(U)|\le e^{-cR}$ for all $R\ge1$, and Step 1 gives $|\mathbb E_\mu W_{R,T}|\le e^{-cRT}$. $\qquad\blacksquare$ (`screening_area`)
 
 ## Lean
 

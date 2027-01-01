@@ -32,11 +32,11 @@ For $N=2$ take $P=|z|^2/16$. In both cases $LP=O^2-s$. ([`secondPoisson_lap`](..
 ```math
 \left|\int (LQ)|f|^2\right|\le tB_N+K_e(f)/t.
 ```
-The link bound gives $\kappa K_e(f)\le b+Jk$. Choose $t=s/(8(B_N+1))$ and $\varepsilon_N=ts/8$. Each moment differs from its Haar value by at most $s/4$. The variance is therefore at least $3s/4-(s/4)^2\ge s/2$. For $J>0$ and $J(k+1)\le\kappa\varepsilon_N$, take $b=J$. The Rayleigh infimum supplies a normalized real state with $E(f)<E_0+J$ and hence the same variance bound. (`exists_strong_form_plaquette_fluctuation`)
+The link bound gives $\kappa K_e(f)\le b+Jk$. Choose $t=s/(8(B_N+1))$ and $\varepsilon_N=ts/8$. Each moment differs from its Haar value by at most $s/4$. The variance is therefore at least $3s/4-(s/4)^2\ge s/2$. For $J>0$ and $J(k+1)\le\kappa\varepsilon_N$, take $b=J$. The Rayleigh infimum supplies a normalized real state with $E(f)< E_0+J$ and hence the same variance bound. (`exists_strong_form_plaquette_fluctuation`)
 
 ## Round SU(2) normalization
 
-In the quaternion basis a sufficient condition for the same $1/8$ bound on a real state is $3\pi^2(b+Jk)\le\kappa/4096$. Three axis rotations and Cauchy–Schwarz give the [Haar Poincaré inequality](../../lean/MassGap/QuantumRigidity/SU2HaarPath.lean). If $A$ is the average of $f$ in the selected link, then $F=\|f-A\|^2\le3\pi^2K_e(f)$. Replacing $f^2$ by $A^2$ changes either moment by at most $2\sqrt F$. The moments against $A^2$ are $0$ and $(1-F)/4$, which give the bound. ([`strong_form_plaquette_variance`](../../lean/MassGap/QuantumRigidity/SU2PlaquetteVariance.lean#L258))
+In the quaternion basis a sufficient condition for the same $1/8$ bound on a real state is $3\pi^2(b+Jk)\le\kappa/4096$. Three axis rotations and Cauchy–Schwarz give the [Haar Poincaré inequality](../../lean/MassGap/QuantumRigidity/SU2HaarPath.lean). If $A$ is the average of $f$ in the selected link, then $`F=\|f-A\|^2\le3\pi^2K_e(f)`$. Replacing $f^2$ by $A^2$ changes either moment by at most $2\sqrt F$. The moments against $A^2$ are $0$ and $(1-F)/4$, which give the bound. ([`strong_form_plaquette_variance`](../../lean/MassGap/QuantumRigidity/SU2PlaquetteVariance.lean#L258))
 
 ## Plaquette commutator
 

@@ -1,7 +1,9 @@
 # Frankl's union-closed sets conjecture
 
 For a finite family $F$ of distinct sets containing a nonempty member, suppose $A\cup B\in F$ whenever $A,B\in F$. The target is the existence of an element $x$ with
-$$2\left|\{A\in F:x\in A\}\right|\ge |F|.$$
+```math
+2\left|\{A\in F:x\in A\}\right|\ge |F|.
+```
 The empty set can belong to $F$. No separation assumption is made. The ground type is arbitrary. In particular this covers the finite ground sets of [Bruhn and Schaudt](https://arxiv.org/pdf/1309.3297#page=1). Even with infinite members one can retain a witness to nonemptiness and a distinguishing coordinate for each pair of members.
 
 [ProofAtlas 500](https://www.proofatlas.ai/open-problems/#problem-frankl-union-closed-sets-conjecture) ranks this question 279 and the [Famous 100](https://www.proofatlas.ai/open-problems/famous/#problem-frankl-union-closed-sets-conjecture) ranks it 38 in the editions checked on 29 December 2026. These list the problem as open. The [December resampling argument](https://hexagonmath.org/pdf/2612.01607v1) reports a lower bound above 0.40168. The gap to one half remains. Full power sets attain one half, so a proof determines the optimal universal frequency.
@@ -16,7 +18,7 @@ Project away one coordinate. The fibers have one or two members. Retain their mu
 
 ## Projection inequality
 
-Working in the complementary intersection-closed system, put $D\wedge Z=\{A\cap R:A\in D,R\in Z\}$. For a fixed finite coordinate set $W$ and nonempty finite families $D,Z$ of finite sets, take independent uniform $A\in D,R\in Z$. Suppose $D$ is intersection-closed and each coordinate in $(\bigcup D)\setminus W$ occurs in at least half the rows of $Z$. The proposed auxiliary inequality is
+Working in the complementary intersection-closed system, put $`D\wedge Z=\{A\cap R:A\in D,R\in Z\}`$. For a fixed finite coordinate set $W$ and nonempty finite families $D,Z$ of finite sets, take independent uniform $A\in D,R\in Z$. Suppose $D$ is intersection-closed and each coordinate in $(\bigcup D)\setminus W$ occurs in at least half the rows of $Z$. The proposed auxiliary inequality is
 
 $$\log_2 |D\wedge Z|\ \ge\ \tfrac12\log_2|D|+\mathbb E|A\cap W|+H(R\cap W)-|W|.$$
 
@@ -32,7 +34,7 @@ If one section is a block cube, the other is closed under adjoining each of its 
 
 ## Products of subfamilies
 
-For a fixed nonempty finite union-closed family $F$ of finite sets write $\mathcal B$ for the nonempty union-closed subfamilies of $F$. For $A,B\in\mathcal B$ put $A\vee B=\{a\cup b:a\in A,b\in B\}$ and
+For a fixed nonempty finite union-closed family $F$ of finite sets write $\mathcal B$ for the nonempty union-closed subfamilies of $F$. For $A,B\in\mathcal B$ put $`A\vee B=\{a\cup b:a\in A,b\in B\}`$ and
 
 $$K(A,B)=|A||B|\left(2\log|A\vee B|-\log |A|-\log|B|\right).$$
 
@@ -44,7 +46,7 @@ For any point $i$ varying within some block of positive weight at the minimum, a
 
 ## Simultaneous refinements
 
-For every finite nonempty union-closed family $F$ of $m$ finite sets, and $W\subseteq V=\bigcup F$, write $D_A(W)=\{B\in F:B\cap W=A\cap W\}$. Define
+For every finite nonempty union-closed family $F$ of $m$ finite sets, and $W\subseteq V=\bigcup F$, write $`D_A(W)=\{B\in F:B\cap W=A\cap W\}`$. Define
 
 $$L(W)=\sum_{A\in F}\log|D_A(W)|,\qquad
 M(W)=\sum_{A,B\in F}\log|D_A(W)\vee D_B(W)|,\qquad
@@ -52,7 +54,7 @@ M(W)=\sum_{A,B\in F}\log|D_A(W)\vee D_B(W)|,\qquad
 
 Select an inclusion-maximal minimizer of $\Phi$ over subsets of $V$. If $F$ violates the conjecture, the intended obstruction is a nonempty proper $W$ such that for every $W\subsetneq S\subseteq V$,
 
-$$0<M(W)-M(S)<m\left(L(W)-L(S)\right).$$
+$$0< M(W)-M(S)< m\left(L(W)-L(S)\right).$$
 
 In particular each remaining point has a fibre where it varies. Ask whether each must also have a varying fibre where some row lacks a partner differing only at that point. With all partners available the information lost under refinement is fixed, and the loss for a pair of fibres follows from their two types of endpoints. The comparison uses the unaltered frequencies on $F$. It refines all fibres along the same coordinates simultaneously.
 
@@ -82,14 +84,48 @@ t\sum_{i\in I}\log |A_i|\le \sum_{i,j\in I}\log |A_i\vee A_j|.$$
 
 The right side includes the diagonal. No common ambient family of prescribed size, row representation or ordering of the $A_i$ is assumed. The reverse implication uses the two fibres of a hypothetical counterexample, each repeated according to its cardinality. The forward implication would be a transfer from an arbitrary list satisfying the frequency hypothesis and violating the displayed inequality to an actual finite union-closed counterexample.
 
-[Long, Lemma 2](https://hexagonmath.org/pdf/2612.06645v2#page=2) gives convergence to the list frequencies when $t\ge 2$ and every higher arity through $t$ has a strict loss in the average logarithm for distinct positions. To obtain counterexamples by convergence we first make the mean frequency bounds strict. The proposed extension attaches new coordinates with three possible states, absent, present and free, equally often. Each new coordinate has mean frequency $1/2$. For independent draws the probabilities of a free bit in one draw and in the product of two draws both equal $1/3$. For three or more independent draws before padding the probability that none of the first three forces presence is just $8/27$. Repeat the list, use many auxiliary bits sharing the same state and append the singleton family $\{\varnothing\}$. This makes frequencies strict. Use permutations of the resulting list and bound everything beyond a pair by an upward-closed family requiring the presence of the points forced by the first three distinct entries. Powers of the families make this exceptional contribution smaller than the degree deficits.
+[Long, Lemma 2](https://hexagonmath.org/pdf/2612.06645v2#page=2) gives convergence to the list frequencies when $t\ge 2$ and every higher arity through $t$ has a strict loss in the average logarithm for distinct positions. To obtain counterexamples by convergence we first make the mean frequency bounds strict. The proposed extension attaches new coordinates with three possible states, absent, present and free, equally often. Each new coordinate has mean frequency $1/2$. For independent draws the probabilities of a free bit in one draw and in the product of two draws both equal $1/3$. For three or more independent draws before padding the probability that none of the first three forces presence is just $8/27$. Repeat the list, use many auxiliary bits sharing the same state and append the singleton family $`\{\varnothing\}`$. This makes frequencies strict. Use permutations of the resulting list and bound everything beyond a pair by an upward-closed family requiring the presence of the points forced by the first three distinct entries. Powers of the families make this exceptional contribution smaller than the degree deficits.
 
 ## Equal size and complementary degrees
 
-Write $F\vee G=\{A\cup B:A\in F,B\in G\}$. In the following assertions the two families are finite, nonempty, union-closed and consist of finite sets on a common ground. Neither must contain the empty set. These are proposed equivalents of the locked conjecture.
+Write $`F\vee G=\{A\cup B:A\in F,B\in G\}`$. In the following assertions the two families are finite, nonempty, union-closed and consist of finite sets on a common ground. Neither must contain the empty set. These are proposed equivalents of the locked conjecture.
 
 * Whenever $|G|d_F(x)+|F|d_G(x)\le |F||G|$ at every point, $|F||G|\le |F\vee G|^2$.
 * If in addition $F\vee G\subseteq G$, then $|F|\le |G|$.
 * For $|F|=|G|=m$ with $d_F(x)+d_G(x)=m$ on $\bigcup F\cup\bigcup G$, there are at least $m$ distinct unions in $F\vee G$.
 
 In the first two conditions the two relative frequencies add to at most one. For the third the ground means the union of the supports, so no condition applies at unused points. The aim is to preserve any strict deficit after imposing both equality conditions. A maximum-degree split supplies an absorbing pair from a counterexample. Conversely, try a list with two entries in the quadratic criterion. Swapping the two factors in a Cartesian product equalizes sizes. To obtain exact degrees, use two copies of each column and two complementary chains on one label set for a large power. Leave opposite copies unchanged in the two families for injectivity and adjust the other copies by adding a label-dependent set. Complementary chains have opposite column counts and cost a bounded factor in the number of unions.
+
+## One shared bit
+
+For an equal pair as above let $C=F\vee G$. Ask whether $F$ embeds in $C\times\{0,1\}$. This asks for one bit for the entire input, including when the pair is a Cartesian power. Show equivalence with the original statement by amplification. Test separately the stronger requirement that the output union contains the input. If some subfamily of four rows has only three possible containing unions, its powers obstruct any fixed finite supply of labels under that additional requirement.
+
+## Exchanging bits
+
+Can a single bit choose between the original word and applying the same involution to every letter, after which each output is a union of the selected letter with a partner? Look for an encoding valid in every power. With two distinguishable classes of letters, let one class require one extra bit to recover and the other allow an arbitrary bit to be stored. A common involution interchanges the classes. The bit should choose the orientation in which all demands can be met. Test the rule on the same pair that obstructs containment. In the general problem the involution may depend on the pair, but must be fixed before the word length is chosen.
+
+## Two positions
+
+Test the preceding flip rule at length two. For a subfamily $U$ whose containing outputs lie in $V$, test $U$ in the first position and its image under the involution in the second. Whichever bit is selected, one of the outputs must belong to $V$. This requires
+$$|U|^2\le 2|V|\,|F\vee G|.$$
+Look for an equal pair violating this inequality by using two blocks of 104 and 98 coordinates. One family can vary the second block freely above the full first block. The opposite family must miss at most one coordinate of the second block. Use intersections of intervals in the complements to meet the degree equations.
+
+## Symmetric test
+
+Remove the empty row as a possible shortcut by taking the two products in opposite orders. Test both encoding directions. For any one-bit injection on two letters, and any two sets of the designated size inside its alphabet, must there be an input in their rectangle for which both output letters avoid containing any designated letter? If so, even separate permutations of the alphabet for different positions and different values of the bit will not supply a containment rule.
+
+## Covering complements
+
+Does the one-bit injection always exist if each output must contain either the input or its complement on the used ground? Test this additional condition by products. A subfamily with very few containing unions in one factor can be paired with another subfamily whose complements have few containing unions. The bit is free to encode any information. The restriction need not be selected by the bit. Use a second factor with twelve points, eight ordered labels, and markers indexed by triples of the twelve points.
+
+## Whole words
+
+Let a single bit choose whether to apply an arbitrary involution of the entire input family before taking a union with a partner. On powers, the involution may mix positions and depend on length. Is this equivalent for each pair to matching at least half the input rows with distinct unions using those rows? Test the exact Hall condition that $2|U|\le |F|+2|U\vee G|$ for every $U\subseteq F$. If this holds for every equal pair, then the unrestricted bit criterion follows. Determine which subfamilies can obstruct the Hall condition.
+
+## Whole-word containment
+
+Write $C=F\vee G$. Allow the selected input to be contained in any member of $C$. For union-closed $F$ this is the whole-word rule with partner family $C$. Does failure force a layer $U$ of $F$ with $|U|-|U\vee G|=\lfloor |F|/2\rfloor+1$ and with $|U\cap D|>|(U\vee G)\cap D|$ in every downward-closed region $D$ meeting $U$? Try to recover the earlier forced-growth traces inside the layer. The unrestricted bit criterion only needs the total size inequality.
+
+## Minimal common unions
+
+Given opposite defects $U,V$, identify the intersection of their output neighborhoods and choose any inclusion-minimal common union $X$. On the rows of $U$ and $V$ contained in $X$, test whether both sides vary, whether their varying coordinates are disjoint, and whether every partner contained in $X$ must meet the opposite varying coordinates. At each such coordinate ask whether the complementary degree equation forces an omitting partner outside the local part of the opposite layer.

@@ -1,6 +1,29 @@
 {
   "QuantitativeRFLean": {
     "modules": {
+      "Visible": "4c127e1eb05a86653455950047728b566c72dfb6530b5a02cffd2c2ea986edfc",
+      "HeatBath": "72d0de8baec1af631689f3a3b71cdaac83e5d77f5749f29658162111e5fc1097",
+      "Oscillation": "3b30cb62490dc206f24f76a6358d5a42bc864872f2e2c9e28cd14071f5991928",
+      "Patch": "325bc4602aa5c70a2e928b82d05d80071dc8c2cc8697be6fe2f873ea26eabd8d",
+      "Sweep": "2580011a5b0c27ff85948be0c933a9b88455273a84bdb0860724bd70d676146d",
+      "Duality": "9d2e52b3e9d40c5d5039fd9392075be7cd2a4772d4c50407fe82b9035a1c7b61",
+      "Assembly": "81bb5a527a6ca6e6248a29b449955608f569a3bd8432d38a3e0d9b3eef42b12d",
+      "Mix": "969480604ec9237a8387fe50efa94872ba18b7afafffcea60211d477d6955d74",
+      "Taper": "1c92f69153f6b1522de83d0bc664dc1dbd545efbd3a1f1258a6f8f7a310cc264",
+      "Stripes": "ffed0c647878a601c6133fbaa9fccabb94e1394578959ead73d04ebb2658890c",
+      "Bridge": "b40f9fd5694fd35bef534e05c3da4d56a4e009ff07ed8889d359cfaaf1981eb3",
+      "Sphere": "ec3082c05b6c9e18f2e9db659a63e7145707176f00ded0b747a6ab8e9e716986",
+      "Tilt": "f37ffb69493a3ae0ce0ba89c1d86cd6a77bedc874134d45fadbfa167869e4e31",
+      "Clock": "1d3eb3a94fdea02088bb59570d5d2a85cbbf60dc47698b5bc3ba4547d0d93024",
+      "Path": "2d7c2cfb3b3cf79bd4766f29da8e1995227574e957dee9da796a0e301aa0090e",
+      "Hamiltonian": "4813f101fa8fc21a5d31617dcfa8ef08b50471b86f814ba9a8ac94df9b79ecec",
+      "Local": "382f4256016a4b61fe2e8e8068671ceff336e16b1b920035aff7406664a32c85",
+      "Decay": "226877d9bf9fe94b6ef62ca4e3c88f189e44091a0d3f174d93f1261ba2ac24f1"
+    },
+    "adapters": [
+      "TimeBlocks"
+    ],
+    "original_modules": {
       "Visible": "7bfcd7f90547d6cd91233bdd16710590310e19185a6118ca0cf8bfa5617a90b6",
       "HeatBath": "9b6d204fc37a3f52b869020010f874728e41ca12d0fdc2e075db22dc65ef8b38",
       "Oscillation": "ce562502fb6750bf4bd8c6a62ea354d129b19f30cf62a97ecfae0acc0165137e",
@@ -19,13 +42,42 @@
       "Hamiltonian": "90b128cdfb4ce30f50c42bcd52f4e01431a92322756ebae6ea32258b711be935",
       "Local": "5d4b679b231ef4d78eb42055a376d880d86d791a1e97b9b9b6f365de132e6cda",
       "Decay": "9a4d994f653afa353294004d23de5536115a24d31dfc78ef4356d81ff9cdce8b"
-    },
-    "adapters": [
-      "TimeBlocks"
-    ]
+    }
   },
   "YMSpin": {
     "modules": {
+      "Casimir": "a4dccc996b2921d9484e40f3090607bcaba884e85c6723976c946de07395847d",
+      "Newton": "023ebda4f8e83250ab910741e298b50f0d34a0bab6d640ff8c7df567d0c0c96a",
+      "Fusion": "8861130503827eb7e7649b1bf0a0d93bd2788ce473f9619b434c9f6e880c7bff",
+      "Gap": "14081f96924090ed0bdb929fd933e3c8e1d4e9ff15d936fb836c463099bbfee1",
+      "AssemblySpin": "336b3aefef2dfb24b26dafe64bd21c23a9aaca9817ef65da9dd1b8fa11cf256e",
+      "Improved": "b84a833a1b07a13668494592f5c8bdffb1c3d553b346574a974cd166f5c08a0a",
+      "Band": "1895e2f87478ea1c2103df896458908818b8fe34e68ffecea6149b51fb8a5fba",
+      "Remainder": "442977d3f8e2dca928c7623bfa5b81a3e365cdf71867b7acbf22dec56aab25c1",
+      "Fourth": "2784936368407f2663d591fbd7dc67f1f00dfe9b705808fe754ae006182215c0",
+      "Path": "949f86d2808b8b4fd08c410f484560cccade04d3b844268000f4d8ecd7784939",
+      "Sixth": "acf0fee7afb0e1c097e02c08b5e94c22535ea74fdb5ab270544c5f85fc3b1ce7",
+      "Stencil": "6e5fc006e810638a6939cc2b513b4a2869cd89b328b31b4645efb355ce585f08",
+      "Range": "89fbb66f7c619b1817807dac554fedb676649422b8456fa44c3a58815558e2e5",
+      "Local": "cb7d29c1341b24c1aecfe9bbe7ccfc0afff4153f75e2c130a4fe3791c903e052",
+      "Stress": "cc17d1af99889999f8558a9002d0d2b6382cda03c0610bd29cd5da42ea16783f",
+      "Polar": "230d0b7e80302ddba545705eac4de4eb43fee22e6019627b3c86532641a0826b",
+      "Packet": "2021260e78024d33a649455f10ee3e48736159fd94a857860a6344c18f1b7137",
+      "Bending": "1436daf9f965db7c3381a3769b3504299130f4908bc26d379e6ec370dff82b7f",
+      "Price": "4b5d9e47e61b311f3457c7477c5c62b25524c68ffbdff6c5a1e26445846a4396",
+      "Response": "8e5fd242b102b264c6ab62e602673962053f75feb752e478822c0a0684d739b8",
+      "Exterior": "95a1b52ea61ef11cce8acec5e71a5fab47a47699de526124adfbace9a75107e0",
+      "Colors": "1e2af4128d1f114ad6db0353c4efb193152c717027d3417aab7eb1f7c1de6134",
+      "Plaquette": "5c5a13c1292e2fb544600f8fbfcd0f6b0308f134a606c6ac8ff29ec8979bde36"
+    },
+    "adapters": [
+      "StressShape",
+      "ShortScale",
+      "ResponsePrice",
+      "Three",
+      "Orders3"
+    ],
+    "original_modules": {
       "Casimir": "425cd85f99a6d3e65d591bb2be4077092371d5596513a9528e1c2eafa8d0c173",
       "Newton": "457780365a7bba59c03797d32756a01774d178c2de4f3dcf0f8f816ff510bd4a",
       "Fusion": "0701e1b0bbba3cfb7a86c16f10726f126e7677f00d76a18e86e0ccfd650bacad",
@@ -49,13 +101,6 @@
       "Exterior": "0499c960cabed95099caabbfd617cb1ee205f2016c88d09aa20bec788f44aabc",
       "Colors": "eeef6bed4d9f60f37e27945433747e66f19d843104a8d4640af82449e3a4c0fd",
       "Plaquette": "d63cff37cce2bb7ce13a079b24b91b93ba65da7385705bf65cd37848fa85dc26"
-    },
-    "adapters": [
-      "StressShape",
-      "ShortScale",
-      "ResponsePrice",
-      "Three",
-      "Orders3"
-    ]
+    }
   }
 }

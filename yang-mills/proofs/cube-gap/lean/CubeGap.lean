@@ -1,5 +1,7 @@
 module
 
+import all StrongCouplingGap.PlaquetteBlockGap
+import all StrongCouplingGap.PlaquetteKernel
 public import StrongCouplingGap
 
 @[expose] public section
@@ -1564,48 +1566,6 @@ theorem plaq3Cond_eq_gibbsExpect_plaq3OpenAction (β : ℝ) (V₁ V₂ V₃ : Fi
     mul_pos (mul_pos (su2Z_pos_c12 V₁) (su2Z_pos_c12 V₂)) (su2Z_pos_c12 V₃)
   rw [mul_div_mul_left _ _ hZp.ne']; rfl
 
-private lemma qmul_sub_left_c12 (a b c : Fin 4 → ℝ) :
-    (fun k => SU2.qmul a c k - SU2.qmul b c k) = SU2.qmul (fun k => a k - b k) c := by
-  funext k; fin_cases k <;> simp [SU2.qmul] <;> ring
-
-private lemma qmul_sub_right_c12 (a b c : Fin 4 → ℝ) :
-    (fun k => SU2.qmul a b k - SU2.qmul a c k) = SU2.qmul a (fun k => b k - c k) := by
-  funext k; fin_cases k <;> simp [SU2.qmul] <;> ring
-
-private lemma qmul_smul_left_c12 (s : ℝ) (a b : Fin 4 → ℝ) :
-    SU2.qmul (fun k => s * a k) b = fun k => s * SU2.qmul a b k := by
-  funext k; fin_cases k <;> simp [SU2.qmul] <;> ring
-
-private lemma qmul_smul_right_c12 (s : ℝ) (a b : Fin 4 → ℝ) :
-    SU2.qmul a (fun k => s * b k) = fun k => s * SU2.qmul a b k := by
-  funext k; fin_cases k <;> simp [SU2.qmul] <;> ring
-
-private lemma eq_of_su2ChordDist_eq_zero_c12 {u v : SU2} (h : su2ChordDist u v = 0) : u = v := by
-  have hq0 : qnormSq (u.1 - v.1) = 0 := by
-    have hs := Real.sq_sqrt (qnormSq_nonneg (u.1 - v.1))
-    change su2ChordDist u v ^ 2 = _ at hs
-    rw [h] at hs; linarith
-  ext k
-  unfold qnormSq qdot at hq0
-  simp only [Pi.sub_apply] at hq0
-  have h0' : u.1 0 - v.1 0 = 0 := by
-    nlinarith [sq_nonneg (u.1 0 - v.1 0), sq_nonneg (u.1 1 - v.1 1),
-      sq_nonneg (u.1 2 - v.1 2), sq_nonneg (u.1 3 - v.1 3)]
-  have h1' : u.1 1 - v.1 1 = 0 := by
-    nlinarith [sq_nonneg (u.1 0 - v.1 0), sq_nonneg (u.1 1 - v.1 1),
-      sq_nonneg (u.1 2 - v.1 2), sq_nonneg (u.1 3 - v.1 3)]
-  have h2' : u.1 2 - v.1 2 = 0 := by
-    nlinarith [sq_nonneg (u.1 0 - v.1 0), sq_nonneg (u.1 1 - v.1 1),
-      sq_nonneg (u.1 2 - v.1 2), sq_nonneg (u.1 3 - v.1 3)]
-  have h3' : u.1 3 - v.1 3 = 0 := by
-    nlinarith [sq_nonneg (u.1 0 - v.1 0), sq_nonneg (u.1 1 - v.1 1),
-      sq_nonneg (u.1 2 - v.1 2), sq_nonneg (u.1 3 - v.1 3)]
-  fin_cases k
-  · exact sub_eq_zero.mp h0'
-  · exact sub_eq_zero.mp h1'
-  · exact sub_eq_zero.mp h2'
-  · exact sub_eq_zero.mp h3'
-
 private lemma plaq3Cond_eq_inner3_c12 (β : ℝ) (V₁ V₂ V₃ : Fin 4 → ℝ) {F : SU2 → SU2 → SU2 → ℝ}
     (u₀ : SU2) :
     plaq3Cond β V₁ V₂ V₃ (fun _ u₁ u₂ u₃ => F u₁ u₂ u₃) u₀ =
@@ -1781,7 +1741,7 @@ private lemma plaq3_w3_l2_c12 {M β : ℝ} (hM : 0 ≤ M) (hβ : 0 ≤ β) {V₁
       qnormSq V₃ * (1 / 4 + (3 / 4) * (M2UB (M * β)) ^ 2) * su2ChordDist u₀' u₀ ^ 2 := by
   set δ := su2ChordDist u₀' u₀
   rcases (su2ChordDist_nonneg u₀' u₀).eq_or_lt with h0 | hpos
-  · have heq : u₀' = u₀ := eq_of_su2ChordDist_eq_zero_c12 h0.symm
+  · have heq : u₀' = u₀ := Results.YMLiteral4DSU2.eq_of_su2ChordDist_eq_zero h0.symm
     subst heq
     have hd0 : δ = 0 := su2ChordDist_self u₀'
     rw [hd0]; simp [qdot, su2Expect2_const]
@@ -1813,15 +1773,15 @@ private lemma plaq3_w3_l2_c12 {M β : ℝ} (hM : 0 ≤ M) (hβ : 0 ≤ β) {V₁
       have hdiff : qdot V₃ (fun k => (u₀' * x * y⁻¹).1 k - (u₀ * x * y⁻¹).1 k) =
           δ * qdot V₃ (a₀ * x * y⁻¹).1 := by
         have hlin1 : (fun j => (u₀' * x).1 j - (u₀ * x).1 j) = SU2.qmul (fun j => u₀'.1 j - u₀.1 j) x.1 :=
-          qmul_sub_left_c12 u₀'.1 u₀.1 x.1
+          Results.YMLiteral4DSU2.qmul_sub_left_k u₀'.1 u₀.1 x.1
         have hlin2 : (fun j => (u₀' * x * y⁻¹).1 j - (u₀ * x * y⁻¹).1 j) =
             SU2.qmul (SU2.qmul (fun j => u₀'.1 j - u₀.1 j) x.1) y⁻¹.1 := by
-          rw [← hlin1]; exact qmul_sub_left_c12 (u₀' * x).1 (u₀ * x).1 y⁻¹.1
+          rw [← hlin1]; exact Results.YMLiteral4DSU2.qmul_sub_left_k (u₀' * x).1 (u₀ * x).1 y⁻¹.1
         have ha : (fun j => u₀'.1 j - u₀.1 j) = fun j => δ * a₀.1 j := funext fun j => by
           change u₀'.1 j - u₀.1 j = δ * ((u₀'.1 j - u₀.1 j) / δ); exact (mul_div_cancel₀ _ hpos.ne').symm
         have hpt : (fun j => (u₀' * x * y⁻¹).1 j - (u₀ * x * y⁻¹).1 j) =
             fun j => δ * (a₀ * x * y⁻¹).1 j := by
-          rw [hlin2, ha, qmul_smul_left_c12, qmul_smul_left_c12]; rfl
+          rw [hlin2, ha, Results.YMLiteral4DSU2.qmul_smul_left_k, Results.YMLiteral4DSU2.qmul_smul_left_k]; rfl
         rw [hpt]; unfold qdot; ring
       rw [hqV, hdiff]; ring
     rw [hrew]
@@ -1836,7 +1796,7 @@ private lemma plaq3_w2_l2_c12 {M β : ℝ} (hM : 0 ≤ M) (hβ : 0 ≤ β) {V₁
       qnormSq V₂ * (1 / 4 + (3 / 4) * (M2UB (M * β)) ^ 2) * su2ChordDist u₀' u₀ ^ 2 := by
   set δ := su2ChordDist u₀' u₀
   rcases (su2ChordDist_nonneg u₀' u₀).eq_or_lt with h0 | hpos
-  · have heq : u₀' = u₀ := eq_of_su2ChordDist_eq_zero_c12 h0.symm
+  · have heq : u₀' = u₀ := Results.YMLiteral4DSU2.eq_of_su2ChordDist_eq_zero h0.symm
     subst heq
     have hd0 : δ = 0 := su2ChordDist_self u₀'
     rw [hd0]; simp [qdot, su2Expect2_const]
@@ -1877,15 +1837,15 @@ private lemma plaq3_w2_l2_c12 {M β : ℝ} (hM : 0 ≤ M) (hβ : 0 ≤ β) {V₁
       have hdiff : qdot V₂ (fun k => (y⁻¹ * u₀' * x).1 k - (y⁻¹ * u₀ * x).1 k) =
           δ * qdot V₂ (y⁻¹ * a₀ * x).1 := by
         have hlin1 : (fun j => (y⁻¹ * u₀').1 j - (y⁻¹ * u₀).1 j) = SU2.qmul y⁻¹.1 (fun j => u₀'.1 j - u₀.1 j) :=
-          qmul_sub_right_c12 y⁻¹.1 u₀'.1 u₀.1
+          Results.YMLiteral4DSU2.qmul_sub_right_k y⁻¹.1 u₀'.1 u₀.1
         have hlin2 : (fun j => (y⁻¹ * u₀' * x).1 j - (y⁻¹ * u₀ * x).1 j) =
             SU2.qmul (SU2.qmul y⁻¹.1 (fun j => u₀'.1 j - u₀.1 j)) x.1 := by
-          rw [← hlin1]; exact qmul_sub_left_c12 (y⁻¹ * u₀').1 (y⁻¹ * u₀).1 x.1
+          rw [← hlin1]; exact Results.YMLiteral4DSU2.qmul_sub_left_k (y⁻¹ * u₀').1 (y⁻¹ * u₀).1 x.1
         have ha : (fun j => u₀'.1 j - u₀.1 j) = fun j => δ * a₀.1 j := funext fun j => by
           change u₀'.1 j - u₀.1 j = δ * ((u₀'.1 j - u₀.1 j) / δ); exact (mul_div_cancel₀ _ hpos.ne').symm
         have hpt : (fun j => (y⁻¹ * u₀' * x).1 j - (y⁻¹ * u₀ * x).1 j) =
             fun j => δ * (y⁻¹ * a₀ * x).1 j := by
-          rw [hlin2, ha, qmul_smul_right_c12, qmul_smul_left_c12]; rfl
+          rw [hlin2, ha, Results.YMLiteral4DSU2.qmul_smul_right_k, Results.YMLiteral4DSU2.qmul_smul_left_k]; rfl
         rw [hpt]; unfold qdot; ring
       rw [hqV, hdiff]; ring
     rw [hrew]
@@ -3454,7 +3414,7 @@ theorem plaq3_singleLink_shift_le {β : ℝ} (hβ : 0 ≤ β)
   have hnorm_qmul_left_sub : ∀ (m : Fin 4 → ℝ) (u u' : SU2),
       Real.sqrt (qnormSq (fun j => SU2.qmul (SU2.qconj u'.1) m j - SU2.qmul (SU2.qconj u.1) m j)) =
         Real.sqrt (qnormSq m) * su2ChordDist u' u := fun m u u' => by
-    rw [qmul_sub_left_c12, qnormSq_qmul]
+    rw [Results.YMLiteral4DSU2.qmul_sub_left_k, qnormSq_qmul]
     have hc : qnormSq (fun j => SU2.qconj u'.1 j - SU2.qconj u.1 j) = qnormSq (u'.1 - u.1) := by
       unfold qnormSq qdot SU2.qconj; simp only [Pi.sub_apply]; ring
     rw [hc, Real.sqrt_mul (qnormSq_nonneg _), mul_comm]; rfl
@@ -3462,7 +3422,7 @@ theorem plaq3_singleLink_shift_le {β : ℝ} (hβ : 0 ≤ β)
       Real.sqrt (qnormSq (fun j => SU2.qmul (SU2.qconj m₁) (SU2.qmul u'.1 m₂) j -
           SU2.qmul (SU2.qconj m₁) (SU2.qmul u.1 m₂) j)) =
         Real.sqrt (qnormSq m₁) * Real.sqrt (qnormSq m₂) * su2ChordDist u' u := fun m₁ m₂ u u' => by
-    rw [qmul_sub_right_c12, qmul_sub_left_c12, qnormSq_qmul, qnormSq_qconj, qnormSq_qmul,
+    rw [Results.YMLiteral4DSU2.qmul_sub_right_k, Results.YMLiteral4DSU2.qmul_sub_left_k, qnormSq_qmul, qnormSq_qconj, qnormSq_qmul,
       Real.sqrt_mul (qnormSq_nonneg _), Real.sqrt_mul (qnormSq_nonneg _)]
     have hcomm : Real.sqrt (qnormSq m₁) * (Real.sqrt (qnormSq (fun j => u'.1 j - u.1 j)) * Real.sqrt (qnormSq m₂)) =
         Real.sqrt (qnormSq m₁) * Real.sqrt (qnormSq m₂) * su2ChordDist u' u := by
@@ -3724,7 +3684,7 @@ theorem plaq3_singleLink_shift_le {β : ℝ} (hβ : 0 ≤ β)
     have hnorm_qmul_pos_sub : ∀ (m : Fin 4 → ℝ) (u u' : SU2),
         Real.sqrt (qnormSq (fun j => SU2.qmul u'.1 m j - SU2.qmul u.1 m j)) =
           Real.sqrt (qnormSq m) * su2ChordDist u' u := fun m u u' => by
-      rw [qmul_sub_left_c12, qnormSq_qmul, Real.sqrt_mul (qnormSq_nonneg _), mul_comm]; rfl
+      rw [Results.YMLiteral4DSU2.qmul_sub_left_k, qnormSq_qmul, Real.sqrt_mul (qnormSq_nonneg _), mul_comm]; rfl
     exact su2_2link_marginal_shift_le hβ hs1_half hd2_lt hden_pos (V 2) (V 0) (V 1)
       (w := fun u x y => u * x * y⁻¹) hw_c
       (h₂ := h₂)
@@ -8991,11 +8951,6 @@ private lemma sqrt_qnormSq_finset_sum_le_c12 {ι : Type*} [DecidableEq ι]
       linarith
     exact (h2 (f a) (fun k => ∑ i ∈ s, f i k)).trans (add_le_add le_rfl ih)
 
-private lemma sqrt_qnormSq_smul_c12 (c : ℝ) (v : Fin 4 → ℝ) :
-    Real.sqrt (qnormSq (fun k => c * v k)) = |c| * Real.sqrt (qnormSq v) := by
-  have h : qnormSq (fun k => c * v k) = c ^ 2 * qnormSq v := by unfold qnormSq qdot; ring
-  rw [h, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
-
 lemma sqrt_qnormSq_extCubeStaple_le_four_mul {L T : ℕ} [NeZero L] [NeZero T]
     (hL : 2 ≤ L) (tSeam : Fin T) {β : ℝ} (hβ0 : 0 ≤ β)
     (U : TempLink4 L T tSeam → SU2) (Q : SpatialCube12 L T) (a : Fin 12) :
@@ -9045,7 +9000,7 @@ lemma sqrt_qnormSq_extCubeStaple_le_four_mul {L T : ℕ} [NeZero L] [NeZero T]
           sqrt_qnormSq_finset_sum_le_c12 _ _
     _ = ∑ _qp ∈ incidentPlaqs4 (cubeSlotLink tSeam Q a).1 \ cubeFaces Q, β := by
           refine Finset.sum_congr rfl fun qp _ => ?_
-          rw [sqrt_qnormSq_smul_c12, abs_of_nonneg hβ0, qnormSq_su2, Real.sqrt_one, mul_one]
+          rw [Results.YMLiteral4DSU2.sqrt_qnormSq_smul_pb, abs_of_nonneg hβ0, qnormSq_su2, Real.sqrt_one, mul_one]
     _ = ((incidentPlaqs4 (cubeSlotLink tSeam Q a).1 \ cubeFaces Q).card : ℝ) * β := by simp
     _ ≤ 4 * β := mul_le_mul_of_nonneg_right (by exact_mod_cast hcard_ext) hβ0
 
@@ -9523,14 +9478,6 @@ private lemma timeDistT_finPredMod_le_c12 {T : ℕ} [NeZero T] (τ : Fin T) :
       rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
     rw [hrew]; omega
 
-private lemma timeDistT_seam_ge_c12 {T K : ℕ} [NeZero T] (hTK : 2 * K + 4 ≤ T) :
-    K + 2 ≤ timeDistT (⟨T / 2, Nat.div_lt_self (by omega) (by decide)⟩ : Fin T) ∧
-    K + 1 ≤ timeDistT (finSuccMod (⟨T / 2, Nat.div_lt_self (by omega) (by decide)⟩ : Fin T)) := by
-  constructor
-  · unfold timeDistT; dsimp only; omega
-  · unfold timeDistT finSuccMod; dsimp only
-    rw [Nat.mod_eq_of_lt (by omega)]; omega
-
 private lemma card_spatialCubes_containing_link {L T K : ℕ} [NeZero L] [NeZero T]
     (hL : 2 ≤ L) (hTK : 2 * K + 4 ≤ T)
     (e : TempLink4 L T ⟨T / 2, Nat.div_lt_self (by omega) (by decide)⟩)
@@ -9540,7 +9487,7 @@ private lemma card_spatialCubes_containing_link {L T K : ℕ} [NeZero L] [NeZero
       Finset.univ.filter fun Q => timeDistT Q.2.2.2 < K
     (ιInt.filter fun Q => e ∈ spatialCubeSupp tSeam Q).card = 4 := by
   intro tSeam ιInt
-  have hse1 : K + 2 ≤ timeDistT tSeam := (timeDistT_seam_ge_c12 hTK).1
+  have hse1 : K + 2 ≤ timeDistT tSeam := (Results.YMLiteral4DSU2.timeDistT_seam_ge hTK).1
   have hμ3 : e.1.2 ≠ 3 := by
     rcases e.2 with h | h
     · exact h
@@ -9621,8 +9568,8 @@ private lemma sum_extCubeMult_le_8 {L T K : ℕ} [NeZero L] [NeZero T]
   have hT2 : 2 ≤ T := by omega
   rcases Finset.mem_image.mp he with ⟨a, _, rfl⟩
   have htime : (cubeSlotLink tSeam Q a).1.1.2.2.2 = Q.2.2.2 := cubeSlotLink_time tSeam Q a
-  have hse1 : K + 2 ≤ timeDistT tSeam := (timeDistT_seam_ge_c12 hTK).1
-  have hse2 : K + 1 ≤ timeDistT (finSuccMod tSeam) := (timeDistT_seam_ge_c12 hTK).2
+  have hse1 : K + 2 ≤ timeDistT tSeam := (Results.YMLiteral4DSU2.timeDistT_seam_ge hTK).1
+  have hse2 : K + 1 ≤ timeDistT (finSuccMod tSeam) := (Results.YMLiteral4DSU2.timeDistT_seam_ge hTK).2
   have ht1 : (cubeSlotLink tSeam Q a).1.1.2.2.2 ≠ tSeam := fun h => by
     have := congrArg timeDistT (htime.symm.trans h); omega
   have ht2 : (cubeSlotLink tSeam Q a).1.1.2.2.2 ≠ finSuccMod tSeam := fun h => by
@@ -9865,13 +9812,6 @@ private lemma timeDistT_le_add_one_of_cubeBlockAggMatrix_ne_zero {L T K : ℕ} [
     exact_mod_cast hnat
   · exact absurd rfl hQ_ne
 
-private lemma slabTime_injective_c12 {T K : ℕ} [NeZero T] (hTK : 2 * K + 4 ≤ T) :
-    Function.Injective (slabTime (T := T) K) := by
-  intro a b h
-  have h1 := intModFin_inj_on_ball (n := T) (K := K) (by omega)
-    (by have := a.isLt; omega) (by have := b.isLt; omega) h
-  apply Fin.ext; omega
-
 private lemma timeDistT_slabTime_le_c12 {T K : ℕ} [NeZero T] (hTK : 2 * K + 4 ≤ T)
     (k : Fin (2 * K + 1)) : timeDistT (slabTime (T := T) K k) ≤ K := by
   unfold timeDistT slabTime intModFin
@@ -9918,14 +9858,10 @@ private lemma slabTime_finSuccMod_c12 {T K : ℕ} [NeZero T] (hTK : 2 * K + 4 �
   rw [hnat_eq, Int.add_emod, Int.emod_emod, ← Int.add_emod]
   congr 2; dsimp only [z]; push_cast; ring
 
-private lemma slabTime_center_c12 {T K : ℕ} [NeZero T] :
-    slabTime (T := T) K ⟨K, by omega⟩ = (0 : Fin T) := by
-  apply Fin.ext; simp [slabTime, intModFin]
-
 private lemma slabTime_center_succ_c12 {T K : ℕ} [NeZero T] (hK : 1 ≤ K) (hTK : 2 * K + 4 ≤ T) :
     slabTime (T := T) K ⟨K + 1, by omega⟩ = finSuccMod (0 : Fin T) := by
   have hk_lt : (⟨K, by omega⟩ : Fin (2 * K + 1)).val < 2 * K := by dsimp; omega
-  rw [← slabTime_center_c12 (T := T) (K := K), slabTime_finSuccMod_c12 hTK ⟨K, by omega⟩ hk_lt]
+  rw [← Results.YMLiteral4DSU2.slabTime_center (T := T) (K := K), slabTime_finSuccMod_c12 hTK ⟨K, by omega⟩ hk_lt]
 
 private lemma continuous_wilsonTempSlabAction_c12 (L K : ℕ) [NeZero L] (β : ℝ) :
     Continuous (wilsonTempSlabAction L K β) := by
@@ -9995,7 +9931,7 @@ theorem wilsonPeriodic_tempSlab_comparison_17_50 (L T K : ℕ) [NeZero L] [NeZer
   have hT2 : 2 ≤ T := by omega
   have hK1 : 1 ≤ K := by omega
   let tSeam : Fin T := ⟨T / 2, Nat.div_lt_self (by omega) (by decide)⟩
-  have hse1 : K + 2 ≤ timeDistT tSeam := (timeDistT_seam_ge_c12 hTK).1
+  have hse1 : K + 2 ≤ timeDistT tSeam := (Results.YMLiteral4DSU2.timeDistT_seam_ge hTK).1
   let proj : SiteZ4 → Site4 L T := projPeriodic L T
   let originSite : Site4 L T := ((0 : Fin L), (0 : Fin L), (0 : Fin L), (0 : Fin T))
   have hproj0 : projPeriodic L T (0, 0, 0, 0) = originSite := by
@@ -10026,7 +9962,7 @@ theorem wilsonPeriodic_tempSlab_comparison_17_50 (L T K : ℕ) [NeZero L] [NeZer
   let ιSlabSite : SlabSite L K ↪ Site4 L T :=
     ⟨fun s => (s.1, s.2.1, s.2.2.1, slabTime K s.2.2.2), fun s₁ s₂ h => by
       simp only [Prod.mk.injEq] at h
-      exact Prod.ext h.1 (Prod.ext h.2.1 (Prod.ext h.2.2.1 (slabTime_injective_c12 hTK h.2.2.2)))⟩
+      exact Prod.ext h.1 (Prod.ext h.2.1 (Prod.ext h.2.2.1 (Results.YMLiteral4DSU2.slabTime_injective hTK h.2.2.2)))⟩
   let dir3To4 : Fin 3 ↪ Fin 4 :=
     ⟨fun μ => ⟨μ.val, by omega⟩, fun a b h => Fin.ext (by simpa using congrArg Fin.val h)⟩
   have hdir3_ne : ∀ μ : Fin 3, dir3To4 μ ≠ 3 := fun μ h => by
@@ -10084,7 +10020,7 @@ theorem wilsonPeriodic_tempSlab_comparison_17_50 (L T K : ℕ) [NeZero L] [NeZer
             else 0) := by
         intro s
         have hk_eq : ∀ k : Fin (2 * K + 1), slabTime (T := T) K k = (ιSlabSite s).2.2.2 ↔ k = s.2.2.2 :=
-          fun k => ⟨fun h => slabTime_injective_c12 hTK h, fun h => by rw [h]; rfl⟩
+          fun k => ⟨fun h => Results.YMLiteral4DSU2.slabTime_injective hTK h, fun h => by rw [h]; rfl⟩
         have hts : (ιSlabSite s).2.2.2 ≠ tSeam := fun h => by
           have hd := timeDistT_slabTime_le_c12 hTK s.2.2.2
           have : timeDistT (slabTime K s.2.2.2) = timeDistT tSeam := congrArg timeDistT h; omega
@@ -10163,7 +10099,7 @@ theorem wilsonPeriodic_tempSlab_comparison_17_50 (L T K : ℕ) [NeZero L] [NeZer
     intro U; dsimp only [Ftemp]; rw [hpull_form]; unfold slabOriginPlaqAvg; congr 1
     let o : SlabSite L K := ((0 : Fin L), (0 : Fin L), (0 : Fin L), ⟨K, by omega⟩)
     let o1 : SlabSite L K := ((0 : Fin L), (0 : Fin L), (0 : Fin L), ⟨K + 1, by omega⟩)
-    have ho : ιSlabSite o = originSite := Prod.ext rfl (Prod.ext rfl (Prod.ext rfl slabTime_center_c12))
+    have ho : ιSlabSite o = originSite := Prod.ext rfl (Prod.ext rfl (Prod.ext rfl Results.YMLiteral4DSU2.slabTime_center))
     have ho1 : ιSlabSite o1 = stepSite4 originSite 3 :=
       Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (slabTime_center_succ_c12 hK1 hTK)))
     have hts0 : originSite.2.2.2 ≠ tSeam := fun h => by

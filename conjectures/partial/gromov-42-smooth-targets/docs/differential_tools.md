@@ -22,18 +22,18 @@ The [source and literature review](involutivity_literature.md) explains the rest
 
 Fix $n>0$, $q>s_n$. Use the [universal adjoint system](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean). Write $R$ for the polynomial ring in map and connection jets, $A=R[\zeta]$ for the symbol ring, $V=A^{s_n}$, $L$ for the leading relations and $\mathfrak a=\operatorname{Ann}_A(V/L)$. The multiplier ideal $I\subseteq R$ consists of scalars taking every value row into the prolonged equations. A test at $P$ consists of $n+1$ equations in $P$ with a triangular Jacobian modulo $P$ and nonzero diagonal in positive-order map jets. See [`Tests`](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean).
 
-Take $p:R\to K$ into a characteristic-zero field with $P=\ker p$ failing that test. Taylor expansion gives a ring map to the power series ring $B=K[[t_*,t_1,\dots,t_n]]$ using [`expand`](../lean/Gromov/CurvedNonlinear/Remaining/TaylorSupport.lean). Put $S=B[\zeta]$ and $F=S^{s_n}$. Transfer the [adjacent pairs](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) into $F\times F$ and take their **$B$-linear** span $G$. A pair $(u,v)$ records the top layer and the correction one degree below it. Define
+Take $p:R\to K$ into a characteristic-zero field with $P=\ker p$ failing that test. Taylor expansion gives a ring map to the power series ring $`B=K[[t_*,t_1,\dots,t_n]]`$ using [`expand`](../lean/Gromov/CurvedNonlinear/Remaining/TaylorSupport.lean). Put $S=B[\zeta]$ and $F=S^{s_n}$. Transfer the [adjacent pairs](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) into $F\times F$ and take their **$B$-linear** span $G$. A pair $(u,v)$ records the top layer and the correction one degree below it. Define
 
-$$
+```math
 N=\text{image of the first projection of }G,\qquad
 W=\{v:(0,v)\in G\}.
-$$
+```
 
 Both are $S$-modules, $N\subseteq W$, and $N$ is the $S$-span of the transferred leading relations. The underlying [`Combination`](../lean/Gromov/CurvedNonlinear/Remaining/PairDefect.lean) has a twisted product rule. Multiplying $u$ by $a\in S$ replaces $v$ by
 
-$$
+```math
 a v+\sum_i \partial_{\zeta_i}a\,D_i u .
-$$
+```
 
 Write $\mathfrak m_\xi=\ker(\mathrm{centre}_\xi)$ for evaluation of the parameters at zero and the symbol variables at $\xi$. Put $D_\xi^d=\mathfrak m_\xi^d F$. In this section, an observation is a $K$-linear functional $f$ on $F$. It has depth $d$ if it vanishes on $D_\xi^d$. [`finite_observations`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) proves $F/D_\xi^d$ finite-dimensional over $K$.
 
@@ -95,15 +95,15 @@ $$
 
 For $p,\xi,T,d$ form the $K$-linear image $R_T(d)$ of $G_T$ in
 
-$
+$$
 (F/D_\xi^{2d})\ \times\ (F/(N_T+D_\xi^d)).
-$
+$$
 
 Let $\pi$ project onto the first factor and put
 
-$
+$$
 \Delta_{p,\xi}(T,d)=\dim_K R_T(d)-\dim_K\pi R_T(d).
-$
+$$
 
 [`finite_rows`, `excess_eq` and `excess_zero`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) prove that these spaces are finite-dimensional, that $\Delta$ is the kernel dimension and that $\Delta=0$ is equivalent to the full finite dual lift, for **every** $T,d$. The difference counts all visible truncated tails. It differs from $\rho_p(\xi)$, which counts local generators after removing multiples. The construction uses algebraic quotient spaces. No executable matrix enumeration or numerical stopping test is part of this theorem.
 
@@ -112,10 +112,10 @@ At the origin, for a failed-test prime $P=\ker p$ in the stated dimensions there
 - If $I\nsubseteq P$, [`detects`](../lean/Gromov/CurvedNonlinear/Tools/FiniteTable.lean) and [`excess_pos`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) give a fixed seed and threshold beyond which every rank difference is zero.
 - If $I\subseteq P$, [`excess_growth`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) gives
 
-$
+$$
 \exists c\ \forall d\ \exists t_d\ \forall T\supseteq t_d\quad
 \forall e\ge d,\qquad d\le \Delta_{p,0}(T,e)+c.
-$
+$$
 
 Here the seed **can depend on $d$**. In particular at $e=d$ the lower bound is $d-c$. The estimate does not require unbounded growth on one fixed finite table.
 
@@ -126,7 +126,7 @@ Nakayama then makes every successive inclusion of $N+\mathfrak m_0^j W$ strict. 
 Either of two upper estimates would exclude the bad containment.
 
 - [`bounded_criterion`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) requires one $b$ such that for every prescribed seed and lower depth one can enlarge the seed and choose a depth above the lower bound with $\Delta\le b$.
-- [`savings_criterion`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) allows growth. For every $b$ find a depth $d$ such that **every** seed has some enlargement $T$ at that same depth with $\Delta_{p,0}(T,d)+b<d$. The depth must be chosen before the seed.
+- [`savings_criterion`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean) allows growth. For every $b$ find a depth $d$ such that **every** seed has some enlargement $T$ at that same depth with $\Delta_{p,0}(T,d)+b< d$. The depth must be chosen before the seed.
 
 Both statements are proved equivalent to $I\nsubseteq P$. They give targets for an independent dimension estimate. Using that noncontainment to derive the estimate would provide no new proof.
 
@@ -142,7 +142,7 @@ Take a prime $J\supseteq\mathfrak a$ over $P$ missing at least one symbol variab
 
 For a commutative ring, an ideal $J$ and a module $H$, [`FiniteAction.finite_powers`](../lean/Gromov/CurvedNonlinear/Tools/FiniteAction.lean) shows that if $JH$ is finitely generated then some finitely generated ideal $J'\subseteq J$ has $(J')^kH=J^kH$ for all $k$. This makes the radical condition in `nilpotence` sufficient for a common killing power.
 
-[`finite_action_gabber`](../lean/Gromov/CurvedNonlinear/Remaining/NoetherianGabber.lean) takes a commutative $\mathbb Q$-algebra $A$, a finite $A$-module $M$, an exact `FirstOrderDeform`, and a minimal prime $J$ over $\operatorname{Ann}M$. The first-order algebra term must be a finite sum $\sum_i D_i(a)E_i(b)$ for derivations $D_i,E_i$. If $J A_J M_J$ is finitely generated, the antisymmetrized bracket satisfies $\{J,J\}\subseteq J$. `finite_action_radical` gives the radical version if the local condition holds at every minimal prime. The existing Noetherian theorems remain available. Arbitrary first-order algebra deformations and automatic finite action over the universal jet ring are outside this result.
+[`finite_action_gabber`](../lean/Gromov/CurvedNonlinear/Remaining/NoetherianGabber.lean) takes a commutative $\mathbb Q$-algebra $A$, a finite $A$-module $M$, an exact `FirstOrderDeform`, and a minimal prime $J$ over $\operatorname{Ann}M$. The first-order algebra term must be a finite sum $\sum_i D_i(a)E_i(b)$ for derivations $D_i,E_i$. If $J A_J M_J$ is finitely generated, the antisymmetrized bracket satisfies $`\{J,J\}\subseteq J`$. `finite_action_radical` gives the radical version if the local condition holds at every minimal prime. The existing Noetherian theorems remain available. Arbitrary first-order algebra deformations and automatic finite action over the universal jet ring are outside this result.
 
 For the actual symbol module, [`component_alternative`](../lean/Gromov/CurvedNonlinear/Tools/ComponentLoss.lean) applies to each minimal component below a surviving direction. Either the local condition fails, or its contraction lies strictly below $P$, has unbounded map-jet tests and satisfies both [`Loss`](../../gromov-42-curved-targets/lean/Gromov/Curved/Degeneration/Loss.lean) and [`InfiniteLoss`](../../gromov-42-curved-targets/lean/Gromov/Curved/Degeneration/Consequence.lean). The alternatives need not be exclusive.
 
@@ -163,9 +163,9 @@ For the actual symbol module, [`component_alternative`](../lean/Gromov/CurvedNon
 
 The family is a specialization of the [Coleman waves as written by Bright and Singleton, equations 1–3](https://arxiv.org/pdf/1501.03858#page=3). Use the cross product convention for $\mathfrak{su}(2)$, coordinates $(x,y,z,t)$, signature $(+,+,+,-)$ and
 
-$$
+```math
  A_m=(y e_0+x(t+z)^m e_1)\,d(t+z),\qquad m\in\mathbb N .
-$$
+```
 
 [`WaveRecovery.sharp`](../lean/Gromov/CurvedNonlinear/Tools/WaveRecovery.lean) proves smoothness, the source-free equation and the initial Gauss constraint for $E_i=F_{it}$. For the induced spatial connection $a_m$ at $t=0$, a function of $j^k_0(D_{a_m}\phi)$ recovers $\phi(0)$ for every smooth gauge parameter $\phi$ exactly when $k\ge m+1$. The lower bound even allows nonlinear recovery. The constant parameters $e_0$ and zero have identical input jets for $k\le m$.
 

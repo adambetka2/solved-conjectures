@@ -36,9 +36,9 @@ and $a,z,az,z^2\in A$. Polarization then writes it as a linear combination of $p
 ## Even real polynomials
 
 For even $p\ge2$ write $T(x,v)$ for the form, with base degree at most $d$ and tangent degree at most $p$. Use the grid
-$$
+```math
 G=\{0,\ldots,d\}^n\times\{0,\ldots,p\}^n
-$$
+```
 and let $A_{P,Q}(x,v)=(P(x)dQ_x(v))^p$, where $P,Q$ are real polynomials satisfying $\deg P+\deg Q\le\lfloor d/p\rfloor+1$.
 
 **Theorem.** The following conditions are equivalent.
@@ -56,9 +56,9 @@ A positive multiple of an atom can be absorbed into the weight. Apply Carathéod
 For the unrestricted cone, subtract the constant term of $Q$ and normalize both coefficient vectors to unit norm. For each of the finitely many degree splits the parameter set is compact and its image avoids zero, by the derivative degree drop and interpolation. The sum of the entries is positive on the image. Dividing by this sum gives a compact set of representatives of all nonzero rays. For a bound $M$ on the sum of the entries, every summand has mass at most $M$. Sums of at most $|G|+1$ representatives multiplied by scalars in $[0,M]$, allowing zero terms, form a compact set. It follows that the cone is closed. Separating a point outside it gives the array in 2 witnessing failure. See [Parameters](lean/WeightedPowers/Parameters.lean), [CompactBase](lean/WeightedPowers/CompactBase.lean), [ClosedCone](lean/WeightedPowers/ClosedCone.lean) and [Separation](lean/WeightedPowers/Separation.lean).
 
 **Positive counterexample.** If the polynomial $x\mapsto T(x,x)$ has degree at most $p$, every weighted decomposition makes $T$ independent of $x$. Indeed $\sum x_j\partial_j Q$ has the same degree as a nonconstant $Q$. Applying the even-power bound on the diagonal gives $\deg P+\deg Q\le1$ for each nonzero term. Now
-$$
+```math
 T(x,v)=v_1^p+v_2^p+(x_1 v_2-x_2 v_1)^p
-$$
+```
 is strictly positive for $v\ne0$, is a sum of powers of polynomial covectors, and has diagonal $x_1^p+x_2^p$. It depends on $x$, so admits no weighted polynomial decomposition. See [RadialObstruction](lean/WeightedPowers/RadialObstruction.lean).
 
 [Classification](lean/WeightedPowers/Classification.lean) combines the real and complex theorems as `Wave3.Weighted.EvenPowers.question59`. [GridAudit](lean/WeightedPowers/GridAudit.lean) expands the grid test and reports the axioms, including those of `sign_classification` and `positive_obstruction`. Run `lake build WeightedPowers`.

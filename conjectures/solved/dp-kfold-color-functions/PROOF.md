@@ -15,7 +15,7 @@ P_{\mathrm{DP},k}(G,m)=\min_\sigma Z_k(G,\sigma).
 2. For every graph $G$ there is $N$ such that $P_{\mathrm{DP},k}(G\vee K_1,m)=P_k(G\vee K_1,m)$ for all $m\ge N$.
 3. There is an explicit graph $G_{20}$ on 20 vertices such that $m\mapsto P_{\mathrm{DP},k}(G_{20},m)$ agrees with no polynomial for all large $m$.
 
-Along the way: for every forest $T$, $P_{\mathrm{DP},k}(T,m)=P_k(T,m)$, and for a tree on $N$ vertices both equal $\binom mk\binom{m-k}{k}^{N-1}$. For the 4-cycle, $Z_k(C_4,\sigma)\le P_k(C_4,m)$ for every cover and $P_{\mathrm{DP},k}(C_4,m)<P_k(C_4,m)$ whenever $m\ge 2k$.
+Along the way: for every forest $T$, $P_{\mathrm{DP},k}(T,m)=P_k(T,m)$, and for a tree on $N$ vertices both equal $\binom mk\binom{m-k}{k}^{N-1}$. For the 4-cycle, $Z_k(C_4,\sigma)\le P_k(C_4,m)$ for every cover and $P_{\mathrm{DP},k}(C_4,m)< P_k(C_4,m)$ whenever $m\ge 2k$.
 
 ## Proof
 

@@ -1,5 +1,6 @@
 module
 
+import all MassGap.ThermalBridge.Pressure
 public import MassGap.Opposite.Macroscopic
 
 @[expose] public section
@@ -35,13 +36,6 @@ theorem pressure_excess (ht : 3 ≤ t) (h : pressure Z t ≤ 3/2000) :
       (sub_nonneg.mpr (one_le_exp_iff.mpr a)))
   linarith only [e,p,c,a]
 
-private theorem stretch_size {X : ℕ → ℕ → ℝ} (h : Slice X) (ht : 3 ≤ t) :
-    X (3*(3*t)) t ≤ 9/2 * X (3*t) t := by
-  have he := h.grow (p:=3*t) (a:=3*(3*t)) ht (by omega) (by omega)
-  push_cast at he
-  apply le_of_mul_le_mul_left _ (show (0:ℝ) < t by exact_mod_cast (show 0 < t by omega))
-  linarith only [he]
-
 private theorem scale_bound {x c d r : ℝ} (hx : x ≤ c*r) (hr : 0 ≤ r)
     (hu : r ≤ 51/1000) (hc : 0 ≤ c) (hd : 0 ≤ d)
     (pay : c*(1+d*(51/1000)) ≤ d) : x ≤ d*r/(1+d*r) := by
@@ -55,9 +49,9 @@ theorem pressure_cube (ht : 3 ≤ t) {r : ℝ} (hr : 0 ≤ r) (hu : r ≤ 51/100
     (hs : seed H.thermal t ≤ r/96) : pressure Z (3*t) ≤ 4*r^3 := by
   have hn : 3 ≤ 3*t := by omega
   have hm : 3 ≤ 3*(3*t) := by omega
-  have e₁ := stretch_size (H.box.first _ _ hn hn) ht
-  have e₂ := stretch_size (H.box.second _ _ hm hn) ht
-  have e₃ := stretch_size (H.box.third _ _ hm hm) ht
+  have e₁ := YMMassGap.ThermalBridge.grow (H.box.first _ _ hn hn) ht
+  have e₂ := YMMassGap.ThermalBridge.grow (H.box.second _ _ hm hn) ht
+  have e₃ := YMMassGap.ThermalBridge.grow (H.box.third _ _ hm hm) ht
   unfold seed at hs
   have a₀ := cool H hn hn hn ht (u:=(11/1000)*r) (by positivity)
     (scale_bound (c:=1/96) (by linarith only [hs]) hr hu (by norm_num) (by norm_num) (by norm_num))

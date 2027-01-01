@@ -26,7 +26,7 @@ The lemmas in item 5 do not prove the estimates they assume. In particular the c
 
 **Step 4. Adjoint transport.** The adjoint action is $v\mapsto qvq^{-1}$ on pure imaginary quaternions; it is multiplicative and preserves the norm. The trace identity is the vanishing of the diagonal of a cross product. Transport by an isometry preserves each edge's energy, and under a root-fixing gauge transformation both the gradient and the transported field are rotated by the same $`g(\mathrm{dst}\,e)`$. (`su2Ad_expand`, `treeFlux_pairing_gauge_invariant`)
 
-**Step 5. The bound lemmas.** The projection lemma uses $\langle W-u,u\rangle=0$, the silent condition $\langle Gf,u\rangle=0$, and the dual Thomson bound from the Yang–Mills library (`dual_thomson_greenkubo_bound`). The identity for $w_1$ is $\langle Hu,H^{-1}Q_2u\rangle=\langle u,H^{\mathsf T}H^{-1}Q_2u\rangle=\langle u,Q_2u\rangle$. The trace lemma sums only products with one factor zero. The comparison of $\theta_0,\theta_1$ expands the squares and takes $\beta_*=\max\big(1,(K/\alpha+1)^2\big)$ with $\alpha=4\sqrt{C_0/\lambda}$. $\qquad\blacksquare$
+**Step 5. The bound lemmas.** The projection lemma uses $\langle W-u,u\rangle=0$, the silent condition $\langle Gf,u\rangle=0$, and the dual Thomson bound from the Yang–Mills library (`dual_thomson_greenkubo_bound`). The identity for $w_1$ is $\langle Hu,H^{-1}Q_2u\rangle=\langle u,H^{\mathsf T}H^{-1}Q_2u\rangle=\langle u,Q_2u\rangle$. The trace lemma sums only products with one factor zero. The comparison of $\theta_0,\theta_1$ expands the squares and takes $`\beta_*=\max\big(1,(K/\alpha+1)^2\big)`$ with $\alpha=4\sqrt{C_0/\lambda}$. $\qquad\blacksquare$
 
 ## Numerical observations
 

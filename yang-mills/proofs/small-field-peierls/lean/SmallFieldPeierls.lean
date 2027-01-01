@@ -1,5 +1,6 @@
 module
 
+import all MassGap.ScaleAnomaly.QuantumGreenKuboUV
 public import MassGap.QuantumRigidity.SmallFieldBlock
 public import MassGap.ScaleAnomaly.S3Weitzenbock
 public import MassGap.ScaleAnomaly.QuantumGreenKuboUV
@@ -397,19 +398,6 @@ end TwoRegionPoincareMixture
 
 section PeierlsTiltedSubAFBarrier
 
-private lemma geom_sum_succ_le' {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (K : ℕ) :
-    ∑ m ∈ Finset.range K, r ^ (m + 1) ≤ r / (1 - r) := by
-  have h1r : 0 < 1 - r := sub_pos.mpr hr1
-  rw [le_div_iff₀ h1r]
-  have htelesc : (∑ m ∈ Finset.range K, r ^ (m + 1)) * (1 - r) = r - r ^ (K + 1) := by
-    induction K with
-    | zero => simp
-    | succ n ihn =>
-      rw [Finset.sum_range_succ, add_mul, ihn]
-      ring
-  rw [htelesc]
-  linarith [pow_nonneg hr0 (K + 1)]
-
 private lemma weighted_geom_sum_succ_le' {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (K : ℕ) :
     ∑ m ∈ Finset.range K, ((m + 1 : ℕ) : ℝ) * r ^ (m + 1) ≤ r / (1 - r) ^ 2 := by
   have h1r : 0 < 1 - r := sub_pos.mpr hr1
@@ -424,44 +412,11 @@ private lemma weighted_geom_sum_succ_le' {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   have h1 : (∑ m ∈ Finset.range K, ((m + 1 : ℕ) : ℝ) * r ^ (m + 1)) * (1 - r) ≤ r / (1 - r) := by
     rw [htelesc]
     have hnn : 0 ≤ (K : ℝ) * r ^ (K + 1) := mul_nonneg (Nat.cast_nonneg K) (pow_nonneg hr0 _)
-    linarith [geom_sum_succ_le' hr0 hr1 K]
+    linarith [YMMassGap.ScaleAnomaly.geom_sum_succ_le hr0 hr1 K]
   rw [le_div_iff₀ (sq_pos_of_pos h1r)]
   have h2 := mul_le_mul_of_nonneg_right h1 h1r.le
   have h3 : r / (1 - r) * (1 - r) = r := div_mul_cancel₀ r h1r.ne'
   nlinarith
-
-private lemma four_scale_unroll' {X b : ℕ → ℝ} (K : ℕ)
-    (hstep : ∀ j < K, X j ≤ b j + 4 * X (j + 1)) :
-    X 0 ≤ (4 : ℝ) ^ K * (X K + ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m)) := by
-  induction K generalizing X b with
-  | zero => simp
-  | succ K ih =>
-    have h0 := hstep 0 (Nat.succ_pos K)
-    have hshift := ih (X := fun j => X (j + 1)) (b := fun j => b (j + 1))
-      (fun j hj => hstep (j + 1) (Nat.succ_lt_succ hj))
-    have hsum_eq : ∑ m ∈ Finset.range (K + 1), (4 : ℝ)⁻¹ ^ (m + 1) * b (K - m) =
-        (∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1)) +
-        (4 : ℝ)⁻¹ ^ (K + 1) * b 0 := by
-      rw [Finset.sum_range_succ, Nat.sub_self]
-      congr 1
-      refine Finset.sum_congr rfl fun m hm => ?_
-      have hm_lt : m < K := Finset.mem_range.mp hm
-      have hidx : K - m = K - 1 - m + 1 := by omega
-      rw [hidx]
-    have hcancel : (4 : ℝ) ^ (K + 1) * ((4 : ℝ)⁻¹ ^ (K + 1) * b 0) = b 0 := by
-      rw [← mul_assoc, ← mul_pow]
-      norm_num
-    have hmul4 : 4 * X 1 ≤ (4 : ℝ) ^ (K + 1) *
-        (X (K + 1) + ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1)) := by
-      have h1 := mul_le_mul_of_nonneg_left hshift (by norm_num : (0 : ℝ) ≤ 4)
-      calc 4 * X 1 ≤ 4 * ((4 : ℝ) ^ K * (X (K + 1) +
-            ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1))) := h1
-        _ = (4 : ℝ) ^ (K + 1) * (X (K + 1) +
-            ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1)) := by
-            rw [pow_succ']; ring
-    have hsub_eq : K + 1 - 1 = K := Nat.add_sub_cancel K 1
-    rw [hsub_eq, hsum_eq]
-    linarith
 
 theorem tilted_recursion_bound (g : Gauge)
     {κ β_UV c₁ A_P c_P A_B α_B C_UV : ℝ}
@@ -534,7 +489,7 @@ theorem tilted_recursion_bound (g : Gauge)
       field_simp [hβj.ne']
     dsimp only [X, b]
     linarith
-  have hunroll := four_scale_unroll' K hX_step
+  have hunroll := YMMassGap.ScaleAnomaly.four_scale_unroll K hX_step
   have hXK_le : X K ≤ β_UV * C_UV := by
     dsimp only [X]
     exact (mul_le_mul_of_nonneg_left hanc (hβ_pos K le_rfl).le).trans
@@ -606,7 +561,7 @@ theorem tilted_recursion_bound (g : Gauge)
             (β_UV * r ^ (m + 1) + Δβ * (((m + 1 : ℕ) : ℝ) * r ^ (m + 1))) := by
           rw [hr_pow]; ring
   have hsum4 : ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) ≤ 1 / 3 := by
-    have h := geom_sum_succ_le' (r := (4 : ℝ)⁻¹) (by norm_num) (by norm_num) K
+    have h := YMMassGap.ScaleAnomaly.geom_sum_succ_le (r := (4 : ℝ)⁻¹) (by norm_num) (by norm_num) K
     linarith [show (4 : ℝ)⁻¹ / (1 - (4 : ℝ)⁻¹) = 1 / 3 by norm_num]
   have hsum_le : ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m) ≤ M := by
     calc ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m)
@@ -627,7 +582,7 @@ theorem tilted_recursion_bound (g : Gauge)
           refine add_le_add (mul_le_mul_of_nonneg_right hsum4 (by positivity)) ?_
           apply mul_le_mul_of_nonneg_left _ (by positivity)
           exact add_le_add
-            (mul_le_mul_of_nonneg_left (geom_sum_succ_le' hr_pos.le hr_lt1 K) hβUV.le)
+            (mul_le_mul_of_nonneg_left (YMMassGap.ScaleAnomaly.geom_sum_succ_le hr_pos.le hr_lt1 K) hβUV.le)
             (mul_le_mul_of_nonneg_left (weighted_geom_sum_succ_le' hr_pos.le hr_lt1 K) hΔβ_pos.le)
       _ = M := by dsimp only [M]; ring
   exact hunroll.trans (mul_le_mul_of_nonneg_left (add_le_add hXK_le hsum_le) (by positivity))

@@ -36,7 +36,7 @@ Nothing here identifies $\lambda,Q,T,w_0$ with a specific lattice model, and no 
 ```math
 \theta\le 4+\frac{c_1}{\beta}+\frac{K}{\beta^{3/2}},\qquad K=C_2+2\sqrt{4+\max(c_1,0)+C_2}\,\sqrt{C_r/\gamma_0}+C_r/\gamma_0 .
 ```
-Combined with the Hilbert-space dual Thomson bound $`\langle u,g\rangle\le\theta\,\|\xi\|^2`$ (`dual_thomson_greenkubo_bound`), this bounds the Green–Kubo variance. With $c_1=-c_{\rm neg}$ and $\beta_*=\max\big(1,(2K/c_{\rm neg})^2\big)$, the remainder is at most half the one-loop term, which gives item 3 and also $\theta\le4(\beta-\Delta\beta)/\beta$ whenever $4\Delta\beta\le c_{\rm neg}/2$. (`dual_thomson_order2_asymptotic_bound`, `dual_thomson_order2_hilbert_bound`, `dual_thomson_2loop_strictly_lt_four`)
+Combined with the Hilbert-space dual Thomson bound $`\langle u,g\rangle\le\theta\,\|\xi\|^2`$ (`dual_thomson_greenkubo_bound`), this bounds the Green–Kubo variance. With $c_1=-c_{\rm neg}$ and $`\beta_*=\max\big(1,(2K/c_{\rm neg})^2\big)`$, the remainder is at most half the one-loop term, which gives item 3 and also $\theta\le4(\beta-\Delta\beta)/\beta$ whenever $4\Delta\beta\le c_{\rm neg}/2$. (`dual_thomson_order2_asymptotic_bound`, `dual_thomson_order2_hilbert_bound`, `dual_thomson_2loop_strictly_lt_four`)
 
 **Step 4. Abelian case.** If $Q=0$ and $T=0$, as for U(1), then $M^{\rm S}=0$, $\mathcal E_1(M^{\rm S})=0$ and $c_{\rm cross}+c_{\rm div}=0$, so the one-loop shift vanishes. (`one_loop_shift_zero_of_no_flux`)
 

@@ -9,7 +9,7 @@ The definitions in [Coefficient.lean](../lean/ControlledCurvature/Coefficient.le
 * If $N\ge s_m+m$, the same maps can be required to be $m$-subfree. The ordinary threshold $N\ge s_m+1$ and the subfree threshold are respectively 16 and 20 for $m=5$. Both inequalities include equality.
 * After the family is chosen, for every $\varepsilon>0$ the curvature bound $(C+\varepsilon)/\delta$ must hold for all sufficiently small positive $\delta$. For an isometry the coordinate expression in `CurvatureLE` is the squared norm of the target acceleration along a source geodesic. The right side is $K^2g(v,v)^2$, with $K\ge0$. This accounts for nonunit $v$.
 * `MatchesDistance` aligns the component charts from the Gromov libraries with mathlib's Euclidean-model charts and requires the metric to agree on tangent vectors. This is a choice of compatible presentation. The fixed Euclidean example proves [standard_metric and standard_distance](../lean/ControlledCurvature/FlatMetrics.lean) explicitly. No representation theorem for every possible choice of atlas is needed for a counterexample.
-* `counterexample` has quantifiers $\forall C\,\neg\mathrm{Case3A}(5,20,C)$. The stronger fixed-data reading follows from `Obstruction.no_approximation`, where the source, metric, target and input are independent of $C$. `Obstruction.no_free_layers` even excludes a single smooth map obeying the weaker recursion.
+* `counterexample` has quantifiers $`\forall C\,\neg\mathrm{Case3A}(5,20,C)`$. The stronger fixed-data reading follows from `Obstruction.no_approximation`, where the source, metric, target and input are independent of $C$. `Obstruction.no_free_layers` even excludes a single smooth map obeying the weaker recursion.
 
 ## Local exponential images
 

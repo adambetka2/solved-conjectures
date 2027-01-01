@@ -7,9 +7,9 @@ I found no solution of the even real polynomial case in the OpenAlex list of cit
 ## Target fixed on 26 December 2026
 
 For $n\ge0$, even $p\ge2$ and any $d\ge0$, take $T(x,v)$ separately polynomial of degrees at most $d$ in $x$ and $p$ in $v$. This includes every polynomial symmetric $p$-form for some $d$. Take the fixed grid
-$$
+```math
 G=\{0,\ldots,d\}^n\times\{0,\ldots,p\}^n .
-$$
+```
 For each pair of real polynomials $P,Q$ of combined total degree at most $\lfloor d/p\rfloor+1$ put $A_{P,Q}(x,v)=(P(x)dQ_x(v))^p$. The target is equivalence of the following three conditions.
 
 1. $T$ admits a global polynomial decomposition as in question 59, with no bounds on the data.

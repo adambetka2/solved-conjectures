@@ -6,7 +6,7 @@
 
 For every $n\ge1$, $q\ge 2n$, every positive finite $k$, every nonempty Hausdorff second-countable smooth $n$-manifold without boundary, every continuous $k$-tuple into $\mathbb R^q$, every compact subset and every $\epsilon>0$, find global smooth immersions with the same induced Euclidean metric everywhere and with errors below $\epsilon$ on the compact subset. Include the existing smooth pair target with immersion.
 
-The original item singles out $q$ much smaller than $n(n+1)/4$. The proposed linear sufficient range reaches these dimensions for large $n$. The previous results here for smooth tuples give a quadratic bound on Euclidean space and the torus. The searches for the map statement, extended to isotropic immersions and smooth congruence, found no proof of this range for arbitrary manifolds. Searches for formal proofs of isotropic immersion also return unrelated contact and symplectic notions. This target is a partial result for the full immersion question. It leaves $n<q<2n$ separate.
+The original item singles out $q$ much smaller than $n(n+1)/4$. The proposed linear sufficient range reaches these dimensions for large $n$. The previous results here for smooth tuples give a quadratic bound on Euclidean space and the torus. The searches for the map statement, extended to isotropic immersions and smooth congruence, found no proof of this range for arbitrary manifolds. Searches for formal proofs of isotropic immersion also return unrelated contact and symplectic notions. This target is a partial result for the full immersion question. It leaves $n< q<2n$ separate.
 
 ## Approach
 

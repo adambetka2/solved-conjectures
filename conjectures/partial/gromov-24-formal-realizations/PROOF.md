@@ -12,8 +12,8 @@ with continuous functions $c_i$. The functions $z_i$ do not depend on $g$. A con
 
 **Theorem (fibrewise).** Let $X$ be a topological space, $p$ odd and $\sigma$ a continuous map from $X$ to $p$-forms on $\mathbb R^n$.
 
-1. If $n\ge1$, there are continuous $B_1,\dots,B_{S_p}\colon X\to(\mathbb R^n)^*$ with $\sum_i B_i(x)^p=\sigma(x)$ for all $x$.
-2. Let $V_i\colon X\to(\mathbb R^n)^*$, $i\in I$ finite, be continuous with $`\{V_i(x)^p\}`$ spanning all $p$-forms at each $x$. Let a gluing relation consist of triples $(x,y,T)$ with $T$ linear, such that $T(V_i(x))=V_i(y)$ and the coefficient equations $\sum_i u_iV_i(x)^p=\sigma(x)$ and $\sum_i u_iV_i(y)^p=\sigma(y)$ have the same solutions $u$. Then there are continuous $B_i=r_iV_i$ with $\sum_iB_i(x)^p=\sigma(x)$ and $T(B_i(x))=B_i(y)$ for every triple.
+1. If $n\ge1$, there are continuous $`B_1,\dots,B_{S_p}\colon X\to(\mathbb R^n)^*`$ with $\sum_i B_i(x)^p=\sigma(x)$ for all $x$.
+2. Let $`V_i\colon X\to(\mathbb R^n)^*`$, $i\in I$ finite, be continuous with $`\{V_i(x)^p\}`$ spanning all $p$-forms at each $x$. Let a gluing relation consist of triples $(x,y,T)$ with $T$ linear, such that $T(V_i(x))=V_i(y)$ and the coefficient equations $\sum_i u_iV_i(x)^p=\sigma(x)$ and $\sum_i u_iV_i(y)^p=\sigma(y)$ have the same solutions $u$. Then there are continuous $B_i=r_iV_i$ with $\sum_iB_i(x)^p=\sigma(x)$ and $T(B_i(x))=B_i(y)$ for every triple.
 
 No continuous splitting is assumed in part 2, only pointwise spanning.
 

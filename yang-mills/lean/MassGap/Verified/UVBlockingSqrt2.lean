@@ -1,5 +1,7 @@
 module
 
+import all MassGap.QuantumRigidity.SmallFieldBlock
+import all MassGap.Verified.UVBlockingBalaban
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -542,16 +544,13 @@ private lemma vecDot3_smul_left_s2 (c : ℝ) (a b : Fin 3 → ℝ) :
     vecDot3 (c • a) b = c * vecDot3 a b := by
   unfold vecDot3; simp only [Pi.smul_apply, smul_eq_mul]; ring
 
-private lemma vecNorm3_sq_s2 (v : Fin 3 → ℝ) : vecNorm3 v ^ 2 = vecDot3 v v :=
-  Real.sq_sqrt (by unfold vecDot3; nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)])
-
 private lemma vecDot3_abs_le_s2 (a b : Fin 3 → ℝ) :
     |vecDot3 a b| ≤ vecNorm3 a * vecNorm3 b := by
   have hsq : vecDot3 a b ^ 2 ≤ vecDot3 a a * vecDot3 b b := by
     unfold vecDot3
     nlinarith [sq_nonneg (a 0 * b 1 - a 1 * b 0), sq_nonneg (a 0 * b 2 - a 2 * b 0),
                sq_nonneg (a 1 * b 2 - a 2 * b 1)]
-  rw [← vecNorm3_sq_s2 a, ← vecNorm3_sq_s2 b, ← mul_pow] at hsq
+  rw [← YMMassGap.FrontierVerified.vecNorm3_sq_fv a, ← YMMassGap.FrontierVerified.vecNorm3_sq_fv b, ← mul_pow] at hsq
   have h := sq_le_sq.mp hsq
   rwa [abs_of_nonneg (mul_nonneg (vecNorm3_nonneg_s2 a) (vecNorm3_nonneg_s2 b))] at h
 
@@ -563,22 +562,12 @@ private lemma vecDot3_cross_ortho_proj (n v w : Fin 3 → ℝ) :
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private lemma vecNorm3_cross_le_s2 (a b : Fin 3 → ℝ) :
-    vecNorm3 (vecCross3 a b) ≤ vecNorm3 a * vecNorm3 b := by
-  have hlag : vecDot3 (vecCross3 a b) (vecCross3 a b) ≤ vecDot3 a a * vecDot3 b b := by
-    unfold vecDot3 vecCross3
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    nlinarith [sq_nonneg (a 0 * b 0 + a 1 * b 1 + a 2 * b 2)]
-  unfold vecNorm3
-  rw [← Real.sqrt_mul (by unfold vecDot3; nlinarith [sq_nonneg (a 0), sq_nonneg (a 1), sq_nonneg (a 2)])]
-  exact Real.sqrt_le_sqrt hlag
-
 private lemma vecNorm3_add_le_s2 (a b : Fin 3 → ℝ) : vecNorm3 (a + b) ≤ vecNorm3 a + vecNorm3 b := by
   have hsq : vecNorm3 (a + b) ^ 2 ≤ (vecNorm3 a + vecNorm3 b) ^ 2 := by
-    rw [vecNorm3_sq_s2]
+    rw [YMMassGap.FrontierVerified.vecNorm3_sq_fv]
     have hexp : vecDot3 (a + b) (a + b) = vecDot3 a a + vecDot3 b b + 2 * vecDot3 a b := by
       unfold vecDot3; simp only [Pi.add_apply]; ring
-    rw [hexp, add_sq, vecNorm3_sq_s2, vecNorm3_sq_s2]
+    rw [hexp, add_sq, YMMassGap.FrontierVerified.vecNorm3_sq_fv, YMMassGap.FrontierVerified.vecNorm3_sq_fv]
     linarith [(abs_le.mp (vecDot3_abs_le_s2 a b)).2]
   nlinarith [vecNorm3_nonneg_s2 (a + b), vecNorm3_nonneg_s2 a, vecNorm3_nonneg_s2 b]
 
@@ -586,13 +575,6 @@ private lemma vecNorm3_sub_le_s2 (a b : Fin 3 → ℝ) : vecNorm3 (a - b) ≤ ve
   have hneg : vecNorm3 (-b) = vecNorm3 b := by
     unfold vecNorm3 vecDot3; simp only [Pi.neg_apply]; congr 1; ring
   rw [sub_eq_add_neg]; exact (vecNorm3_add_le_s2 a (-b)).trans (by rw [hneg])
-
-private lemma vecNorm3_smul_s2 (c : ℝ) (v : Fin 3 → ℝ) : vecNorm3 (c • v) = |c| * vecNorm3 v := by
-  unfold vecNorm3 vecDot3
-  have heq : (c • v) 0 * (c • v) 0 + (c • v) 1 * (c • v) 1 + (c • v) 2 * (c • v) 2 =
-      c ^ 2 * (v 0 * v 0 + v 1 * v 1 + v 2 * v 2) := by
-    simp only [Pi.smul_apply, smul_eq_mul]; ring
-  rw [heq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
 theorem su2_plaquette_quadratic_lower_of_scalar
     (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) {r c_star ε μ : ℝ}
@@ -628,7 +610,7 @@ theorem su2_plaquette_quadratic_lower_of_scalar
 
   set V : Fin 3 → ℝ := su2ImVec (q₀ * q₁) - su2ImVec (q₃ * q₂)
   have hstep1 : vecNorm3 V ^ 2 ≤ 2 * (1 - U_p.1 0) := by
-    rw [vecNorm3_sq_s2]
+    rw [YMMassGap.FrontierVerified.vecNorm3_sq_fv]
     have hq01 : (q₀ * q₁).1 0 ^ 2 + (q₀ * q₁).1 1 ^ 2 + (q₀ * q₁).1 2 ^ 2 + (q₀ * q₁).1 3 ^ 2 = 1 :=
       (q₀ * q₁).2
     have hq32 : (q₃ * q₂).1 0 ^ 2 + (q₃ * q₂).1 1 ^ 2 + (q₃ * q₂).1 2 ^ 2 + (q₃ * q₂).1 3 ^ 2 = 1 :=
@@ -667,8 +649,8 @@ theorem su2_plaquette_quadratic_lower_of_scalar
       |(su2OfImVec v (hv.trans hr1.le)).1 0 - c_star| ≤ δ := fun v hv => by
     change |Real.sqrt (1 - vecDot3 v v) - c_star| ≤ δ
     have hdot_le : vecDot3 v v ≤ r ^ 2 := by
-      rw [← vecNorm3_sq_s2]; nlinarith [vecNorm3_nonneg_s2 v]
-    have hdot_nn : 0 ≤ vecDot3 v v := by rw [← vecNorm3_sq_s2]; positivity
+      rw [← YMMassGap.FrontierVerified.vecNorm3_sq_fv]; nlinarith [vecNorm3_nonneg_s2 v]
+    have hdot_nn : 0 ≤ vecDot3 v v := by rw [← YMMassGap.FrontierVerified.vecNorm3_sq_fv]; positivity
     have hlo : c₀ ≤ Real.sqrt (1 - vecDot3 v v) := Real.sqrt_le_sqrt (by linarith)
     have hhi : Real.sqrt (1 - vecDot3 v v) ≤ 1 := by
       rw [Real.sqrt_le_one]; linarith
@@ -702,14 +684,14 @@ theorem su2_plaquette_quadratic_lower_of_scalar
     dsimp only [n]
     split_ifs with hrc
     · unfold vecDot3; simp
-    · rw [vecDot3_smul_left_s2, vecDot3_comm_s2, vecDot3_smul_left_s2, ← vecNorm3_sq_s2]
+    · rw [vecDot3_smul_left_s2, vecDot3_comm_s2, vecDot3_smul_left_s2, ← YMMassGap.FrontierVerified.vecNorm3_sq_fv]
       field_simp [hrc]
   have hn_norm : vecNorm3 n = 1 := by unfold vecNorm3; rw [hn_dot, Real.sqrt_one]
   have hRcross_par : R_cross = (vecNorm3 R_cross) • n := by
     dsimp only [n]
     split_ifs with hrc
     · have h0_rc : R_cross = 0 := by
-        have hsq : vecDot3 R_cross R_cross = 0 := by rw [← vecNorm3_sq_s2, hrc]; norm_num
+        have hsq : vecDot3 R_cross R_cross = 0 := by rw [← YMMassGap.FrontierVerified.vecNorm3_sq_fv, hrc]; norm_num
         unfold vecDot3 at hsq
         funext i; simp only [Pi.zero_apply]; match i with
         | 0 => nlinarith [sq_nonneg (R_cross 0), sq_nonneg (R_cross 1), sq_nonneg (R_cross 2)]
@@ -725,7 +707,7 @@ theorem su2_plaquette_quadratic_lower_of_scalar
   let b0 := v₀ - t0 • n; let b1 := v₁ - t1 • n; let b2 := v₂ - t2 • n; let b3 := v₃ - t3 • n
   have hpyth_v : ∀ (v : Fin 3 → ℝ),
       vecNorm3 v ^ 2 = vecDot3 v n ^ 2 + vecNorm3 (v - (vecDot3 v n) • n) ^ 2 := fun v => by
-    rw [vecNorm3_sq_s2, vecNorm3_sq_s2]
+    rw [YMMassGap.FrontierVerified.vecNorm3_sq_fv, YMMassGap.FrontierVerified.vecNorm3_sq_fv]
     have h1 : vecDot3 (v - (vecDot3 v n) • n) (v - (vecDot3 v n) • n) =
         vecDot3 v v - 2 * (vecDot3 v n) ^ 2 + (vecDot3 v n) ^ 2 * vecDot3 n n := by
       unfold vecDot3; simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
@@ -750,8 +732,8 @@ theorem su2_plaquette_quadratic_lower_of_scalar
     have h1 := (abs_le.mp (vecDot3_abs_le_s2 n (vecCross3 b0 b1))).2
     have h2 := (abs_le.mp (vecDot3_abs_le_s2 n (vecCross3 b3 b2))).1
     rw [hn_norm, one_mul] at h1 h2
-    have hc1 := vecNorm3_cross_le_s2 b0 b1
-    have hc2 := vecNorm3_cross_le_s2 b3 b2
+    have hc1 := YMMassGap.FrontierVerified.vecNorm3_cross_le_fv b0 b1
+    have hc2 := YMMassGap.FrontierVerified.vecNorm3_cross_le_fv b3 b2
     nlinarith only [h1, h2, hc1, hc2, hB_sum,
       sq_nonneg (vecNorm3 b0 - vecNorm3 b1), sq_nonneg (vecNorm3 b3 - vecNorm3 b2)]
 
@@ -775,8 +757,8 @@ theorem su2_plaquette_quadratic_lower_of_scalar
       have ht1 := vecNorm3_sub_le_s2 ((s₁ - c_star) • b0 + (s₀ - c_star) • b1) ((s₃ - c_star) • b2 + (s₂ - c_star) • b3)
       have ht2 := vecNorm3_add_le_s2 ((s₁ - c_star) • b0) ((s₀ - c_star) • b1)
       have ht3 := vecNorm3_add_le_s2 ((s₃ - c_star) • b2) ((s₂ - c_star) • b3)
-      rw [vecNorm3_smul_s2, vecNorm3_smul_s2] at ht2
-      rw [vecNorm3_smul_s2, vecNorm3_smul_s2] at ht3
+      rw [YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul, YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul] at ht2
+      rw [YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul, YMMassGap.QuantumRigidity.SmallFieldBlock.vecNorm3_smul] at ht3
       have ha0 := mul_le_mul_of_nonneg_right (hs_bd v₁ h1) (vecNorm3_nonneg_s2 b0)
       have ha1 := mul_le_mul_of_nonneg_right (hs_bd v₀ h0) (vecNorm3_nonneg_s2 b1)
       have ha2 := mul_le_mul_of_nonneg_right (hs_bd v₃ h3) (vecNorm3_nonneg_s2 b2)
@@ -808,7 +790,7 @@ theorem su2_plaquette_quadratic_lower_of_scalar
 
   have hperp_bd : -((1 - ε) / ε) * vecNorm3 Rs_perp ^ 2 ≤
       vecNorm3 (c_star • dv_perp + Rs_perp) ^ 2 - (1 - ε) * c_star ^ 2 * vecNorm3 dv_perp ^ 2 := by
-    rw [vecNorm3_sq_s2, vecNorm3_sq_s2, vecNorm3_sq_s2]
+    rw [YMMassGap.FrontierVerified.vecNorm3_sq_fv, YMMassGap.FrontierVerified.vecNorm3_sq_fv, YMMassGap.FrontierVerified.vecNorm3_sq_fv]
     have hq : ∀ a b : ℝ, -((1 - ε) / ε) * b ^ 2 ≤ (c_star * a + b) ^ 2 - (1 - ε) * (c_star * a) ^ 2 := fun a b => by
       have hid : (c_star * a + b) ^ 2 - (1 - ε) * (c_star * a) ^ 2 + ((1 - ε) / ε) * b ^ 2 =
           ε * (c_star * a + b / ε) ^ 2 := by field_simp [hε0.ne']; ring
@@ -1607,41 +1589,6 @@ theorem su2_bsqrt2_2loop_step_constants :
   · unfold su2S2B1Step
     rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
     nlinarith
-
-private lemma sum_inv_sq_linear_le_s2 {A δ : ℝ} (hA : 0 < A) (hδ : 0 < δ) (K : ℕ) :
-    ∑ j ∈ Finset.range K, 1 / (A + δ * (j : ℝ)) ^ 2 ≤ 1 / A ^ 2 + 1 / (δ * A) := by
-  cases K with
-  | zero => simp; positivity
-  | succ m =>
-    rw [Finset.sum_range_succ']
-    simp only [Nat.cast_zero, mul_zero, add_zero]
-    have htele : ∀ j : ℕ, 1 / (A + δ * ((j + 1 : ℕ) : ℝ)) ^ 2 ≤
-        (1 / δ) * (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) := fun j => by
-      have ha : 0 < A + δ * (j : ℝ) := by positivity
-      have hb : 0 < A + δ * ((j + 1 : ℕ) : ℝ) := by positivity
-      have hdiff : (A + δ * ((j + 1 : ℕ) : ℝ)) - (A + δ * (j : ℝ)) = δ := by push_cast; ring
-      have hrhs : (1 / δ) * (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) =
-          1 / ((A + δ * (j : ℝ)) * (A + δ * ((j + 1 : ℕ) : ℝ))) := by
-        field_simp [hδ.ne', ha.ne', hb.ne']; linarith
-      rw [hrhs]
-      exact one_div_le_one_div_of_le (mul_pos ha hb) (by nlinarith)
-    have hsum : ∑ j ∈ Finset.range m, 1 / (A + δ * ((j + 1 : ℕ) : ℝ)) ^ 2 ≤ 1 / (δ * A) := by
-      calc ∑ j ∈ Finset.range m, 1 / (A + δ * ((j + 1 : ℕ) : ℝ)) ^ 2
-          ≤ ∑ j ∈ Finset.range m,
-              (1 / δ) * (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) :=
-            Finset.sum_le_sum fun j _ => htele j
-        _ = (1 / δ) * ∑ j ∈ Finset.range m,
-              (1 / (A + δ * (j : ℝ)) - 1 / (A + δ * ((j + 1 : ℕ) : ℝ))) := (Finset.mul_sum ..).symm
-        _ = (1 / δ) * (1 / (A + δ * (0 : ℝ)) - 1 / (A + δ * (m : ℝ))) := by
-            congr 1
-            have h := Finset.sum_range_sub' (fun j => 1 / (A + δ * (j : ℝ))) m
-            simpa using h
-        _ ≤ (1 / δ) * (1 / A) := by
-            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-            simp only [mul_zero, add_zero, sub_le_self_iff]
-            positivity
-        _ = 1 / (δ * A) := by ring
-    linarith
 
 private lemma neg_log_one_sub_bounds_s2 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
     x ≤ -Real.log (1 - x) ∧ -Real.log (1 - x) ≤ x + 2 * x ^ 2 := by

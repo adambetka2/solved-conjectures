@@ -21,12 +21,12 @@ This folder belongs to the project's approach to the mass gap of four-dimensiona
 
    $`\displaystyle \frac1{\gamma_j}\le\frac1{2+c_1\beta_j}+A_Pe^{-c_P\beta_j}A_Be^{\alpha_B\beta_j}.`$
 
-   If $\alpha_B<c_P+1/(\kappa b_0)$ then $\beta_0C_0\le4^K(\beta_{UV}C_{UV}+M)$ with an explicit $M$ independent of $K$. For SU(2) the condition reads $\alpha_B<c_P+6\pi^2/11$. (`tilted_recursion_bound`, `su2_peierls_tilted_ceiling_gt`, `tilted_ceiling_cases`)
+   If $\alpha_B< c_P+1/(\kappa b_0)$ then $\beta_0C_0\le4^K(\beta_{UV}C_{UV}+M)$ with an explicit $M$ independent of $K$. For SU(2) the condition reads $\alpha_B< c_P+6\pi^2/11$. (`tilted_recursion_bound`, `su2_peierls_tilted_ceiling_gt`, `tilted_ceiling_cases`)
 5. *Curvature reserve.* $\lambda+2/\beta>0$ exactly when $\lambda>-2/\beta$, while for U(1) the condition is $\lambda>0$. (`ricci_boosted_be_threshold_su2_vs_u1`)
 
 **Open.** These enter the main theorems as hypotheses.
 
-1. Conditional Poincaré inequalities for the blocked 4D Gibbs measure: $v_G\le E_G/\gamma_G$ with $\gamma_G\ge2+(c_0/2)\beta$ on the small-field set, the large-field bound $1/\gamma_B\le A_Be^{\alpha_B\beta}$ and the bridge bound $C_{br}\le A_{br}e^{\alpha_B\beta}$ with $\alpha_B<c_P+6\pi^2/11$. The lower bound in item 1 is an inequality between numbers; it is not shown to bound a Hessian of the action.
+1. Conditional Poincaré inequalities for the blocked 4D Gibbs measure: $v_G\le E_G/\gamma_G$ with $\gamma_G\ge2+(c_0/2)\beta$ on the small-field set, the large-field bound $1/\gamma_B\le A_Be^{\alpha_B\beta}$ and the bridge bound $C_{br}\le A_{br}e^{\alpha_B\beta}$ with $\alpha_B< c_P+6\pi^2/11$. The lower bound in item 1 is an inequality between numbers; it is not shown to bound a Hessian of the action.
 2. Non-concentration of the lowest mode, $E_B\le\kappa E_{tot}$.
 3. The two-scale step inequality, the trajectory bounds and the anchor at the ultraviolet end for the 4D SU(2) Wilson action.
 

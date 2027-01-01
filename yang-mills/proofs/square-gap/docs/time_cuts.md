@@ -3,17 +3,17 @@
 ## Statements fixed 26 December 2026
 
 Use the [Wilson operator](wilson_range.md) and [thermal ratio](thermal_ratio.md). At integer $t\ge3$ let $L=2t$ and compare the two periodic lattices $L^3\times t$ and $L^3\times 2t$. Within a single lattice take $W$ to be all plaquettes. Write $F(A)$ for the logarithm of the [normalized partition function](../../surface-gap/lean/SurfaceGap.lean) using just the plaquettes of $A$ at a fixed coupling $b$. Set
-$$
+```math
 D(P,Q)= F(W)+F(W\setminus (P\cup Q))-F(W\setminus P)-F(W\setminus Q).
-$$
+```
 Take $P$ to consist of temporal plaquettes ending at time $0$ and $Q$ those ending at time $\lfloor t/2\rfloor$. On the larger lattice lift both sets by repeating them with period $t$. Write $D_t$ and $D_{2t}$ for these two variations.
 
 1. For all real $b$, prove $f(t)=2D_t-D_{2t}$ for the thermal ratio of the original Wilson partition functions.
 2. Suppose $W\setminus P\subseteq A\subseteq W$ and $p\in P\setminus A$. If, in both boxes, the change in $F$ from inserting $p$ differs by at most $d$ between $A$ and $A\setminus Q$ for all such $A,p$, prove $|f(t)|\le12L^3 d$.
 3. For $b\ge0$, suppose the full [Gas.Sparse](../../surface-gap/lean/SurfaceGap.lean) predicate holds at this $b$ for both boxes. This requires common $0\le \varepsilon<1$ and $a>1$ and both sum bounds for every plaquette in each box. Suppose also that
-$$
+```math
 24L^3(1-\varepsilon)^{-1}a^{-\lfloor t/2\rfloor} \le 1/24.
-$$
+```
 Prove that for each time unit $a_t>0$ the physical transfer gap is bounded below by a common $m>0$ on all integer spatial sides at least $1920t$.
 
 The [Lean statements](../lean/SquareGap/Range/SeamTest.lean) are FoldIdentity, SeamEstimate and SparseGap. The open question is how to obtain the requisite insensitivity of the insertion cost in the [target interval](wilson_range.md). This comparison would remove the trace insertion sum, interpolation in the coupling and the quantification over all periodic boxes in the [surface argument](../../surface-gap/PROOF.md). The proposed proof cuts the double cover at the missing temporal plaquettes. After the cut it has two independent copies of the smaller system. A telescoping sum then compares the costs of restoring individual plaquettes.

@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.Concrete4DWeakLattice
 public import MassGap.QuantumRigidity.WassersteinBessel
 public import MassGap.QuantumRigidity.ChordalDecay
 
@@ -887,48 +888,6 @@ private lemma isChordalLinkLip_singleLinkCond_barta {L T : ℕ} [NeZero L] [NeZe
             add_le_add hterm1 hterm2
         _ = (v e' + wilson4DBartaDarbouxMatrix β e e' * v e) * Concrete4DWeakLattice.su2ChordDist (U e') (V e') := by ring
 
-private lemma continuous_singleLinkCond_lit {E : Type*} [Fintype E] [DecidableEq E]
-    {S F : (E → SU2) → ℝ} (hS : Continuous S) (hF : Continuous F) (e : E) :
-    Continuous (singleLinkCond S e F) := by
-  have hupd : Continuous (fun p : (E → SU2) × SU2 => Function.update p.1 e p.2) := by
-    refine continuous_pi fun x => ?_
-    by_cases hx : x = e
-    · subst hx; simpa using continuous_snd
-    · convert (continuous_apply x).comp continuous_fst using 1
-      ext p; simp [Function.update, hx]
-  have hS_upd : Continuous (fun p : (E → SU2) × SU2 => Real.exp (S (Function.update p.1 e p.2))) :=
-    (hS.comp hupd).rexp
-  have hF_upd : Continuous (fun p : (E → SU2) × SU2 =>
-      F (Function.update p.1 e p.2) * Real.exp (S (Function.update p.1 e p.2))) :=
-    (hF.comp hupd).mul hS_upd
-  have hnum_cont : Continuous (fun U : E → SU2 =>
-      ∫ u : SU2, F (Function.update U e u) * Real.exp (S (Function.update U e u)) ∂su2Haar) := by
-    obtain ⟨M, hM⟩ : ∃ M : ℝ, ∀ p : (E → SU2) × SU2,
-        ‖F (Function.update p.1 e p.2) * Real.exp (S (Function.update p.1 e p.2))‖ ≤ M := by
-      obtain ⟨p0, _, hp0⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hF_upd.norm.continuousOn
-      exact ⟨_, fun p => hp0 (Set.mem_univ p)⟩
-    exact continuous_of_dominated
-      (fun U => (hF_upd.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
-      (fun U => Filter.Eventually.of_forall fun u => hM (U, u))
-      (integrable_const M)
-      (Filter.Eventually.of_forall fun u => hF_upd.comp (continuous_id.prodMk continuous_const))
-  have hden_cont : Continuous (singleLinkZ S e) := by
-    unfold singleLinkZ
-    obtain ⟨M, hM⟩ : ∃ M : ℝ, ∀ p : (E → SU2) × SU2,
-        ‖Real.exp (S (Function.update p.1 e p.2))‖ ≤ M := by
-      obtain ⟨p0, _, hp0⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hS_upd.norm.continuousOn
-      exact ⟨_, fun p => hp0 (Set.mem_univ p)⟩
-    exact continuous_of_dominated
-      (fun U => (hS_upd.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
-      (fun U => Filter.Eventually.of_forall fun u => hM (U, u))
-      (integrable_const M)
-      (Filter.Eventually.of_forall fun u => hS_upd.comp (continuous_id.prodMk continuous_const))
-  have hS_bd : ∃ B : ℝ, ∀ U, |S U| ≤ B := by
-    obtain ⟨U0, _, hU0⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hS.abs.continuousOn
-    exact ⟨|S U0|, fun U => hU0 (Set.mem_univ U)⟩
-  unfold singleLinkCond
-  exact (hden_cont.inv₀ fun U => (singleLinkZ_pos hS.measurable hS_bd e U).ne').mul hnum_cont
-
 private lemma isChordalLinkLip_abs_sub_le_two_sum {L T : ℕ} [NeZero L] [NeZero T]
     {F : Config4 L T → ℝ} {v : Link4 L T → ℝ} (hF : IsChordalLinkLip F v)
     (U V : Config4 L T) :
@@ -1035,7 +994,7 @@ theorem wilson4D_barta_darboux_strong_coupling_decay (L T : ℕ) [NeZero L] [NeZ
         let Fn1 := singleLinkCond S eStar Fn
         let vn1 := dobrushinUpdate C eStar vn
         refine ⟨Fn1, vn1,
-          continuous_singleLinkCond_lit hS_cont hFn_cont eStar,
+          YMMassGap.QuantumRigidity.Concrete4DWeakLattice.continuous_singleLinkCond_of_cont hS_cont hFn_cont eStar,
           fun U => abs_singleLinkCond_le hS_meas hS_bd hFn_cont.measurable hFn_bd eStar U,
           isChordalLinkLip_singleLinkCond_barta hL hT hβ_pos.le hFn_cont hFn_lip eStar,
           (dobrushin_lyapunov_le hα_pos hα_lt (hFn_lip.1 eStar) (hC_nn eStar) (hC_diag eStar)

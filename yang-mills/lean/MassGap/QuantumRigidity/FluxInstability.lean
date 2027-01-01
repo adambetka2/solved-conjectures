@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.BlockRG4D
 public import MassGap.QuantumRigidity.BlockRG4D
 public import Mathlib.Analysis.Matrix.PosDef
 
@@ -25,10 +26,6 @@ private lemma su2_inv_val (a : SU2) : (a⁻¹).1 = SU2.qconj a.1 := rfl
 private lemma su2_one_val :
     (1 : SU2).1 0 = 1 ∧ (1 : SU2).1 1 = 0 ∧ (1 : SU2).1 2 = 0 ∧ (1 : SU2).1 3 = 0 :=
   ⟨rfl, rfl, rfl, rfl⟩
-
-private lemma qnormSq_qmul_eq' (p q : Fin 4 → ℝ) :
-    qnormSq (SU2.qmul p q) = qnormSq p * qnormSq q := by
-  unfold qnormSq qdot SU2.qmul; ring
 
 def su2Ad (u : SU2) (v : Fin 3 → ℝ) : Fin 3 → ℝ :=
   qIm (SU2.qmul (SU2.qmul u.1 ![0, v 0, v 1, v 2]) (u⁻¹).1)
@@ -294,8 +291,8 @@ private lemma su2Cayley_conj (u : SU2) (v : Fin 3 → ℝ) (s : ℝ) :
     u * su2Cayley v s * u⁻¹ = su2Cayley (su2Ad u v) s := by
   have hu : u.1 0 ^ 2 + u.1 1 ^ 2 + u.1 2 ^ 2 + u.1 3 ^ 2 = 1 := u.2
   have hnorm : r3NormSq (su2Ad u v) = r3NormSq v := by
-    have hq := qnormSq_qmul_eq' (SU2.qmul u.1 (r3ToPureQuat v)) (u⁻¹).1
-    have hq2 := qnormSq_qmul_eq' u.1 (r3ToPureQuat v)
+    have hq := YMMassGap.QuantumRigidity.Literal4DBlockRG.qnormSq_qmul_eq (SU2.qmul u.1 (r3ToPureQuat v)) (u⁻¹).1
+    have hq2 := YMMassGap.QuantumRigidity.Literal4DBlockRG.qnormSq_qmul_eq u.1 (r3ToPureQuat v)
     have hu1 : qnormSq u.1 = 1 := by unfold qnormSq qdot; linarith
     have hui : qnormSq (u⁻¹).1 = 1 := by
       unfold qnormSq qdot; simp [su2_inv_val, SU2.qconj]; linarith

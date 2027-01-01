@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.Concrete4DWeakLattice
 public import MassGap.QuantumRigidity.ChordalDecay
 public import MassGap.QuantumRigidity.BartaDarboux4D
 
@@ -21,19 +22,6 @@ namespace YMMassGap.QuantumRigidity.Sharp4DSU2DecayAndOneill
 
 section SharpS3ChordalW1
 
-private lemma su2Z_pos' (V : Fin 4 → ℝ) : 0 < su2Z V := by
-  unfold su2Z
-  have hM : ∀ u : SU2, Real.exp (-Real.sqrt (qnormSq V)) ≤ Real.exp (qdot u.1 V) := fun u => by
-    apply Real.exp_monotone
-    have hsq : (qdot u.1 V) ^ 2 ≤ qnormSq V := by simpa [qnormSq_su2] using qdot_sq_le u.1 V
-    have habs : |qdot u.1 V| ≤ Real.sqrt (qnormSq V) :=
-      (Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg V)).mpr (by rwa [sq_abs])
-    exact neg_le_of_abs_le habs
-  have hle := integral_mono (integrable_const (μ := su2Haar) (Real.exp (-Real.sqrt (qnormSq V))))
-    ((continuous_qdot_su2 V).rexp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) hM
-  rw [integral_const, probReal_univ, one_smul] at hle
-  exact lt_of_lt_of_le (Real.exp_pos _) hle
-
 private lemma imagUnit_mul_coord0 (i : Fin 3) (u : SU2) :
     (imagUnit i * u).1 0 = -(u.1 i.succ) := by
   change SU2.qmul (imagUnit i).1 u.1 0 = -(u.1 i.succ)
@@ -47,13 +35,9 @@ private lemma imagUnit_mul_coord_succ (i : Fin 3) (u : SU2) :
 private lemma su2_coord_abs_le_one (u : SU2) (k : Fin 4) : |u.1 k| ≤ 1 :=
   SU2.abs_coord_le_one u k
 
-private lemma qnormSq_sub_eq' (a b : Fin 4 → ℝ) :
-    qnormSq (a - b) = (a 0 - b 0) ^ 2 + (a 1 - b 1) ^ 2 + (a 2 - b 2) ^ 2 + (a 3 - b 3) ^ 2 := by
-  unfold qnormSq qdot; simp only [Pi.sub_apply]; ring
-
 private lemma su2ChordSq_mul_right' (p q a : SU2) :
     su2ChordSq (p * a) (q * a) = su2ChordSq p q := by
-  unfold su2ChordSq; rw [qnormSq_sub_eq', qnormSq_sub_eq']
+  unfold su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
   have ha := a.2
   change (SU2.qmul p.1 a.1 0 - SU2.qmul q.1 a.1 0) ^ 2 +
       (SU2.qmul p.1 a.1 1 - SU2.qmul q.1 a.1 1) ^ 2 +
@@ -66,7 +50,7 @@ private lemma su2ChordSq_mul_right' (p q a : SU2) :
 
 private lemma su2ChordSq_mul_left' (a p q : SU2) :
     su2ChordSq (a * p) (a * q) = su2ChordSq p q := by
-  unfold su2ChordSq; rw [qnormSq_sub_eq', qnormSq_sub_eq']
+  unfold su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
   have ha := a.2
   change (SU2.qmul a.1 p.1 0 - SU2.qmul a.1 q.1 0) ^ 2 +
       (SU2.qmul a.1 p.1 1 - SU2.qmul a.1 q.1 1) ^ 2 +
@@ -259,7 +243,7 @@ theorem su2_fourth_moment_identities {r : ℝ} (hr : 0 < r) :
     su2Expect (fun k => r * e0Vec k) (fun u => (1 - u.1 0 ^ 2) ^ 2) =
       15 * (r - 4 * su2Mean r) / r ^ 3 := by
   set V : Fin 4 → ℝ := fun k => r * e0Vec k
-  have hZpos : 0 < su2Z V := su2Z_pos' V
+  have hZpos : 0 < su2Z V := YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux V
   have hqV : ∀ u : SU2, qdot u.1 V = r * u.1 0 := fun u => by unfold V qdot e0Vec; simp; ring
   have hsd : ∀ (p p' : ℝ → ℝ), Continuous p → Continuous p' → (∀ x, HasDerivAt p (p' x) x) →
       su2Expect V (fun u => (r * p (u.1 0) + p' (u.1 0)) * (1 - u.1 0 ^ 2) - 3 * u.1 0 * p (u.1 0)) = 0 := by
@@ -409,7 +393,7 @@ theorem su2Mean_ge_v4_rational {r : ℝ} (hr : 0 ≤ r) :
 private lemma su2Expect_cube_le_sqrt_sq_mul_sq (V : Fin 4 → ℝ) {s : SU2 → ℝ}
     (hs_cont : Continuous s) (hs_nn : ∀ u : SU2, 0 ≤ s u) :
     (su2Expect V s) ^ 3 ≤ (su2Expect V (fun u => Real.sqrt (s u))) ^ 2 * su2Expect V (fun u => s u ^ 2) := by
-  have hZpos : 0 < su2Z V := su2Z_pos' V
+  have hZpos : 0 < su2Z V := YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux V
 
   have hCS : ∀ a b : SU2 → ℝ, Continuous a → Continuous b →
       (su2Expect V (fun u => a u * b u)) ^ 2 ≤ su2Expect V (fun u => a u ^ 2) * su2Expect V (fun u => b u ^ 2) := by
@@ -502,7 +486,7 @@ theorem su2_radial_semicircle_var_le_seven_twentieths {r : ℝ} (hr : 0 ≤ r) :
     su2Var (fun k => r * e0Vec k) (fun u => u.1 0) +
       su2Var (fun k => r * e0Vec k) (fun u => Real.sqrt (1 - u.1 0 ^ 2)) ≤ 7 / 20 := by
   set V : Fin 4 → ℝ := fun k => r * e0Vec k
-  have hZpos : 0 < su2Z V := su2Z_pos' V
+  have hZpos : 0 < su2Z V := YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux V
   let g_sin : SU2 → ℝ := fun u => Real.sqrt (1 - u.1 0 ^ 2)
   have hc0 : Continuous (fun u : SU2 => u.1 0) := continuous_su2_coord 0
   have hgs_cont : Continuous g_sin := Real.continuous_sqrt.comp (continuous_const.sub (hc0.pow 2))
@@ -576,7 +560,7 @@ theorem su2_radial_semicircle_var_le_seven_twentieths {r : ℝ} (hr : 0 ≤ r) :
           positivity
         by_contra hle; push Not at hle
         have hEs2_nn : 0 ≤ su2Expect Vx (fun u => (1 - u.1 0 ^ 2) ^ 2) :=
-          div_nonneg (integral_nonneg fun u => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le) (su2Z_pos' Vx).le
+          div_nonneg (integral_nonneg fun u => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le) (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux Vx).le
         have h0 : su2Expect Vx (fun u => (1 - u.1 0 ^ 2) ^ 2) = 0 := le_antisymm hle hEs2_nn
         rw [h0, mul_zero] at hhold
         have : 0 < (3 * su2Mean x / x) ^ 3 := by rw [← hEs]; positivity
@@ -678,7 +662,7 @@ theorem su2_radial_semicircle_var_le_seven_twentieths {r : ℝ} (hr : 0 ≤ r) :
       refine hnum.div ?_ fun x => by
         have hq : ∀ u : SU2, qdot u.1 (fun k => x * e0Vec k) = x * u.1 0 := fun u => by
           unfold qdot e0Vec; simp; ring
-        simpa [su2Z, hq, one_mul] using (su2Z_pos' (fun k => x * e0Vec k)).ne'
+        simpa [su2Z, hq, one_mul] using (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux (fun k => x * e0Vec k)).ne'
 
       refine continuous_iff_continuousAt.mpr fun x0 => ?_
       refine continuousAt_of_dominated
@@ -716,19 +700,19 @@ theorem su2_radial_chordal_w1_sharp {r : ℝ} (hr : 0 ≤ r)
     have hcd : Continuous (fun v : SU2 => su2ChordDist u v) := by
       unfold su2ChordDist su2ChordSq
       have hq : Continuous (fun v : SU2 => qnormSq (u.1 - v.1)) := by
-        simp_rw [qnormSq_sub_eq']
+        simp_rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
         exact (((continuous_const.sub (continuous_su2_coord 0)).pow 2).add
           ((continuous_const.sub (continuous_su2_coord 1)).pow 2) |>.add
           ((continuous_const.sub (continuous_su2_coord 2)).pow 2) |>.add
           ((continuous_const.sub (continuous_su2_coord 3)).pow 2))
       exact Real.continuous_sqrt.comp hq
-    have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq; rw [qnormSq_sub_eq']; norm_num
+    have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]; norm_num
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp
       ((isOpen_lt hcd continuous_const).mem_nhds (show su2ChordDist u u < ε by rwa [h0]))
     refine ⟨δ, hδ, fun v hv => ?_⟩
     rw [Real.dist_eq]
     have hsym : su2ChordDist v u = su2ChordDist u v := by
-      unfold su2ChordDist su2ChordSq; rw [qnormSq_sub_eq', qnormSq_sub_eq']; congr 1; ring
+      unfold su2ChordDist su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]; congr 1; ring
     exact (hf v u).trans_lt (hsym ▸ hball hv)
   let fbar : SU2 → ℝ := fun u => ∫ q : SU2, f (q * u * q⁻¹) ∂su2Haar
   have hfbar_cont : Continuous fbar := by
@@ -831,8 +815,8 @@ theorem su2_radial_chordal_w1_sharp {r : ℝ} (hr : 0 ≤ r)
       rw [sq_abs] at this; unfold su2ChordDist at this; unfold su2ChordSq at this ⊢
       rwa [Real.sq_sqrt (qnormSq_nonneg _)] at this
     refine hsq_le.trans_eq ?_
-    unfold su2ChordSq; rw [qnormSq_sub_eq', hu0, hu1, hu2, hu3, hv0, hv1, hv2, hv3]; ring
-  have hZpos : 0 < su2Z V := su2Z_pos' V
+    unfold su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq, hu0, hu1, hu2, hu3, hv0, hv1, hv2, hv3]; ring
+  have hZpos : 0 < su2Z V := YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux V
   have hqdot_V : ∀ u : SU2, qdot u.1 V = r * u.1 0 := fun u => by unfold V qdot e0Vec; simp; ring
   have havg_eq : ∀ g : SU2 → ℝ, Continuous g → (∀ q u, g (q * u * q⁻¹) = g u) →
       su2Expect V (fun u => fbar u * g u) = su2Expect V (fun u => f u * g u) := by
@@ -1057,19 +1041,19 @@ theorem su2_boltzmann_chordal_w1_sharp (V V' : Fin 4 → ℝ)
     have hcd : Continuous (fun v : SU2 => su2ChordDist u v) := by
       unfold su2ChordDist su2ChordSq
       have hq : Continuous (fun v : SU2 => qnormSq (u.1 - v.1)) := by
-        simp_rw [qnormSq_sub_eq']
+        simp_rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
         exact (((continuous_const.sub (continuous_su2_coord 0)).pow 2).add
           ((continuous_const.sub (continuous_su2_coord 1)).pow 2) |>.add
           ((continuous_const.sub (continuous_su2_coord 2)).pow 2) |>.add
           ((continuous_const.sub (continuous_su2_coord 3)).pow 2))
       exact Real.continuous_sqrt.comp hq
-    have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq; rw [qnormSq_sub_eq']; norm_num
+    have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]; norm_num
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp
       ((isOpen_lt hcd continuous_const).mem_nhds (show su2ChordDist u u < ε by rwa [h0]))
     refine ⟨δ, hδ, fun v hv => ?_⟩
     rw [Real.dist_eq]
     have hsym : su2ChordDist v u = su2ChordDist u v := by
-      unfold su2ChordDist su2ChordSq; rw [qnormSq_sub_eq', qnormSq_sub_eq']; congr 1; ring
+      unfold su2ChordDist su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]; congr 1; ring
     exact (hf v u).trans_lt (hsym ▸ hball hv)
 
   have hcov_axis : ∀ (r : ℝ), 0 ≤ r → ∀ (W : Fin 4 → ℝ) (g : SU2 → ℝ), IsChordalLip1 g →
@@ -1083,22 +1067,22 @@ theorem su2_boltzmann_chordal_w1_sharp (V V' : Fin 4 → ℝ)
       have hcd : Continuous (fun v : SU2 => su2ChordDist u v) := by
         unfold su2ChordDist su2ChordSq
         have hq : Continuous (fun v : SU2 => qnormSq (u.1 - v.1)) := by
-          simp_rw [qnormSq_sub_eq']
+          simp_rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
           exact (((continuous_const.sub (continuous_su2_coord 0)).pow 2).add
             ((continuous_const.sub (continuous_su2_coord 1)).pow 2) |>.add
             ((continuous_const.sub (continuous_su2_coord 2)).pow 2) |>.add
             ((continuous_const.sub (continuous_su2_coord 3)).pow 2))
         exact Real.continuous_sqrt.comp hq
-      have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq; rw [qnormSq_sub_eq']; norm_num
+      have h0 : su2ChordDist u u = 0 := by unfold su2ChordDist su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]; norm_num
       obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp
         ((isOpen_lt hcd continuous_const).mem_nhds (show su2ChordDist u u < ε by rwa [h0]))
       refine ⟨δ, hδ, fun v hv => ?_⟩
       rw [Real.dist_eq]
       have hsym : su2ChordDist v u = su2ChordDist u v := by
-        unfold su2ChordDist su2ChordSq; rw [qnormSq_sub_eq', qnormSq_sub_eq']; congr 1; ring
+        unfold su2ChordDist su2ChordSq; rw [YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]; congr 1; ring
       exact (hg v u).trans_lt (hsym ▸ hball hv)
     set Vr : Fin 4 → ℝ := fun k => r * e0Vec k
-    have hZpos : 0 < su2Z Vr := su2Z_pos' Vr
+    have hZpos : 0 < su2Z Vr := YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux Vr
     set s : ℝ := Real.sqrt (W 1 ^ 2 + W 2 ^ 2 + W 3 ^ 2)
     have hs_sq : s ^ 2 = W 1 ^ 2 + W 2 ^ 2 + W 3 ^ 2 := Real.sq_sqrt (by positivity)
     have hrot_im : ∃ a : SU2,
@@ -1409,7 +1393,7 @@ theorem su2_boltzmann_chordal_w1_sharp (V V' : Fin 4 → ℝ)
       (su2Expect (Vt t) (fun u => (f u - su2Expect (Vt t) f) *
         (qdot u.1 W - su2Expect (Vt t) (fun u => qdot u.1 W)))) t := by
     intro t
-    have hZpos : 0 < den t := su2Z_pos' (Vt t)
+    have hZpos : 0 < den t := YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux (Vt t)
     have hdN := hderiv_gen f hf_cont t
     have hdD : HasDerivAt den (∫ u : SU2, qdot u.1 W * Real.exp (qdot u.1 (Vt t)) ∂su2Haar) t := by
       simpa [den, su2Z] using hderiv_gen (fun _ => 1) continuous_const t
@@ -1490,7 +1474,7 @@ private lemma su2_boltzmann_chordal_w1_sharp_scaled (V V' : Fin 4 → ℝ)
       linarith [abs_nonpos_iff.mp h0]
     rw [hconst]
     have hE : ∀ W : Fin 4 → ℝ, su2Expect W (fun _ => f 1) = f 1 := fun W => by
-      unfold su2Expect; rw [integral_const_mul]; exact mul_div_cancel_right₀ _ (su2Z_pos' W).ne'
+      unfold su2Expect; rw [integral_const_mul]; exact mul_div_cancel_right₀ _ (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux W).ne'
     rw [hE V', hE V, sub_self, abs_zero, mul_zero, zero_mul]
   · let g : SU2 → ℝ := fun u => f u / c
     have hg : IsChordalLip1 g := fun u w => by
@@ -1599,7 +1583,7 @@ private lemma isChordalLinkLip_singleLinkCond_sharp {L T : ℕ} [NeZero L] [NeZe
         |su2Expect VU fU - su2Expect VU fV| + |su2Expect VU fV - su2Expect VV fV| := by
       simpa using abs_sub_le (su2Expect VU fU) (su2Expect VU fV) (su2Expect VV fV)
     have hterm1 : |su2Expect VU fU - su2Expect VU fV| ≤ v e * su2ChordDist (U e) (V e) := by
-      unfold su2Expect; rw [← sub_div, abs_div, abs_of_pos (su2Z_pos' VU)]
+      unfold su2Expect; rw [← sub_div, abs_div, abs_of_pos (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux VU)]
       have hiU : Integrable (fun u : SU2 => fU u * Real.exp (qdot u.1 VU)) su2Haar :=
         ((hF_cont.comp (continuous_update_one U e₀)).mul (continuous_qdot_su2 VU).rexp).integrable_of_hasCompactSupport
           (HasCompactSupport.of_compactSpace _)
@@ -1626,7 +1610,7 @@ private lemma isChordalLinkLip_singleLinkCond_sharp {L T : ℕ} [NeZero L] [NeZe
               simp only [Function.update, he, ↓reduceDIte] at h1
               exact h1
           _ = (v e * su2ChordDist (U e) (V e)) * su2Z VU := by unfold su2Z; rw [integral_const_mul]
-      exact (div_le_iff₀ (su2Z_pos' VU)).mpr hbd
+      exact (div_le_iff₀ (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux VU)).mpr hbd
     have hterm2 : |su2Expect VU fV - su2Expect VV fV| ≤
         wilson4DSharpChordalMatrix β e₀ e * v e₀ * su2ChordDist (U e) (V e) := by
       have hfV_lip : ∀ u w : SU2, |fV u - fV w| ≤ v e₀ * su2ChordDist u w := fun u w => by
@@ -2280,7 +2264,7 @@ private lemma isChordalLinkLip_singleLinkCond_axial_of_const {L T : ℕ} [NeZero
         have h1 : (∫ u : SU2, f u * Real.exp (qdot u.1 W) ∂su2Haar) = f 1 * su2Z W := by
           unfold su2Z; rw [← integral_const_mul]
           exact integral_congr_ae (Eventually.of_forall fun u => by dsimp only; rw [hconst u])
-        rw [h1, mul_div_cancel_right₀ _ (su2Z_pos' W).ne']
+        rw [h1, mul_div_cancel_right₀ _ (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux W).ne']
       rw [heq V', heq V, sub_self, abs_zero]; positivity
     · have hKpos : 0 < K := lt_of_le_of_ne hK (Ne.symm hK0)
       let g : SU2 → ℝ := fun u => f u / K
@@ -2366,7 +2350,7 @@ private lemma isChordalLinkLip_singleLinkCond_axial_of_const {L T : ℕ} [NeZero
           |su2Expect VU fU - su2Expect VU fV| + |su2Expect VU fV - su2Expect VV fV| := by
         simpa using abs_sub_le (su2Expect VU fU) (su2Expect VU fV) (su2Expect VV fV)
       have hterm1 : |su2Expect VU fU - su2Expect VU fV| ≤ v e * su2ChordDist (U e) (V e) := by
-        unfold su2Expect; rw [← sub_div, abs_div, abs_of_pos (su2Z_pos' VU)]
+        unfold su2Expect; rw [← sub_div, abs_div, abs_of_pos (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux VU)]
         have hiU : Integrable (fun u : SU2 => fU u * Real.exp (qdot u.1 VU)) su2Haar :=
           ((hF_cont.comp (continuous_update_one Uf e₀)).mul (continuous_qdot_su2 VU).rexp).integrable_of_hasCompactSupport
             (HasCompactSupport.of_compactSpace _)
@@ -2393,7 +2377,7 @@ private lemma isChordalLinkLip_singleLinkCond_axial_of_const {L T : ℕ} [NeZero
                 simp only [Function.update, he, ↓reduceDIte, hUe, hVe] at h1
                 exact h1
             _ = (v e * su2ChordDist (U e) (V e)) * su2Z VU := by unfold su2Z; rw [integral_const_mul]
-        exact (div_le_iff₀ (su2Z_pos' VU)).mpr hbd
+        exact (div_le_iff₀ (YMMassGap.QuantumRigidity.Concrete4DWeakLattice.su2Z_pos_aux VU)).mpr hbd
       have hterm2 : |su2Expect VU fV - su2Expect VV fV| ≤
           wilson4DAxialMatrixOf cW1 β e₀ e * v e₀ * su2ChordDist (U e) (V e) := by
         have hfV_lip : ∀ u w : SU2, |fV u - fV w| ≤ v e₀ * su2ChordDist u w := fun u w => by
@@ -2917,7 +2901,7 @@ theorem wilson4D_polyakov_decay_axial_uniform (L T : ℕ) [NeZero L] [NeZero T]
     · subst he; simp only [↓reduceIte, one_mul]
       change |(U eX).1 0 - (V eX).1 0| ≤ su2ChordDist (U eX) (V eX)
       unfold su2ChordDist su2ChordSq
-      rw [Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg _), sq_abs, qnormSq_sub_eq']
+      rw [Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg _), sq_abs, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
       nlinarith [sq_nonneg ((U eX).1 1 - (V eX).1 1), sq_nonneg ((U eX).1 2 - (V eX).1 2),
                  sq_nonneg ((U eX).1 3 - (V eX).1 3)]
     · simp only [he, ↓reduceIte, zero_mul]
@@ -2998,7 +2982,7 @@ theorem wilson4D_polyakov_decay_axial_barta_darboux (L T : ℕ) [NeZero L] [NeZe
     · subst he; simp only [↓reduceIte, one_mul]
       change |(U eX).1 0 - (V eX).1 0| ≤ su2ChordDist (U eX) (V eX)
       unfold su2ChordDist su2ChordSq
-      rw [Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg _), sq_abs, qnormSq_sub_eq']
+      rw [Real.le_sqrt (abs_nonneg _) (qnormSq_nonneg _), sq_abs, YMMassGap.QuantumRigidity.Concrete4DWeakLattice.qnormSq_sub_eq]
       nlinarith [sq_nonneg ((U eX).1 1 - (V eX).1 1), sq_nonneg ((U eX).1 2 - (V eX).1 2),
                  sq_nonneg ((U eX).1 3 - (V eX).1 3)]
     · simp only [he, ↓reduceIte, zero_mul]

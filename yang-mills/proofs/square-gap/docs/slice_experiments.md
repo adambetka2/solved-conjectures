@@ -30,7 +30,7 @@ The code uses lattice symmetry to pool the face means and center symmetry to set
 
 ## Response to a pinning field
 
-[The slice program](../experiments/slice_variance.cpp) adds a term $h\sum_e d_e\operatorname{Re}(U_e)$ to the exponent, with $d_e=1$ or $d_{x,j}=(-1)^{\sum_{k<j}x_k}$. The second choice has negative sign around every face. The staggered statistic takes the variance per link of each imaginary component of $\sum_{x,j}(-1)^{\sum x_k} c_j d_{x,j}U_{x,j}$, averaged over the three components, with $c=(1,1,-2)/\sqrt{2}$. At $\beta=1.5$ on $6^3$ with $h=3$ this gives 0.0745 and 0.3875 respectively. The second value exceeds $1/(2\beta)$ in this sample, a warning for a proposed uniform linear response argument. Both samplers use [the same neighbor table](../experiments/spatial_slice.hpp) and the existing SU(2) generator.
+[The slice program](../experiments/slice_variance.cpp) adds a term $h\sum_e d_e\operatorname{Re}(U_e)$ to the exponent, with $d_e=1$ or $d_{x,j}=(-1)^{\sum_{k< j}x_k}$. The second choice has negative sign around every face. The staggered statistic takes the variance per link of each imaginary component of $\sum_{x,j}(-1)^{\sum x_k} c_j d_{x,j}U_{x,j}$, averaged over the three components, with $c=(1,1,-2)/\sqrt{2}$. At $\beta=1.5$ on $6^3$ with $h=3$ this gives 0.0745 and 0.3875 respectively. The second value exceeds $1/(2\beta)$ in this sample, a warning for a proposed uniform linear response argument. Both samplers use [the same neighbor table](../experiments/spatial_slice.hpp) and the existing SU(2) generator.
 
 ## Local pairing sum
 

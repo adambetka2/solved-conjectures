@@ -13,7 +13,7 @@ Let $E$ be the tangent space, of dimension $n\ge1$, and $G$ the space of metric 
 1. Every order-zero rule on a nonempty open set satisfies $q_-\ge s$ and $q_+\ge n+s$. (`obstruction`)
 2. The bound $q_+\ge n+s$ is attained: an explicit quadratic polynomial rule into $\mathbb R^{n+s}\times\mathbb R^{n+s}$ works on all positive definite metrics. (`orderZero_poly_sharp_pos`)
 3. The bound $q_-\ge s$ is attained: an explicit real-analytic rule into $\mathbb R^{2s}\times\mathbb R^{s}$ works on a nonempty open cone of positive metrics. For $n=1$ it attains both bounds at once, $q_+=2$ and $q_-=1$. (`orderZero_lightCone_sharp_neg`, `orderZero_dim1_tight`)
-4. Allowing finitely many derivatives, there is a smooth immersion $X$ of any nonempty second-countable Hausdorff smooth $n$-manifold $M$ into $\mathbb R^{s+1}$ and a smooth linear differential operator $L$ of finite order such that, for every smooth symmetric $2$-tensor $h$ on $M$, the maps $A=X+\tfrac12L(h)$ and $C=X-\tfrac12L(h)$ into $\mathbb R^{s+1}$ satisfy $A^*e-C^*e=h$ and $(A,C)$ is an immersion. For $n\ge2$ this is below the order-zero bound $q_+\ge n+s$. (`finite_derivative_split_immersion`)
+4. Allowing finitely many derivatives, there is a smooth immersion $X$ of any nonempty second-countable Hausdorff smooth $n$-manifold $M$ into $\mathbb R^{s+1}$ and a smooth linear differential operator $L$ of finite order such that, for every smooth symmetric $2$-tensor $h$ on $M$, the maps $A=X+\tfrac12L(h)$ and $C=X-\tfrac12L(h)$ into $\mathbb R^{s+1}$ satisfy $`A^*e-C^*e=h`$ and $(A,C)$ is an immersion. For $n\ge2$ this is below the order-zero bound $q_+\ge n+s$. (`finite_derivative_split_immersion`)
 
 ## Proof
 
@@ -29,7 +29,7 @@ Differentiating the orthogonality of Step 1 in the direction $V$, and using $`dA
 
 **Step 4. The bound on $q_+$.** If $dA(w,u)=0$ with $w\ne0$, the identity gives $Q_w(g)=-|dC(w,u)|^2\le0$, against positivity. If $w=0$, Step 3 gives $u=0$. Hence $dA$ is injective on $E\times G$ and $n+s\le q_+$. $\qquad\blacksquare$ (`obstruction`)
 
-**Step 5. The quadratic rule.** Write $q(x)$ for the vector of quadratic monomials $x_i^2/2$ and $x_ix_j$, $i<j$, and put
+**Step 5. The quadratic rule.** Write $q(x)$ for the vector of quadratic monomials $x_i^2/2$ and $x_ix_j$, $i< j$, and put
 ```math
 A(x,g)=\tfrac12\big(x+gx,\ q(x)-g\big),\qquad C(x,g)=\tfrac12\big(x-gx,\ q(x)+g\big).
 ```

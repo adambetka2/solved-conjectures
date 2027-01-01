@@ -1,6 +1,6 @@
 # Physical vacuum of the periodic SU(N) Hamiltonian
 
-Let $N\ge2$, $L>1$ be integers, and take $\kappa>0$, $J\ge0$. The vertices of the spatial lattice are $(\mathbb Z/L\mathbb Z)^3$, with one positive link $(x,i)$ for each vertex and coordinate direction. For $i<j$ the oriented square based at $x$ has edges $(x,i)$, $(x+e_i,j)$, $(x+e_j,i)^{-1}$ and $(x,j)^{-1}$. On the real Hilbert space $\mathcal H=L^2(SU(N)^E,dU)$ use normalized product Haar measure and the Frobenius-orthonormal basis $X_a$ of $\mathfrak{su}(N)$.
+Let $N\ge2$, $L>1$ be integers, and take $\kappa>0$, $J\ge0$. The vertices of the spatial lattice are $(\mathbb Z/L\mathbb Z)^3$, with one positive link $(x,i)$ for each vertex and coordinate direction. For $i< j$ the oriented square based at $x$ has edges $(x,i)$, $(x+e_i,j)$, $(x+e_j,i)^{-1}$ and $(x,j)^{-1}$. On the real Hilbert space $\mathcal H=L^2(SU(N)^E,dU)$ use normalized product Haar measure and the Frobenius-orthonormal basis $X_a$ of $\mathfrak{su}(N)$.
 
 **Theorem.** The closed form of the finite periodic Wilson Hamiltonian
 
@@ -23,7 +23,7 @@ The bottom is the original form infimum. Gauge invariance holds in real $L^2$ fo
 
 **2. Compactness.** Local unitary logarithms and Lie–Trotter products reduce small translations to the witnessed axis curves. Cauchy–Schwarz along the curves and Haar invariance bound translation in $L^2$ by the electric graph norm times a modulus tending to zero. On the finite product use normalized continuous nonnegative convolution kernels supported near the identity. Convolution approximates the identity uniformly on the graph unit ball in $L^2$. For a fixed kernel, continuity on the compact product gives uniform boundedness and equicontinuity of the convolutions of that ball, by the $L^1$ bound from Cauchy–Schwarz. Arzelà–Ascoli gives relative compactness. Uniform approximation then gives compactness of $i$. ([`cfgTranslate_local`](../../lean/MassGap/QuantumRigidity/ProductTranslation.lean), [`cfgGraphBall_totallyBounded`](../../lean/MassGap/QuantumRigidity/GraphCompactness.lean), [`graphInclusion_compact`](../../lean/MassGap/QuantumRigidity/ClosedGraph.lean))
 
-**3. Construct the operator.** Write $V=J\sum_p(1-\operatorname{Re}\operatorname{tr}U_p/N)\ge0$ and $Qf=\sqrt V\,if$. The bilinear form
+**3. Construct the operator.** Write $V=J\sum_p(1-\operatorname{Re}\operatorname{tr}U_p/N)\ge0$ and $`Qf=\sqrt V\,if`$. The bilinear form
 
 ```math
 B(f,h)=\kappa\langle f,h\rangle_{\mathcal G}+\langle Qf,Qh\rangle
@@ -31,7 +31,7 @@ B(f,h)=\kappa\langle f,h\rangle_{\mathcal G}+\langle Qf,Qh\rangle
 
 is bounded and coercive on $\mathcal G$. By Lax–Milgram, $B(Sz,h)=\langle z,ih\rangle$ defines a bounded linear weak solver $S$. The operator $R=iS$ is compact, positive, symmetric, injective and has dense range. Put $H=R^{-1}-\kappa I$ on $\operatorname{ran}R$. Symmetry follows directly from symmetry of $R$. If $y$ is in the adjoint domain with adjoint value $w$, test against $Rz$ to obtain $R(w+\kappa y)=y$. This proves equality of the adjoint and original domains and actions. Substituting $Sz$ into the form identifies $H$ with the original Wilson form on the core and its closure. ([`inverseShift_selfAdjoint`](../../lean/MassGap/QuantumRigidity/FormResolvent.lean), [`fullClosedForm_core`](../../lean/MassGap/QuantumRigidity/WilsonHamiltonian.lean), [`fullClosedForm_resolvent`](../../lean/MassGap/QuantumRigidity/WilsonHamiltonian.lean))
 
-**4. Ground energy and nonnegativity.** The compact positive resolvent has a normalized eigenvector at its positive norm $\ell=\|R\|$. The form lower bound $B(f,f)\ge\ell^{-1}\|if\|^2$ follows by expanding the nonnegative defect
+**4. Ground energy and nonnegativity.** The compact positive resolvent has a normalized eigenvector at its positive norm $`\ell=\|R\|`$. The form lower bound $`B(f,f)\ge\ell^{-1}\|if\|^2`$ follows by expanding the nonnegative defect
 
 ```math
 \kappa\|f-\ell^{-1}S(if)\|_{\mathcal G}^2

@@ -2,13 +2,13 @@
 
 [Gromov, p. 48](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=48) asks about isometric immersions of negatively curved surfaces in $\mathbb R^4$ with a global normal field whose second fundamental form is positive definite.
 
-Let $\mathbb D$ be the unit disk with the metric $4|dz|^2/(1-|z|^2)^2$ of curvature $-1$, let $\rho=e^{i\pi/4}$, and for $0<t<1$ let $a(t)=2\Re(c)/(1+|c|^2)$ with $c=te^{i\pi/8}$. Put
+Let $\mathbb D$ be the unit disk with the metric $4|dz|^2/(1-|z|^2)^2$ of curvature $-1$, let $\rho=e^{i\pi/4}$, and for $0< t<1$ let $a(t)=2\Re(c)/(1+|c|^2)$ with $c=te^{i\pi/8}$. Put
 ```math
 G_k(w)=\frac{w-a\rho^k}{1-a\bar\rho^k w},\qquad k=0,1,2,3 .
 ```
 For $t=2^{-1/4}$ these are the side pairings of the regular octagon of the [standard Bolza presentation](https://link.aps.org/pdf/10.1103/PhysRevResearch.3.013211#page=12), rotated so that the first pairing acts along the real axis; $G_k$ sends the corner $c\rho^k$ to $-\overline{c\rho^k}$.
 
-**Theorem 1.** Let $0<t<1$. There is no pair of maps $f,N\colon\mathbb D\to\mathbb R^4$ such that $f$ is a smooth isometric immersion, $N$ is a differentiable unit normal field along $f$, the second fundamental form $-\langle dN,df\rangle$ is positive definite everywhere, and $f$ and $N$ are invariant under $G_0,\dots,G_3$.
+**Theorem 1.** Let $0< t<1$. There is no pair of maps $f,N\colon\mathbb D\to\mathbb R^4$ such that $f$ is a smooth isometric immersion, $N$ is a differentiable unit normal field along $f$, the second fundamental form $-\langle dN,df\rangle$ is positive definite everywhere, and $f$ and $N$ are invariant under $G_0,\dots,G_3$.
 
 **Theorem 2.** Let $S$ be a smooth surface with a Riemannian metric $g$, and let $\pi\colon\mathbb D\to S$ be smooth, invariant under $G_0,\dots,G_3$ for $t=2^{-1/4}$, and a local isometry onto $(S,g)$. Then there is no smooth isometric immersion $F\colon S\to\mathbb R^4$ with a differentiable unit normal $\nu$ such that $-\langle d\nu(v),dF(v)\rangle>0$ for every nonzero tangent vector $v$.
 
