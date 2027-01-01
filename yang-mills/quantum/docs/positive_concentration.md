@@ -40,12 +40,12 @@ The argument handles central background holonomy, not arbitrary noncentral exter
 
 ## Exact positive ordinary high-coordinate law
 
-Let $z_i$ be independent standardized real slots in a finite joint coordinate chart. Consider the normalized density
+Let $z_i$ be real coordinates in a finite chart with independent standard Gaussian reference. The tilt can couple the coordinates. Consider the normalized density
 $$
 d\mu=Z_\mu^{-1}e^{-\frac12\sum_i z_i^2-R(z)}
 \prod_i\chi_i(z_i)\,dz,
 $$
-on a convex product box, where $R$ is real $C^2$, the caps $\chi_i$ are even and log-concave, and
+on a product of intervals symmetric about zero, where $R$ is real $C^2$, the caps $\chi_i$ are even and log-concave, and
 $$
 |\partial_iR(0)|\le r,\qquad
 \sup_z|\partial_{ij}R(z)|\le\epsilon_{ij},\qquad
@@ -91,6 +91,6 @@ is uniformly spatially localized in the admitted chart. The independent physical
 
 On the ordinary analytic graph, the relative Hessian difference from its value at the stationary point is $O_M(\rho+P_x/(xk^2))$ in the mass-normalized fixed weighted norm, where $\rho$ is the small ordinary radius and $P_x=x^{o(1)}$ denotes the prior regular scalar bound. Thus in whitened independent coordinates it is bounded by the same small quantity with fixed constants. Each entry has a uniform additional $e^{-\mu d(i,j)}$ factor by applying the weight centered on its root. The absolute row sum of entry suprema is small because $D_M$ is fixed and spatial exponential sums converge. Any ordinary coarea gradient left outside the shifted stationary equation is of order $P_x/\sqrt\lambda$ in these coordinates. This establishes the hypotheses of the positive-law estimate on the admitted real product cap, whenever the existing ordinary graph bounds and literal real positive scalar/reference are valid. The contact positivity and reality checks are in [Wilson contact positivity](contact_positivity.md).
 
-A true ordinary high annulus label at a distinct root requires at least one of its bounded number of standardized physical high slots to exceed $\sqrt\lambda r_{\rm inner}$, for an actual inner threshold inside this admitted outer chart. The joint estimate then gives a normalized bound $(2D_M)^{|T|}\exp(-c\lambda r_{\rm inner}^2 |T|)$ for a set of such distinct roots, after taking the finite union over slots. The bound is conditional on the actual retained field and real positive reference, with center measured relative to its actual shifted stationary point, not a bare Gaussian.
+A true ordinary high annulus label at a distinct root requires at least one of its bounded number of standardized physical high slots to exceed $\sqrt\lambda r_{\rm inner}$, for an actual inner threshold inside this admitted outer chart. Write $b=\sqrt\lambda r_{\rm inner}$ and $m_*=r+C\epsilon(1+r)$. The joint estimate gives $(2D_M)^{|T|}\exp[-(1-\epsilon)(b-m_*)_+^2|T|/2]$, with the trivial probability bound when $b\le m_*$. For $b\ge 2m_*$ this yields a normalized bound $(2D_M)^{|T|}\exp(-c\lambda r_{\rm inner}^2 |T|)$ for a set of such distinct roots, after taking the finite union over slots. The bound is conditional on the actual retained field and real positive reference, with center measured relative to its actual shifted stationary point, not a bare Gaussian.
 
 The ordinary graph and prospective common real product-cap replay are essential hypotheses. A historical nonproduct cutoff or uncharted hard field must remain in an exact separate complement. An absolute moment estimate on the signed density can transfer an upper numerator by Hölder, but cannot justify division by an uncontrolled signed normalization. These statements do not close that compact complement, periodic signed pressure, continuum spectral counting or efficient encoding.
