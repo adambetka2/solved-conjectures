@@ -2295,6 +2295,21 @@ def plaquetteSupp {M : ℕ} (p : Plaquette M) : Finset (Fin M) :=
 theorem plaquetteSupp_card_le {M : ℕ} (p : Plaquette M) : (plaquetteSupp p).card ≤ 4 :=
   (Finset.card_image_le).trans (by simp)
 
+def plaquetteHamiltonian {M P : ℕ} (L : PlaquetteModel N M P) (B : ℕ) (g : ℝ) :
+    MultiPolySpace N M B →L[ℂ] MultiPolySpace N M B :=
+  ∑ e : Fin M, multiKinOp (g ^ 2) e +
+    (g ^ 2)⁻¹ • ∑ p : Fin P, multiPotOp (L.plaq p).deficit (L.plaq p).continuous_deficit -
+    complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ • ContinuousLinearMap.id ℂ _
+
+structure PlaquetteGalerkin {M P B : ℕ} (L : PlaquetteModel N M P) (g : ℝ)
+    (sys : ShellSystem (MultiPolySpace N M B) M P) : Prop where
+  supports : sys.supp = fun p => plaquetteSupp (L.plaq p)
+  shells : sys.shells = Finset.univ.image (multiShellOf (N := N) (M := M) (B := B))
+  projections : sys.Q = multiShellProj
+  kinetic : sys.T = fun e => multiKinOp (g ^ 2) e
+  potentials : sys.V = fun p => multiPotOp (L.plaq p).deficit (L.plaq p).continuous_deficit
+  hamiltonian : sys.A = plaquetteHamiltonian L B g
+
 theorem plaquetteModel_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
     ∃ C_f : ℝ, 0 ≤ C_f ∧
       ∀ {M P k : ℕ} (L : PlaquetteModel N M P),
@@ -2303,6 +2318,7 @@ theorem plaquetteModel_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
           ∃ sys : ShellSystem (MultiPolySpace N M B) M P,
             sys.g = g ∧ sys.kMax = k ∧ sys.J = N ∧
             sys.E0 = complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ ∧
+            PlaquetteGalerkin L g sys ∧
             sys.C0 = C_f * Real.sqrt (1 + (k : ℝ)) := by
   obtain ⟨C_f, hCf_nn, hfreeze⟩ := weak_coupling_simultaneous_freezing N
   refine ⟨C_f, hCf_nn, ?_⟩
@@ -2528,7 +2544,46 @@ theorem plaquetteModel_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
       rw [hS_eq, hA_eq, ← toComplexMultiState_mass u]
       dsimp [E0]
       linarith
-  }, rfl, rfl, rfl, rfl, rfl⟩
+  }, rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl⟩
+
+def higgsSupport {V M P : ℕ} (G : HiggsLattice N V M P) (q : Fin (P + M)) :
+    Finset (Fin (V + M)) :=
+  if hq : q.val < P then
+    (Finset.univ : Finset (Fin 4)).image fun j =>
+      linkIdx (V := V) ((G.gauge.model.plaq ⟨q.val, hq⟩).links j).link
+  else
+    let e : Fin M := ⟨q.val - P, by omega⟩
+    {siteIdx (M := M) (G.gauge.src e), linkIdx (V := V) e, siteIdx (M := M) (G.gauge.dst e)}
+
+def higgsInteraction {V M P : ℕ} (G : HiggsLattice N V M P) (q : Fin (P + M)) :
+    List (SignedLink (V + M)) :=
+  if hq : q.val < P then liftPlaqWord (V := V) (G.gauge.model.plaq ⟨q.val, hq⟩)
+  else higgsBondWord G.gauge.src G.gauge.dst ⟨q.val - P, by omega⟩
+
+def higgsPotential {V M P : ℕ} (G : HiggsLattice N V M P) (B : ℕ) (q : Fin (P + M)) :
+    MultiPolySpace N (V + M) B →L[ℂ] MultiPolySpace N (V + M) B :=
+  multiPotOp (fun x => 1 - normTrace (wordHol (higgsInteraction G q) x))
+    (continuous_const.sub (continuous_normTrace.comp (continuous_wordHol _)))
+
+def higgsHamiltonian {V M P : ℕ} (G : HiggsLattice N V M P) (B : ℕ) (g γ J : ℝ) :
+    MultiPolySpace N (V + M) B →L[ℂ] MultiPolySpace N (V + M) B :=
+  ∑ i : Fin (V + M), multiKinOp (G.energyCoeff g γ J i) i +
+    ∑ q : Fin (P + M), ((if q.val < P then g⁻¹ ^ 2 else J : ℝ) : ℂ) • higgsPotential G B q -
+    (G.bottom g γ J : ℂ) • ContinuousLinearMap.id ℂ _
+
+structure HiggsGalerkin {V M P B : ℕ} (G : HiggsLattice N V M P) (g γ J C0_J : ℝ)
+    (sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M)) : Prop where
+  degree : sys.kMax = max G.siteDeg (G.plaqDeg + 1)
+  upper : sys.kUpper = max γ 1
+  coupling : sys.C_coup = max 1 (max γ C0_J)
+  coefficients : sys.k = G.energyCoeff g γ J
+  strengths : sys.Jp = fun q => if q.val < P then g⁻¹ ^ 2 else J
+  supports : sys.supp = higgsSupport G
+  shells : sys.shells = Finset.univ.image (multiShellOf (N := N) (M := V + M) (B := B))
+  projections : sys.Q = multiShellProj
+  kinetic : sys.T = fun i => multiKinOp (G.energyCoeff g γ J i) i
+  potentials : sys.V = higgsPotential G B
+  hamiltonian : sys.A = higgsHamiltonian G B g γ J
 
 theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
     ∃ C_kin : ℝ, 0 ≤ C_kin ∧
@@ -2536,6 +2591,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
         0 < g → g ≤ 1 → 0 < γ → 1 ≤ J → J ≤ C0_J * g⁻¹ ^ 2 → 0 ≤ C0_J →
         ∃ sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M),
           sys.Jstep = N ∧ sys.E0 = G.bottom g γ J ∧
+          HiggsGalerkin G g γ J C0_J sys ∧
           sys.C0 = 4 * max 1 γ * C_kin +
             ((G.plaqDeg : ℝ) + C0_J + (G.siteDeg : ℝ)) / (8 * (N : ℝ)) := by
   obtain ⟨C_kin, hCkin_nn, hfreeze⟩ := higgs_simultaneous_freezing_large_J N
@@ -2545,22 +2601,15 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
   let Q_tot : ℕ := P + M
   let k_fn : Fin K → ℝ := G.energyCoeff g γ J
   let Jp_fn : Fin Q_tot → ℝ := fun q => if q.val < P then g⁻¹ ^ 2 else J
-  let supp_fn : Fin Q_tot → Finset (Fin K) := fun q =>
-    if hq : q.val < P then
-      (Finset.univ : Finset (Fin 4)).image fun j => linkIdx (V := V) ((G.gauge.model.plaq ⟨q.val, hq⟩).links j).link
-    else
-      let e : Fin M := ⟨q.val - P, by omega⟩
-      {siteIdx (M := M) (G.gauge.src e), linkIdx (V := V) e, siteIdx (M := M) (G.gauge.dst e)}
-  let word_fn : Fin Q_tot → List (SignedLink K) := fun q =>
-    if hq : q.val < P then liftPlaqWord (V := V) (G.gauge.model.plaq ⟨q.val, hq⟩)
-    else higgsBondWord G.gauge.src G.gauge.dst ⟨q.val - P, by omega⟩
+  let supp_fn : Fin Q_tot → Finset (Fin K) := higgsSupport G
+  let word_fn : Fin Q_tot → List (SignedLink K) := higgsInteraction G
   have hword_nodup (q : Fin Q_tot) : ((word_fn q).map SignedLink.link).Nodup := by
-    dsimp [word_fn]; split_ifs with hq
+    dsimp [word_fn, higgsInteraction]; split_ifs with hq
     · exact liftPlaqWord_nodup _
     · exact higgsBondWord_nodup _ _ _ (G.noLoop _)
   have hword_supp (q : Fin Q_tot) (i : Fin K) (hi : i ∈ (word_fn q).map SignedLink.link) :
       i ∈ supp_fn q := by
-    dsimp [word_fn, supp_fn] at hi ⊢
+    dsimp [word_fn, higgsInteraction, supp_fn, higgsSupport] at hi ⊢
     split_ifs with hq
     · simp only [hq, ↓reduceDIte] at hi
       simp only [liftPlaqWord, Plaquette.word, List.map_cons, List.map_nil,
@@ -2608,7 +2657,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
     hC0 := by dsimp [C0]; positivity
     supp := supp_fn
     hsupp := fun q => by
-      dsimp [supp_fn]; split_ifs with hq
+      dsimp [supp_fn, higgsSupport]; split_ifs with hq
       · exact Finset.card_image_le.trans (by simp)
       · exact (Finset.card_insert_le _ _).trans (Nat.succ_le_succ
           ((Finset.card_insert_le _ _).trans (by simp)))
@@ -2623,11 +2672,11 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
           rw [Finset.mem_filter] at hq
           have hnotP : ¬ q.val < P := by
             intro hlt
-            dsimp [supp_fn] at hq
+            dsimp [supp_fn, higgsSupport] at hq
             simp only [hlt, ↓reduceDIte] at hq
             obtain ⟨j, _, hj⟩ := Finset.mem_image.mp hq.2
             exact siteIdx_ne_linkIdx x _ (hix.symm.trans hj.symm)
-          dsimp [supp_fn] at hq
+          dsimp [supp_fn, higgsSupport] at hq
           simp only [hnotP, ↓reduceDIte] at hq
           simp only [Finset.mem_insert, Finset.mem_singleton] at hq
           refine Finset.mem_image.mpr ⟨⟨q.val - P, by omega⟩, ?_, Fin.ext (by dsimp; omega)⟩
@@ -2656,7 +2705,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
           rw [Finset.mem_filter] at hq
           by_cases hlt : q.val < P
           · apply Finset.mem_insert_of_mem
-            dsimp [supp_fn] at hq
+            dsimp [supp_fn, higgsSupport] at hq
             simp only [hlt, ↓reduceDIte] at hq
             obtain ⟨j, _, hj⟩ := Finset.mem_image.mp hq.2
             have he_eq : ((G.gauge.model.plaq ⟨q.val, hlt⟩).links j).link = e :=
@@ -2664,7 +2713,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
             refine Finset.mem_image.mpr ⟨⟨q.val, hlt⟩, ?_, Fin.ext rfl⟩
             rw [Finset.mem_filter]
             exact ⟨Finset.mem_univ _, ⟨j, he_eq⟩⟩
-          · dsimp [supp_fn] at hq
+          · dsimp [supp_fn, higgsSupport] at hq
             simp only [hlt, ↓reduceDIte] at hq
             simp only [Finset.mem_insert, Finset.mem_singleton] at hq
             rcases hq.2 with h1 | h2 | h3
@@ -2681,7 +2730,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
           _ ≤ G.plaqDeg + 1 := Nat.add_le_add_right (G.plaqDeg_bound e) 1
           _ ≤ max G.siteDeg (G.plaqDeg + 1) := le_max_right _ _
     hcoup := fun q i hi => by
-      dsimp [Jp_fn, supp_fn] at hi ⊢
+      dsimp [Jp_fn, supp_fn, higgsSupport] at hi ⊢
       split_ifs with hq
       · simp only [hq, ↓reduceDIte] at hi
         obtain ⟨j, _, hj⟩ := Finset.mem_image.mp hi
@@ -2839,7 +2888,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
             have hlt : (Fin.castAdd M p).val < P := p.isLt
             have hJ' : Jp_fn (Fin.castAdd M p) = g⁻¹ ^ 2 := by dsimp [Jp_fn]; simp
             have hW' : W_fn (Fin.castAdd M p) = fun z => (G.gauge.model.plaq p).deficit (fun e => z (linkIdx e)) := by
-              funext z; dsimp [W_fn, word_fn]
+              funext z; dsimp [W_fn, word_fn, higgsInteraction]
               split_ifs with h
               · rw [wordHol_liftPlaqWord]; rfl
               · exact absurd hlt h
@@ -2869,7 +2918,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
             have hnot : ¬ (Fin.natAdd P e).val < P := by dsimp; omega
             have hJ' : Jp_fn (Fin.natAdd P e) = J := by dsimp [Jp_fn]; simp
             have hW' : W_fn (Fin.natAdd P e) = higgsBondDeficit G.gauge.src G.gauge.dst e := by
-              funext z; dsimp [W_fn, word_fn]
+              funext z; dsimp [W_fn, word_fn, higgsInteraction]
               split_ifs with h
               · exact absurd h hnot
               · simp only [Nat.add_sub_cancel_left]; rfl
@@ -2922,7 +2971,7 @@ theorem higgsLattice_shellSystem (N : ℕ) [Fact (2 ≤ N)] :
       rw [hS_eq, hA_eq, ← hmass]
       dsimp [E0, C0]
       linarith
-  }, rfl, rfl, rfl⟩
+  }, rfl, rfl, ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl⟩
 
 theorem plaquetteModel_concrete_agmon_bound (N : ℕ) [Fact (2 ≤ N)] :
     ∃ C_f : ℝ, 0 ≤ C_f ∧
@@ -2932,10 +2981,11 @@ theorem plaquetteModel_concrete_agmon_bound (N : ℕ) [Fact (2 ≤ N)] :
           ∃ sys : ShellSystem (MultiPolySpace N M B) M P,
             sys.g = g ∧ sys.kMax = k ∧ sys.J = N ∧
             sys.E0 = complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ ∧
+            PlaquetteGalerkin L g sys ∧
             sys.C0 = C_f * Real.sqrt (1 + (k : ℝ)) ∧
             (∀ (Win : Submodule ℂ (MultiPolySpace N M B)) (E : ℝ), 0 ≤ E →
-              (∀ ψ ∈ Win, sys.A ψ ∈ Win) →
-              (∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖) →
+              (∀ ψ ∈ Win, plaquetteHamiltonian L B g ψ ∈ Win) →
+              (∀ ψ ∈ Win, ‖plaquetteHamiltonian L B g ψ‖ ≤ E * ‖ψ‖) →
               (∀ (S : Finset (Fin M)) (b : ℝ) (φ : MultiPolySpace N M B), φ ∈ Win →
                 ‖sys.diagWeight (sys.agmonWeight S sys.agmonAlpha b) φ‖ ≤
                   Real.sqrt 2 * Real.exp (2 * sys.agmonAlpha * (E + (sys.C0 + 1) * (S.card : ℝ))) * ‖φ‖) ∧
@@ -2952,8 +3002,9 @@ theorem plaquetteModel_concrete_agmon_bound (N : ℕ) [Fact (2 ≤ N)] :
                       (α / 2) * (sys.g ^ 2)⁻¹ * agmonF (sys.g * max (R - sys.g) 0)) * ‖φ‖)) := by
   obtain ⟨C_f, hCf, hsys⟩ := plaquetteModel_shellSystem N
   refine ⟨C_f, hCf, fun L hdeg B g hg0 hg1 => ?_⟩
-  obtain ⟨sys, hg, hk, hJ, hE0, hC0⟩ := hsys L hdeg B g hg0 hg1
-  refine ⟨sys, hg, hk, hJ, hE0, hC0, fun Win E hE hinv hnorm => ?_⟩
+  obtain ⟨sys, hg, hk, hJ, hE0, hgal, hC0⟩ := hsys L hdeg B g hg0 hg1
+  refine ⟨sys, hg, hk, hJ, hE0, hgal, hC0, fun Win E hE hinv hnorm => ?_⟩
+  rw [← hgal.hamiltonian] at hinv hnorm
   have : FiniteDimensional ℂ Win := Submodule.finiteDimensional_of_le (le_top : Win ≤ ⊤)
   refine ⟨fun S b φ hφ => sys.agmon_uniform_bound Win E hE hinv hnorm S b φ hφ,
     fun e R hR φ hφ => ?_⟩
@@ -2966,11 +3017,12 @@ theorem higgsLattice_concrete_agmon_bound (N : ℕ) [Fact (2 ≤ N)] :
         0 < g → g ≤ 1 → 0 < γ → 1 ≤ J → J ≤ C0_J * g⁻¹ ^ 2 → 0 ≤ C0_J →
         ∃ sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M),
           sys.Jstep = N ∧ sys.E0 = G.bottom g γ J ∧
+          HiggsGalerkin G g γ J C0_J sys ∧
           sys.C0 = 4 * max 1 γ * C_kin +
             ((G.plaqDeg : ℝ) + C0_J + (G.siteDeg : ℝ)) / (8 * (N : ℝ)) ∧
           (∀ (Win : Submodule ℂ (MultiPolySpace N (V + M) B)) (E : ℝ), 0 ≤ E →
-            (∀ ψ ∈ Win, sys.A ψ ∈ Win) →
-            (∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖) →
+            (∀ ψ ∈ Win, higgsHamiltonian G B g γ J ψ ∈ Win) →
+            (∀ ψ ∈ Win, ‖higgsHamiltonian G B g γ J ψ‖ ≤ E * ‖ψ‖) →
             ∀ (S : Finset (Fin (V + M))) (b : ℝ) (φ : MultiPolySpace N (V + M) B), φ ∈ Win →
               let α : ℝ := min (1 / (2 * ((sys.Jstep : ℝ) + 1)))
                 (1 / (8 * ((sys.Jstep : ℝ) + 1) *
@@ -2980,8 +3032,9 @@ theorem higgsLattice_concrete_agmon_bound (N : ℕ) [Fact (2 ≤ N)] :
                 Real.sqrt 2 * Real.exp (2 * α * (E + (sys.C0 + 1) * (S.card : ℝ))) * ‖φ‖) := by
   obtain ⟨C_kin, hCkin, hsys⟩ := higgsLattice_shellSystem N
   refine ⟨C_kin, hCkin, fun G B g γ J C0_J hg0 hg1 hγ hJ1 hJ_ub hC0_J => ?_⟩
-  obtain ⟨sys, hJ, hE0, hC0⟩ := hsys G B hg0 hg1 hγ hJ1 hJ_ub hC0_J
-  refine ⟨sys, hJ, hE0, hC0, fun Win E hE hinv hnorm S b φ hφ => ?_⟩
+  obtain ⟨sys, hJ, hE0, hgal, hC0⟩ := hsys G B hg0 hg1 hγ hJ1 hJ_ub hC0_J
+  refine ⟨sys, hJ, hE0, hgal, hC0, fun Win E hE hinv hnorm S b φ hφ => ?_⟩
+  rw [← hgal.hamiltonian] at hinv hnorm
   have : FiniteDimensional ℂ Win := Submodule.finiteDimensional_of_le (le_top : Win ≤ ⊤)
   exact sys.agmon_uniform_bound Win E hE hinv hnorm S b φ hφ
 

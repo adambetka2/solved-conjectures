@@ -813,6 +813,7 @@ example (N : ℕ) [Fact (2 ≤ N)] :
           ∃ sys : ShellSystem (MultiPolySpace N M B) M P,
             sys.g = g ∧ sys.kMax = k ∧ sys.J = N ∧
             sys.E0 = complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ ∧
+            PlaquetteGalerkin L g sys ∧
             sys.C0 = C_f * Real.sqrt (1 + (k : ℝ)) :=
   plaquetteModel_shellSystem N
 
@@ -822,6 +823,7 @@ example (N : ℕ) [Fact (2 ≤ N)] :
         0 < g → g ≤ 1 → 0 < γ → 1 ≤ J → J ≤ C0_J * g⁻¹ ^ 2 → 0 ≤ C0_J →
         ∃ sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M),
           sys.Jstep = N ∧ sys.E0 = G.bottom g γ J ∧
+          HiggsGalerkin G g γ J C0_J sys ∧
           sys.C0 = 4 * max 1 γ * C_kin +
             ((G.plaqDeg : ℝ) + C0_J + (G.siteDeg : ℝ)) / (8 * (N : ℝ)) :=
   higgsLattice_shellSystem N
@@ -834,10 +836,11 @@ example (N : ℕ) [Fact (2 ≤ N)] :
           ∃ sys : ShellSystem (MultiPolySpace N M B) M P,
             sys.g = g ∧ sys.kMax = k ∧ sys.J = N ∧
             sys.E0 = complexMultiBottom L (g ^ 2) (g ^ 2)⁻¹ ∧
+            PlaquetteGalerkin L g sys ∧
             sys.C0 = C_f * Real.sqrt (1 + (k : ℝ)) ∧
             (∀ (Win : Submodule ℂ (MultiPolySpace N M B)) (E : ℝ), 0 ≤ E →
-              (∀ ψ ∈ Win, sys.A ψ ∈ Win) →
-              (∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖) →
+              (∀ ψ ∈ Win, plaquetteHamiltonian L B g ψ ∈ Win) →
+              (∀ ψ ∈ Win, ‖plaquetteHamiltonian L B g ψ‖ ≤ E * ‖ψ‖) →
               (∀ (S : Finset (Fin M)) (b : ℝ) (φ : MultiPolySpace N M B), φ ∈ Win →
                 ‖sys.diagWeight (sys.agmonWeight S sys.agmonAlpha b) φ‖ ≤
                   Real.sqrt 2 * Real.exp (2 * sys.agmonAlpha * (E + (sys.C0 + 1) * (S.card : ℝ))) * ‖φ‖) ∧
@@ -854,17 +857,31 @@ example (N : ℕ) [Fact (2 ≤ N)] :
                       (α / 2) * (sys.g ^ 2)⁻¹ * agmonF (sys.g * max (R - sys.g) 0)) * ‖φ‖)) :=
   plaquetteModel_concrete_agmon_bound N
 
+example {N M P B k : ℕ} [Fact (2 ≤ N)] (L : PlaquetteModel N M P)
+    (hdeg : ∀ e, L.linkDegree e ≤ k) {g E : ℝ} (hg : 0 < g) (hg1 : g ≤ 1) (hE : 0 ≤ E)
+    (Win : Submodule ℂ (MultiPolySpace N M B))
+    (hinv : ∀ ψ ∈ Win, plaquetteHamiltonian L B g ψ ∈ Win)
+    (hbound : ∀ ψ ∈ Win, ‖plaquetteHamiltonian L B g ψ‖ ≤ E * ‖ψ‖) :
+    ∃ C : ℝ, ∀ e : Fin M, ∀ ψ ∈ Win, ‖multiKinOp (g ^ 2) e ψ‖ ≤ C * ‖ψ‖ := by
+  obtain ⟨_, _, h⟩ := plaquetteModel_concrete_agmon_bound N
+  obtain ⟨sys, _, _, _, _, hgal, _, hagmon⟩ := h L hdeg B g hg hg1
+  let α := sys.agmonAlpha
+  refine ⟨Real.sqrt 2 * (2 + 12 / α + 576 / α ^ 2) *
+    Real.exp (2 * α * (E + (sys.C0 + 1))), fun e ψ hψ => ?_⟩
+  simpa only [hgal.kinetic] using ((hagmon Win E hE hinv hbound).2 e 0 le_rfl ψ hψ).1
+
 example (N : ℕ) [Fact (2 ≤ N)] :
     ∃ C_kin : ℝ, 0 ≤ C_kin ∧
       ∀ {V M P : ℕ} (G : HiggsLattice N V M P) (B : ℕ) {g γ J C0_J : ℝ},
         0 < g → g ≤ 1 → 0 < γ → 1 ≤ J → J ≤ C0_J * g⁻¹ ^ 2 → 0 ≤ C0_J →
         ∃ sys : HiggsShellSystem (MultiPolySpace N (V + M) B) (V + M) (P + M),
           sys.Jstep = N ∧ sys.E0 = G.bottom g γ J ∧
+          HiggsGalerkin G g γ J C0_J sys ∧
           sys.C0 = 4 * max 1 γ * C_kin +
             ((G.plaqDeg : ℝ) + C0_J + (G.siteDeg : ℝ)) / (8 * (N : ℝ)) ∧
           (∀ (Win : Submodule ℂ (MultiPolySpace N (V + M) B)) (E : ℝ), 0 ≤ E →
-            (∀ ψ ∈ Win, sys.A ψ ∈ Win) →
-            (∀ ψ ∈ Win, ‖sys.A ψ‖ ≤ E * ‖ψ‖) →
+            (∀ ψ ∈ Win, higgsHamiltonian G B g γ J ψ ∈ Win) →
+            (∀ ψ ∈ Win, ‖higgsHamiltonian G B g γ J ψ‖ ≤ E * ‖ψ‖) →
             ∀ (S : Finset (Fin (V + M))) (b : ℝ) (φ : MultiPolySpace N (V + M) B), φ ∈ Win →
               let α : ℝ := min (1 / (2 * ((sys.Jstep : ℝ) + 1)))
                 (1 / (8 * ((sys.Jstep : ℝ) + 1) *
