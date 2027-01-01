@@ -42,7 +42,7 @@ The two manifold openness statements are auxiliary proposals. A [rank obstructio
 
 ## Verification
 
-Run the following from the repository root. The eighteen theorem roots use only `propext`, `Classical.choice` and `Quot.sound`. The export of the first eleven roots passed Lean’s paranoid and default kernels, `con-leche` and `con-ron`.
+Run the following from the repository root. The eighteen theorem roots use only `propext`, `Classical.choice` and `Quot.sound`. Both `con-leche` and `con-ron` accepted all 56,279 declarations in the full export in verified mode. The first eleven roots also passed Lean’s default and paranoid replay. The supplementary default replay on the full export was stopped under memory pressure.
 
 ```sh
 lake build ConformalDecomposition
@@ -67,4 +67,21 @@ import ConformalDecomposition
 #print axioms ConformalDecomposition.three_dim_of_flat_jet
 #print axioms ConformalDecomposition.three_dim_two_conformally_flat
 LEAN
+```
+
+To check the export using the same list of roots, run the following in a shell from the repository root.
+
+```sh
+(
+  set -e
+  set -- $(sed -n 's/^#print axioms //p' conjectures/partial/gromov-75-conformally-flat/PROOF.md)
+  test "$#" -eq 18
+  toolchain=$(lean --print-prefix)
+  out=$(mktemp)
+  trap 'rm -f -- "$out"' EXIT
+  lake env "$toolchain/bin/leanexport" ConformalDecomposition -- "$@" > "$out"
+  uv run --no-project scripts/audit.py export "$out" "$@"
+  "$toolchain/bin/con-leche" --verified --jobs=3 "$out"
+  "$toolchain/bin/con-ron" --verified --jobs=3 "$out"
+)
 ```
