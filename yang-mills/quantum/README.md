@@ -40,7 +40,7 @@ The matching weak-coupling and accuracy laws hold for fixed finite lattices and 
 
 **Propagation and terminal bounds**
 
-[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md) · [Energy-constrained locality](docs/energy_locality.md) · [Temporal transfer](docs/temporal_transfer.md) · [Terminal gauge pressure](docs/terminal_pressure.md) · [Baryon screening](docs/baryon_screening.md)
+[Coupling-scaled propagation](docs/propagation.md) · [Fixed-temperature matter pressure](docs/thermal_pressure.md) · [Fermion defect factorization](docs/fermion_defects.md) · [Energy-constrained locality](docs/energy_locality.md) · [Temporal transfer](docs/temporal_transfer.md) · [Terminal gauge pressure](docs/terminal_pressure.md) · [Baryon screening](docs/baryon_screening.md) · [Odd spatial spectrum](docs/odd_spectrum.md)
 
 **Regular-shell analytical estimates and inherited proof gaps**
 
@@ -50,9 +50,13 @@ The matching weak-coupling and accuracy laws hold for fixed finite lattices and 
 
 The regular classical construction uses the corrected single-offset 4D free saddle, exact cubic Bianchi reduction and fixed-radius nested stationary branches. The coherent fermion contact block preserves charge conjugation and temporal/spatial reflection in the symmetric scheme. The regular loop source has an O(g²) bound and compact high-mode joint estimates are uniform in an added local hard penalty at regular retained fields. Shape-normalized rough births and transport of old signed sectors are assembled in the [finite-horizon compact normalization proof draft](docs/compact_normalization.md), with [compact ownership](docs/compact_ownership.md) and [source maturation](docs/source_maturation.md). The draft concerns the compatible weak-coupling lattice horizon. Its shooting argument assumes matching of the regular determinant to the local projector, uniform interval bounds on the one-loop discrepancies and the regularity estimates listed in the statement. These inputs and the compact induction require verification. The physical-temperature signed pressure, counting coefficient and corrections remain open or conditional on the actual pressure and variance estimates.
 
+[Compact blocking geometry](docs/compact_geometry.md) · [Positive concentration](docs/positive_concentration.md) · [Wilson contact positivity](docs/contact_positivity.md)
+
+The static compact estimates give a direct random-anchor bound, a fixed-connector obstruction, repeated-map raw energy witnesses and an exact selected Haar coordinate substitution. Positive ordinary high laws have joint normalized concentration; the noncommuting Gaussian reference is separate. The full Wilson contact determinant is positive in the stated normalized contact split. The localized negative-mass correction gives a positive coercive reference and an absolute determinant-removal budget, not a signed lower bound. The odd spatial-transfer spectrum proof draft is at fixed cutoff; its gap does not bound relative odd multiplicity.
+
 **Physical-scale analytical results and proof candidates**
 
-[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md) · [Spatial Fourier saddle](docs/spatial_saddle.md) · [Physical shell](docs/physical_shell.md) · [Thermal frame](docs/thermal_frame.md) · [Research roadmap](docs/research_roadmap.md)
+[Physical gauge-field capacity in two spatial dimensions](docs/physical_capacity.md) · [Buffered physical-probe preparation](docs/physical_preparation.md) · [Spatial Fourier saddle](docs/spatial_saddle.md) · [Physical shell](docs/physical_shell.md) · [Thermal frame](docs/thermal_frame.md) · [Spectral and register transfer](docs/spectral_transfer.md) · [Bounded magnetic probes](docs/bounded_probes.md) · [Research roadmap](docs/research_roadmap.md)
 
 The compatible-grid 2+1-dimensional pure $SU(N)$ matching physical counting and coherent memory argument has been independently reviewed at paper level. Preparation and physical continuum identification remain open; the independent 3+1-dimensional QCD results do not assume this count. None of these paper-level statements is added to the verified Lean results.
 
