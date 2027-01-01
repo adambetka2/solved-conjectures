@@ -24,21 +24,30 @@ The [quantitative Nash estimates](lean/ConformalDecomposition/QuantitativeNash.l
 
 The [exponential-weight operator](lean/ConformalDecomposition/ExponentialWeights.lean) is separate. Its Taylor identity `exp2_taylor_eq` does not establish density or openness.
 
-## Remaining questions
+## Dimension three
 
-The choice $n=3,p=2$ gives $8<9$, outside the first theorem. [`ThreeDimTwoConformallyFlat`](lean/ConformalDecomposition/Statement.lean) is a separate target.
+[`three_dim_two_conformally_flat`](lean/ConformalDecomposition/ThreeDimConformal.lean) proves [`ThreeDimTwoConformallyFlat`](lean/ConformalDecomposition/Statement.lean). For every smooth symmetric matrix field on $\mathbb R^3$ positive definite at $x_0$, there is an open neighborhood of $x_0$ on which
+$$
+g=\psi_0^2(Df_0)^T Df_0+\psi_1^2(Df_1)^T Df_1.
+$$
+Both functions $\psi_i$ and both maps $f_i$ are smooth on $\mathbb R^3$. On the neighborhood $\psi_i>0$ and $\det Df_i\ne0$. For $n=3,p=2$ the general sufficient condition fails since $8<9$.
+
+The [right inverse](lean/ConformalDecomposition/ThreeDimMachine.lean) `machine3D` uses six derivatives and coefficients $D^{-4}N$ on the domain where $D$ (defined by `D_3D`) is nonzero. `D_3D_rescaleMap` gives the scaling factor $r^{32}$. To construct a flat model in this domain, [`fit5_perturbed`](lean/ConformalDecomposition/ThreeDimJets.lean) preserves the metric coefficients of degree below five under a fourth- and fifth-order perturbation of the inputs. Both choices extend to the order required by `rescaledOrder 6 4 32`. `realize_maps_flat3D` realizes the finite jets by smooth maps.
+
+At the common two-jet, [`base2jet_vals`](lean/ConformalDecomposition/ThreeDimBase.lean) gives the first three factors of $D$ as $4,-76800,57982058496000000$. The two choices agree through order three. [`pert_nc_jump`](lean/ConformalDecomposition/ThreeDimConformal.lean) computes a nonzero difference in the fourth factor `N_c3D`, so at least one choice has $D\ne0$. `three_dim_of_flat_jet` applies the rescaled inversion and local realization results to this choice.
+
+## Remaining questions
 
 The two manifold openness statements are auxiliary proposals. A [rank obstruction](docs/manifold_openness_plan.md) gives a paper-level counterexample to the weighted density claim at $n=a=2,d=3$. The obstruction has not been checked in Lean. The conformal specialization remains open here.
 
 ## Verification
 
-Run the following from the repository root. The eleven theorem roots below were checked against `propext`, `Classical.choice` and `Quot.sound`. The export passed Lean's paranoid and default kernels, `con-leche` and `con-ron`.
+Run the following from the repository root. The eighteen theorem roots use only `propext`, `Classical.choice` and `Quot.sound`. The export of the first eleven roots passed Lean’s paranoid and default kernels, `con-leche` and `con-ron`.
 
 ```sh
-lake build +ConformalDecomposition.LocalRealization +ConformalDecomposition.ExponentialWeights
+lake build ConformalDecomposition
 lake env lean --stdin -DwarningAsError=true <<'LEAN'
-import ConformalDecomposition.LocalRealization
-import ConformalDecomposition.ExponentialWeights
+import ConformalDecomposition
 #print axioms ConformalDecomposition.universal_local_weighted_pullbacks
 #print axioms ConformalDecomposition.universal_local_grouped_pullbacks
 #print axioms ConformalDecomposition.universal_local_nash_decomposition
@@ -50,5 +59,12 @@ import ConformalDecomposition.ExponentialWeights
 #print axioms ConformalDecomposition.exact_flat_of_high_order_jet
 #print axioms ConformalDecomposition.local_realization_of_flat_base
 #print axioms ConformalDecomposition.newton_boost_order_zero
+#print axioms ConformalDecomposition.D_3D_rescaleMap
+#print axioms ConformalDecomposition.fit5_perturbed
+#print axioms ConformalDecomposition.realize_maps_flat3D
+#print axioms ConformalDecomposition.base2jet_vals
+#print axioms ConformalDecomposition.pert_nc_jump
+#print axioms ConformalDecomposition.three_dim_of_flat_jet
+#print axioms ConformalDecomposition.three_dim_two_conformally_flat
 LEAN
 ```
