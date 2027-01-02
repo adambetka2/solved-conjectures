@@ -7,7 +7,9 @@ Proof sketch. See the [theorem statements and Lean sources](../PROOF.md).
 
 2. **Abstract harmonic-mean symmetry-gap theorem** ([HarmonicGap.lean](../lean/ClampedPlate/HarmonicGap.lean)):
    On the all-even sector, split $U = v + w$ into its $S_d$-symmetric average $v$ and mean-zero remainder $w$. For any family of nonnegative excess quadratic forms $P_i$ satisfying Cauchy–Schwarz $(P_i(v,w))^2 \le P_i[v] P_i[w]$, symmetry $P_i[v] = P[v]/d$, and orthogonality $\sum_i P_i(v,w) = 0$, every choice of weights $c_i > \phi$ satisfies
-   $$\sum_{i=1}^d c_i P_i[v + w] \ge \left(\phi + \frac{d}{\sum_{i=1}^d (c_i - \phi)^{-1}}\right) \sum_{i=1}^d P_i[v] + \phi \sum_{i=1}^d P_i[w].$$
+   ```math
+   \sum_{i=1}^d c_i P_i[v + w] \ge \left(\phi + \frac{d}{\sum_{i=1}^d (c_i - \phi)^{-1}}\right) \sum_{i=1}^d P_i[v] + \phi \sum_{i=1}^d P_i[w].
+   ```
    The harmonic-mean factor trades cross-term cancellation against the $S_d$-antisymmetric spectral gap of $w$ without losing the sharp leading order near $a = b$ (or $a = b = c$).
 
 3. **Rational multivariate Fourier boundary cascade** ([FourierEngine.lean](../lean/ClampedPlate/FourierEngine.lean), [SpectralBounds.lean](../lean/ClampedPlate/SpectralBounds.lean)):
@@ -19,7 +21,9 @@ Proof sketch. See the [theorem statements and Lean sources](../PROOF.md).
 
 4. **Unit-cube upper and lower bounds by mollified trial functions** ([TrialBound.lean](../lean/ClampedPlate/TrialBound.lean)):
    Mollifying the rescaled $C^1$ piecewise-$C^2$ product profile $\prod_{j=1}^d (1 + \cos(2\pi x_j))\mathbf{1}_{|x_j| < 1/2}$ via Jensen's inequality yields rigorous $C_c^\infty$ upper bounds matching the Fourier lower bounds:
-   $$12\pi^4 \le \Lambda_1(1,1) \le \frac{128}{9}\pi^4, \qquad 5\pi^2 \le \Lambda_{\mathrm{buck}}(1,1) \le \frac{16}{3}\pi^2, \qquad 21\pi^4 \le \Lambda_1^{(3)}(1,1,1) \le \frac{80}{3}\pi^4.$$
+   ```math
+   12\pi^4 \le \Lambda_1(1,1) \le \frac{128}{9}\pi^4, \qquad 5\pi^2 \le \Lambda_{\mathrm{buck}}(1,1) \le \frac{16}{3}\pi^2, \qquad 21\pi^4 \le \Lambda_1^{(3)}(1,1,1) \le \frac{80}{3}\pi^4.
+   ```
 
 5. **Sector assembly** ([VibratingPlate.lean](../lean/ClampedPlate/VibratingPlate.lean), [BucklingPlate.lean](../lean/ClampedPlate/BucklingPlate.lean), [VibratingCuboid.lean](../lean/ClampedPlate/VibratingCuboid.lean)):
    Combining the odd-sector bounds, the harmonic-mean symmetry-gap inequality on the all-even sector, and the unit-cube upper bounds closes the quantitative isochoric stability inequalities for all side lengths. Strict equality characterization and fixed-perimeter / fixed-surface-area optimality follow immediately from homogeneity and AM–GM.

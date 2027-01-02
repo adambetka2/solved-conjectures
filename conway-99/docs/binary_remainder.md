@@ -15,9 +15,9 @@ z\le54+q,\qquad m\le648+q .
 $$
 
 **Proof.** The eigenvalue 3 is odd. A rational space has at most the dimension of any space over $\mathbb F_2$ which contains the residues of its integral points. So $z$ is at most the dimension of the symmetric $X$ over $\mathbb F_2$ with $XA=X$ and the condition on 4-cycles. For such $X$ also $AX=X$, hence $X=AXA$ and
-$$
+```math
 X_{ii}=\sum_{a,b\sim i}X_{ab}=\sum_{a\sim i}X_{aa},
-$$
+```
 because the terms with $a\ne b$ cancel in pairs. The diagonal is therefore a vector fixed by $A$. Those vectors form the image of $A$, since $A^2=A$ modulo 2, and the image has dimension 54. The matrices with zero diagonal form $Q$.
 
 The matrix $A$ itself lies in $Q$, so $q\ge1$. This route cannot give less than 649, even if everything about $Q$ were known. To go further one needs the [version with a subspace $T$](block_tests.md#the-inequality) of the other eigenspace.

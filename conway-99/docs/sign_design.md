@@ -17,7 +17,7 @@ for a single additional column.
 
 We retain the labelling and table there. The three triangle vertices
 are $t_A,t_B,t_C$. A wing has two signed labels on each of the six
-axes $\{\infty\}\cup\mathbb F_5$. The prescribed columns are those
+axes $`\{\infty\}\cup\mathbb F_5`$. The prescribed columns are those
 of the triangle and the wings $A,B$. The remaining positions are the
 wing $C$ and the 60 exterior positions.
 
@@ -32,10 +32,10 @@ Their holes are distinct.
 
 For one new hole $y$ put $b=|v_y|$ and $N_{iy}=v_i^tv_y$. Counting
 24 disagreements on the 97 common signs gives
-$$
+```math
  b-10=(v_i)_y+(v_y)_i+2N_{iy}.
  \tag{1}
-$$
+```
 If $b$ is even the two contacts agree. An exterior $y$ then selects
 no triangle vertex and two vertices in $A$. A $y$ in $C$ selects
 $t_C$ and one vertex in $A$. Thus $N_{t_A,y}=2$ in either case, and
@@ -64,10 +64,10 @@ For an exterior position $z$ let $a_z,b_z$ be the signed incidence
 vectors of its two contacts in $A,B$ respectively. Write $t_z=+1$
 on lines $P,S,T$ of the table and $-1$ on $Q,R,U$, on both copies.
 Substituting the displayed actions gives
-$$
+```math
  Qa_z=t_z(a_z+2b_z),\qquad Qb_z=t_z(2a_z-b_z).
  \tag{2}
-$$
+```
 
 Every signed pair on distinct axes occurs exactly once as $a_z$.
 On its support the first equation determines $t_z$, and then
@@ -94,16 +94,16 @@ incidence vector in $C$, allowing two opposite signs on one axis
 at this stage. Let $Z$ be the eight exterior contacts. Subtract the
 common-neighbour equations at the two signs of each axis in $A$,
 then in $B$. The mate term cancels the adjacency indicator, giving
-$$
+```math
  \sum_{z\in Z}a_z=-b_y-c_y,\qquad
  \sum_{z\in Z}b_z=-a_y-c_y .
-$$
+```
 Consequently
-$$
+```math
  5\sum_{z\in Z}t_z b_z
  =Q\sum_{z\in Z}(2a_z-b_z)
  =t_y(-3a_y+4b_y)-Qc_y .
-$$
+```
 Reduction modulo five and (2) give $Qc_y\equiv Qb_y$. Each entry
 on either side has absolute value at most two, so this is equality
 over the integers. Hence $c_y=b_y$.
@@ -112,13 +112,13 @@ Relabel to take $y$ to the first copy of $P_0$. Write
 $a=e_\infty+e_0$, $b=e_1+e_{-1}$, so $a_y=a$, $b_y=b$ and
 $t_y=1$. The last identity gives $\sum_Z t_z b_z=-a+b$.
 Similarly $Q\sum_Z(a_z+2b_z)=5\sum_Zt_z a_z=-10a$.
-For $Z_\pm=\{z\in Z:t_z=\pm1\}$ we obtain
-$$
+For $`Z_\pm=\{z\in Z:t_z=\pm1\}`$ we obtain
+```math
  \sum_{Z_+}a_z=-a-b,\qquad \sum_{Z_-}a_z=a-b,
  \qquad
  \sum_{Z_+}b_z=-a,\qquad \sum_{Z_-}b_z=-b .
  \tag{3}
-$$
+```
 
 Adding the two common-neighbour equations at an axis in $A$ shows
 that the total unsigned counts of $A$ contacts in $Z$ are
@@ -164,18 +164,18 @@ First let $j=\infty$. The positions are both copies of $T_x,U_x$.
 Write $h_x,k_x$ for the means of $f_\infty$ on these two pairs of
 copies respectively. For a function on $\mathbb F_5$ put
 $L_r f(i)=f(i-r)+f(i+r)$. The unsigned axis counts in $A,B$ give
-$$
+```math
  L_1h+L_2k=L_2h+L_1k=0 .
-$$
+```
 Since $L_1+L_2=J-I$ is invertible and
 $(L_1-L_2)^2=5I-J$, we have $h=-k$ constant.
 If this constant is nonzero, the signs agree on every pair of
 copies. Otherwise the signs reverse on every pair. In the reversing
 case let $p_x,q_x$ be the first-copy signs on $T_x,U_x$.
 With $\Delta_r f(i)=f(i-r)-f(i+r)$, the signed axis counts give
-$$
+```math
  \Delta_1p+\Delta_2q=\Delta_2p-\Delta_1q=0 .
-$$
+```
 The operators commute and $\Delta_1^2+\Delta_2^2=J-5I$. Thus $p,q$
 are constant. Assign this reversing axis the parameter $pq$.
 
@@ -183,7 +183,7 @@ The signed relabellings above show that at any finite axis $j$
 the same dichotomy holds, with at most four reversing functions.
 All four reversing functions are given by the
 [finite-axis sign table](outer_triangles.md#a-partial-family-of-33-words)
-with independent $\alpha_j,\beta_j\in\{\pm1\}$. Indeed its two
+with independent $`\alpha_j,\beta_j\in\{\pm1\}`$. Indeed its two
 coefficient sums vanish separately in $A$ and $B$, as checked
 there, and the two signs on $U_j,T_j$ distinguish the four functions.
 Assign the parameter $\alpha_j\beta_j$.
@@ -234,9 +234,9 @@ ten-sets must be complementary since they already share $t_C$.
 Every family extending the 27 can therefore be enlarged to 33
 by filling in any missing types, parameters and mates. There are
 exactly
-$$
+```math
  6\binom52\cdot2\cdot2^3=960
-$$
+```
 such families of size 33 on the fixed labels. The factors choose
 the constant-on-copies axis, the two reversing axes, the assignment
 of opposite parameters and the three orders of the complementary
@@ -249,9 +249,9 @@ seven-element set. Take their adjacency matrix $K$ to be that of
 the Kneser graph, so two triples are adjacent when disjoint.
 Require degree 14 in each column. The binary incidence $D$ of the
 other 64 positions against these 35 triples must satisfy
-$$
+```math
  DD^t=12I+2J-K-K^2=9I+J+L ,
-$$
+```
 where $L$ joins triples meeting in one element. Indeed each triple
 has four disjoint triples, and distinct triples have one common
 disjoint triple if they meet in two elements and none otherwise.
@@ -294,7 +294,7 @@ this way, by distributing the two remaining points between them
 in the two possible ways. Exactly one of $H,H'$ must therefore
 index a chosen five-set. This would give a two-colouring of the
 Kneser graph on triples of eight points. On seven of the points,
-labelled modulo seven, the triples $\{i,i+1,i+2\}$ in steps
+labelled modulo seven, the triples $`\{i,i+1,i+2\}`$ in steps
 $i\mapsto i+3$ form an odd cycle. This is impossible.
 
 The obstruction assumes all 30 Fano columns. It leaves the general
@@ -333,12 +333,12 @@ six points not joined to it by a line form a further line. Indeed
 any line avoiding the point meets the six lines through it in six
 distinct places. Keep adding such lines. If $N$ is the resulting
 line-by-point incidence matrix, $r=N^t\mathbf1$, $d=7\mathbf1-r$,
-and $s=43-\#\{\text{lines}\}$, counting gives
-$$
+and $`s=43-\#\{\text{lines}\}`$, counting gives
+```math
  NN^t=6I+J,\qquad
  \sum_i d_i=7s,\qquad
  \sum_i d_i(d_i-1)=s(s-1).
-$$
+```
 Here $0\le s\le8$ by rank and the original size. No $d_i$ equals
 one, so $s=0$ or $s=8$ with every nonzero $d_i$ equal to two.
 
@@ -347,9 +347,9 @@ one, so $s=0$ or $s=8$ with every nonzero $d_i$ equal to two.
 In the second case put $E=6I+J-N^tN$. Its diagonal is $d$, and
 its off-diagonal entries are zero or one. Direct multiplication
 gives
-$$
+```math
  E\mathbf1=7d,\qquad E^2=6E+dd^t.
-$$
+```
 Thus $Ed=14d$, and on $d^\perp$ the eigenvalues are zero or six.
 The trace is 56, so $E$ is positive semidefinite of rank eight.
 Its nonzero columns have diagonal entry two, and their graph of
@@ -386,9 +386,9 @@ path and one on two off-path neighbours at each end. In each case
 the proposed squared norm is at most zero. Hence the graph is a
 path or has three arms of lengths $a\le b\le c$ with $a+b+c=7$.
 The Schur complement at the centre requires
-$$
+```math
  (a+1)^{-1}+(b+1)^{-1}+(c+1)^{-1}>1 ,
-$$
+```
 since the tridiagonal path Gram matrix of order $a$ has determinant
 $a+1$ by the two-term recursion. This forces $a=1$ and $b\le2$.
 
@@ -410,9 +410,9 @@ $7\mathbf1$, since they have the same squared norm. Use the
 identity if they agree already. We may therefore suppose
 $W\mathbf1=W^t\mathbf1=7\mathbf1$. Restriction to $\mathbf1^\perp$
 gives a rational matrix $T$ satisfying
-$$
+```math
  T^tGT=6G,\qquad G=I_{42}+J_{42}
-$$
+```
 in the basis $e_i-e_{43}$. The determinant of $G$ is 43.
 
 Work over the rationals with denominators prime to three, so $G$ is

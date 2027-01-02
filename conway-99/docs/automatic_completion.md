@@ -27,21 +27,21 @@ Use the notation $F,G,D,d$ and the
 [cut identities](fractional_rows.md#cuts-and-pairs), with thirteen
 fractional rows. For $U$ of size $k$ write $b_U=\sum_{i\in U}d_i$,
 $z=D\mathbf1_U$, $h_U=G\mathbf1_U-\mathbf1$ and
-$\sigma_U=\#\{j:z_j=1\}$. In particular
-$$
+$`\sigma_U=\#\{j:z_j=1\}`$. In particular
+```math
  \sigma_U\ge(67/4-2k)k-13+\|h_U\|^2,\qquad
  \mathbf1^th_U=b_U+k/2-13 .
  \tag{1}
-$$
+```
 Every set of five positions satisfies $\sigma_U\ge22$. Indeed (1)
-gives $\sigma_U\ge20.75+\|h_U\|^2$. If $\sigma_U\le21$, the
+gives $`\sigma_U\ge20.75+\|h_U\|^2`$. If $\sigma_U\le21$, the
 integer-valued left side of the earlier cut identity forces
-$\|h_U\|^2=1/4$. The vector $v=2h_U$ has squared norm one and odd
+$`\|h_U\|^2=1/4`$. The vector $v=2h_U$ has squared norm one and odd
 integral sum $s$ with $|s|\le3$. Also $Dv=2DF\mathbf1_U+z-2D\mathbf1$
 is integral with at least 21 odd entries. Thus
-$$
+```math
  49/4+2s^2=\|Dv\|^2+\|Gv\|^2\ge21 .
-$$
+```
 This excludes $|s|=1$. At $|s|=3$ use $t^2\ge|t|$ on $Dv$ and
 $t^2\ge|t|-1/4$ on $Gv$. Since their entry sums add to $29s/2$,
 we obtain $49/4+18\ge87/2-13/4$, also impossible.
@@ -56,11 +56,11 @@ divisible by seven. The same holds for any nonzero multiple modulo
 seven. Choose centered lifts with absolute values one, two, three,
 and write $a,b,c$ for their multiplicities. Powers of two permute
 the three classes cyclically. For every such lift $x$ of sum $s$,
-$$
+```math
  (49/4)x^t x+2s^2=\|Dx\|^2+\|Gx\|^2
  \ge(203/2)|s|-637/4 .
  \tag{2}
-$$
+```
 Use $t^2\ge7|t|$ on $Dx$ and $t^2\ge7|t|-49/4$ on $Gx$.
 
 We have $a+b+c=13$ and $3b+c\equiv1\bmod7$. If $c$ is the
@@ -94,9 +94,9 @@ use just the distance of each prescribed entry to the integers.
 
 At an active row with support $T$, the number of neighbours in $C$
 whose $D$ row is empty is at least
-$$
+```math
  1+\tfrac12\sum_{i\in T}(d_i-1).
-$$
+```
 Indeed $C D\mathbf1=26\mathbf1-D\mathbf1-Dd$, and every nonempty
 neighbour has size at least two. At each empty neighbour, the
 sums of $Dx$ over its own neighbours cancel since
@@ -124,12 +124,12 @@ least four by reduction modulo seven. All other rows meeting $U$
 once have size at least three. As only $14-d_e$ rows can use $e$,
 the [total contact identity](fractional_rows.md#cuts-and-pairs)
 gives
-$$
+```math
  130\ge8\sigma_U-70+5d_e+\sum_i d_i(d_i-1).
  \tag{3}
-$$
+```
 
-For $|\delta|=1$ the minimum of $49\|G_i\|^2$ is $47.25$ on $U$,
+For $|\delta|=1$ the minimum of $`49\|G_i\|^2`$ is $47.25$ on $U$,
 $75.25$ on $B$ and $54.25$ at $e$. On a unit, attaining $61.25$
 would require changing the nearest lift of the diagonal alone.
 The nearest lifts in this row have sum $-\delta/2$, since $x$
@@ -140,7 +140,7 @@ and $d_e\ge1$. With $\sigma_U\ge22$ this violates (3).
 For $|\delta|=2$ the minima are $82.25,61.25,33.25$, respectively.
 At $e$ the required increase of 28 for degree one cannot be
 obtained from the available increases of $35,21,42$. So $d_e\ge2$,
-and all units have degree at least two. Also $\|h_U\|^2\ge75.25/49$
+and all units have degree at least two. Also $`\|h_U\|^2\ge75.25/49`$
 by the fractional entries alone. Indeed they have magnitude at
 least $3/14$ on $U$, $3/7$ on $B$ and $1/7$ at $e$. Thus
 $\sigma_U\ge23$, contradicting (3).
@@ -154,14 +154,14 @@ Thus on those $j$ rows the entries against units are
 $-\eta w_i u_\ell/7$, giving $(h_U)_i=\eta w_i/7-1$. The baseline
 lower bounds on absolute values of entries of $h_U$ are $1/14$ on
 units, $1/7$ on doubles and $2/7$ at $e$. Consequently
-$$
+```math
  \|h_U\|^2\ge1/4+5j/7,\qquad
  \sigma_U\ge\max(22,21+5j/7).
-$$
+```
 Using the second bound in (3) gives $130\ge124+26j/7$, hence
 $j\le1$. Using $\sigma_U\ge22$ then requires equality, with $j=1$
 and all unit degrees at most one. But $b_U\le5$ gives
-$\|h_U\|^2\ge(11/2)^2/13$ and $\sigma_U\ge24$ by (1).
+$`\|h_U\|^2\ge(11/2)^2/13`$ and $\sigma_U\ge24$ by (1).
 
 ### Six units, four doubles and three triples
 
@@ -171,22 +171,22 @@ $(3,-1,2)$ against those signs have squared norms 49 and 70.
 The sum of $x$ is $\pm7$ by (2), since 21 is too large.
 Take it to be seven. The sum of $y$ is zero, since (2) fails
 at fourteen even for squared norm seventy. Hence
-$$
+```math
  u=1-t,\qquad w=3-t,\qquad t\in\{-1,1,3\}.
-$$
+```
 Write $m_j$ for the number of rows of size $j$ and
-$V=\|d-\mathbf1\|^2$. A pair row joins opposite labels, each
+$`V=\|d-\mathbf1\|^2`$. A pair row joins opposite labels, each
 such pair occurring at most twice. Thus
-$$
+```math
  39+V+\sum_{j\ge4}j(j-3)m_j
  =2m_2\le61-u^2-w^2-t^2.
  \tag{4}
-$$
+```
 Call $r=\mathbf1^tDx/7$. Since $d^tx=98-7r$, we have
-$$
+```math
  (d-\mathbf1)^t x=7(13-r),\qquad V\ge(13-r)^2 .
  \tag{5}
-$$
+```
 Each size-three row with positive sum is of type $BBT$ or $TTU$
 and uses positive signs. All other positive rows cost at least
 four per unit of sum divided by seven in (4), since
@@ -208,9 +208,9 @@ this type, sum the bound six on the three pair counts in each
 [zero-sum triple](fractional_rows.md#a-three-part-cut).
 The repeated class gives three possible pairs and the cross
 pairs number six. Cauchy–Schwarz gives
-$$
+```math
  6l\ge l^2/3+(2l)^2/6=l^2 .
-$$
+```
 Thus the two types together supply at most nine.
 
 For $t=3$ inequality (4) gives $V+4\max(0,r-9)\le9$.
@@ -227,9 +227,9 @@ recur either. Any further positive row could then use at most
 one positive position from $B\cup T$, plus at most three positive
 units, for a sum at most six. Hence for $r\ge10$ we must have
 $m\le8$ and
-$$
+```math
  V+4(r-8)\le17.
-$$
+```
 This fails for $r\ge13$. At $r=12$ we would have $V\le1$, which
 cannot yield the scalar product seven in (5). At $r=11$ we
 would need scalar product fourteen with $V\le5$. Five unit
@@ -239,7 +239,7 @@ At $r=10$ equality in (5) would require the integer vector
 $d-\mathbf1$ to be $3x/7$.
 
 Finally $r\le9$ would imply
-$\|d-\mathbf1-4x/7\|^2\le17-32+16=1$, while the squared
+$`\|d-\mathbf1-4x/7\|^2\le17-32+16=1`$, while the squared
 distance of $4x/7$ to the nearest integer vector is
 $(6\cdot9+4+3\cdot4)/49>1$. This excludes denominator seven.
 
@@ -252,9 +252,9 @@ thirteen signs equal by the sum condition, contrary to a pair row.
 Suppose first neither class is twice the other up to sign. Let $U$
 be the smaller, $k=|U|$. Each row hitting $U$ exactly once has size
 at least four. Thus
-$$
+```math
  130\ge8\sigma_U+\sum_{i\in U}d_i(d_i-1).
-$$
+```
 For $k=2$ use $\sigma_U\ge22-b_U$, giving at least
 $176-2\cdot20=136$. For $3\le k\le5$ use (1), giving
 $\sigma_U\ge20$. For $k=6$ it gives $\sigma_U\ge16$, so the sum of
@@ -276,7 +276,7 @@ $q\equiv1\bmod3$, impossible. For quotient five, $8\le q\le9$
 and $q\equiv2\bmod3$, forcing $q=8,k=9$ and a binary word of
 weight four, impossible.
 
-Since $\|x\|_1<n$, divisibility of the sum by $q$ and its parity
+Since $`\|x\|_1<n`$, divisibility of the sum by $q$ and its parity
 force sum zero. Indeed at quotient two, $q$ is odd and the sum even.
 Each sign has mass strictly less than $q$, so $Dx=0$. By the
 [centered kernel argument](fractional_rows.md#consequence-for-real-null-vectors)
@@ -291,15 +291,15 @@ three distinct sign classes and denominator at least eight.
 ## Denominator eight
 
 Write $F=K+\delta xx^t/8$ with $\delta=\pm1,\pm3$ and
-$|x_i|\in\{1,2,3,4\}$. As in the
+$`|x_i|\in\{1,2,3,4\}`$. As in the
 [cyclic representation](fractional_rows.md#the-small-denominators),
 $x^t x$ is eight times an odd integer and $Dx$ and $\mathbf1^t x$
 are divisible by eight. This holds for every lift of every generator.
 For a lift of squared norm $n$ and sum $s$ the analogue of (2) is
-$$
+```math
  (49/4)n+2s^2\ge116|s|-208 .
  \tag{6}
-$$
+```
 In particular at $n\le40$ the sum is zero for our lifts, and at
 $n\le88$ its magnitude is at most eight. Indeed the inequality fails
 at eight for $n=40$ and at sixteen for $n=88$, and continues to
@@ -326,9 +326,9 @@ Let $u,w,t$ be the sign sums at positions of magnitude one,
 three and two, respectively. Both $x$ and the centered lift
 of $3x$ have squared norm at most 88, for either sign at $e$.
 Thus after an overall sign choice
-$$
+```math
  u+3w+2t=4,\qquad 3u+w-2t=\pm4 .
-$$
+```
 The positive sign would imply $u+w=2$ and $t=u-1$, contrary
 to even parity of $u,t$. Hence $w=-u$ and $t=2+u$.
 
@@ -342,16 +342,16 @@ least 47 such rows by the
 exceeding the cost 130. The bound $|u|\le b\le4$ excludes larger
 values. If $u=0$ then $t=2$ and $h_B$ has twelve half entries,
 on $O$ and $B$. Thus $\sigma_B\ge25$ by (1), impossible since
-$$
+```math
  98=\|Dv\|^2+\|Gv\|^2\ge4\sigma_B.
-$$
+```
 
 We are left with $|u|=2$. Counting opposite pairs as in (4) gives
-$$
+```math
  39+V+\sum_{j\ge4}j(j-3)m_j
  \le (8-b)^2+b^2+16-2u^2-t^2 .
  \tag{7}
-$$
+```
 This excludes $u=2,t=4$ and leaves $u=-2,t=0$. At $b=4$ we have
 $V\le1$. The row at $e$ has eight half entries off its diagonal,
 so $d_e\ge2$ and all other degrees are one. On $B$ a row of $G$
@@ -372,9 +372,9 @@ In the second case there are two possible triples, each of which
 occurs at most twice by the same upper bound. Thus $e$ uses at
 least $6-d_e$ rows of size at least four, since it is in no pair.
 But (7) would then require
-$$
+```math
  (d_e-1)^2+4(6-d_e)\le9 ,
-$$
+```
 whose left side is at least sixteen.
 
 ### Twelve odd positions
@@ -386,14 +386,14 @@ change of generator. The squared norm $16+8b$ requires $b$ odd.
 Write $u,w$ for the sign sums at the units and on $B$.
 
 All odd rows of $D$ must use $e$, so $m_3\le14-d_e$. Thus
-$$
+```math
  \begin{aligned}
   (12-b)^2+b^2-u^2-w^2
   &\ge2m_2=39+V+\sum_{j\ge4}j(j-3)m_j\\
   &\ge39+V+\tfrac12\left(130-\sum d_i(d_i-1)-3(14-d_e)\right)\\
   &=83+\tfrac32d_e+\tfrac12\sum_i(d_i-1)(d_i-2).
  \end{aligned}
-$$
+```
 This excludes $b=5$. For $b=3$ we have $u+3w+2=0$ by (6).
 The displayed bound forces $w=-1,u=1$, and $2m_2\le88$.
 
@@ -408,9 +408,9 @@ all further contacts to distinct pairs in $B$ on that row.
 The total of the three pair counts in $B$ is at most seven
 by (3), since two of them are opposite pairs. If $P\le4$ counts
 pair rows in $B$, then
-$$
+```math
  42-b_B\le2P+6+(49-V)/4+7-P\le 29.25-V/4.
-$$
+```
 This requires $b_B-V/4\ge12.75$, whereas each of the three
 positions contributes at most two.
 
@@ -418,7 +418,7 @@ For $b=1$ the sum of $x$ is zero by (6) and each sign has mass
 eight. A nonzero entry of $Dx$ therefore requires one entire
 sign set with no position of the other sign, so there is at most
 one such row per sign. The quarter entries at $e$ imply $d_e\ge1$.
-For $|\delta|=1$ the minimum of $64\|G_i\|^2$ on units is 32,
+For $|\delta|=1$ the minimum of $`64\|G_i\|^2`$ on units is 32,
 and on the triple position it is 112. For $|\delta|=3$ these
 minima are 96 and 16. Thus each active row has an empty neighbour
 by the bound in the two-class argument, since each sign has at
@@ -448,16 +448,16 @@ Multiplication by two cyclically permutes the classes.
 Reduction modulo three gives the lift $y$ with signs of the first
 and third classes, reversed signs on the second and zero at $e$.
 As in the [denominator-six argument](fractional_rows.md#denominator-six),
-the sum is zero, so $u-v+w=0$. We have $\|Dy\|^2\le147$.
+the sum is zero, so $u-v+w=0$. We have $`\|Dy\|^2\le147`$.
 Every triple avoiding $e$ contributes nine to this squared norm,
 since all three signs in it must agree. Also $d_e\ge2$ by twelve
 thirds and the half-integral diagonal in $G$. Thus
 $m_3\le16+14-d_e$. The same pair bound as for twelve odd positions
 gives
-$$
+```math
  a^2+b^2+c^2-u^2-v^2-w^2\ge2m_2
  \ge 59+\tfrac32d_e+\tfrac12\sum_i(d_i-1)(d_i-2)\ge62 .
-$$
+```
 
 Choose $c$ minimal. We have
 $n=x^tx=21+3b+15c\equiv0\bmod9$, giving $b+2c\equiv2\bmod3$.
@@ -466,9 +466,9 @@ congruence requires $b=4$ or seven, neither reaching 62.
 At $c=1$ the minimum and congruence give $b=3,6,9$, with $b=6$
 excluded by the same bound. At $c=0$ we have $b=2,5,8,11$.
 As in (6) the sum $s$ satisfies
-$$
+```math
  (49/4)n+2s^2\ge(261/2)|s|-1053/4 .
-$$
+```
 For $n\le54$ this excludes any nonzero multiple of nine between
 $-\sqrt{13n}$ and $\sqrt{13n}$ by checking magnitudes nine and
 twenty-seven. In particular odd $n\le54$ is impossible. This leaves
@@ -487,9 +487,9 @@ five per $A,e$ pair and three per $A,f$ pair to allow for overlap.
 Additionally each row with $e$ but neither $A$ nor $f$ costs
 at least three. By the pair bound of three, at least $5-d_e$ such
 rows occur. Thus
-$$
+```math
  L\ge8\sigma_A+3(14-d_f)-48+3(5-d_e).
-$$
+```
 Adding the degree costs gives
 $130\ge136+38-48+11=137$. Here $\sigma_A\ge22-b_A$ and
 $8\sigma_A+\sum_{i\in A}d_i(d_i-1)\ge136$ as before.
@@ -503,7 +503,7 @@ most one per sign by the overlap bound of two. A positive row
 needs $e$ and at least two positive units.
 
 Write $F=K+\delta xx^t/9$ with $|\delta|=1,2,4$.
-Every unit degree is at least two. The minimum of $81\|G_i\|^2$
+Every unit degree is at least two. The minimum of $`81\|G_i\|^2`$
 on a unit is respectively $47.25,119.25,110.25$. In the first
 case the increase to $101.25$ would have to be 54. The available
 increases are 63 at the other units, 45 at doubles, 27 at $e$
@@ -553,20 +553,20 @@ Put $b=k-t\ge1$. A row with a singleton contact in $B$ or $T$
 has size at least three. A row counted for both requires at least
 four positions, since its one label in $B$ cannot cancel two units.
 If $r$ counts those rows, then
-$$
+```math
  L\ge3\sigma_B+3\sigma_T+2r,\qquad
  \sigma_B+\sigma_T\le14b+2r .
  \tag{8}
-$$
+```
 The second bound holds since any row counted once must use a double.
 
 In particular $t\le3$. If $t=5$ then $b=1$ and
 $L\ge4(16+22)-14>130$. If $t=4$ then $b\le2$. Put
 $z=\sum_{i\in T}d_i$. By (1),
-$$
+```math
  4\sigma_T+\sum_{i\in T}d_i(d_i-1)
  \ge124-9z+4(z+2)^2/13+z^2/4>97 .
-$$
+```
 This contradicts $4\sigma_B-14b\ge36$ and (8).
 Moreover if $k\le5$ and $t=3$ then $k\ge4$ and
 $\sigma_B\ge22$. The three-position bound
@@ -586,24 +586,24 @@ For $t=1$ the lower bound on $L+\sum d_i(d_i-1)$ is at least
 $3\cdot16+8(14-d_i)+d_i(d_i-1)\ge140$.
 For $t=2$, writing $j$ for the other position, use
 $\sigma_T\ge22-d_i-d_j$. This gives at least
-$$
+```math
  3\cdot16+66-3(d_i+d_j)+5(11-d_i)+
  d_i(d_i-1)+d_j(d_j-1)>130.
-$$
+```
 For $t=3$ the bound $\sigma_T\ge20$ gives at least
 $3(16+20)+5(8-d_i)+d_i(d_i-1)\ge139$.
 Thus every label in $T$ has magnitude three or four.
 
 Write $c$ for the number of threes and $f$ for the number of fours.
-For this lift of squared norm $n$ and mass $m=\|x\|_1$,
-$$
+For this lift of squared norm $n$ and mass $`m=\|x\|_1`$,
+```math
  n=13+3k+5c+12f\le67,\qquad m=13+k+c+2f\le25 .
-$$
+```
 The standard sum inequality forces $\mathbf1^t x=0$. Otherwise
 $z=|\mathbf1^t x|/q$ satisfies $1\le z\le3$ and
-$$
+```math
  (49/4)n\ge q^2(29z/2-13/4-2z^2)\ge925 ,
-$$
+```
 which is impossible. In particular $n$ and $m$ are even.
 
 In fact $m<2q$. A violation requires $10\le q\le12$.
@@ -638,10 +638,10 @@ signed imbalance. Let $M$ be four times the number of unordered
 pairs of positions with opposite labels, so its contribution from
 this class is $k^2-s^2$ unless the label has order two, when the
 contribution is $2k(k-1)$. Then
-$$
+```math
  2m_2\le M,\qquad 3m_3+2M\ge208 .
  \tag{9}
-$$
+```
 Indeed $3m_3=182-\mathbf1^td-2m_2-\sum_{j\ge4}jm_j$ and
 $\sum_{j\ge4}jm_j\le2m_2-39-V$ by (4) of the
 [pair bounds](fractional_rows.md#cuts-and-pairs).
@@ -691,22 +691,22 @@ label. Let $m_*$ count those triples. For either sign with counts
 $a,b,c$ in the classes, let $l$ count the corresponding triples.
 When the counts are positive, sum the bound six on their pair
 counts and use Cauchy–Schwarz to obtain
-$$
+```math
  6l\ge l^2\left(\frac1{ab}+\frac1{bc}+\frac1{ca}\right),
  \qquad 3l\le\frac{18abc}{a+b+c}\le\frac23(a+b+c)^2.
-$$
+```
 The last inequality also holds for a zero count. Summing both
 signs gives
-$$
+```math
  3m_*\le(169+(s_1+s_2+s_3)^2)/3
  \le169/3+\sum s_i^2 .
  \tag{10}
-$$
+```
 If no class were twice another up to sign, all triples would be
 of this form. But then
-$$
+```math
  3m_3+2M\le169/3+2\sum k_i^2\le169/3+146<208,
-$$
+```
 contradicting (9).
 
 ### The resulting lift
@@ -755,9 +755,9 @@ units is $P=2+s_1^2/4$, so $l\le3P$. Also
 $6l\ge l^2/P+4l^2/12$ by the same triple pair bounds. These give
 $3l-s_1^2\le23$ for $|s_1|=0,2,4$ respectively by using $l\le6,9,12$.
 Hence by (10),
-$$
+```math
  3m_3+2M\le169/3+2(16+9+36)+23<208.
-$$
+```
 This concludes the three-class case.
 
 ## A class of six
@@ -769,10 +769,10 @@ has support at least eight. Take its coefficients to be units.
 Let $B$ be the remaining seven positions, with $b$ doubles forming
 a set $P$ and $t=7-b$ other positions forming $T$. Then $t\ge2$.
 Put $R=\sum_{j\ge4}m_j$. We use
-$$
+```math
  V+4R\le M-39,\qquad \sigma_B\ge7.
  \tag{11}
-$$
+```
 In applying (11), a group of $k$ positions in one sign class
 contributes at most $4\lfloor k^2/4\rfloor$ to $M$, except that
 three order-two positions can contribute twelve. Thus the seven
@@ -784,10 +784,10 @@ extra four once. In particular $M\le60$ and $R\le5$.
 
 A triple meeting $B$ once must contain a double, so $b>0$. If
 $b=1$ the nested contact argument of (8) gives
-$$
+```math
  7+16\le\sigma_B+\sigma_T\le14-b_P+2R,\qquad
  b_P=\sum_{i\in P}d_i .
-$$
+```
 Thus $R=5$ and $V\le1$. This already implies $\sigma_T\ge17$
 by (1), since $b_T\le7$. Hence $b_P=0$ and all other degrees are
 one. But then $b_B=6$ gives $\sigma_B\ge8$, impossible.
@@ -805,9 +805,9 @@ If the doubles have opposite signs the second type is impossible.
 For a given double, with $l$ such triples and $a,c$ available
 units and third positions respectively, Cauchy on the pair counts
 gives
-$$
+```math
  l\le 6ac/(1+a+c)\le 3(a+c)/2 .
-$$
+```
 Adding both signs gives at most fifteen triples since at most four
 positions of $T$ have magnitude three. But $\sigma_T\ge22$ and
 $R\le4$.
@@ -829,10 +829,10 @@ Let $H_0\subseteq T$ be the positions of magnitude at least five
 in centered representatives and put $h=|H_0|$. If $h>0$, any
 triple selecting $H_0$ once also uses a position of $T\setminus H_0$.
 Hence
-$$
+```math
  \sigma_{H_0}\le3h(t-h)+R .
  \tag{12}
-$$
+```
 If $t\le3$ and $h=1$, the position $i$ there requires
 $R\ge8-d_i$. Thus $M-39\ge4(8-d_i)+(d_i-1)^2\ge24$,
 contradicting (11). If $h=2$ and $t\le4$, (12) and (3) of the
@@ -850,9 +850,9 @@ two and one in signs on each of $P$ and $T\setminus H_0$.
 All three positions of magnitude $c$ must occur with $i$ in
 a triple, since otherwise $R\ge8-d_i$, already excluded.
 Writing $z=x_i$, we have
-$$
+```math
  z+c,\ z-c\ \in\{\pm1,\pm2\}\pmod q .
-$$
+```
 Hence $q\le2c+4\le12$ by subtraction and $5\le|z|\le6$.
 If $c=4$, then $q$ must divide $18+3c^2+z^2=91$ or 102,
 impossible for $10\le q\le12$.
@@ -902,22 +902,22 @@ For each support $U$ of a row of $D$, the vector $F\mathbf1_U$
 is integral. As in the three-position estimate, each entry of
 $G\mathbf1_U$ is integral outside $U$ and half integral on $U$.
 Its squared norm is therefore at least $b_U+|U|/4$, giving
-$$
+```math
  \sum_{i<j\in U}N_{ij}\le 2\binom{|U|}2 .
-$$
+```
 Summing over the rows gives $\sum_{i<j}N_{ij}^2\le2\sum_{i<j}N_{ij}$.
 But $\sum_{i<j}N_{ij}=156-D_2/2$ by the contact identity. Thus
-$$
+```math
  \sum_{i<j}(2-N_{ij})^2\le D_2,\qquad
  \mathop{\mathrm{tr}}G^4\le3D_2+b/2+13/16 .
  \tag{13}
-$$
+```
 Now $D_2=V+2b-13\le2b$ and $b\le26$ by Cauchy–Schwarz.
 A centered null vector would give eigenvalue $49/4$ of $G^2$.
 The remaining twelve eigenvalues sum to $b-9$, whence
-$$
+```math
  (49/4)^2+(b-9)^2/12\le 13b/2+13/16 .
-$$
+```
 This fails even at $b=26$ and the difference of the two sides
 is decreasing up to that point. Hence the row quotient of
 $E=(D;\mathbf1^t)$ from the
@@ -939,9 +939,9 @@ weight and any two words overlap evenly by self-orthogonality.
 For dimension $r$ the total weight is $14\cdot2^{r-1}$, so $r\le3$.
 At $r=3$ every nonzero word has weight eight. For $B=2F\bmod2$
 the diagonal equation $4F^2+4F\equiv0\bmod4$ forces
-$$
+```math
  \mathop{\mathrm{wt}}(B_i)\equiv 2B_{ii}\pmod4.
-$$
+```
 This would make $B$ alternating of rank three, impossible.
 
 At $r=2$ the three nonzero weights sum to 28, so they are
@@ -949,16 +949,16 @@ $8,8,12$ or $8,10,10$. The three classes of equal nonzero labels
 have sizes complementary to the three weights in fourteen, since
 each nonzero binary character kills exactly one nonzero label.
 For a weight-eight support $U$, $z=D\mathbf1_U$ is even and
-$$
+```math
  \sum z_j(z_j-2)=8-\|h_U\|^2,\qquad h_U=G\mathbf1_U-\mathbf1 .
-$$
+```
 Each class size is even and $U$ is a union of classes. Thus
 $h_U$ has half entries precisely on $U$, so $z$ has no entry four
 or larger. In particular
-$$
+```math
  \|h_U\|^2=8,\qquad \mathbf1^th_U=b_U-10 .
  \tag{14}
-$$
+```
 
 ### The weights eight, eight and twelve
 
@@ -969,9 +969,9 @@ squared norm of $G_i$ is two on $X,Y$ and three on $Z$. Write
 $\alpha,\beta,\gamma$ for the sums of the excesses on $X,Y,Z$
 respectively. Let $F(P,Q)$ denote the sum on a rectangular block.
 On each class $P$,
-$$
+```math
  F(P,P)\le \sum_{i\in P}\text{excess}_i.
-$$
+```
 Indeed an integral off-diagonal entry $a$ costs $a^2\ge a$ in the
 row excess, while a diagonal entry costs $a(a+1)\ge a$, with equality
 only when $a=0$. On $Z$ the reverse bound $F(Z,Z)\ge-2-\gamma$
@@ -982,9 +982,9 @@ Take $U=X\cup Z$. Then $\sum h_U=8+\alpha+\gamma$. Outside $X$
 the squared norm is at most $8-6/4$, and two entries there are
 halves. Thus the sum outside $X$ is at most seven. Summing on $X$
 gives
-$$
+```math
  F(X,Z)\ge 4+\alpha+\gamma-F(X,X)\ge4+\gamma .
-$$
+```
 The same holds for $Y$. Yet $F(X,Z)+F(Y,Z)=6+\gamma-F(Z,Z)
 \le8+2\gamma$. All inequalities are equalities, forcing trace
 $-2$ on $F$, contrary to divisibility by seven.
@@ -1029,9 +1029,9 @@ integral, supported on $Z$. Its fractional part is that of
 $6/4-(n_i+n_j)/2$ for the two counts of negatives. Hence the
 counts have opposite parity. Interchanging $X,Y$ if necessary,
 we have the following necessary form.
-$$
+```math
  F_{XX}=J/2-P,\qquad F_{YY}=J/2-I,\qquad F_{XY}=0,
-$$
+```
 where $P$ is a perfect matching. The rows of $F_{XZ},F_{YZ}$ have
 one and two negative halves respectively. Every column across
 the two blocks together has exactly two negative halves, since
@@ -1046,23 +1046,23 @@ marks at $z$. There are $2-t_z$ marks from $Y$ at $z$.
 Set $N=D^tD$ and use subscripts such as $N_{xZ}$ for sums over
 a class. Since $d_z=2+w_z$, direct multiplication in
 $N=12I+2J-F^2-F$ gives
-$$
+```math
 \begin{aligned}
  N_{xz}&=1+(t_z-w_z)/2+[p(x)=z]-[p(Px)=z]+W_{p(x),z},\\
  N_{xY}&=6+t_{p(x)},\qquad N_{xZ}=8-e+w_{p(x)},\\
  N_{Xz}&=4+2t_z-2w_z+\sum_{v\sim z}t_v,\qquad
  N_{Yz}=8-2t_z-\sum_{v\sim z}t_v .
 \end{aligned}
-$$
+```
 In particular $w_z\equiv t_z\bmod2$. Every row of $D$ selects zero
 or two positions in $U$ by (14). Its counts on $X,Y,Z$ have equal
 parity by the three binary words. Thus a row with one $X$ and
 one $Y$ uses at least one $Z$, giving $N_{xZ}\ge N_{xY}$.
 Summing the differences gives
-$$
+```math
  0\le \sum_{x\in X}(N_{xZ}-N_{xY})
  = 8-\sum_z t_z^2-\sum_z(2-t_z)w_z\le0 .
-$$
+```
 For the last inequality use $\sum t_z=4$ and $w_z\ge1$ at $t_z=1$.
 Equality forces $w_z=0$ at $t_z=0$ and $w_z=1$ at $t_z=1$.
 Every row containing $X$ is either a pair in $X$ or a triple with
@@ -1093,11 +1093,11 @@ Call a row active if it meets $U$. The number of active rows
 containing $z$ is $(N_{Xz}+N_{Yz})/2=6-w_z$. The total number of
 rows containing $z$ is $12-w_z$. Thus each $z$ occurs in six
 inactive rows. Also
-$$
+```math
  \sum_{v\in Z\setminus\{z\}} N_{zv}
  =26-(Fd)_z-N_{Xz}-N_{Yz}
  =8+t_z-\sum_{v\sim z}w_v=8.
-$$
+```
 The two active rows using both isolates supply two of these
 contacts at each isolate. Every nonempty inactive row has even
 size, so every inactive row at an isolate must be a pair.
@@ -1109,9 +1109,9 @@ inactive rows are pairs.
 There are $(112-b_U)/2=46$ active rows, of which
 $\sum_{x\in X}N_{xY}=28$ are triples. Together the rows of $D$
 therefore have counts
-$$
+```math
  (m_0,m_2,m_3,m_4)=(22,32,28,3).
-$$
+```
 
 ## What remains
 
@@ -1126,11 +1126,11 @@ pairs, $M$, lies between 40 and 52. By (9) and (11) at least
 35 rows of $D$ have size three and at most three have size greater
 than three.
 
-For fourteen fractional rows, write $V=\|d-\mathbf1\|^2$ as before.
+For fourteen fractional rows, write $`V=\|d-\mathbf1\|^2`$ as before.
 The same row count gives only
-$$
+```math
  2m_2=14+V+\sum_{j\ge4} j(j-3)m_j .
-$$
+```
 Indeed $\sum a_j=196-\sum d_i$ and
 $\sum a_j(a_j-2)=168-\sum d_i(d_i-1)$.
 The cyclicity and rank arguments for thirteen rows use the stronger

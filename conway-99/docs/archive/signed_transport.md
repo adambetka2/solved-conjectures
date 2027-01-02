@@ -32,7 +32,7 @@ Put $W=B^t$. Each edge belongs to one triangle, so the seven triangles through a
 ```
 For a nonneighbor the two paths around the square run either both forward, both backward, or through one common source and one common sink. Adjacent pairs use the unique triangle. Summing gives $|P|=|Q|=21$.
 
-Fix $y\in P$. Write i and o for the numbers of incoming and outgoing edges at y within P, and j and k for those from and to Q. The entries at $(x,y)$ of $B^3,B^2 W,W^2 B,W^3$ are $2i,2o,2+2j,2k$. Write $t=(BWB)_{xy}$ and $u=(BWW)_{xy}$. In a three-step word the first two letters commute at x. Using $A=B+W$ and $A^2=12I-A+2J$, expand $BA^2, WA^2,A^2W$ at $(x,y)$ to obtain
+Fix $y\in P$. Write i and o for the numbers of incoming and outgoing edges at y within P, and j and k for those from and to Q. The entries at $(x,y)$ of $B^3,B^2 W,W^2 B,W^3$ are $2i,2o,2+2j,2k$. Write $`t=(BWB)_{xy}`$ and $`u=(BWW)_{xy}`$. In a three-step word the first two letters commute at x. Using $A=B+W$ and $A^2=12I-A+2J$, expand $BA^2, WA^2,A^2W$ at $(x,y)$ to obtain
 ```math
  2i+2o+t+u=12,\quad 2k+2+2j+t+u=14,\quad 2k+2o+2u=14.
 ```

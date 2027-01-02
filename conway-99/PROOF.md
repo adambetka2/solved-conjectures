@@ -91,9 +91,9 @@ The [binary identity](lean/Conway99/BoundaryTurnBalance.lean) is $2m+2\delta+\ma
 Fix a triangle. Its 36 exterior neighbors and the remaining 60 vertices determine the [active squares](docs/boundary_turns.md#a-graph-at-a-triangle). Let $K$ consist of binary dependencies supported there, with **all** turning equations imposed. Let $P$ consist of perimeters from edge weights supported on edges meeting the triangle or its 36 neighbors, with zero perimeter on inactive squares.
 
 **Already in Lean.** [boundaryTurn_active_perimeters and boundaryTurn_quotient_bound](lean/Conway99/BoundaryTurnPerimeters.lean) give
-$$
+```math
 \dim P\le92,\qquad 2m+2\delta\le800+\dim(K/P).
-$$
+```
 **Missing.** Bound the quotient at one triangle. The 92 controls only the specified image $P$. It gives no cap of 92 on $K$ or $K/P$. Try to recover the remaining classes from [exterior square readings](docs/boundary_turns.md#reading-only-exterior-squares), accounting for both the rank of the readings and their kernel.
 
 Each row below is an independent sufficient condition. Lean proves the implications. The dimension estimates in the two right columns remain open. A dash means no threshold is being used here.
@@ -160,12 +160,12 @@ These gaps are open. Only the specified scalar methods above have the stated imp
 
 For the [weighted sum of projected square, triangle and tip operators](docs/mixed_test.md#higher-traces) $F$, put $\Delta=(2573/4900000)\mathop{\mathrm{tr}}(F^3)-\mathop{\mathrm{tr}}(F^2)$ and $T=\mathop{\mathrm{tr}}(F^4)$. [`tip_fourth_pos`, `residual_endpoint` and `residual_target`](lean/Conway99/MarkResidual.lean) give $T>0$, require $\Delta^2/T<191/200$ at $m=716$ and give $m\le550$ if $\Delta^2/T\ge166$. No such uniform lower bound on the ratio has been proved.
 
-[`mark_endpoint`](lean/Conway99/MarkResidual.lean) gives a test on a single matrix. Write $H$ for the [zero-diagonal mixed subspace perpendicular to mixed extended squares](docs/mixed_test.md#tests-on-subspaces). If $m=716$ then every nonzero $X\in H$ satisfies $\|X-(2573/4900000)FX\|^2<(191/200)\|X\|^2$. A violating matrix in every hypothetical graph would give 715. [`mark_subspace`](lean/Conway99/MarkResidual.lean) gives a dimension bound from the same error on a subspace.
+[`mark_endpoint`](lean/Conway99/MarkResidual.lean) gives a test on a single matrix. Write $H$ for the [zero-diagonal mixed subspace perpendicular to mixed extended squares](docs/mixed_test.md#tests-on-subspaces). If $m=716$ then every nonzero $X\in H$ satisfies $`\|X-(2573/4900000)FX\|^2<(191/200)\|X\|^2`$. A violating matrix in every hypothetical graph would give 715. [`mark_subspace`](lean/Conway99/MarkResidual.lean) gives a dimension bound from the same error on a subspace.
 
 For a thin matrix $B$, the [Schur calculation](docs/derivations/higher_moments.md) controls the combined energy of the two nonedge projections of $ABA$. A bound on their sum does not bound the opposed part sharply without a lower bound on the equal-diagonal part. Another loss comes from discarding the off-diagonal block. For an orthogonal projector $P$ and a self-adjoint operator $K$,
-$$
+```math
 \|PK(I-P)\|_F^2=\mathop{\mathrm{tr}}(PK^2)-\mathop{\mathrm{tr}}((PKP)^2).
-$$
+```
 Both off-diagonal blocks contribute twice this quantity in total.
 
 The [fourth-moment calculation](docs/derivations/spectral_defect.md) separates parallel walks arriving at a dart and its reverse. The product of the two counts needs separate control. In the [cubic calculation](docs/derivations/higher_order_rank.md), [`hm_cubic_identity`](lean/Conway99/TauCubicSplit.lean) rewrites a cubic trace using the averaged reflection and a correction term. The identity alone gives no upper estimate on that trace. The numerical examples in the linked derivations are diagnostics outside Lean.
@@ -182,9 +182,9 @@ The [rank classification](docs/derivations/minimum_rank.md#classification-at-ran
 The [edge circulation construction](docs/derivations/edge_circulations.md#removing-columns-by-edge-circulations) allows edge entries in representatives of the same quotient. Every class then admits a representative vanishing on any prescribed triangle. If $m\ge551$, at least 312 independent classes admit representatives vanishing on any two triangles through one vertex. A nonzero class has a representative of [real mixed block rank at most 26](docs/derivations/edge_circulations.md#consequences-for-real-representatives) with those zeros. [Rank one is impossible](docs/derivations/edge_circulations.md#a-lower-limit-on-rank-with-free-edge-entries). In the other direction, $m\le449$ forces at least $134+g$ independent [negative blocks](docs/derivations/restricted_periods.md#five-zero-columns-of-the-lift) with extended lifts vanishing on the five columns, where $g$ counts grids.
 
 The [period calculation](docs/derivations/restricted_periods.md#removing-columns-of-periods) gives a separate test on **any** two triangles through one vertex. Write $q$ for the dimension of period classes admitting a representative with those columns zero after adding centered shifts supported initially on the diagonal and edges. Then
-$$
+```math
  298+q-k\le m\le301+q-k .
-$$
+```
 Thus $152+k\le q\le249+k$ would suffice for the target interval. Both inequalities on $q$ remain open.
 
 At **every root**, [the 1008 squares that meet its closed neighborhood](docs/derivations/root_compression.md#testing-only-at-the-boundary) give at least 808 independent equations even on a restricted space of forms. The full rank target is $1529$ to $1629$.
@@ -257,7 +257,7 @@ At $d=14$ the coefficient condition is $170b=2$. Over $\mathbb F_2$, [`face_bina
 
 For any symmetric $W$, [`face_perimeter_closed`](lean/Conway99/FaceGradient.lean) gives $AY-YA=\nabla_F(2r(W))$ for $Y=AW+WA+W-2\mathop{\mathrm{diag}}(r(W))$. When $W$ vanishes off the edges, [`face_complex`](lean/Conway99/FaceComplex.lean) also gives the face conditions on $Y$.
 
-For $(99,14,1,2)$ restrict to binary face matrices that vanish on edges and commute with $A$. [`face_balance_section`, `face_row_range` and `face_row_rank`](lean/Conway99/FaceBalance.lean) give a section of the row sum map onto $\{f:Af=0,\ \sum_i f_i=0\}$, a space of dimension 44. The subspace with zero row sums has dimension $m_2+67$ by [`face_centered_rank`](lean/Conway99/FaceBalance.lean), where $m_2$ is the binary dimension of the signed square equations.
+For $(99,14,1,2)$ restrict to binary face matrices that vanish on edges and commute with $A$. [`face_balance_section`, `face_row_range` and `face_row_rank`](lean/Conway99/FaceBalance.lean) give a section of the row sum map onto $`\{f:Af=0,\ \sum_i f_i=0\}`$, a space of dimension 44. The subspace with zero row sums has dimension $m_2+67$ by [`face_centered_rank`](lean/Conway99/FaceBalance.lean), where $m_2$ is the binary dimension of the signed square equations.
 
 For every $s\ge0$, [`face_rows_power`](lean/Conway99/FaceReduction.lean) determines the row sums of commuting face matrices vanishing on edges over $\mathbb Z/2^{s+1}$. A vector $g$ occurs exactly when
 
@@ -270,7 +270,7 @@ Here $2^s f_i$ uses the additive embedding of $\mathbb F_2$ into $\mathbb Z/2^{s
 
 ### Diagonal exchange
 
-For $(99,14,1,2)$ let $\sigma$ exchange the diagonal values of each square on symmetric matrices supported on nonedges. By [`exchange_entry`](lean/Conway99/BalancedExchange.lean), $(\sigma X)_{ij}=X_{uv}$ on every square $iujv$. The sign projection is $P_-=(1-\sigma)/2$ on this domain. The [rational test space](lean/Conway99/BalancedExchange.lean) is
+For $(99,14,1,2)$ let $\sigma$ exchange the diagonal values of each square on symmetric matrices supported on nonedges. By [`exchange_entry`](lean/Conway99/BalancedExchange.lean), $`(\sigma X)_{ij}=X_{uv}`$ on every square $iujv$. The sign projection is $P_-=(1-\sigma)/2$ on this domain. The [rational test space](lean/Conway99/BalancedExchange.lean) is
 
 $$
 W_3=\{X\in\mathbb Q^{V\times V}:X=X^\top,\ X_{ii}=0,\ X_{ij}=0\text{ on edges},\ AX=XA=3X\}.
@@ -290,13 +290,13 @@ B^\top=P_F R P_E L P_F,\qquad
 C=B\circ B^\top .
 $$
 
-The coefficient in row $(i,j)$ and column $(u,v)$ of $B$ is $(B(E_{uv}))_{ij}$ for the matrix unit $E_{uv}$. Both factors belong to the Jaeger algebra by [`square_words`](lean/Conway99/SquareSchur.lean). The [`square_schur_transpose` and `square_opposite_entry`](lean/Conway99/SquareSchur.lean) identities give $C_{ij,uv}=1$ exactly when $iujv$ is a square, with zero elsewhere. Thus [`square_opposite_value`](lean/Conway99/SquareSchur.lean) gives $(CX)_{ij}=X_{uv}+X_{vu}$ on that square. In particular $C=2\sigma$ on symmetric nonedge arrays.
+The coefficient in row $(i,j)$ and column $(u,v)$ of $B$ is $`(B(E_{uv}))_{ij}`$ for the matrix unit $`E_{uv}`$. Both factors belong to the Jaeger algebra by [`square_words`](lean/Conway99/SquareSchur.lean). The [`square_schur_transpose` and `square_opposite_entry`](lean/Conway99/SquareSchur.lean) identities give $C_{ij,uv}=1$ exactly when $iujv$ is a square, with zero elsewhere. Thus [`square_opposite_value`](lean/Conway99/SquareSchur.lean) gives $`(CX)_{ij}=X_{uv}+X_{vu}`$ on that square. In particular $C=2\sigma$ on symmetric nonedge arrays.
 
 On all rational arrays, [`square_schur_projection` and `square_schur_closure`](lean/Conway99/SquareSchur.lean) give $8P_-=C^2-2C$, $C\notin\mathcal J_4(\mathbb Q)$ and $P_-,1-2P_-\in\mathbb Q[C]$.
 
 ### Prism moments
 
-For $(99,14,1,2)$ let $M$ be the [incidence matrix of squares against triangles](docs/face_complex.md#reading-prisms-without-finding-any-prisms) over $\mathbb Q$, with $M_{F,L}=1$ if $F$ and $L$ share two vertices and zero otherwise. Let $N$ have rows indexed by unordered nonedges. Its entry at $\{i,j\},L$ is one if one endpoint lies on $L$ and the other has no neighbor in $L$, and zero otherwise.
+For $(99,14,1,2)$ let $M$ be the [incidence matrix of squares against triangles](docs/face_complex.md#reading-prisms-without-finding-any-prisms) over $\mathbb Q$, with $M_{F,L}=1$ if $F$ and $L$ share two vertices and zero otherwise. Let $N$ have rows indexed by unordered nonedges. Its entry at $`\{i,j\},L`$ is one if one endpoint lies on $L$ and the other has no neighbor in $L$, and zero otherwise.
 
 The integer matrices $T,W$ have rows indexed by ordered pairs. They vanish on the diagonal and edges. For a nonedge with one endpoint on $L$, $T$ records whether the other endpoint has a neighbor in $L$ and $W$ records whether it has none. Both are zero when neither endpoint lies on $L$. By [`incidence_gram`](lean/Conway99/PairMoment.lean) and [`nonedge_gram`](lean/Conway99/ComplementMoment.lean),
 
@@ -333,7 +333,7 @@ The coefficient is one at $(99,14,1,2)$ and zero at $(243,22,1,2)$ by [`ternary_
 
 For $(99,14,1,2)$ let $f:V\to\mathbb F_3$, $D_f=\mathop{\mathrm{diag}}(f)$ and $X_f=(f_i+f_j)_{ij}-AD_fA+AD_f+D_fA$. For arbitrary labels, [`ternary_square_kernel` and `ternary_square_injective`](lean/Conway99/TernarySquares.lean) give $X_f=X_g$ exactly when $f-g$ is constant.
 
-If $f$ sums to zero on every triangle, [`ternary_square_entries`, `ternary_square_value` and `ternary_square_equation`](lean/Conway99/TernarySquares.lean) give a symmetric matrix vanishing on the diagonal and edges, with $(X_f)_{ij}=f_i+f_j-f_u-f_v=-(X_f)_{uv}$ around each square $iujv$ and $AX_f+X_fA+X_f=0$. Thus the [vertex labels satisfying the triangle equations](docs/face_complex.md#a-map-from-the-line-equations-to-the-square-equations), modulo constants, inject into the signed square solutions over $\mathbb F_3$.
+If $f$ sums to zero on every triangle, [`ternary_square_entries`, `ternary_square_value` and `ternary_square_equation`](lean/Conway99/TernarySquares.lean) give a symmetric matrix vanishing on the diagonal and edges, with $`(X_f)_{ij}=f_i+f_j-f_u-f_v=-(X_f)_{uv}`$ around each square $iujv$ and $AX_f+X_fA+X_f=0$. Thus the [vertex labels satisfying the triangle equations](docs/face_complex.md#a-map-from-the-line-equations-to-the-square-equations), modulo constants, inject into the signed square solutions over $\mathbb F_3$.
 
 For these labels, [`ternary_square_radical` and `ternary_square_image`](lean/Conway99/TernarySquares.lean) give $\mathop{\mathrm{tr}}(X_fY)=0$ for every ternary matrix $Y$ vanishing on edges and satisfying $AY+YA+Y=0$. Let $B$ be the [incidence matrix of triangles against vertices](lean/Conway99/TernaryRank.lean) and $r$ the dimension of the image of $\ker B$ under $f\mapsto X_f$. With $J$ the all-ones matrix, [`ternary_square_rank`](lean/Conway99/TernarySquares.lean) gives
 

@@ -19,9 +19,9 @@ All assume `G.IsSRGWith 99 14 1 2`. The [current interval](../PROOF.md#current-b
 **Lemma** ([`set_edges`](../lean/Conway99/DenseSets.lean)). If $S$ is a set of $n$ vertices spanning $e$ edges then $14e\le2n^2-12n+198$.
 
 *Proof.* Let $t_z$ be the number of neighbors of $z$ in $S$ and $y_z$ the indicator of $S$. Consecutive integers have a nonnegative product, so
-$$
+```math
 0\le\sum_z(t_z-1-3y_z)(t_z-2-3y_z)=2n^2-12n+198-14e .
-$$
+```
 The equality uses $A^2=12I-A+2J$. $\square$
 
 For $n=16$ this gives $e\le37$, and if $e=37$ then every vertex of $S$ has four or five neighbors in $S$. The eigenvalue bound $e\le n(3+n/9)/2$ gives only 38. It already excludes the Clebsch graph, which has 16 vertices and 40 edges. The argument below needs 37 and the case of equality. The lemma improves the eigenvalue bound exactly for $10\le n\le17$.
@@ -30,7 +30,7 @@ For $n=16$ this gives $e\le37$, and if $e=37$ then every vertex of $S$ has four 
 
 Fix a vertex $x$. Two nonadjacent neighbors $i,k$ of $x$ have one further common neighbor, written $ik$. Take five pairwise nonadjacent neighbors. Together with $x$ and the ten corners they are 16 distinct vertices with 25 certain edges. The corners $ik$ and $jl$ may be adjacent when $i,k,j,l$ are distinct. These 15 possible edges form a Petersen graph, and all 15 would give the Clebsch graph.
 
-By the lemma at least three are missing, and if exactly three are missing they are disjoint. For an edge between $ik$ and $jl$ and the fifth label $b$ let $r$ be the number of present edges among $ik\,jb$, $ik\,lb$, $jl\,ib$, $jl\,kb$. Put $\varphi(0),\dots,\varphi(4)=0,-3,-4,-2,4$.
+By the lemma at least three are missing, and if exactly three are missing they are disjoint. For an edge between $ik$ and $jl$ and the fifth label $b$ let $r$ be the number of present edges among $`ik\,jb`$, $`ik\,lb`$, $`jl\,ib`$, $`jl\,kb`$. Put $\varphi(0),\dots,\varphi(4)=0,-3,-4,-2,4$.
 
 **Lemma** ([`petersen_weights`](../lean/Conway99/PetersenWeights.lean)). The sum of $\varphi(r)$ over the present edges is at most zero.
 
@@ -43,17 +43,17 @@ Summing over all choices of five neighbors gives [`frame_sum`](../lean/Conway99/
 ## Counting coincidences
 
 Two edges are opposite if they are opposite sides of a square. Let $h$ be the adjacency matrix of this relation on the 693 edges. Its fourth moment counts pairs of two-step walks with common ends. For an edge $xb$ and an edge joining the corners $ik$ and $jl$, the number of such walks is the number $r$ above. The lemma therefore limits the average of $r(r-1)$. Pairs of labels that are adjacent, and corners sharing a label, are counted separately in [CornerSums](../lean/Conway99/CornerSums.lean) and [SharedLabels](../lean/Conway99/SharedLabels.lean). The result is [`coincidence_fold`](../lean/Conway99/StepCoincidences.lean). In terms of edges,
-$$
+```math
 \mathop{\mathrm{tr}}h^4\le500\cdot693+\tfrac{14}3\mathop{\mathrm{tr}}h^3+\tfrac53\mathop{\mathrm{tr}}\tau h^3,
-$$
+```
 where $\tau$ joins edges of one triangle. The constant was 576 in [the edge gap](archive/edge_gap.md) and 552 on paper. The two correction terms are nonnegative, so 500 alone is not a bound.
 
 ## Bent steps
 
 Carry an edge along two sides of one triangle by opposite moves, and let $N$ join it to the results. An edge weight $w$ in the kernel satisfies $hw=-11w$, and [`bent_form`](../lean/Conway99/BentSteps.lean) states
-$$
+```math
 \langle w,Nw\rangle\ge\tfrac{49}3|w|^2 .
-$$
+```
 It follows by expanding $\sum(w_a+w_b+\tfrac{11}6w_d)^2\ge0$ over consecutive edges $a,d,b$. The [earlier note](archive/spectral_relations.md#at-most-nine-dimensions) had this inequality on paper.
 
 ## The two tests
@@ -70,15 +70,15 @@ No pair $\mu,\theta\ge0$ with $\mu+\theta\le12$ allows $k\ge9$ in both. The larg
 ## Conditions at 290
 
 Write $P$ for the number of prisms and $C$ for the [ordered coincidences](../lean/Conway99/CoincidenceDensity.lean), the sum of `met` over all ordered circuits. Put $S=5544-4P-C\ge0$. [`bend_coincidences`](../lean/Conway99/BentReturns.lean) identifies the wedge pairs of bent returns with the ordered circuits having a coincidence on the specified side. With [`return_mass_prisms`](../lean/Conway99/ThinMoments.lean) this gives
-$$
+```math
 B=\mathrm{bendMass}=4C,\qquad R=\mathrm{returnMass}=24P,\qquad 3B+2R\le66528.
-$$
+```
 In the units of the table, $\theta=B/2772$ and $\mu=R/2772$, so $\theta\le8-\tfrac23\mu$.
 
 Let $n(a,b)$ count non-returning two-step [parallel walks](../lean/Conway99/DartSquares.lean) from dart $a$ to dart $b$. Write $W=\sum_{a,b} n(a,b)n(a,\bar b)$ for [`mobiusMass`](../lean/Conway99/ThinMoments.lean), where $\bar b$ reverses the second dart. Combining [`weighted_bent_test`](../lean/Conway99/EdgeEight.lean) with the two bounds [`coincidence_fold`](../lean/Conway99/StepCoincidences.lean) and [`fold_fourth_mobius`](../lean/Conway99/ThinMoments.lean) gives [`eight_obstruction`](../lean/Conway99/BentReturns.lean). If $k\ge8$, then all three inequalities hold.
-$$
+```math
 P\le594,\qquad C+\tfrac{13}5P>1707,\qquad W>113554+34P+12S.
-$$
+```
 At $m=290$, [`lower_endpoint`](../lean/Conway99/BentReturns.lean) also forces $k=8$, $p=0$ and zero grids. The [joint count](prism_profile.md#the-shared-counts) improves 594 to **571** here. [`prism_edge`](../lean/Conway99/PrismProfile.lean) gives $9P\le5144+19g$ when $k\ge8$ and $P\le824$ when $k\ge7$.
 
 * [`bent_seven`](../lean/Conway99/BentReturns.lean) gives $k\le7$ and $m\ge291$ if any of the three inequalities fails. With at least 29 grids it also gives $m\ge320$.

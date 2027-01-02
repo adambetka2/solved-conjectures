@@ -19,13 +19,13 @@ Write $P,N$ for the adjacency matrices of the positive and negative edges. If $r
 ### A partial inverse
 
 In an arbitrary finite simple graph of odd order and constant degree two, with adjacency $P$, there is a symmetric rational $Y$ with
-$$
+```math
  PY=\mathop{\mathrm{diag}}(t),\qquad \sum_i t_i>0 .
-$$
+```
 One way to see the assertion is to invert on any odd cycle and use zero on its complement. For the Lean proof, [`twin_perms`](../../lean/Conway99/TwinCycles.lean) uses Hall's theorem to express the two neighbors at $i$ as $f(i)$ and $g(i)$ for permutations $f,g$. These permutations carry nullvectors of $P$ to nullvectors by composition. Indeed the neighbors of $i$ are also $f^{-1}(i)$ and $g^{-1}(i)$, so for $Pv=0$ one has
-$$
+```math
  (P(v\circ f))_i=v_i+v_{f(g^{-1}(i))}=0.
-$$
+```
 This makes the set $U$ where every nullvector vanishes closed under adjacency, by `twin_stable`.
 
 If $U$ were empty, choose for each vertex a nullvector nonzero there. Put their values at $x$ into one vector $z_x$. Thus $z_x\ne0$ and $z_{f(x)}=-z_{g(x)}$ for every $x$. Mark exactly one of each opposite pair of nonzero vectors using a fixed order. The total number of marks on the two lists $f(x),g(x)$ equals the order of the graph, and is also twice the number of marked vertices. This proves [`twin_odd`](../../lean/Conway99/TwinSupport.lean).
@@ -35,14 +35,14 @@ Take $D$ to be the diagonal indicator of $U$. Then $D^2=D$, $PD=DP$ and $\ker P\
 ### Contradiction
 
 For every $x$ choose the partner $z$ above. By [`twin_product`](../../lean/Conway99/TwinNeighbors.lean) the row at $x$ of $XY=(P-N)Y$ is
-$$
+```math
  t_x e_x^\top-t_z e_z^\top .
-$$
+```
 Thus $\mathop{\mathrm{tr}}(XY)>0$ but $\mathop{\mathrm{tr}}(XYA)=0$. Symmetry of $A,X,Y$ gives
-$$
+```math
  0=\mathop{\mathrm{tr}}((AX+XA+X)Y)
   =2\mathop{\mathrm{tr}}(XYA)+\mathop{\mathrm{tr}}(XY).
-$$
+```
 This is the contradiction in [`twin_obstruction`](../../lean/Conway99/TwinTrace.lean). It does not need $Y$ to be positive semidefinite.
 
 ### Verification

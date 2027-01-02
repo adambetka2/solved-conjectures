@@ -3,9 +3,9 @@
 ## Target, locked 30 December 2026
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. Put $n=\dim\mathrm{negativeTests}$, $t=\dim\mathrm{matchingSpace}$, $k=\dim\mathrm{edgeKernel}$, $m=\dim\mathrm{squareSpace}$ and $p=\dim\mathrm{periodSpace}$ over $\mathbb Q$. The request was to prove, for every graph with Mathlib parameters $99,14,1,2$,
-$$
+```math
 n+t\ge52+k,\qquad\text{equivalently}\qquad m\ge350 .
-$$
+```
 **It was not proved.** `SpectralRelations` in [SpectralRelations](../../lean/Conway99/SpectralRelations.lean) is a definition of the target. The names `spectral_relations` and `spectral_square_lower` are not used for any theorem. The work gives $k\le9$ and hence $m\ge289$, in place of 10 and 288 from [the edge gap](edge_gap.md). A bound of 298 needs $k=0$, or at least $p\ge k$. A bound of 330 needs $p\ge32+k$. Both are open.
 
 The same target is stated with tensors, tilts of a plane and closed polygons in [tensor geometry](tensor_geometry.md).
@@ -19,7 +19,7 @@ The rook graph statement concerns that one graph. All the others assume `G.IsSRG
 | Statement | Content |
 | --- | --- |
 | `spectral_square_exact` | $m+k=298+n+t$ |
-| `spectral_kernel_rank` | $\dim\ker\Phi=n+t+1$ for $\Phi(X,Y)=PX-PY$ on $\mathrm{farMode}\,3\times\mathrm{negativeBlock}$ |
+| `spectral_kernel_rank` | $\dim\ker\Phi=n+t+1$ for $\Phi(X,Y)=PX-PY$ on $`\mathrm{farMode}\,3\times\mathrm{negativeBlock}`$ |
 | `spectral_excess_iff` | $298+c\le m$ if and only if $c+k\le n+t$ |
 | `spectral_equivalents` | Equivalence of $52+k\le n+t$, $350\le m$, $\dim\mathrm{modeImage}\le1729$, $53+k\le\dim\ker\Phi$ and $52+k\le p$ |
 | `grids_spectral_relations` | If there are at least $53+k$ grids then $52+k\le n+t$. |
@@ -40,13 +40,13 @@ Let $X$ be in the edge kernel and $d_x=\sum_yX_{xy}^2$. The statements in [Kerne
 | `kernel_support` | If $X\ne0$ then at least 60 rows of $X$ are nonzero. |
 
 Write $R_x$ for the sum of $X_{ab}^2$ over the triangles $xab$, and $\Delta_x$ for the sum over the squares at $x$ of the squared sum of two opposite sides. Either pair of opposite sides gives the same value, since the four sides sum to zero. The exact identity, on paper, is
-$$
+```math
 (A-11I)d=2R+2\Delta .
-$$
+```
 To see it, sum over $y$ the quantity
-$$
+```math
 \sum_{u\sim x,y}(X_{xu}^2+X_{yu}^2)-2(XA)_{xy}^2-2(X^2)_{xy},
-$$
+```
 which on a nonedge is twice the squared sum of two opposite sides. The row sums of $X$ vanish and $A^2=12I-A+2J$. The second statement follows from $(A+12I)(11I-A)=120I-2J$ because $A+12I$ has nonnegative entries. These bounds say nothing if the edge kernel is zero.
 
 ### At most nine dimensions
@@ -62,17 +62,17 @@ The statements in [WedgeRelations](../../lean/Conway99/WedgeRelations.lean) and 
 | `light_edge` | A nonzero $w$ in the edge kernel has an edge with $w_e\ne0$ and $D_e\le2$. |
 
 The new input is a relation among three edges. Let $oaa'$ and $obb'$ be triangles at $o$. Let $s$ be the other common neighbour of $a,b$ and $s'$ that of $a',b'$, and suppose $s$ and $s'$ are adjacent. Add the squares $aa's's$ and $bb's's$, subtract $oasb$ and $oa's'b'$, and add the two triangles. Every other edge cancels, so
-$$
+```math
 w(aa')+w(bb')+w(ss')=0 .
-$$
+```
 In a prism the three edges joining the triangles also have sum zero.
 
 Take an ordered pair of opposite edges $e,f$. If they are corresponding sides of the triangles of a prism, then $(w_e+w_f)^2=w_g^2$ for the third joining edge $g$. If they are $aa'$ and $ss'$ above, the same holds with $g=bb'$. A pair is of at most one of these kinds and determines $g$. Let $D_g$ count the ordered pairs assigned to $g$. The sum of $(w_e+w_f)^2$ over all ordered opposite pairs is $2\sum w_e^2$, because $hw=-11w$. This proves `relation_energy`.
 
 Now use $B=4h^2-2h-33+7(\tau h+h\tau)$, which acts on the edge kernel as $627$. Row $e$ of $B(12-h)B$ is at most $122076$ plus terms that count prisms and these configurations. Multiply row $e$ by $1+\tfrac7{250}(2-D_e)$, which is positive because $D_e\le24$. The inequality keeps the total weight on the kernel at least $k$, and the counting terms are absorbed. What remains is
-$$
+```math
 23\cdot627^2\,k\le693\cdot122076\cdot\tfrac{132}{125},\qquad k\le9.88 .
-$$
+```
 
 This does not continue to $k=0$. The inequality is empty if every $D_e$ equals two. The rook graph has $k=4$ and equality. So does the graph on the 20 vertices of the dodecahedron that joins vertices at distance two. It has valency 6, one triangle on each edge and two common neighbours for each pair at distance two. It is not strongly regular, and its edge kernel has dimension 6 in floating point. So these local rules do not force $k=0$ in every valency. A proof must use the valency 14 or the 99 vertices.
 
@@ -110,7 +110,7 @@ This makes the target close to an existence statement about grids. If $p\le g$ h
 | Approach | Why it stops |
 | --- | --- |
 | Rules shared by all graphs with one triangle on each edge and two common neighbours for each nonedge | `rook_periods` gives $p=0$ at nine vertices, so these rules alone give no positive bound. A proof must use the parameters 99 and 14. |
-| Dimension count for $\Phi$ | The two images have dimensions $792+k-\dim(\mathrm{farMode}\,3\cap\ker P)$ and $989-n$ inside a space of dimension 2079. Their sum is at most $1781+k$, so nothing forces them to meet. |
+| Dimension count for $\Phi$ | The two images have dimensions $`792+k-\dim(\mathrm{farMode}\,3\cap\ker P)`$ and $989-n$ inside a space of dimension 2079. Their sum is at most $1781+k$, so nothing forces them to meet. |
 | Moments of the projected shift | A lower bound for the multiplicity of an extreme eigenvalue needs a gap to the rest of the spectrum. The [model with the same dimensions](square_value.md#higher-moments) has multiplicity about 298. |
 | Inertia of $PLP$, on paper | For $p=k=0$ the form $\mathop{\mathrm{tr}}(XLX)$ on opposite signs has 791 positive, 626 negative and 662 zero directions. This agrees with the known traces and bounds. |
 | Vertex forms | They contribute only the projector $F$, by the [kernel calculation](balanced_dimension.md#triangle-paths). |
@@ -139,9 +139,9 @@ The other term can still move. On the space of thin edge weights let $h$ sum ove
 This suggests $k=0$ at 99, hence $m\ge298$. It is not a proof. A trace test on words in $h$ and the triangle operator, using the moment facts of [the edge gap](edge_gap.md), gives $k\le10.99$ in degrees two and three. Longer words do not help without a new count. If the number of pairs of three-step walks with common ends is at most 17424 for each edge on average, the same test gives $k\le6.3$. If $\mathop{\mathrm{tr}}h^4\le540\cdot693$ it gives $k\le9.9$. Neither count is proved.
 
 There is also a test at single vertices, on paper. For a triangle $T=xab$ let $\rho_T$ send a neighbour $y$ of $x$ outside $T$ to the neighbour reached by carrying the edge $xy$ around $T$ through opposite edges. Let $R_x$ be the sum of these permutations and their inverses over the seven triangles at $x$. It is a symmetric $14\times14$ matrix with row sums 12. The edges with one end in $T$ split into cycles under opposite moves, and $h$ is the sum of the cycle adjacencies over all $T$. An edge-kernel weight has mean cosine $-\tfrac{11}{12}$ on these cycles. The function $4c^3-3c$ is bounded by its concave envelope, so for the columns $c_x$ of the weight
-$$
+```math
 \sum_xc_x^tR_xc_x\le-3.97\sum_x|c_x|^2 .
-$$
+```
 Hence $k=0$ if no $R_x$ has an eigenvalue below $-3.97$ on vectors of sum zero. On 243 vertices the corresponding threshold is $-11.59$. The least eigenvalues found there at 41 vertices of each of seven graphs are never below $-4.00$. Those graphs have many prisms, which add to the diagonal of $R_x$. No bound of this kind is known at 99 vertices, where prisms may be absent.
 
 The count of two-step walks can be sharpened, on paper. Put $\mu=\mathop{\mathrm{tr}}h^3$ and $\theta=\mathop{\mathrm{tr}}\tau h^3$ as in [the edge gap](edge_gap.md), with $\tau$ joining edges of a triangle. Counting the pairs of opposite edges at $e$ that can span a cube gives $\mathop{\mathrm{tr}}h^4\le552\cdot693+7\mu+2\theta$, in place of $576\cdot693+5\mu+\theta$. The new bound is never weaker, since $2\mu+\theta\le24\cdot693$. With the proved prism bound of 849 the trace test then gives $10.90$ instead of $10.99$. Without prisms and bent returns it would give $8.89$.

@@ -20,9 +20,9 @@ The arguments of this note use no moments and nothing about surfaces. The number
 **Theorem.** If $p<g$ then $g\equiv3+4e\pmod8$. In particular $p\ge g$ whenever $g\not\equiv3\pmod4$.
 
 *Proof.* If $p<g$, some nonzero rational combination $\sum c_SJ_S$ of the grid matrices $J_S=\mathbf1_S\mathbf1_S^t$ lies in the span of the tests that every graph has. Pair it with the [witness](../lean/Conway99/GridTests.lean) of each grid $T$. Two grids share no vertex, one vertex or a line, and the pairing gives
-$$
+```math
 33\,c_T+22\sum_{S\text{ shares a line with }T}c_S=3C,\qquad C=\sum_Sc_S .
-$$
+```
 The matrix of this system has integer entries, so it also has an integer solution with some $c_S$ odd. Modulo 2 every $c_S$ has the parity of $C$. So all $c_S$ and $C$ are odd. Let $d_T$ be the number of grids sharing a line with $T$, so that $\sum d_T=2e$.
 
 * Modulo 4 the equation gives $c_T\equiv3C+2d_T$. Since $\sum d_T^2$ is even, it follows that $\sum_Td_Tc_T\equiv2e\pmod4$.

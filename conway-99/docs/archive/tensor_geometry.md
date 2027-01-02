@@ -21,10 +21,10 @@ These are `positive_product` and `negative_product`.
 ## Square tensors
 
 A square $xuyv$ has diagonals $xy$ and $uv$. Write $a\odot b=a\otimes b+b\otimes a$ and attach to the square the pair of tensors
-$$
+```math
 \sigma=\big(u_x\odot u_y-u_u\odot u_v,\ v_x\odot v_y-v_u\odot v_v\big)
 \in(\mathbb R^{54})^{\otimes2}\oplus(\mathbb R^{44})^{\otimes2}.
-$$
+```
 There are 2079 squares.
 
 | Statement in [SquareTensors](../../lean/Conway99/SquareTensors.lean) | Content |
@@ -60,7 +60,7 @@ Give each edge $e$ a vector $w_e\in\mathbb Q^r$, the same in both directions, so
 | `polygons_iff` | Such an assignment is the same as $r$ weights in the edge kernel. |
 | `polygon_dimension`, `polygon_exists` | The largest $r$ for which the vectors can span $\mathbb Q^r$ is $k$. |
 | `polygon_nine` | $r\le9$ if the vectors span. |
-| `load_tensor` | $\sum_eD_e\,w_e\otimes w_e\le2\sum_ew_e\otimes w_e$ in every direction, with the loads $D_e$ of [the previous note](spectral_relations.md#at-most-nine-dimensions). |
+| `load_tensor` | $`\sum_eD_e\,w_e\otimes w_e\le2\sum_ew_e\otimes w_e`$ in every direction, with the loads $D_e$ of [the previous note](spectral_relations.md#at-most-nine-dimensions). |
 | `vertex_tensor` | At each vertex $x$, $60\sum_yw_{xy}\otimes w_{xy}\le\sum_z\sum_yw_{zy}\otimes w_{zy}$ in every direction. |
 
 In this picture a square with sides $a,b,c,d$ has $a+c=-(b+d)=\delta$, and $|\delta|/2$ is the distance between the midpoints of its diagonals. The sum of $|\delta|^2$ over all squares is half the sum of $|w_e|^2$ over all edges. The squares are therefore close to parallelograms on average. The statement $k=0$ says that no nonzero arrangement of this kind exists.

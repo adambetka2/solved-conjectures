@@ -118,7 +118,7 @@ with the last term present only if an automorphism of order two exists. For a gr
 
 The requested bound also needs $g\le22$. The [prism inequalities](../../lean/Conway99/PrismBounds.lean) `prism_balance` and `prism_grid_bound` give only $24P+45g\le22869$. The [Davis catalog](https://github.com/1337isnot1337/conway-99/blob/main/CONTENTS.md) lists a bound of 120 grids and a construction with eleven disjoint grids. Those files were not read or replayed here.
 
-A trace estimate without grids does not reach the target. The orthogonal projections to the commutant of $A$ and to the matrices supported on nonadjacent pairs with equal diagonals have product of trace $266999/231$, from the entries $6/11,\,9/77,\,-2/77$ and $4/9,\,-8/63,\,1/63$ of the two spectral projections. This would give $\dim C\le1155$ for the dual space of [balanced dimension](balanced_dimension.md) and $m\le1088$. This estimate is an unchecked candidate. It is not in Lean.
+A trace estimate without grids does not reach the target. The orthogonal projections to the commutant of $A$ and to the matrices supported on nonadjacent pairs with equal diagonals have product of trace $266999/231$, from the entries $`6/11,\,9/77,\,-2/77`$ and $`4/9,\,-8/63,\,1/63`$ of the two spectral projections. This would give $\dim C\le1155$ for the dual space of [balanced dimension](balanced_dimension.md) and $m\le1088$. This estimate is an unchecked candidate. It is not in Lean.
 
 ## The targets 334 and 150
 

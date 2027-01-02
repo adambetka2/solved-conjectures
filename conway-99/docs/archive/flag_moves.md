@@ -31,7 +31,7 @@ This excludes $r=1$ at every vertex without the paper argument above. By the [pa
 
 These two cases pass every count that was tried, on paper. Each nonzero edge has eleven opposite edges of the other sign and one of weight zero. This fixes the number of squares with each pattern of weights around the square.
 
-| $r$ | $+\,+\,-\,-$ | $+\,-\,0\,0$ | $+\,0\,-\,0$ | $0\,0\,0\,0$ |
+| $r$ | $`+\,+\,-\,-`$ | $`+\,-\,0\,0`$ | $`+\,0\,-\,0`$ | $`0\,0\,0\,0`$ |
 | --- | --- | --- | --- | --- |
 | 2 | 99 | 99 | 891 | 990 |
 | 4 | 594 | 198 | 990 | 297 |
@@ -63,13 +63,13 @@ Also on paper and unchecked, for 99 vertices. Let $w$ be an integral weight in t
 ## A test for one weight
 
 A flag is a vertex $x$ with an ordered pair of neighbours $a,b$ that are not adjacent. Let $s$ be the other common neighbour of $a,b$, and $a'$ the third vertex of the triangle on $xa$. Three involutions act on flags.
-$$
+```math
 \alpha(x;a,b)=(x;b,a),\qquad \beta(x;a,b)=(a;x,s),\qquad \gamma(x;a,b)=(x;a',b).
-$$
+```
 They satisfy $(\alpha\beta)^4=(\alpha\gamma)^4=1$, and $\beta\gamma$ has no fixed order. Let $E$ average over $b$ and $\Pi$ over all flags at $x$. Then $E$ commutes with $\beta$ and $\gamma$, $E\alpha\gamma\alpha=E$, and
-$$
+```math
 E\alpha E=\tfrac1{d-2}\,(d\,\Pi-1-\gamma)E .
-$$
+```
 These relations were confirmed on the full flag sets of three graphs.
 
 An edge weight $w$ becomes a vector fixed by $\beta$ and $E$. Thin means $\Pi w=0$ and $w+\gamma w+\beta\gamma w=0$. The edge kernel adds $w+\alpha w+\beta\alpha w+\alpha\beta\alpha w=0$. So the edge kernel is nonzero only if this algebra has a positive functional with these properties. That can be tested with words of bounded length by semidefinite programming. The method treats one weight at a time.

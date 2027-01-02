@@ -21,9 +21,9 @@ the unknown $36\times60$ incidence matrix. An exterior vertex has
 two neighbours per wing, and a wing vertex has ten exterior neighbours.
 Put $Z=Y-J/6$, $D=-I-C$. The [block equations](projector_squares.md#exact-rank-before-squaring)
 give
-$$
+```math
  BZ=ZD,\qquad R=Z^tZ=12I+J-C^2-C .
-$$
+```
 Thus the residual Gram matrix $R$ is available from $C$ alone. The
 centering subtracts $36/36=1$ from every entry of $Y^tY$.
 
@@ -39,10 +39,10 @@ $r\le33$. Write $H=V\cap\ker(3I-B)^\perp$.
 
 There is a test before choosing any contacts. The characteristic
 polynomial of $C$ must be
-$$
+```math
  (t-8)(t-3)^{18}(t+4)^{7+c}
  \det((t+1)I+B|_H).
-$$
+```
 Indeed $Z$ identifies $\mathop{\mathrm{im}} R$ with $H$ and carries
 $D$ to $B$ there. On the centered kernel of $R$, $C^2+C=12I$.
 The trace of $B$ on $H$ is $-3c$ after removing the wing means
@@ -63,9 +63,9 @@ $i$ whose zeroth power was retained.
 
 **Recovery.** Solve $RPQ=R$ over the rationals. The columns of
 $RP$ form a basis, so $Q$ exists uniquely. Then
-$$
+```math
  Z=(ZP)Q,\qquad (ZP)_{*,(i,j)}=B^j(Y_{*,i}-\mathbf1/6).
-$$
+```
 Indeed $R(PQ-I)=0$ and $\ker R=\ker Z$ by the Gram identity.
 This determines all 2,160 entries from the supplied contacts.
 As a preliminary test the columns so obtained for $ZP$ must have
@@ -77,8 +77,8 @@ multiplicities is used.
 
 **One exterior vertex.** If the first $r$ powers of $D$ applied
 to $Re_i$ are independent, order $i$ first. Its six contacts suffice.
-In particular if $B|_H$ has irreducible characteristic polynomial
-over the rationals, every exterior vertex works. Indeed $R_{ii}=5$,
+In particular if $`B|_H`$ has irreducible characteristic polynomial
+over the rationals, every exterior vertex works. Indeed $`R_{ii}=5`$,
 so the cyclic subspace is nonzero and irreducibility forces the
 whole image. This condition is not established for a Conway graph.
 
@@ -103,9 +103,9 @@ powers of $D$ on a nonzero cyclic vector to the corresponding powers
 of $B$ on a nonzero vector in $H$. The relation at the last power
 holds by $f$. Extend $U$ by zero on $\ker R$. Now $U^tU$ and $R$
 commute with $D$ on the image and are invertible there. Express
-$$
+```math
  (U^tU)^{-1} R = h(D)
-$$
+```
 on the image by reading its value on the cyclic vector. A completion
 requires $h$ to be a square in $K$. Indeed any possible $Z$ is
 $U g(D)$ on that image, by the same cyclic vector argument, and its
@@ -127,9 +127,9 @@ For each wing vertex impose the known walk evaluations on this row
 space and restore the mean. Write the resulting affine family as
 $y=a+w$ with $w\in W$. Write $W^{(2)}$ for the span of all
 entrywise products of two elements of $W$. Every binary row obeys
-$$
+```math
  (2a-\mathbf1)\circ w = a-a\circ a\pmod {W^{(2)}} .
-$$
+```
 Thus if the displayed linear map on $W$ into the quotient is
 injective, that row is forced. The residues zero and one lift
 uniquely to binary entries. Known centered rows also give all their

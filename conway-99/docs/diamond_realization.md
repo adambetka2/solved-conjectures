@@ -29,9 +29,9 @@ give ten copies of $K_5$ at every point. Every edge determines one
 maximal clique of size six, called a line. No outside point can have
 two neighbours on a line. There must be $1176\cdot10/6=1960$ lines.
 The adjacency matrix must satisfy
-$$
+```math
  A^2=48I+2A+2J,\quad A\mathbf1=50\mathbf1.
-$$
+```
 The two restricted eigenvalues are $8,-6$ with multiplicities $500,675$,
 respectively, by the trace. The nonedges have unique induced squares.
 
@@ -61,14 +61,14 @@ has 40 neighbours in $W$.
 ### A construction over the field of nine elements
 
 Take $F=\mathbb F_3[\iota]/(\iota^2+1)$ and index $L$ by
-$S=\{0,1,2,\iota,1+\iota,2+\iota\}$. Write
-$$
+$`S=\{0,1,2,\iota,1+\iota,2+\iota\}`$. Write
+```math
  v_i=(i,i^2),\qquad \delta_{ij}=\det(v_i,v_j)=ij^2-i^2j .
-$$
+```
 Construct 276 vertices and all their mutual adjacencies as follows.
 
 1. Make $L$ a clique. Join $i$ to its own 45 points $(i,g,b)$ with
-   $g\in F$ and $b\in\{1,\ldots,5\}$.
+   $g\in F$ and $`b\in\{1,\ldots,5\}`$.
 2. Inside $U_i$, join distinct points with the same $g$.
 3. Between $U_i,U_j$ use the bijection
    $(i,g,b)\mapsto(j,g+\delta_{ij},b)$.
@@ -82,9 +82,9 @@ that line. A matching edge has no common neighbour yet.
 To see why no count is exceeded, a path through $U_k$ between distinct
 $U_i,U_j$ shifts $g$ by $\delta_{ik}+\delta_{kj}$. Its difference
 from the direct shift is
-$$
+```math
  \delta_{ik}+\delta_{kj}-\delta_{ij}=(k-i)(j-i)(j-k)\ne0
-$$
+```
 for $k\ne i,j$. This follows by expanding the determinant.
 The shift is quadratic in $k$, so a prescribed difference can occur
 for at most two intermediate indices. For the direct shift, unequal
@@ -98,10 +98,10 @@ pair types and shows that $H$ is diamond-free.
 ## The real completion
 
 Write $U=\bigcup U_i$ and $B=H[U,U]$. A symmetric completion has the form
-$$
+```math
  A=\begin{pmatrix}H&\widetilde N\\ \widetilde N^t&Z\end{pmatrix},
  \qquad \widetilde N=\binom{0_{6\times900}}{N}.
-$$
+```
 Writing $G=(48I+2H+2J-H^2)[U,U]$, the upper block of the equation
 requires $NN^t=G$. The other rows and columns of this defect are zero.
 Its row sums on $U$ are 480, and the diagonal there is 40.
@@ -110,9 +110,9 @@ Its row sums on $U$ are 480, and the diagonal there is 40.
 
 Let $M$ be the adjacency matrix on $(i,g)$ given by the translations
 $g\mapsto g+\delta_{ij}$. Thus
-$$
+```math
  B=M\otimes I_5+I_{54}\otimes(J_5-I_5).
-$$
+```
 Let $V$ be the 264-dimensional space of vectors summing to zero
 separately on each of the six $U_i$. It is invariant under $B$.
 We claim that all eigenvalues of $B|_V$ lie strictly between $-6$
@@ -135,7 +135,7 @@ pair. Put $a=x^3-3x^2+1$, $b=x^3+3x^2-6x$, $c=x^2+2x-2$.
 
 These are finite algebraic calculations. To reproduce them start at
 $T_0=I_6$ and use
-$(T_{r+1})_{ij}=\sum_{\ell\ne j}(T_r)_{i\ell}\chi_{uv}(\delta_{\ell j})$
+$`(T_{r+1})_{ij}=\sum_{\ell\ne j}(T_r)_{i\ell}\chi_{uv}(\delta_{\ell j})`$
 with $\omega^2=-1-\omega$ for the primitive cube root. Newton's identity
 $j a_j=-\sum_{r=1}^j a_{j-r}\mathop{\mathrm{tr}}T_r$, $a_0=1$, gives the
 coefficient of $x^{6-j}$. All factors have roots in $(-5,4)$.
@@ -153,35 +153,35 @@ Thus its rank is 265.
 
 ### Construction of the missing real blocks
 
-Choose an orthonormal eigenbasis $u_1,\ldots,u_{264}$ of $B|_V$
+Choose an orthonormal eigenbasis $u_1,\ldots,u_{264}$ of $`B|_V`$
 with eigenvalues $\beta_j$ ordered in equal pairs. On 900 positions
 use the orthonormal real Fourier basis consisting of the constant,
 449 sine and cosine pairs and the alternating direction. Use the first
-132 pairs as $w_1,\ldots,w_{264}$. Let $P$ project onto the next 115
+132 pairs as $`w_1,\ldots,w_{264}`$. Let $P$ project onto the next 115
 pairs. Set
-$$
+```math
  \begin{aligned}
  N&=\frac{2}{45}J_{270,900}
     +\sum_{j=1}^{264}\sqrt{(8-\beta_j)(\beta_j+6)}\,u_jw_j^t,\\
  Z&=-6I+\frac{44}{900}J_{900}
     +\sum_{j=1}^{264}(8-\beta_j)w_jw_j^t+14P .
  \end{aligned}
-$$
+```
 The row and column sums of $N$ are 40 and 12, respectively, and $Z$
 has row sum 38. On each plane spanned by $u_j,w_j$ the completed
 matrix has the block
-$$
+```math
  \begin{pmatrix}\beta_j&\sqrt{(8-\beta_j)(\beta_j+6)}\\
  \sqrt{(8-\beta_j)(\beta_j+6)}&2-\beta_j\end{pmatrix}
-$$
+```
 with eigenvalues $8,-6$. On each of the five contrasts of the six
 points and the corresponding normalized sets $U_i$, the block is
-$\left(\begin{smallmatrix}-1&\sqrt{45}\\\sqrt{45}&3\end{smallmatrix}\right)$
+$`\left(\begin{smallmatrix}-1&\sqrt{45}\\\sqrt{45}&3\end{smallmatrix}\right)`$
 with the same eigenvalues. On the three sets $L,U,W$ the row-sum
 quotient is
-$$
+```math
  \begin{pmatrix}5&45&0\\1&9&40\\0&12&38\end{pmatrix}
-$$
+```
 with eigenvalues $50,8,-6$. The unused nonconstant Fourier space
 contributes 230 eigenvalues $8$ and 405 eigenvalues $-6$. Thus the
 full spectrum is $50^1,8^{500},(-6)^{675}$. The 50-eigenvector is
@@ -245,9 +245,9 @@ does not require diamond-freeness.
 *Proof.* First assume the partition is equitable and its quotient is
 transitive. Its quotient matrix $Q$ is symmetric, regular of degree
 50 with constant diagonal $b$, and
-$$
+```math
  Q^2=48I+2Q+98J .
-$$
+```
 The diagonal $b$ is even by the handshake identity on 49 vertices.
 On the orthogonal complement of
 the constants the eigenvalues are $8,-6$. If $f$ is the multiplicity
@@ -255,27 +255,27 @@ of 8 then $24b=14f-88$. In particular $b\equiv1\pmod7$.
 The bound $Q\preceq8I+42J/24$ gives $b\le9$. Hence $b=8$ and $f=20$.
 
 The positive semidefinite matrix
-$$
+```math
  C=32I+7J-4Q
-$$
+```
 is 56 times the orthogonal projection to the $-6$ eigenspace.
 It has diagonal seven, so $|C_{ij}|\le7$ and the off-diagonal entries
-of $Q$ are in $\{0,1,2,3\}$. In the Gram representation of $C$, points
+of $Q$ are in $`\{0,1,2,3\}`$. In the Gram representation of $C$, points
 coincide exactly at off-diagonal zeros of $Q$. By transitivity their
 common multiplicity is $m$. Let $n_j$ count entries of value $j$ off
 the diagonal in a row of $Q$ for $j=1,2,3$. These counts are multiples
 of $m$ because inner products are constant on each coincidence class.
 The row sum, squared norm and size give
-$$
+```math
  n_1+2n_2+3n_3=42,\quad n_1+4n_2+9n_3=98,\quad
  n_1+n_2+n_3=24-m .
-$$
+```
 Thus $n_3=10-m$, $n_2=3m-2$, $n_1=16-3m$. In particular $m$ divides
 two. Cubing the Gram entries gives the Gram matrix of tensor cubes,
 whose total sum must be nonnegative. But each row sum is
-$$
+```math
  343m+27n_1-n_2-125n_3=384m-816<0 .
-$$
+```
 This is a contradiction.
 
 For a transitive action preserving an arbitrary block system the

@@ -32,7 +32,7 @@ the scalar on the edge kernel.
 In [PeriodPairing](../lean/Conway99/PeriodPairing.lean),
 `edge_penalty_iff` identifies the edge kernel with the fixed space of
 $M-L^2$. The difference between the identity and this operator has
-quadratic form $\|X-MX\|^2+\|LX\|^2$. Then `square_algebra_action`
+quadratic form $`\|X-MX\|^2+\|LX\|^2`$. Then `square_algebra_action`
 gives a common scalar on the kernel for each element of the algebra,
 both on vectors and on the corresponding entrywise linear forms.
 Consequently `period_pair_vanish` gives

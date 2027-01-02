@@ -129,11 +129,11 @@ that it completely characterizes graphs satisfying the other Conway
 identities.
 
 For a noncomplete strongly regular graph with adjacency matrix $A$, let
-$\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{I,A,J-I-A\}$. On unordered
+$`\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{I,A,J-I-A\}`$. On unordered
 nonedges define a symmetric zero-one matrix $T$ by
-$$
+```math
  T_{\{i,j\},\{u,v\}}=A_{iu}A_{iv}A_{ju}A_{jv}.
-$$
+```
 The corresponding operator on symmetric nonedge arrays is the restriction
 of $C/2$ in [the cellular 2-extension](face_complex.md#the-cellular-closure).
 The factor of two accounts for the two orders of the input pair. This
@@ -166,10 +166,10 @@ For the second condition take $a=e_1-e_2$, $b=e_3-e_4$ in $\mathbb R^q$,
 put $U_\pm=ab^t\pm ba^t$ and $X_\pm=U_\pm\otimes U_\pm$. Both $X_\pm$
 are nonzero symmetric arrays supported on nonedges. The row and column
 sums of $U_\pm$ vanish, so
-$$
+```math
  A=(J_q-I_q)\otimes I_q+I_q\otimes(J_q-I_q),\qquad
  AX_\pm=X_\pm A=-2X_\pm .
-$$
+```
 Every Jaeger generator acts by the same scalar on both arrays. However
 rectangle exchange transposes the second factor, so $TX_\pm=\pm X_\pm$.
 This proves the separation on paper. For $q>3$ an edge belongs to
@@ -195,22 +195,22 @@ eigenspaces on $\mathcal F$.
 The [Jaeger algebra](https://www.math.uwaterloo.ca/~cgodsil/quagmire/linalg2/pdfs/LA2.pdf#page=255)
 of the rank-three scheme acts on ordered pairs. As in
 [the proof for 99](face_complex.md#diagonal-exchange), it acts by scalars on
-$W_r=\{X\in\mathcal F:AX=XA=rX\}$. Assume $r\ne0$. Let
-$$
+$`W_r=\{X\in\mathcal F:AX=XA=rX\}`$. Assume $r\ne0$. Let
+```math
  E=\frac{A-sI-(d-s)J/v}{r-s},\qquad
  \alpha=f/v,\quad \gamma=-\frac{d-s}{v(r-s)},\quad
  \beta=\gamma+\frac1{r-s}.
-$$
+```
 These are the spectral projection onto the $r$-eigenspace and its
 diagonal, nonedge and edge entries, respectively. Define
-$$
+```math
  L=\frac{f(f+1)}2-\frac{vd}2,\qquad
  T_\pm=\frac{v(v-1-d)}4\,(\alpha^2+\gamma^2\pm2\beta^2).
-$$
+```
 Then $\dim W_r\ge L$ and $\dim(W_r\cap S_\pm)\le\lfloor T_\pm\rfloor$.
 Indeed the $vd/2$ edge conditions on symmetric forms on $\mathop{\mathrm{im}}E$
-also force zero diagonal by $rX_{ii}=(AX)_{ii}$. For the upper bound,
-put $F_{ij}=(e_i e_j^t+e_j e_i^t)/\sqrt2$. Take one unit vector
+also force zero diagonal by $`rX_{ii}=(AX)_{ii}`$. For the upper bound,
+put $`F_{ij}=(e_i e_j^t+e_j e_i^t)/\sqrt2`$. Take one unit vector
 $(F_{ij}\pm F_{uv})/\sqrt2$ per square with diagonals $ij,uv$.
 The squared norm of its orthogonal projection $X\mapsto EXE$ is
 $\alpha^2+\gamma^2\pm2\beta^2$ by multiplication. Summing over this
@@ -247,8 +247,8 @@ by adjacency on the left and right. On symmetric edge weights the image
 of $U$ is all of $S_+$. Indeed, for each fixed pair of columns the three
 horizontal edge weights, one in each row, map to their three pairwise sums
 on the three rectangles. This is invertible in characteristic zero.
-The operator $UU^*$ preserves $\mathcal F$ and has image $S_+$ there.
-A polynomial in $UU^*$ projects onto this image by interpolation at zero
+The operator $`UU^*`$ preserves $\mathcal F$ and has image $S_+$ there.
+A polynomial in $`UU^*`$ projects onto this image by interpolation at zero
 and its nonzero eigenvalues. Twice that projection minus the identity
 agrees with $\sigma$ on $\mathcal F$. This assertion concerns the
 restricted action only.
@@ -263,10 +263,10 @@ nonedges and applying $(I-T)/2$. The denominators are powers of two.
 Use the specified operators reduced modulo three, without assuming
 that strict separation over $\mathbb C$ persists under reduction.
 Write
-$$
+```math
  D(X)=AX-XA,\qquad K(X)=AX+XA+X,\qquad
  R=P_-D^4P_- .
-$$
+```
 The following comparison is a paper deduction. It does not assume
 nonconstant ternary labels or any automorphism.
 
@@ -302,9 +302,9 @@ parameter set see [the realization attempt](diamond_realization.md).
 
 The test is the same $R=P_-D^4P_-$ over $\mathbb F_3$. There are two
 different comparisons involving an additional equation. Write
-$$
+```math
  K_cX=AX+XA+cX,\qquad c=\mu-\lambda .
-$$
+```
 The two restricted eigenvalues sum to $-c$, so $K_c$ is the
 [mixed equation](face_complex.md#two-endpoint-moves) of the graph.
 Conway's equation is $K_1X=0$. All fixed vectors in the two constructions
@@ -324,33 +324,33 @@ are $(q^2,2(q-1),q-2,2)$. The
 applies for $q\ge4$.
 
 For these graphs the fixed dimension is
-$$
+```math
  \dim\ker(R-I)=
  \begin{cases}
  (q-1)^2(q-2)&3\nmid q,\\
  0&3\mid q.
  \end{cases}
-$$
+```
 Put $V=\mathbb F_3^q$ and identify $\bigwedge^2 V$ with skew matrices.
 Symmetry of the pair array and a sign change on exchanging rectangle
 diagonals mean skew symmetry in each coordinate separately. Thus
 $\mathop{\mathrm{im}}P_-=\bigwedge^2 V\otimes\bigwedge^2 V$.
 With $C(U)=JU-UJ$ on $q$ by $q$ matrices,
-$$
+```math
  D=C\otimes I+I\otimes C,\qquad C^3=q^2 C,\qquad D^3=q^2D .
-$$
+```
 This gives $R=0$ when $3\mid q$. Otherwise $D^4=D^2$.
 The term $2C\otimes C$ in $D^2$ is killed by $P_-$ since $C$ sends
 skew matrices to symmetric ones. Write $V_0=\mathbf1^\perp$ and split
-$$
+```math
  \bigwedge^2 V=U\oplus W,\quad U=\mathbf1\wedge V_0,\quad
  W=\bigwedge^2 V_0 .
-$$
+```
 The split is direct since $q$ is a unit. The map $C^2$ acts by $q^2=1$
 on $U$ and by zero on $W$. Therefore the fixed space is precisely
-$$
+```math
  (U\otimes W)\oplus(W\otimes U).
-$$
+```
 Its dimension is $2(q-1)\binom{q-1}{2}$. The cross term vanishes here
 even before projection since $C(W)=0$, giving $D^2X=X$.
 On the three summands with zero, one or two factors of type $U$, the
@@ -361,9 +361,9 @@ space $K_1$ acts by $q-3\ne0$ in $\mathbb F_3$.
 **Origin of the fixed vectors.** Orient a triangle in a row or column,
 write $Z$ for its skew edge matrix with cyclic weights one, and take
 $D(Z)$. For a row this gives
-$$
+```math
  D(E_{ii}\otimes Z_0)=[J,E_{ii}]\otimes Z_0,
-$$
+```
 where $Z_0$ is the triangle matrix on the $q$ columns. It has zero row
 and column sums. The matrices $[J,E_{ii}]$ span $U$. The triangle
 matrices span $W$, since the triangles on a fixed symbol $q$ and two
@@ -385,14 +385,14 @@ distinct steps. This gives parameters $(16,5,0,2)$ and unique diagonal
 exchange. We use the [folded cube convention](https://aeb.win.tue.nl/drg/graphs/Clebsch.html)
 to distinguish the two complementary graphs called Clebsch.
 
-**Separation.** For even $p\subseteq\{1,\ldots,5\}$ put
+**Separation.** For even $`p\subseteq\{1,\ldots,5\}`$ put
 $\chi_p(x)=(-1)^{\sum_{i\in p}x_i}$. Its adjacency eigenvalue is
-$5-2|p|$. Write $v_{ij}=\chi_{\{i,j\}}$ and $B_{ij}=v_{ij}v_{ij}^t$.
+$5-2|p|$. Write $`v_{ij}=\chi_{\{i,j\}}`$ and $B_{ij}=v_{ij}v_{ij}^t$.
 Over the rationals let
-$$
+```math
  Y=B_{12}+B_{34}-B_{13}-B_{24},\qquad
  Z=\mathop{\mathrm{diag}}(\chi_{\{1,2,3,4\}})Y .
-$$
+```
 The function giving $Y_{xy}$ depends on $x+y$ and vanishes at zero
 and every single step. It is nonzero at $s_1+s_2$, and supported only
 on pairs of steps from the first four indices. Hence $Z$ is symmetric.
@@ -410,10 +410,10 @@ $s_i+s_j$ with $i,j\in p$ can occur. Indeed changing the diagonal
 translates both endpoints by $s_i$ or by $s_j$ and must negate the
 value. The projection retains precisely those coordinates in this
 component. Let $\tau_i$ translate the argument of $f$ by $s_i$. Then
-$$
+```math
  D=-2\sum_{i\in p}\tau_i,\qquad
  K_2=2I+2\sum_{i\notin p}\tau_i .
-$$
+```
 Here $D^3=D$ by commutativity and $\tau_i^2=I$. Thus $R$ compresses
 $D^2=4|p|I+8\sum_{i<j\in p}\tau_i\tau_j$ to the retained coordinates.
 The empty component is absent. For $|p|=2$, the one retained coordinate
@@ -421,9 +421,9 @@ has eigenvalue $8=2$ modulo three.
 
 For $|p|=4$, the six coordinates are the two-subsets of $p$.
 Let $M$ exchange complementary two-subsets. On these six coordinates
-$$
+```math
  R=16I+8(J-I-M).
-$$
+```
 Indeed translation by a pair stays in the six coordinates precisely
 when the two pairs share one index. The kernel of $J-I-M$ consists
 exactly of $Mf=-f$. On the plus space its matrix is $2(J_3-I_3)$,
@@ -450,9 +450,9 @@ when only 83 are available.
 For an arbitrary strongly regular graph, assume $X$ is symmetric with
 zero diagonal, $K_1X=0$ and $D^2X=X$ over $\mathbb F_3$. A nonzero
 solution requires $\mu-\lambda\equiv1\pmod3$. Indeed
-$$
+```math
  (c-1)DX=\mu[J,X].
-$$
+```
 If $c-1$ is a unit, applying $D$ expresses $X$ as a scalar multiple
 of $\mathbf1 z^t+z\mathbf1^t$, where $z=(dI-A)X\mathbf1$. Its zero
 diagonal forces $X=0$. This explains the failure of the original
@@ -473,10 +473,10 @@ statements are equivalent over $\mathbb F_3$.
 $r=X\mathbf1$, $N_r=\mathbf1r^t+r\mathbf1^t$. The signed condition
 gives $\mathbf1^tr=0$, and $K_1X=0$ gives $Ar=-(d+1)r$.
 The [two endpoint identities](face_complex.md#two-endpoint-moves) yield
-$$
+```math
  D^2X=(\Delta-(c-1)^2)X+4N_r=(d-c)X+4N_r,\qquad
  \Delta=c^2+4(d-2)
-$$
+```
 over this field. If $c\ne1$, the commutator formula above gives
 $D^2X\in\mathop{\mathrm{span}}(N_r)$, since $z=(2d+1)r$.
 When $r=0$ this contradicts $RX=X$. Otherwise $N_r$ has nonzero
@@ -486,11 +486,11 @@ $n=1+d+d(d-\lambda-1)/2$ gives $n=1$ in the field.
 
 We also have $D^2N_r=(2d+1)^2N_r$, so $X$ is a multiple of $P_-N_r$.
 The row sums of this projection are
-$$
+```math
  (P_-N_r)\mathbf1
  =\tfrac12\big((n-d-2)I-(d-\lambda)A\big)r
  =\tfrac12(n-d-2+(d-\lambda)(d+1))r=0 .
-$$
+```
 For the first equality sum over nonedges from a point. Each incident
 edge is on $d-\lambda-1$ squares, and the total sum of $r$ vanishes.
 The last equality uses $d(d+1)=0$ in the field. This contradicts
@@ -559,28 +559,28 @@ points. Each point of the second neighbourhood of $o$ is determined
 by its two neighbours in the first. They lie on distinct axes, and
 every such pair occurs because $\mu=2$. Retain precisely those second
 neighbours whose two labels are in $U$. This gives
-$$
+```math
  1+14+4\binom72=99
-$$
+```
 points. Write $F$ for the 84 retained second neighbours and $B_{ij}$
-for the four choices of signs on the pair of axes $\{i,j\}$.
+for the four choices of signs on the pair of axes $`\{i,j\}`$.
 
 Let $H$ be the adjacency matrix induced on these 99 points and $R$
 the incidence matrix from them to the 144 omitted points. The principal
 block of the original adjacency identity gives
-$$
+```math
  H^2+H+RR^t=20I+2J .
-$$
+```
 The 14 edges from $o$, the seven edges within $U$, and the 168 edges
 between $U$ and $F$ give exactly the 189 edges in the rooted construction
 of [Natal and Al-saadi](https://arxiv.org/pdf/2610.16266#page=2).
-Every vertex in $\{o\}\cup U$ already has degree 14. Consequently any
+Every vertex in $`\{o\}\cup U`$ already has degree 14. Consequently any
 completion retaining these prescribed rows is equivalent to a symmetric
 matrix $D$ supported on $F\times F$ satisfying
-$$
+```math
  \boxed{HD+DH+D+D^2=RR^t-8I,\qquad
  H+D\text{ is hollow and has entries in }\{0,1\}.}
-$$
+```
 This is necessary by expansion and sufficient since the diagonal of
 the resulting equation gives degree 14 and all off-diagonal entries
 give the common-neighbour counts. The linear term is exactly the sum of
@@ -648,9 +648,9 @@ nonproportional words and violate minimum distance. Thus exactly two
 edges occur. They are exchanged by simultaneous negation, and in
 each block their endpoints are opposite corners. There are
 $3\binom74=105$ unordered pairs of disjoint supports. Altogether
-$$
+```math
  |E(H)|=189+21\cdot4+105\cdot2=483 .
-$$
+```
 
 ### A restriction on the matchings
 
@@ -672,9 +672,9 @@ vertices of each four-cycle.
 
 Suppose $a,c,d$ are pairwise disjoint and $f_{cd}$ preserves opposition.
 For any $x\in B_a$, put $z=f_{ac}(x)$ and $w=f_{ad}(x)$. Then
-$$
+```math
  w\in\{f_{cd}(z),\overline{f_{cd}(z)}\}.
-$$
+```
 Otherwise $w$ is adjacent to $f_{cd}(z)$ in the four-cycle, and
 $z$ is adjacent to $f_{dc}(w)$. The nonadjacent points $z,w$ would
 have three distinct common neighbours, namely $x,f_{cd}(z),f_{dc}(w)$.
@@ -706,9 +706,9 @@ complementary triple. Each remaining triple requires at least six failures
 between supports of $T$ and supports of $U'$. Each failure occurs in
 exactly six such incidences over all triples, by choosing which endpoint
 is contained in $T$ and choosing the third axis in three ways. Hence
-$$
+```math
  6(35-b_0)\le 6b_0,\qquad b_0\ge18 .
-$$
+```
 
 In the Golay restriction each matching already has two edges between
 opposite pairs. Any extension of these two edges to a bijection between
@@ -731,22 +731,22 @@ reports at least 1,072 nonisomorphic designs. This counts designs, with
 no assertion that the corresponding graphs are pairwise nonisomorphic.
 
 Write $B$ for the disjointness graph on the blocks. The identities
-$$
+```math
  NN^t=10I+J,\qquad B=4I+J-N^tN
-$$
+```
 give degree 48 and restricted eigenvalues $4,-6$ with multiplicities
 $54,44$. This is an existing $\mathop{\mathrm{srg}}(99,48,22,24)$, the
 complement of the Steiner block graph recorded in
 [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html).
 Set
-$$
+```math
  Y=\frac7{10}B+\frac15(I-J)
    =3I+\frac12J-\frac7{10}N^tN .
-$$
+```
 Then $Y$ is symmetric, $Y_{ii}=0$, and
-$$
+```math
  Y\mathbf1=14\mathbf1,\qquad Y^2+Y=12I+2J .
-$$
+```
 This follows by computing the eigenvalues on the constants, $\ker N$
 and $N^t\mathbf1^\perp$, respectively $14,3,-4$. Its off-diagonal
 entries are $1/2$ on disjoint blocks and $-1/5$ on intersecting blocks.
@@ -755,14 +755,14 @@ for any graph with the parameters of $B$.
 
 The connection with the pair equations is exact. On arrays $X$ with
 $XJ=JX=0$,
-$$
+```math
  YX+XY+X=\tfrac7{10}(BX+XB+2X),\qquad
  YX-XY=\tfrac7{10}(BX-XB).
-$$
+```
 Thus the two kernels of the sum and difference equations are preserved
 under this rescaling. The two off-diagonal level sets of $Y$ are exactly
-those of $B$. In particular $\mathop{\mathrm{span}}\{I,J,Y\}$ is the same
-algebra as $\mathop{\mathrm{span}}\{I,J,B\}$, so their cellular 2-extensions
+those of $B$. In particular $`\mathop{\mathrm{span}}\{I,J,Y\}`$ is the same
+algebra as $`\mathop{\mathrm{span}}\{I,J,B\}`$, so their cellular 2-extensions
 coincide. The rescaling does not supply the Conway square relation.
 
 Indeed, for two intersecting blocks their union has size nine. The 24
@@ -770,9 +770,9 @@ blocks disjoint from both lie on the remaining 36 points. If $r_x$ of
 these 24 blocks contain point $x$, then $\sum r_x=120$. Each pair of
 intersecting blocks is counted once at its unique common point. The row
 sum of $T$ for the original nonedge is therefore
-$$
+```math
  \sum_x\binom{r_x}{2}\ \ge\ 24\binom32+12\binom42=144,
-$$
+```
 by balancing the 36 integer counts. Each of these intersections supplies
 a distinct opposite diagonal. This excludes the Steiner disjointness
 graph from the [class defined by the two conditions](#the-relation-in-the-cellular-2-extension).
@@ -792,25 +792,25 @@ of an integral matrix have equal multiplicity. Also $\rho\ge0$ by
 testing $e_i-e_j$ at a nonadjacent pair.
 
 Put $g=\rho-\tau$. The traces of $B$ and $B^2$ give
-$$
+```math
  d=44g-98\rho,\qquad d(98-d)=24g^2 .
-$$
+```
 Consequently $z=|10g-11(2\rho+1)|$ satisfies
-$$
+```math
  z^2=121-6\rho(\rho+1)\equiv1\pmod {12}.
-$$
+```
 Hence $1\le z\le11$ and $z\equiv\pm1\pmod6$. The value 5 would require
 $\rho(\rho+1)=16$ and 11 would force $\rho=0$ and $10g=0$ or $22$.
 It follows that $z=7$ or $1$. These give $(\rho,g,d)=(3,7,14)$
 or $(4,10,48)$ respectively by integrality of $g$. Recovering the weights
 from $u-w=7/g$ and $w=(u-w)\rho-3$ yields
-$$
+```math
 \begin{array}{c|c|c}
  B & u & w\\ \hline
  \mathop{\mathrm{srg}}(99,14,1,2) & 1&0\\
  \mathop{\mathrm{srg}}(99,48,22,24) & 1/2&-1/5
 \end{array}
-$$
+```
 A single off-diagonal value cannot give both restricted eigenvalues.
 This classifies the possible **values and parameters**, not the graphs.
 It also shows that varying just the two weights continuously cannot
@@ -844,14 +844,14 @@ square. In particular its valuation at 5 has invariant parity.
 
 The $-4$ eigenspace of $Y$ has rational basis $N^t(e_i-e_{45})$ for
 $1\le i\le44$. Since $NN^t=10I+J$, the Gram matrix and determinant are
-$$
+```math
  10(I_{44}+J_{44}),\qquad 10^{44}\cdot45 .
-$$
+```
 The valuation at 5 is 45. For a Conway adjacency matrix $A$, the
 orthogonal projection onto the $-4$ eigenspace is
-$$
+```math
  E_-=\frac{3I-A+J/9}{7}.
-$$
+```
 Every entry has denominator prime to 5. The sum of its principal minors
 of order 44 is 1, the coefficient of $t^{44}$ in
 $\det(I+tE_-)=(1+t)^{44}$. At least one such minor is therefore a unit
@@ -924,32 +924,32 @@ following calculation identifies a realization of their real parameters
 from the Steiner design and gives an additional condition for the converse.
 
 For an adjacency matrix $C$ of order 99 put
-$$
+```math
  S(C)=\begin{pmatrix}
  0&\mathbf1^t\\
  \mathbf1&J-I-2C
  \end{pmatrix}.
-$$
+```
 For the Steiner disjointness graph $B$, the two restricted eigenvalues
 of the lower block are $-9,11$. On the span of the first coordinate and
 the normalized constant vector of the other 99 coordinates, $S(B)$ has
-matrix $\left(\begin{smallmatrix}0&\sqrt{99}\\\sqrt{99}&2\end{smallmatrix}\right)$,
+matrix $`\left(\begin{smallmatrix}0&\sqrt{99}\\\sqrt{99}&2\end{smallmatrix}\right)`$,
 with the same two eigenvalues. Hence
-$$
+```math
  G_B=9I+S(B),\qquad G_B^2=20G_B,\qquad
  \mathop{\mathrm{rank}}\nolimits_{\mathbb R}G_B=45 .
-$$
+```
 It is a positive semidefinite Gram matrix with diagonal 9 and all other
 entries $\pm1$. Modulo 5 its square vanishes.
 
 For a Conway graph $A$, direct multiplication gives
-$$
+```math
  S(A)^2-49I=
  \begin{pmatrix}
  50&70\mathbf1^t\\
  70\mathbf1&50J
  \end{pmatrix}.
-$$
+```
 Thus over $\mathbb F_5$ the matrix $G_A=2I+S(A)$ satisfies
 $G_A^2=4G_A$. It has rank 45 there. Indeed on the 98-dimensional
 zero-sum space in the lower block the eigenvalues of $S(A)$ are $-7,7$
@@ -965,25 +965,25 @@ $S_{ij}S_{jk}S_{ki}=-1$. This condition is invariant under simultaneously
 changing the signs of a row and its corresponding column.
 
 A Conway graph exists if and only if there is such an $S$ satisfying
-$$
+```math
  S^2\equiv4I\pmod5
-$$
-and a point $o$ such that **each pair** $\{o,i\}$ belongs to at most
+```
+and a point $o$ such that **each pair** $`\{o,i\}`$ belongs to at most
 14 negative triples. No rank condition is required.
 
 For necessity take $S(A)$ with its distinguished first point. For
 sufficiency, change signs to make every off-diagonal entry in row $o$
 positive, and write the resulting matrix as $S(C)$. The number of
-negative triples on $\{o,i\}$ is the degree $d_i$ in $C$. The top row
+negative triples on $`\{o,i\}`$ is the degree $d_i$ in $C$. The top row
 of the square gives $98-2d_i\equiv0\pmod5$, hence $d_i\equiv4$.
 Expanding the lower block using these congruences gives
 $C^2+C\equiv12I+2J\pmod5$. Thus the number of common neighbours of
 distinct $i,j$ is at least $2-C_{ij}$, since it is nonnegative and
 congruent to this value modulo 5. Counting paths from $i$ gives
-$$
+```math
  196-d_i\ \le\ \sum_{j\ne i}(C^2)_{ij}
  =\sum_{k\sim i}(d_k-1)\ \le\ 13d_i .
-$$
+```
 This forces $d_i=14$ and equality at every pair. In particular any
 failure of the graph condition in this modular construction requires
 at least one pair through **each** point to lie in at least 19 negative

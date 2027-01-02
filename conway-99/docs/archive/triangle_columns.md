@@ -85,10 +85,10 @@ $$
 \preceq\sum_{\{i,i'\}\text{ nonmates}}(v_i+v_{i'})(v_i+v_{i'})^\top=24I .
 $$
 
-Taking the trace on their span gives $r_x\ge\sum_C\|s_C\|^2/(6\ell_C)$. Check the cost $3-2j_C/7-\|s_C\|^2/(6\ell_C)$ against $71\ell_C/168$.
+Taking the trace on their span gives $`r_x\ge\sum_C\|s_C\|^2/(6\ell_C)`$. Check the cost $`3-2j_C/7-\|s_C\|^2/(6\ell_C)`$ against $71\ell_C/168$.
 
 * On a four-cycle all four labels are distinct. A repeat at distance two repeats a site. With four distinct axes the cost is $13/7-1/6=71/42$. With exactly one matched pair the root, labels and sites induce 17 edges. The two unpaired labels have degree three and share the degree-four root, excluded by [missing_edge](../../lean/Conway99/NineMoments.lean). Two matched pairs give a grid, at cost $17/7$, exceeding the allowance by $31/42$.
-* A five-cycle uses at least three axes since two axes give only four sites. Its odd length gives $\|s_C\|^2\ge1$, so $15/7-1/30\le5\cdot71/168$.
+* A five-cycle uses at least three axes since two axes give only four sites. Its odd length gives $`\|s_C\|^2\ge1`$, so $15/7-1/30\le5\cdot71/168$.
 * For $\ell_C\ge6$ two axes already give the estimate $17/7\le6\cdot71/168$.
 
 Each grid cycle at a root uses a whole grid through it, and that grid determines the cycle. Thus the average number of grid cycles is at most $9g/99=g/11$ for $g$ grids. The proposed estimate becomes

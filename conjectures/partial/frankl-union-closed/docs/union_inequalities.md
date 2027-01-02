@@ -529,7 +529,9 @@ For finite families of finite sets, [Frankl.Whole.code_iff_cuts](../lean/Frankl/
 1. Choose an involution $s$ of $F$, allowing fixed points. Encode each $A$ injectively by a pair $(X,b)$. If $b=0$ use $X=A\cup B$ for some $B\in G$. If $b=1$ use $X=s(A)\cup B$ for some $B\in G$.
 2. On some $D\subseteq F$ with $2|D|\ge|F|$, choose distinct unions $A\cup B_A$ with $B_A\in G$.
 3. For every $S\subseteq F$,
-   $$2|S|\le |F|+2|S\vee G|.$$
+   ```math
+   2|S|\le |F|+2|S\vee G|.
+   ```
 
 To get the matching, keep a larger bit class, applying $s$ to its inputs if the bit is one. Conversely [pair each unmatched input with a different matched input](../lean/Frankl/WholeExchange.lean). Swap these pairs and fix the remaining rows. The bit distinguishes each unmatched input from its partner. The third condition follows by counting the matched members of $S$. To go back, add $\lfloor |F|/2\rfloor$ common dummy outputs to all neighborhoods and apply mathlib’s Hall marriage theorem (`Finset.all_card_le_biUnion_card_iff_existsInjective'`). Discard the dummy matches. On a power the involution may depend on the length and mix all positions.
 

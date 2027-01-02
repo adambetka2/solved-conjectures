@@ -34,7 +34,7 @@ Write $H_{NL}=U_N^tX_L$ and $c_{LN}=\det H_{NL}=77^2\mathcal A_N(X_L)$. The [blo
 ```math
 D H'_{FL}=D'H_{FL}+2H_{FN}Q H'_{NL}.
 ```
-This follows by applying the original adjugate to the modified equation for $X'_L$. Taking $F=N$ gives $(D-2a_N)H'_{NL}=D'H_{NL}$. Taking $F=L$ and using $H_{LN}QH_{NL}=-c_{LN}Q$ now gives [Corners.variation_eq](../../lean/Conway99/LinkVariation.lean),
+This follows by applying the original adjugate to the modified equation for $`X'_L`$. Taking $F=N$ gives $`(D-2a_N)H'_{NL}=D'H_{NL}`$. Taking $F=L$ and using $H_{LN}QH_{NL}=-c_{LN}Q$ now gives [Corners.variation_eq](../../lean/Conway99/LinkVariation.lean),
 ```math
 (D-2a_N)(Da'_L-D'a_L)=2 D' c_{LN}.
 ```
@@ -60,7 +60,7 @@ For $P_L=T_LQT_L^t$ one has $AP_LA=144W_L$. The [commuting extension](../../lean
 ```math
 C_L=12W_L+P_L
 ```
-is skew and commutes with $A$. Its entry at $xu$ is $12(W_L)_{xu}$ and at $vy$ it is $(W_L)_{xu}$. It also has entries on nonedges. The [energy calculation](pair_rigidity.md) tests whether adding such extensions can cancel these additional entries. Recovering a sign one square at a time does not give a parallel orientation of the graph.
+is skew and commutes with $A$. Its entry at $xu$ is $`12(W_L)_{xu}`$ and at $vy$ it is $`(W_L)_{xu}`$. It also has entries on nonedges. The [energy calculation](pair_rigidity.md) tests whether adding such extensions can cancel these additional entries. Recovering a sign one square at a time does not give a parallel orientation of the graph.
 
 A fresh reviewer checked the definitions and quantifiers without reading the proofs. The thirteen roots below reported only the standard axioms and the kernel accepted the export.
 

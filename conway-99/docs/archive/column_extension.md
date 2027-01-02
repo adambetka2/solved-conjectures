@@ -18,13 +18,13 @@ Call a prescription admissible if it comes from a matrix with the zero and sign 
 The second condition involves only entries in the chosen rows. Elements of $M$ satisfy both. Let $u(w)$ be the codimension, among admissible prescriptions, of those that extend.
 
 **Column law.** For $s\le7$ the admissible prescriptions have dimension exactly
-$$
+```math
  s(84-s).
-$$
+```
 Consequently, for every such choice,
-$$
+```math
  \boxed{\,s(84-s)\le m+u(w)\,}
-$$
+```
 and the rows of elements of $M$ span at most $s(84-s)$ dimensions.
 
 | $s$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
@@ -86,13 +86,13 @@ Single failures by one dimension also occur for five and six columns in G1. An e
 ## The exact balance
 
 The number of blocked dimensions is not free. Let $u(w)$ be as above and let $q(w)$ be the dimension of the elements of $M$ that vanish on all chosen rows. Rank and nullity of the reading map give
-$$
+```math
  \boxed{\,s(84-s)+q(w)=m+u(w)\,}
-$$
+```
 for every separated family with $s\le7$. A triangle is far from the family if none of its vertices is chosen or adjacent to a chosen vertex. Its rotation vanishes on the chosen rows, and rotations are independent. So the number $f(w)$ of far triangles is at most $q(w)$, and
-$$
+```math
  s(84-s)+f(w)\le m+u(w).
-$$
+```
 
 **Four columns.** Some separated family of four has $f(w)\ge25$. For it $345\le m+u(w)$, so at most 25 blocked dimensions would already give $m\ge320$.
 
@@ -111,7 +111,7 @@ $$
 
 ### Blocking is forced by counting
 
-The equality forces $u(w)\ge\max(0,\,s(84-s)+f(w)-m)$. At 243 vertices the same holds with $s(220-s)$. The table gives $u(w)$ with the forced value in brackets for one random family of each size.
+The equality forces $`u(w)\ge\max(0,\,s(84-s)+f(w)-m)`$. At 243 vertices the same holds with $s(220-s)$. The table gives $u(w)$ with the forced value in brackets for one random family of each size.
 
 | Graph | $m$ | 4 | 5 | 6 | 7 |
 | --- | ---: | ---: | ---: | ---: | ---: |

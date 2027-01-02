@@ -3,30 +3,30 @@
 The [39-vertex test](outer_test.md) has a remainder supported on the exterior of a triangle. This note gives the arguments for [branch_five](../lean/Conway99/BranchLoss.lean) and [line_seven, line_saving and line_test_bound](../lean/Conway99/LineLoss.lean).
 
 Let $G$ be any [graph in the question](../lean/Conway99/MathlibStatement.lean), with adjacency matrix $A$. Work over $\mathbb Q$. For any $S\subseteq V$ take **all** the supported modes
-$$
+```math
  H(S)=\{f:Af=-4f,\ f|_{V\setminus S}=0\}.
-$$
+```
 Write $d=\dim H(S)$ and $q=\dim R(S)$, where $R(S)$ is [outerRemainder](../lean/Conway99/OuterTest.lean), the symmetric matrices with columns in $H(S)$ and zeros on edges and the diagonal.
 
 **Claim.** If $d=5$ then $q\le2$. If $S$ lies in the exterior of a triangle and $d=7$ then $q\le8$. Thus for every triangle and every qualifying choice of the two samples in the test,
-$$
+```math
  m\le h\le m+12\le735 .
-$$
+```
 No change to the numerical bounds on $m$ follows.
 
 The [verification record](outer_test.md#verification-of-the-lean-results) covers the dimension-five and dimension-seven arguments. The separate dimension-six argument at the end remains on paper.
 
 ## Evaluations
 
-Suppose $d=5$ and $q\ge3$. Then $q=3$ by [negative_column_bound](../lean/Conway99/NegativeColumns.lean). Put $U=H(S)^*$ and let $v_i\in U$ be evaluation at vertex $i$. These evaluations span $U$. The active vertices $D=\{i:v_i\ne0\}$ induce a connected graph by [negative_component](../lean/Conway99/NegativeColumns.lean).
+Suppose $d=5$ and $q\ge3$. Then $q=3$ by [negative_column_bound](../lean/Conway99/NegativeColumns.lean). Put $U=H(S)^*$ and let $v_i\in U$ be evaluation at vertex $i$. These evaluations span $U$. The active vertices $`D=\{i:v_i\ne0\}`$ induce a connected graph by [negative_component](../lean/Conway99/NegativeColumns.lean).
 
 Every matrix in $R(S)$ has the form $X_{ij}=B(v_i,v_j)$ for a unique symmetric bilinear form $B$ on $U$. Indeed every linear relation among the evaluations annihilates each column and, by symmetry, every row. Conversely any such form gives a matrix with columns in $H(S)$. Let $\mathcal B$ be the resulting three-dimensional space of forms with the required zeros.
 
 Refer to one-, two- and three-dimensional vector subspaces of $U$ as projective points, lines and planes. An active point is $p=\langle v_i\rangle$ for $i\in D$. At each such point put
-$$
+```math
  T_p=\{w\in U:B(v_i,w)=0\text{ for every }B\in\mathcal B\}.
-$$
-The forms with $p$ in their radical give matrices with columns in $H(S\setminus\{i\})$, of mode dimension four. They form a space of dimension at most one by the same column bound. Hence $B\mapsto B(v_i,-)$ has rank at least two and $\dim T_p\le3$.
+```
+The forms with $p$ in their radical give matrices with columns in $`H(S\setminus\{i\})`$, of mode dimension four. They form a space of dimension at most one by the same column bound. Hence $B\mapsto B(v_i,-)$ has rank at least two and $\dim T_p\le3$.
 
 There is [no plane containing an active point](../lean/Conway99/BranchTangent.lean) on which every form vanishes identically. Such a plane would equal $T_p$ at each of its active points. It would contain all active neighbors of each such point and hence, by connectivity, all the evaluations.
 
@@ -45,7 +45,7 @@ We use two elementary facts about totally isotropic lines in a nondegenerate fou
 1. At most two such lines pass through any isotropic point $x$. Their directions in $x^\perp/x$ are isotropic points of a nondegenerate binary form.
 2. The intersection graph of the lines is bipartite. Fix one such line $K$. Put $K$ and the lines disjoint from it in one class, and all other lines meeting it in the second. An isotropic point $x$ off $K$ is on exactly one isotropic line meeting $K$. Indeed $K^\perp=K$, so $x^\perp\cap K$ has vector dimension one and supplies the unique second point. Two lines disjoint from $K$ therefore cannot meet, by fact 1. Two distinct lines of the second class cannot meet off $K$ by uniqueness or on $K$ by fact 1.
 
-Consequently $\Gamma-\{L,M\}$ is bipartite. All neighbors of $L$ other than $M$ project through the point which is the image of $L$. Thus every node has degree at most three. In [branch_color and branch_degree](../lean/Conway99/BranchProjection.lean) this argument uses three-dimensional subspaces containing $p$ in place of their two-dimensional images in $U/p$.
+Consequently $`\Gamma-\{L,M\}`$ is bipartite. All neighbors of $L$ other than $M$ project through the point which is the image of $L$. Thus every node has degree at most three. In [branch_color and branch_degree](../lean/Conway99/BranchProjection.lean) this argument uses three-dimensional subspaces containing $p$ in place of their two-dimensional images in $U/p$.
 
 There is no triangle in $\Gamma$. Its three lines would meet pairwise at distinct points and lie in a plane, forcing every quadric to vanish there. There is also no four-cycle. If it were the entire graph, its four branches would span all the lines and hence $U$, impossible in dimension five. Otherwise there is an edge $LM$ leaving the cycle at $L$. Project from its branch. The two cycle neighbors of $L$ project to distinct lines meeting at the image of $L$. They also meet the projected line of the opposite node of the cycle. This contradicts bipartiteness of the intersection graph.
 
@@ -54,13 +54,13 @@ There is no triangle in $\Gamma$. Its three lines would meet pairwise at distinc
 Write $n$ for the number of lines and $e$ for the number of branches. Choose a linear functional on each line, requiring the two functionals on incident lines to agree at their branch. This gives [at least $2n-e$ dimensions](../lean/Conway99/BranchGlue.lean). Reading the chosen functionals at the $v_i$ gives a function $f$ on $D$, extended by zero elsewhere. The reading is injective since each line contains its two defining independent evaluations.
 
 At each $i\in D$ a single linear functional agrees with the readings at $v_i$ and its neighbors. Indeed the at most two lines through $v_i$ carry functionals agreeing on their intersection, and every nonproportional active neighbor defines one of these lines. Applying the functional to $\sum_{j\sim i}v_j=-4v_i$ gives $((A+4I)f)_i=0$ on $D$. This implies $f^t(A+4I)f=0$. To extend the equation to the whole graph use $A^2=12I-A+2J$ and $AJ=14J$, where $J$ is the all-ones matrix. They give
-$$
+```math
  7(A+4I)=\left(A+4I-\tfrac2{11}J\right)^2+\tfrac{14}{11}J .
-$$
+```
 Both terms have zero quadratic form at $f$, so $Jf=0$ and $(A+4I)f=0$. Thus $f\in H(S)$ and
-$$
+```math
  2n-e\le5 .
-$$
+```
 This step uses the full supported mode space. An arbitrary five-dimensional subspace need not contain the interpolated functions.
 
 No line can have degree one. Otherwise choose a nonzero functional only on that line, vanishing at its single branch. Nor can two degree-two lines be adjacent. On each choose a functional equal to one on the same representative of their common branch and vanishing at its other branch. Set the other functionals to zero.
@@ -70,16 +70,16 @@ In either case this gives a nonzero $f$ with the property that all lines through
 ## The contradiction
 
 Let $n_2$ be the number of degree-two nodes. The degree sum gives $2e=3n-n_2$, hence $n+n_2\le10$. Some node has degree three because degree-two nodes cannot be adjacent. At any degree-three node $x$, let $b$ count its degree-two neighbors. The nodes at distance at most two number $10-b$, since triangles and four-cycles are absent. Thus
-$$
+```math
  10-b\le n\le10-n_2 .
-$$
+```
 Every degree-three node is therefore adjacent to every degree-two node. If there were a degree-two node, its two neighbors would be the only degree-three nodes. Any other degree-two node would give a four-cycle. With just one degree-two node the graph would have only three nodes, impossible. Hence $n=10$, $e=15$ and all degrees are three.
 
 Projection from any branch now leaves a bipartite graph on eight nodes with ten edges, maximum degree three and no four-cycle. Both parts have size four by the degree bound. On one side the sum of $\binom{\deg(L)}2$ is at least eight, since $\binom a2\ge2a-3$. The other side has just six pairs and no pair can have two common neighbors. This contradiction proves the claim in dimension five.
 
 ## Dimension seven
 
-Take $S$ in the exterior of a triangle and suppose $d=7$. At an active vertex $i$, imposing a zero column leaves exactly $R(S\setminus\{i\})$ by symmetry, and lowers $d$ by one. The [column estimate](../lean/Conway99/NegativeColumns.lean) costs at most $d-3$ dimensions at some active vertex whenever $q>0$. Starting at $q\le2$ in dimension five gives $q\le5$ in dimension six and $q\le9$ in dimension seven.
+Take $S$ in the exterior of a triangle and suppose $d=7$. At an active vertex $i$, imposing a zero column leaves exactly $`R(S\setminus\{i\})`$ by symmetry, and lowers $d$ by one. The [column estimate](../lean/Conway99/NegativeColumns.lean) costs at most $d-3$ dimensions at some active vertex whenever $q>0$. Starting at $q\le2$ in dimension five gives $q\le5$ in dimension six and $q\le9$ in dimension seven.
 
 Suppose $q=9$. For a vector $p$ write $\mathcal B_p$ for the forms killing $p$. At an active point $\dim\mathcal B_p\le5$, so $\dim T_p\le3$. At two distinct active points the space of forms killing both has dimension at most two by the [two-column deletion](../lean/Conway99/LineKernel.lean). Thus the line construction and interpolation apply again, now giving $2n-e\le7$. More generally, [line_section_bound](../lean/Conway99/LineSections.lean) gives at least $2k$ incident edges for every family of $k$ lines whose combined span is proper. Otherwise interpolation gives a nonzero mode on the chosen lines alone, contradicted by a mode annihilating their span as above.
 
@@ -88,9 +88,9 @@ Suppose $q=9$. For a vector $p$ write $\mathcal B_p$ for the forms killing $p$. 
 Let $K(W)$ consist of forms in $\mathcal B$ vanishing on $W\times W$. Every nonzero form has rank at least four as in dimension five. Thus $K(W)=0$ for $\dim W=6$. For $\dim W=5$ and $x\notin W$, the map $B\mapsto B(x,-)|_W$ on $K(W)$ is injective. Indeed a form in the kernel maps $W$ into the one-dimensional annihilator of $W+\langle x\rangle$, so its radical has dimension at least four.
 
 If $W$ contains a chosen line and is proper, an active edge leaves it by connectivity. Write $p$ for its evaluation inside $W$ and $x$ for its evaluation outside. The reading $B(x,-)|_W$ kills $p$, and its kernel on $K(W)$ is $K(W+\langle x\rangle)$ since $B(x,x)=0$. This gives the [restriction estimates](../lean/Conway99/LineExtension.lean)
-$$
+```math
  \dim K(W)\le4\quad(\dim W=5),\qquad \dim K(W)\le7\quad(\dim W=4).
-$$
+```
 
 A line $L$ and three neighbors $M,N,P$ [span at least five dimensions](../lean/Conway99/LineFree.lean). Otherwise their span has dimension four by the plane obstruction. One scalar reading detects the restriction to $L+M$, since both lines are null and meet. If that reading is zero, the branch $L\cap P$ pairs to zero with $L+M+P$, the full four-space. Together with $L\cap N$ this forces the form to vanish on $L+N$ too. It vanishes on the whole four-space since it vanishes on two hyperplanes and on a point of $P$ outside both. This would give restriction rank at most one, contrary to the bound on $K$.
 
@@ -121,9 +121,9 @@ At $d\ge8$ on the exterior, [frame_obstruction](../lean/Conway99/OuterLoss.lean)
 The following argument for $q\le4$ at $d=6$ has not been formalized. Suppose $d=6$ and $q=5$. The bound in dimension five gives $\dim T_p\le3$ at every active point. The line construction and interpolation therefore still work. At each branch the forms with $p$ in their radical now have dimension two. The projection produces a pencil of quadrics in a five-dimensional vector space. The argument giving the two colors and the degree bound no longer applies.
 
 One can still force $n\ge10$ without a degree bound. Let $D_j$ take a collection of homogeneous forms of degree $j$ on the individual lines to the $e$ differences of their values at fixed representatives of the branches. Interpolation gives $\dim\ker D_1=6$. Indeed all compatible readings are in $H(S)$ and every element of $H(S)$ is obtained by restricting a single linear form. Choose a linear form nonzero at every branch, possible over $\mathbb Q$. Multiplication by its restrictions shows $\mathop{\mathrm{rank}}D_2\ge\mathop{\mathrm{rank}}D_1$. The kernel of restriction of global quadrics to the lines is precisely $\mathcal B$, since the lines contain every active point and every independent adjacent pair spans a line. Therefore
-$$
+```math
  16=21-5\le\dim\ker D_2\le3n-(2n-6)=n+6.
-$$
+```
 At $n=10$ the ranks agree. Multiplying by two linear forms nonzero at the branches with pairwise distinct ratios there shows that $\mathop{\mathrm{im}}D_1$ is invariant under a diagonal operator with distinct eigenvalues. Such a pair exists since the branch points are distinct and only finitely many proper hyperplanes must be avoided when choosing the second form. Each coordinate occurs in the image. Polynomial interpolation in the diagonal operator isolates every coordinate, so $D_1$ is onto and $e=14$.
 
 ### How many lines can meet one line?
@@ -142,10 +142,10 @@ Any four $u_j$ are independent as well. If they span three dimensions, the corre
 Suppose four neighbors occur. The map to cross terms on $L\times(U/L)$ has four independent row conditions, one at each $p_j$. It has kernel of dimension at most one, since a form with radical containing $L$ gives a matrix with columns in the four-dimensional space annihilating $L$, and [negative_column_bound](../lean/Conway99/NegativeColumns.lean) applies. Thus the map is onto the four-dimensional space of allowed cross terms. No fifth point is possible. Its condition would have to hold for every choice of the four rows, and its direction has a nonzero coordinate in their basis.
 
 Moreover, no nonzero form can have a neighbor $M_j$ in its radical. It would kill row $j$ and its value on $p_j$ would kill the three other rows, already zero at their own distinct points. Its radical would then contain $L+M_j$, contradicting rank at least four. Thus
-$$
+```math
  2\le\deg_\Delta(L)\le4,\qquad
  \text{the degree-four vertices of }\Delta\text{ form an independent set}.
-$$
+```
 
 ### Four-cycles
 
@@ -160,9 +160,9 @@ At least four actual graph edges of $\Gamma$ leave the cycle, by the incident-ed
 The four or more exit points span at least three vector dimensions. There are at most two on each side by the degree bound. Three points on three different sides are independent in the corner basis, and if just two sides occur the points span both sides. Any two external lines meeting $W$ are disjoint, since they meet $W$ at distinct points and project to distinct directions.
 
 At most one chosen line is disjoint from $W$. Fix a splitting $U=W\oplus(U/W)$. Any such line is the graph of a linear map $F:U/W\to W$. For two such maps $F,F'$, subtracting the equations $B(x+Fx,x+Fx)=0$ for $B\in K$ gives
-$$
+```math
  (F-F')x\in y(x).
-$$
+```
 If the difference has rank two, its image contains every $y(x)$, contradicting the span bound. If it has rank one, the direction $y(x)$ is constant away from its kernel, contradicting injectivity.
 
 Consequently every external line meeting $W$ must be adjacent in $\Delta$ to the unique line disjoint from $W$, since it needs degree at least two. There are at most four such external lines. Hence $n\le4+4+1=9$, contradicting $n\ge10$.
@@ -174,10 +174,10 @@ Suppose $\Delta$ contains a five-cycle $C$. Its five corners span a hyperplane. 
 In the corner basis on the hyperplane all five nonedge products occur by injectivity. Their common zeros there are exactly $C$. Every other line thus meets precisely one side of $C$, away from the corners. At an interior point of a side the nonedge products give three independent derivatives on the hyperplane, so each such meeting belongs to $\Delta$.
 
 Number the sides $L_i$ cyclically modulo five. Let $D_i$ consist of the outside lines meeting $L_i$, with $k_i=|D_i|\le2$ and $k=\sum_i k_i=n-5\ge5$. Because triangles and four-cycles are absent, all remaining edges are matchings between $D_i$ and $D_{i+2}$. Interpolation gives $e\ge2n-6$. Therefore
-$$
+```math
  k-1\le e-5-k\le \sum_i\min(k_i,k_{i+2})
  =k-\tfrac12\sum_i|k_i-k_{i+2}|.
-$$
+```
 No $k_i$ is zero. A zero and a two would force variation at least four, and with a zero and no two the sum would be below five.
 
 If any $k_i=2$, some $k_i=1$ since adjacent degree-four vertices are impossible. The variation is exactly two, so all inequalities are equalities and $\Gamma=\Delta$. Each pair $D_j,D_{j+2}$ has an edge. Take the five-cycle through this edge and $L_j,L_{j+1},L_{j+2}$. The preceding lower bound of one attachment per side applies to every five-cycle. More precisely, every outside line is adjacent to a side and the number of degree-four vertices on any five-cycle is $k-5$. All degree-four vertices belong to the original cycle, since an outside vertex has at most three neighbors. Choosing $j$ to omit a given degree-four vertex contradicts the required count.
@@ -187,9 +187,9 @@ Thus $k_i=1$ for every $i$ and $n=10$. All degrees in $\Delta$ are at most three
 ### Girth at least six
 
 Suppose first that a line $L$ has degree four in $\Delta$. Keep the notation $M_i,p_i,w_i,u_i$ for its four neighbors, points of intersection, chosen vectors and projected vectors. Take the span of the $w_i$ as complement to $L$. There is a nonzero form $B_0$ with radical $L$ by the cross term calculation. It induces a nondegenerate form on $U/L$. Take forms $B_i$ with
-$$
+```math
  B_i(x,w_j)=\delta_{ij}\ell_i(x)\qquad(x\in L),
-$$
+```
 where $\ell_i$ is nonzero with kernel $p_i$. These five forms are a basis. For every nonzero $x\in L$ at least three rows $B_i(x,-)$ are independent. Thus every chosen line meeting $L$ is one of its four neighbors.
 
 Every $M_i$ has a neighbor $N$ other than $L$. It misses $L$, since a triangle is impossible. It projects to a totally isotropic line for $B_0$ through $u_i$. We first check that all intersections on $M_i$ count in $\Delta$.
@@ -216,21 +216,21 @@ This is a paper calculation. In dimension eight the following alternatives are n
 * Deleting two independent exterior evaluations leaves dimension six with five independent remainders.
 
 Here is the estimate behind the alternatives. For any $d$-dimensional mode subspace supported on the exterior $O$, write $\rho_i$ for its restriction rank on $N[i]$, even when the evaluation at $i$ vanishes. Then
-$$
+```math
  \sum_{i\in O}\rho_i\ \ge\ \frac{7921d}{288+13d/4}.
-$$
+```
 Indeed, let $C=A_{OO}$ and take the orthogonal projector $P$ onto the subspace. Put $a_i=P_{ii}$, $M=\sum_i a_i^2$ and $E=\sum_{ij}C_{ij}P_{ij}^2$ with both edge orientations. The matrix $C$ is 8-regular and has spectrum in $[-4,3]$ on centered vectors, by extending by zero to the whole graph. Thus $a^tCa\le3M+d^2/12$. As $CP=-4P$ on the exterior block, completing the square gives
-$$
+```math
  0\le\sum_{ij}C_{ij}\big(P_{ij}+(a_i+a_j)/4\big)^2
  \le E-\tfrac{21}8 M+\tfrac1{96}d^2.
-$$
+```
 With $w_i$ row $i$ of $A+\tfrac12 I$, let $B_i=P\mathop{\mathrm{diag}}(w_i-te_i)P$ for $t=13/12$. Apply the [frame identity](outer_test.md#why-the-eighth-dimension-costs-less), subtracting at least $\tfrac{10}9\cdot6 M$ for the fringe. We get
-$$
+```math
  \sum_{i\in O}\mathop{\mathrm{tr}} B_i=\tfrac{89}{12}d,\qquad
  \sum_{i\in O}\mathop{\mathrm{tr}}(B_i^2)
  \le 2d+\big(\tfrac{49}4-\tfrac{20}3-t+t^2\big)M-2tE
  \le 2d+\tfrac{13}{576}d^2-\tfrac1{72}M.
-$$
+```
 Cauchy's inequality and $\mathop{\mathrm{rank}} B_i\le\rho_i$ prove the estimate for $d>0$, with $d=0$ immediate.
 
 Suppose $q=12$ and at most one exterior evaluation is zero. Every active tangent has dimension at most four by deletion and the dimension-seven bound. Call an active site high if its tangent has dimension four. Its neighborhood restriction rank is at most four. At an inactive exterior site the eight neighboring evaluations sum to zero, so the restriction rank is at most seven. The rank sum is at least 202, forcing at least $202-3\cdot60-4=18$ high sites.
@@ -238,15 +238,15 @@ Suppose $q=12$ and at most one exterior evaluation is zero. Every active tangent
 If two high evaluations pair nontrivially under some form, killing the first costs four dimensions. Killing the second now costs at most three, since its column must also vanish at the first evaluation, which lies outside its tangent. Thus the remaining mode dimension is six and the remaining space of forms has dimension at least five, hence exactly five.
 
 Otherwise all high evaluations span a common totally null space $X$ of dimension $r\le3$. Indeed $X$ lies in every tangent at an active evaluation in $X$. Equality with a four-dimensional tangent at all such evaluations would propagate membership along active edges and force $X$ to contain every evaluation. Let $n$ count the active evaluations in $X$ with multiplicities and $c$ the active vertices outside this set adjacent to it. Then $18\le n\le48$. For the upper bound, a nonzero mode $u$ annihilating $X$ needs at least twelve sites since
-$$
+```math
  4\|u\|_2^2\le |u|^t C |u|\le3\|u\|_2^2+\|u\|_1^2/12 .
-$$
+```
 The union of the open exterior neighborhoods of the $n$ sites has size at least $64n/(16+4n/5)$ by applying Cauchy's inequality to $C$ times their indicator and using the centered norm bound four. Hence $n+c\ge37$ and $c\ge7$, allowing for one inactive site. The first estimate follows by monotonicity and the second by concavity after subtracting $n$.
 
 Apply the rank sum estimate again to the $(8-r)$-dimensional space of modes annihilating $X$. At the $n$ sites the restriction rank is at most $4-r$ since their tangents contain $X$. At the $c$ sites it is at most two since their tangents have dimension at most three and contain an active neighbor in $X$. At the remaining active sites it is at most three. This gives
-$$
+```math
  \sum_{i\in O}\rho_i'\le184-(r-1)n-c .
-$$
+```
 For $r=1,2,3$ the respective upper bounds are $177,147,129$, below the required $179,155,131$. This proves the alternatives.
 
 The dimension-six argument above addresses the second alternative on paper. The first remains open. In particular every site in the negative sample $F$ is automatically inactive on $H(O\setminus F)$. This calculation does not give a universal ceiling of 734.

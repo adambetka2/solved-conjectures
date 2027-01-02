@@ -11,13 +11,13 @@ Consider the kernel of multiplication $V\otimes Q\to\mathop{\mathrm{Sym}}\nolimi
 ## Multiplying the complementary quadrics
 
 Use the [complementary space](../lean/Conway99/BalancedCancellation.lean) $U=\mathrm{modeImage}(G)\subseteq Q$ of dimension $2079-m$. For $H$ a vertex set take one $X_i\in U$ for each $i\in H$ and extend the family by zero. Read
-$$
+```math
  X_i(j,k)+X_j(k,i)+X_k(i,j)
-$$
+```
 on unordered triples of distinct vertices which are not triangles. There are $\binom{99}3-231=156618$ such triples. Let $e_H$ be the nullity and $c_H$ the codimension of the image in this full space of triples, including any forced zeros. The [balance](../lean/Conway99/SquareSyzygyBalance.lean) and [kernel identity](../lean/Conway99/SquareSyzygyTerms.lean) give
-$$
+```math
  |H|m+e_H+156618=2079|H|+c_H.
-$$
+```
 The kernel consists exactly of families for which the displayed cyclic expression vanishes on all ordered triples, including repetitions. The repeated cases follow by using the two common neighbors of a nonedge and the square sign. With input $Q$ in place of $U$ on all vertices the kernel has dimension at least 49203. This last number is for a different kernel.
 
 ## The forced equations
@@ -25,23 +25,23 @@ The kernel consists exactly of families for which the displayed cyclic expressio
 For a triangle $abc$ put $S_{ab}^c=\sum_{w\sim c,\ w\ne a,b}F_{abw}$ and $D_{ab}^a=\sum_{w\sim a,\ w\ne b,c} F_{abw}$ for a function $F$ of triples. On signed inputs the three cyclic $S$ sums add to zero by [cancellation](../lean/Conway99/SquareSyzygySides.lean), giving [231 independent equations](../lean/Conway99/SquareSyzygyTriangles.lean).
 
 For $X\in U$ the three oriented edge entries of $XA$ around any triangle sum to zero by [squareSyzygy_circulation](../lean/Conway99/SquareSyzygyCirculation.lean). This gives a [separate equation](../lean/Conway99/SquareSyzygyPaths.lean) for each side,
-$$
+```math
  S_{ab}^c-D_{ab}^a+D_{ac}^a-D_{ba}^b+D_{bc}^b=0.
-$$
+```
 To prescribe arbitrary values on the left assign a mark to each triangle corner. Give each edge the sum of its endpoint marks in its unique triangle. On each triple use the sum of its edge weights divided by 24. [Weights](../lean/Conway99/SquareSyzygyWeights.lean) and [marks](../lean/Conway99/SquareSyzygyMarks.lean) recover the mark at $c$ on the displayed left side. These 693 equations include the first 231.
 
 ## Targets
 
 Put $r_H=c_H-693\ge0$. Omit $H$ for all vertices. The [remainder theorem](../lean/Conway99/SquareSyzygyRemainder.lean) gives
-$$
+```math
  \boxed{99m+e=49896+r}.
-$$
+```
 By `squareSyzygy_targets` the exact tests are $e\le5444+r$ for $m\ge450$ and $r\le4652+e$ for $m\le550$. For any $|H|=95$, `squareSyzygy_below` makes $r_H\le1169+e_H$ equivalent to $m<450$. All three estimates are open.
 
 For a relation in the full system choose rational weights $f$ and put $C_{ij}=\sum_k f_k X_i(j,k)$. The [skew readings](../lean/Conway99/SquareSyzygySkew.lean) $C_{ij}-C_{ji}$ cost 4851 dimensions. It suffices for $m\ge450$ to exhibit one $f$ for which they miss at most $593+r$ dimensions. On this kernel [contraction](../lean/Conway99/SquareSyzygyContraction.lean) gives
-$$
+```math
  C=-\tfrac12\sum_k f_k X_k\in U,\qquad Cf=0.
-$$
+```
 The intersection of the kernels over all $f$ is zero. This does not bound the kernel for a single $f$.
 
 ## Verification
@@ -51,28 +51,28 @@ The intersection of the kernels over all $f$ is zero. This does not bound the ke
 ## Dual equations
 
 Let $D_H$ consist of functions $F$ of nontriangle triples orthogonal to the image. [Duality](../lean/Conway99/SquareSyzygyDual.lean) gives $\dim D_H=c_H$. Extend $F$ by zero to all other triples, including repeated indices, and set $Z_i(j,k)=F_{ijk}$. The [ordered sum](../lean/Conway99/SquareSyzygySums.lean) and [difference theorem](../lean/Conway99/SquareSyzygyDifferences.lean) give
-$$
+```math
  F\in D_H \iff \pi Z_i\in\mathrm{squareSpace}(G)\quad(i\in H),
  \qquad 2(\pi Z_i)_{jk}=F_{ijk}-F_{iuv}
-$$
+```
 where $\pi$ is the signed projection and $jukv$ a circuit. The difference identity holds for any $F$.
 
 For any rational weights $f$, the [observation](../lean/Conway99/SquareSyzygyObservation.lean) $O_f F=\sum_{i\in H} f_i Z_i$ is symmetric with zero diagonal and has signed projection in the square space when $F\in D_H$. The rank is at most $4851-2079+m=2772+m$. Put $d_H=\dim(D_H\cap\ker O_f)$. Then
-$$
+```math
  |H|m+e_H+153846\le2079|H|+m+d_H.
-$$
+```
 With all 99 input indices this gives $98m+e\le51975+d$. It suffices to show $d\le2022+e$ for $m\le550$. For any $|H|=93$ the bound $d_H\le1898+e_H$ would give $m<450$. Both conditions are open.
 
 `lake build +Conway99.SquareSyzygyObservation` succeeded. All 20 further declarations used only the same three axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and 13 principal statements.
 
 ## Removing the 693 known equations
 
-Use $O=O_{\mathbf1}$ summed over **all vertices**, even when the allowed multipliers form a smaller set $H$. For $j\ne k$ the [pair sum](../lean/Conway99/SquareSyzygyMarginal.lean) is $(OF)_{jk}=\sum_{s\supseteq\{j,k\}}F(s)$. For a symmetric matrix $W$ supported on edges, define $\omega(W)(s)$ as the sum of the three edge weights in $s$, divided by 24, giving missing edges weight zero. If $\omega(W)$ is in the cubic image, the three equations on a triangle give $W_{xz}+W_{yz}-W_{xy}=0$ and its cyclic variants. Hence $W=0$. The [lift](../lean/Conway99/SquareSyzygyEdgeLift.lean) thus adds exactly 693 dimensions to the cubic image.
+Use $O=O_{\mathbf1}$ summed over **all vertices**, even when the allowed multipliers form a smaller set $H$. For $j\ne k$ the [pair sum](../lean/Conway99/SquareSyzygyMarginal.lean) is $`(OF)_{jk}=\sum_{s\supseteq\{j,k\}}F(s)`$. For a symmetric matrix $W$ supported on edges, define $\omega(W)(s)$ as the sum of the three edge weights in $s$, divided by 24, giving missing edges weight zero. If $\omega(W)$ is in the cubic image, the three equations on a triangle give $W_{xz}+W_{yz}-W_{xy}=0$ and its cyclic variants. Hence $W=0$. The [lift](../lean/Conway99/SquareSyzygyEdgeLift.lean) thus adds exactly 693 dimensions to the cubic image.
 
 The [normalization theorem](../lean/Conway99/SquareSyzygyNormalization.lean) identifies $r_H$ with the dimension of
-$$
+```math
  N_H=\{F\in D_H:(OF)_{jk}=0\ \text{whenever }j\sim k\}.
-$$
+```
 The rank of $O$ on $D_H$ exceeds its rank on $N_H$ by exactly 693. The full identity becomes $99m+e=49896+\dim N_V$. The dimension in the upper test can thus be studied by local equations on a symmetric function of triples.
 
 `lake build +Conway99.SquareSyzygyNormalization` succeeded. The 15 additional declarations used only the same three axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the ten main statements.
@@ -80,20 +80,20 @@ The rank of $O$ on $D_H$ exceeds its rank on $N_H$ by exactly 693. The full iden
 ## Edge sums and square differences
 
 Write $\nabla F=(\pi Z_i)_{i\in V}$. On an edge $ij$ let
-$$
+```math
  C_{ij}=\sum_{k\sim i}F_{ijk},\qquad S_{ij}=C_{ij}+C_{ji},
-$$
-and set both matrices to zero elsewhere. For $j,k\sim i$ one has $F_{ijk}=2(\pi Z_i)_{jk}$ by [the path identity](../lean/Conway99/SquareSyzygyWedges.lean). Thus $C_{ij}=2((\pi Z_i)A)_{ji}$ on edges. For $F\in D_H$ this row of $C$ sums to zero whenever $i\in H$, using $A(\pi Z_i)A=-12\pi Z_i$. In particular $s=\dim S(N_V)\le692$ by [squareSyzygy_edge_cost](../lean/Conway99/SquareSyzygyEdgeSums.lean).
+```
+and set both matrices to zero elsewhere. For $j,k\sim i$ one has $`F_{ijk}=2(\pi Z_i)_{jk}`$ by [the path identity](../lean/Conway99/SquareSyzygyWedges.lean). Thus $`C_{ij}=2((\pi Z_i)A)_{ji}`$ on edges. For $F\in D_H$ this row of $C$ sums to zero whenever $i\in H$, using $A(\pi Z_i)A=-12\pi Z_i$. In particular $s=\dim S(N_V)\le692$ by [squareSyzygy_edge_cost](../lean/Conway99/SquareSyzygyEdgeSums.lean).
 
 A [flat function](../lean/Conway99/SquareSyzygyFlat.lean) is unchanged by replacing a diagonal $jk$ of a square by the other diagonal $uv$ in the triple $ijk$, even if the new indices repeat. This is equivalent to $\nabla F=0$. Such functions vanish on paths of length two and satisfy $S=0$. Let
-$$
+```math
  b=\dim(N_H\cap\ker\nabla),\qquad
  u_H=\dim\nabla(N_H\cap\ker S).
-$$
+```
 The first number is independent of $H$. It counts the flat functions with zero sums on all edges. The second measures the remaining square differences missed by $S$. Writing $u=u_V$, the [edge tests](../lean/Conway99/SquareSyzygyEdgeTargets.lean) give
-$$
+```math
  \boxed{99m+e=49896+s+u+b}.
-$$
+```
 
 | Sufficient condition | Conclusion |
 |---|---|
@@ -164,22 +164,22 @@ At order 99, injectivity for some $f$ would bound the number of these components
 ## Exterior entries
 
 For $D_i$ the 84 distinct nonneighbors of $i$, suppose $X\in\mathrm{squareSpace}(G)$ vanishes on $D_i\times D_i$. For a triangle $iab$ and $y\sim b$ in $D_i$, the [side and row identities](../lean/Conway99/SquareSyzygyRecovery.lean) give
-$$
+```math
  (XA)_{ab}=12 X_{ay}=-(XA)_{ai}.
-$$
+```
 By [local recovery](../lean/Conway99/SquareSyzygyLocality.lean), the seven values $(XA)_{ab}$, one orientation of each matched edge $ab$ in $N(i)$, determine $X$. Reversing the orientation negates the value.
 
 For $F\in D_V$ with $X_i=\pi Z_i$ zero on $D_i\times D_i$ for each $i$, the [wing equations](../lean/Conway99/SquareSyzygyWingSums.lean) give
-$$
+```math
  S_{ij}-S_{ik}=3C_{ij}
-$$
+```
 on a triangle $ijk$. Therefore if $S$ is constant on each triangle then $F$ is flat. This conclusion does not require the edge normalization.
 
 For arbitrary $H$, let $R_H$ read $2X_i(j,k)$ when $i,j,k$ form an independent triple. For $i\notin H$ read the entire $2X_i$ as well. This last requirement retains the unconstrained slices. The [exterior rank theorem](../lean/Conway99/SquareSyzygyOutsideRank.lean) gives
-$$
+```math
  N_H\cap\ker S\cap\ker R_H=\mathrm{squareSyzygyFlat}(G),\qquad
  u_H=\dim R_H(N_H\cap\ker S).
-$$
+```
 Thus the unknown $u$ at all 99 vertices needs only the independent triples. At 95 vertices the four other slices must also be counted.
 
 `lake build +Conway99.SquareSyzygyOutsideRank` succeeded. The 33 further declarations used only the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 14 principal statements.
@@ -187,31 +187,31 @@ Thus the unknown $u$ at all 99 vertices needs only the independent triples. At 9
 ## Reduced system
 
 Write $B_i$ for restriction to $D_i\times D_i$. The [star basis](../lean/Conway99/SquareSyzygyStarBasis.lean) gives
-$$
+```math
  \ker(B_i|_{\mathrm{squareSpace}})=\langle \text{rotations of triangles through }i\rangle,
  \qquad \dim B_i(\mathrm{squareSpace})=m-7 .
-$$
+```
 Each block in this image has a unique mixed square extension $X$ with $(XA)_{ab}=0$ at the matched edges in $N(i)$. For the full signed space $Q$, [the kernel](../lean/Conway99/SquareSyzygyRawKernel.lean) has one coordinate for each of the 84 squares through $i$ and 12 for each of the seven matched edges. Thus $\dim B_i(Q)=1911$ and the [quotient](../lean/Conway99/SquareSyzygyBlockQuotient.lean)
-$$
+```math
  \mathcal C_i=B_i(Q)/B_i(\mathrm{squareSpace})
-$$
+```
 has dimension $1918-m$.
 
 Remove all triples forming paths, and also the **wings**. A wing consists of one edge $ab$ and a third vertex adjacent to the unique common neighbor of $a,b$ and to neither endpoint. These are [disjoint sets](../lean/Conway99/SquareSyzygyLocalTriples.lean) of [8316 paths](../lean/Conway99/SquareSyzygyPathFibers.lean) and [8316 wings](../lean/Conway99/SquareSyzygyWingFibers.lean). Write $T'$ for the remaining 139986 triples. Let $K$ restrict to $T'$ and $P$ extend by zero. Define
-$$
+```math
  R_i f=B_i(\nabla_i Pf),\qquad R=(R_i)_{i\in V},
  \qquad Q_H f=(R_i f\bmod B_i(\mathrm{squareSpace}))_{i\in H}.
-$$
+```
 By [squareSyzygy_pad_block](../lean/Conway99/SquareSyzygyBlockReading.lean), $R_i K g=B_i(\nabla_i g)$ for all $g$. [The test](../lean/Conway99/SquareSyzygyBlockTest.lean) requires each block for $i\in H$ to extend independently. It gives $K(D_H)\subseteq\ker Q_H$. The reverse inclusion is not assumed.
 
 Let $L_H$ be the codimension of the image of $Q_H$ in $\prod_{i\in H}\mathcal C_i$ and $U_H=\dim\ker Q_H$. The [block balance](../lean/Conway99/SquareSyzygyBlockBalance.lean) gives
-$$
+```math
  |H|m+L_H+139986=1918|H|+U_H .
-$$
+```
 Let $D=\dim K(\ker\nabla)$ and $C_H=\dim R(\ker Q_H)$, using **all** blocks in $R$. By [squareSyzygy_free_balance](../lean/Conway99/SquareSyzygyReducedFlat.lean), $K(\ker\nabla)=\ker R$, $U_H=D+C_H$ and
-$$
+```math
  \boxed{99m+L_V=49896+D+C_V}.
-$$
+```
 The following estimates are open.
 
 | Estimate | Equivalent conclusion |
@@ -242,7 +242,7 @@ For example, the original normalized system in the first subspace was entirely f
 
 ### Canonical matrices at the roots
 
-For $f\in\ker Q_V$ let $Y_i$ be the unique extension of $R_i f$ with $(Y_i A)_{ab}=0$ on matched pairs $a,b\in N(i)$. Put $B_{ij}=Y_i(i,j)$. Each row of $B$ has zero sum and vanishes on the diagonal and on edges. Write $\ell=\mathbf1^\top B$.
+For $f\in\ker Q_V$ let $Y_i$ be the unique extension of $R_i f$ with $`(Y_i A)_{ab}=0`$ on matched pairs $a,b\in N(i)$. Put $`B_{ij}=Y_i(i,j)`$. Each row of $B$ has zero sum and vanishes on the diagonal and on edges. Write $\ell=\mathbf1^\top B$.
 
 For `--canonical` in the Golay model the code chooses extensions, removes the triangle rotations, and checks the mixed equation, the fixed exterior block and the matched pairs. At both primes the five spaces with translation 0 and sign 0 gave $\mathop{\mathrm{rank}} B$ as a linear reading equal to the full change dimension in the table. All these $B$ were symmetric, were signed on squares, and satisfied $BA=4B$. In the two spaces with translation 1 or 2 and twist 0 the column sums detected the one change each. These checks are per character space.
 
@@ -253,27 +253,27 @@ An open question at order 99 is whether $B$ detects the changes and, on $\ker\el
 ### Exchanging two vertex weights
 
 Let $T_H=\bigcap_{i\in H}\ker R_i$ on the free triples. Given $f\in\ker Q_H$, form its [canonical extensions](../lean/Conway99/SquareSyzygyCanonical.lean) $X_i$ at the vertices of $H$ using the [uniqueness statement](../lean/Conway99/SquareSyzygyBlockTest.lean). Write $\mathcal F_H$ for the image of this family of linear maps. The [dimension formula](../lean/Conway99/SquareSyzygyFields.lean) is
-$$
+```math
  \dim\mathcal F_H+\dim T_H=U_H,\qquad
  \dim\mathcal F_V=C_V,\qquad \dim T_V=D .
-$$
+```
 For proper $H$, $T_H$ ignores the remaining blocks. The earlier $C_H$ reads them.
 
 On $\mathcal F_H$ the [column sums](../lean/Conway99/SquareSyzygyRootSum.lean) $\ell_j(X)=\sum_{i\in H} X_i(i,j)$ have rank at most 98. Put $P_H=\ker\ell$. For $X,Y\in P_H$ set
-$$
+```math
  B_u X=\sum_{i\in H} u_i X_i,\qquad
  E(X)(u,v,Y)=\langle B_vX,B_uY\rangle-\langle B_uX,B_vY\rangle ,
  \qquad \rho_H=\mathop{\mathrm{rank}}(X\mapsto E(X)).
-$$
+```
 The pairing takes the ordinary dot product over all ordered matrix entries. By [squareSyzygy_curvature_zero](../lean/Conway99/SquareSyzygyCurvature.lean), $X\in\ker E$ exactly when $\langle X_i,Y_j\rangle=\langle X_j,Y_i\rangle$ for every $i,j\in H$ and $Y\in P_H$.
 
 [Regular elements of flat bilinear forms](https://luis.impa.br/papers/compos.pdf#page=4), especially Lemma 5, suggest this argument. The [rational pencil lemma](../lean/Conway99/SquareSyzygyPencil.lean) gives $B_v(\ker B_u)\subseteq\mathop{\mathrm{im}}B_u$ for any $u$ maximizing rank. The [exchange lemma](../lean/Conway99/SquareSyzygyExchange.lean) then makes $B_u$ injective on $\ker E$. The proof works with two different source spaces and over $\mathbb Q$. In particular, $\dim P_H\le m+\rho_H$.
 
 The [bounds](../lean/Conway99/SquareSyzygyExchangeBounds.lean) are
-$$
+```math
  \dim\mathcal F_H\le 98+m+\rho_H,\qquad
  98m+L_V\le49994+D+\rho_V .
-$$
+```
 The following estimates are sufficient and remain open.
 
 | Theorem | Required estimate | Conclusion |
@@ -298,9 +298,9 @@ For a matched pair $a,b$ at $i$, the three side matchings on the triangle $i,a,b
 If the tag $i$ is single, [both labels are fixed](../lean/Conway99/SquareSyzygyAxisReturn.lean). For a single tag with $q_i>0$, [all four tips](../lean/Conway99/SquareSyzygyFourTips.lean) across the opposite square are adjacent to $i$, so $q_j=q_k=2$. If $j$ is single too, [the frame is a grid](../lean/Conway99/SquareSyzygySingleGrid.lean). A nonempty level with fewer than 45 labels [either contains a grid or repeats a matched tag](../lean/Conway99/SquareSyzygySparseLabels.lean).
 
 A present tag has at least four ordered pairs, and [a repeated one](../lean/Conway99/SquareSyzygyRootPairs.lean) at least eight. Write $r_i=1$ for at least eight pairs and $0$ otherwise, and $d_i=\max(8-|P\cap N(i)|,0)$. If every level triple has a nongrid frame, [the local inequality](../lean/Conway99/SquareSyzygyRepeatBound.lean) is $(2-r_i)d_i\le4(r_j+r_k)$. [Summing](../lean/Conway99/SquareSyzygyRepeatCharge.lean) gives $\sum_{i\in P}d_i+8p\le2o$. The [support bounds](../lean/Conway99/SquareSyzygySupportDebt.lean) are
-$$
+```math
  4p\le o,\qquad p(117-p)\le18o .
-$$
+```
 Only the second needs the nongrid condition. In terms of the number $n$ of unordered triples in this part of the level, $o=6n$.
 
 `lake build +Conway99.SquareSyzygySupportDebt` succeeded. The 53 further declarations used only the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 15 principal statements.
@@ -310,20 +310,20 @@ Only the second needs the nongrid condition. In terms of the number $n$ of unord
 For $g\in\ker\nabla$, let $t$ run over its values on the 139986 free triples. There exists such a $g$ with [at least $D$ distinct values](../lean/Conway99/SquareSyzygyFlatValues.lean). This uses separation of finitely many distinct linear readings over the infinite field $\mathbb Q$.
 
 Let $F_t$ count all free triples of value $t$, and $o_t$ the ordered triples without a common neighbor from the preceding section. Let $Q_t$ count the latter ordered triples with $q_i=q_j=q_k=2$. With $G_9$ the number of grids, the [totals](../lean/Conway99/SquareSyzygyLevelWeight.lean) and [ordering constraint](../lean/Conway99/SquareSyzygyOrderedFree.lean) give
-$$
+```math
  \sum F_t=139986,\quad \sum o_t=424116,\quad \sum Q_t=36G_9,\quad o_t\le 6 F_t .
-$$
+```
 A level containing even one such triple with a grid frame has [$Q_t\ge36$](../lean/Conway99/SquareSyzygyGridRows.lean).
 
 Define
-$$
+```math
  J_t=[540-12F_t-o_t-12Q_t]_+,\qquad
  U_t=[12F_t+o_t-540]_+,\qquad W(g)=\sum_t(J_t-U_t) .
-$$
+```
 The [flat dimension estimate](../lean/Conway99/SquareSyzygyFlatBudget.lean) is $540D\le2103948+432G_9+W(g)$ for some $g$. Using the existing [grid limit](../lean/Conway99/PeriodReach.lean) of 126, it suffices to show
-$$
+```math
  W(g)+540\rho_V\le3779+540L_V
-$$
+```
 for all flat $g$ to get $m\le550$. The constants keep the integer rounding.
 
 By the [level bounds](../lean/Conway99/SquareSyzygyLevelCharge.lean), $J_t>0$ implies $F_t<45$, $o_t<180$, no grid frame in the level, and $6J_t+p_t(117-p_t)\le3240$. Call a level **short** if it satisfies the first three of these conditions and either
@@ -332,10 +332,10 @@ By the [level bounds](../lean/Conway99/SquareSyzygyLevelCharge.lean), $J_t>0$ im
 - $p_t<45$ and a matched tag occurs with at least eight ordered pairs.
 
 Let $s(g)$ count short levels. The [obstruction](../lean/Conway99/SquareSyzygyShortLevels.lean) gives
-$$
+```math
  m\ge551 \quad\Longrightarrow\quad
  \exists g\in\ker\nabla,\qquad 7+L_V\le s(g)+\rho_V .
-$$
+```
 Thus the upper target follows if $s(g)+\rho_V\le6+L_V$ for every flat $g$. These are sufficient tests. The estimates on the exceptions are open.
 
 ### Fixed graph test
@@ -348,10 +348,10 @@ Run `--components 1 2 3 4 5 6 7 8 --support` in the earlier command. Every compo
 
 Consider a value $t$ of a flat function $g$ on the free triples. A **claw** is an independent triple $S$ of value $t$ with a common neighbor $x$. Its center $x$ is unique because two vertices have at most two common neighbors. Let $n_t$ count the claws.
 
-Write $S=\{a,b,d\}$. In the square on $b,d$, let $y$ be the common neighbor other than $x$. Flip $b,d$ to $x,y$ and then flip $a,y$ in $\{a,x,y\}$. The new independent triple has center $a$. The [graph of these moves](../lean/Conway99/SquareSyzygyClawGraph.lean) is simple and [cubic](../lean/Conway99/SquareSyzygyClawChart.lean). Write $c(X)$ for the center of a claw $X$ and $f(X,A)$ for the label $y$ of a move from $X$ to $A$. Each edge gives a free triple with just one adjacent pair. This triple [determines the edge](../lean/Conway99/SquareSyzygyClawEdges.lean), giving
-$$
+Write $`S=\{a,b,d\}`$. In the square on $b,d$, let $y$ be the common neighbor other than $x$. Flip $b,d$ to $x,y$ and then flip $a,y$ in $`\{a,x,y\}`$. The new independent triple has center $a$. The [graph of these moves](../lean/Conway99/SquareSyzygyClawGraph.lean) is simple and [cubic](../lean/Conway99/SquareSyzygyClawChart.lean). Write $c(X)$ for the center of a claw $X$ and $f(X,A)$ for the label $y$ of a move from $X$ to $A$. Each edge gives a free triple with just one adjacent pair. This triple [determines the edge](../lean/Conway99/SquareSyzygyClawEdges.lean), giving
+```math
  5n_t\le 2F_t.
-$$
+```
 If $o_t=0$, [recovery](../lean/Conway99/SquareSyzygyClawCover.lean) gives at least one claw.
 
 At $X$ use the three labels $c(A)$ for neighbors $A$ of $X$ and the six labels $f(A,B)$ for paths $X,A,B$ with $B\ne X$. These nine labels lie in $N(c(X))$. Call $X$ clear if they are distinct. Labels can coincide elsewhere.
@@ -365,10 +365,10 @@ For $o_t=0$ and $F_t<45$, [squareSyzygy_claw_small](../lean/Conway99/SquareSyzyg
 ### Deficit test
 
 On each short level put $d_t=10(18-n_t)$ if $o_t=0$, and $d_t=180-o_t$ otherwise. Write $K(g)$ for their sum. The [deficit bounds](../lean/Conway99/SquareSyzygyClawBudget.lean) give $0<d_t\le126$ and $W(g)\le3K(g)$. If $m\ge551$, for some flat $g$ both
-$$
+```math
 1260+180L_V\le K(g)+180\rho_V,\qquad
 70+10L_V\le7s(g)+10\rho_V.
-$$
+```
 In particular $\rho_V\le L_V$ would require at least ten short levels. To prove $m\le550$ it suffices to show $K(g)+180\rho_V\le1259+180L_V$ for every flat $g$. The flat dimension argument below reduces this estimate to a rank comparison.
 
 `lake build +Conway99.SquareSyzygyClawBudget` succeeded. The 68 further declarations used only the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 15 principal statements.
@@ -378,10 +378,10 @@ Run `--components 1 2 3 4 5 6 7 8 --claws`. Some components with 18 claws have n
 ## Reduction to five cycles
 
 For $t$ attained on a free triple with $o_t=0$, [squareSyzygy_claw_pentagon](../lean/Conway99/SquareSyzygyClawPentagon.lean) gives
-$$
+```math
  F_t<45\quad\Longrightarrow\quad
  10\le n_t\le16,\qquad J_t\le240,
-$$
+```
 and the claw graph contains a five-cycle and no four-cycle. A five-cycle here means a cycle of moves. The centers alone do not specify the moves.
 
 The proof uses a cubic graph equipped with a center map $c$ and an edge label $f$. Centers map edges to edges and nonreturning two-step paths to pairs of distinct nonneighbors. On $X,A,B$ the label $f(A,B)$ is adjacent to $c(X)$, symmetric under reversing the edge, and distinct from the centers at both endpoints. These assumptions hold by the [chart theorem](../lean/Conway99/SquareSyzygyClawChart.lean) and `squareSyzygy_claw_proper`.
@@ -396,19 +396,19 @@ Under $\rho_V\le L_V$ and $m\ge551$, `squareSyzygy_claw_obstruction` gives one f
 ## The centered minimum
 
 Let $B$ be any nonempty finite cubic simple graph with a chart as in the five-cycle reduction and $c(i)\ne f(i,j)$ for every oriented edge $ij$. For an ambient graph $G$ with the prescribed parameters, [SquareSyzygyChart.minimum](../lean/Conway99/SquareSyzygyChartMinimum.lean) gives $|V(B)|\ge18$. No injectivity of $c$ or distinctness of the edge labels is assumed. Applying this to a flat $g$, [squareSyzygy_claw_eighteen](../lean/Conway99/SquareSyzygyClawMinimum.lean) gives
-$$
+```math
  n_t>0\quad\Longrightarrow\quad n_t\ge18,\qquad F_t\ge45.
-$$
+```
 
-Here are the ingredients of the order bound. Write $n=|V(B)|$, $C=c(V(B))$ and $Y=\{f(i,j):ij\in E(B)\}$.
+Here are the ingredients of the order bound. Write $n=|V(B)|$, $C=c(V(B))$ and $`Y=\{f(i,j):ij\in E(B)\}`$.
 
 1. Suppose $n<18$. The closed ball of radius two at each node contains ten nodes. If $x\ne z$ have the same center, this ball at $x$ misses $z$ and all three neighbors of $z$. Even order leaves room for at most two further nodes. Each neighbor $d$ of $z$ requires [a further node](../lean/Conway99/SquareSyzygyChartInjection.lean) whose center is adjacent to both $c(x)$ and $c(d)$. These three nodes are distinct, proving injectivity.
 2. With $c$ injective, a [path of length three](../lean/Conway99/SquareSyzygyShortcutRepeat.lean) without immediate reversals has nonadjacent endpoint centers. Otherwise the endpoints and the middle label form a triangle in $G$. The [transfer](../lean/Conway99/SquareSyzygyShortcutTransfer.lean) gives two distinct labels with a common neighbor at each of its three vertices, contradicting the common-neighbor counts. This forces [disjointness](../lean/Conway99/SquareSyzygySeparateLabels.lean) of $C$ and $Y$.
 3. For $y\in Y$ write $e_y$ for the number of endpoints of edges labeled $y$, $a_y=|N_G(y)\cap C|$ and $u_y=n-e_y-a_y$. The edges with this label form a matching and $a_y\ge4$. Each endpoint has its other two neighbors among the $a_y$ nodes. The remaining $u_y$ nodes induce a graph of minimum degree at least two by label transfer, giving [$u_y=0$ or $u_y\ge5$](../lean/Conway99/SquareSyzygyUnusedNeighbors.lean).
 4. Testing the projection $(3I-A+J/9)/7$ on indicators of $C,Y$ gives the [inequality](../lean/Conway99/SquareSyzygyLabelTotal.lean)
-$$
+```math
  \sum_{y\in Y}\big[8(18-n)+2(36-n)(a_y-4)\big]\le3n^2.
-$$
+```
 The [five labels](../lean/Conway99/SquareSyzygyChartLabels.lean) around an edge first exclude $n=10$. For $n=12,14$ the [incidence bound](../lean/Conway99/SquareSyzygyLabelCost.lean) makes each summand at least $(n+1)e_y$, contradicting $\sum e_y=3n$.
 5. For $n=16$, [three labels with $e_y>4$ or five with $a_y\ge6$](../lean/Conway99/SquareSyzygyHeavyLabels.lean) are impossible. The first uses $a_y\ge8$ when $e_y>4$. For the second, five such labels together with five others violate positivity on [indicators weighted by $9,10,4$](../lean/Conway99/SquareSyzygyFiveLabels.lean). Fewer than ten labels require a label with $e_y>4$ and then some five labels have at least 32 incidences with $C$, above the limit of 31.
 6. Two different five-cycles sharing two successive edges give [three labels with $e_y>4$](../lean/Conway99/SquareSyzygyRingBranches.lean). Excluding this overlap forces [six distinct center neighbors](../lean/Conway99/SquareSyzygyRingNeighbors.lean) of the label of each edge of a five-cycle. These five distinct labels are impossible by step 5. This finishes the order bound.
@@ -427,10 +427,10 @@ The tag rules [exclude triangles and pentagons](../lean/Conway99/SquareSyzygyOut
 
 ## The flat dimension
 
-The remaining short levels are excluded. Write $n_i$ for the number of ordered pairs $(j,k)$ with $\{i,j,k\}\in W$. Thus $n_i/4$ counts squares carrying tag $i$, and $\sum_i n_i=o_t$. Assume no triple of $W$ has a grid frame. The key [local inequality](../lean/Conway99/SquareSyzygyLoadMinimum.lean) is
-$$
+The remaining short levels are excluded. Write $n_i$ for the number of ordered pairs $(j,k)$ with $`\{i,j,k\}\in W`$. Thus $n_i/4$ counts squares carrying tag $i$, and $\sum_i n_i=o_t$. Assume no triple of $W$ has a grid frame. The key [local inequality](../lean/Conway99/SquareSyzygyLoadMinimum.lean) is
+```math
  n_i>0 \quad\Longrightarrow\quad \sum_{a\sim i} n_a\ \ge\ 3n_i+20 .
-$$
+```
 Here are the steps.
 
 1. For a row $(j,k)$ at $i$, write $\tau_i(j,k)$ for the number of matched pairs between the two sets of common neighbors $C(i,j)$ and $C(i,k)$. Put $K_i=\sum_{(j,k)}\tau_i(j,k)$. A row with two matches forces [$n_i\ge12$](../lean/Conway99/SquareSyzygyLockedGrid.lean). Indeed, below twelve the [axis permutation](../lean/Conway99/SquareSyzygyRowMinimum.lean) fixes both coordinates of every matched row. With two matches the resulting sides in both directions complete the grid.
@@ -441,36 +441,36 @@ Here are the steps.
 Apply the [projection](../lean/Conway99/SquareSyzygyLoadProjection.lean) $(3I-A+J/9)/7$ to $n$. Positivity gives $o_t\ge180$ whenever $W$ is nonempty and has no grid frame. This gives the [minimum of thirty](../lean/Conway99/SquareSyzygyOuterMinimum.lean) unordered triples. Together with the centered minimum it gives `squareSyzygy_no_short` and $W(g)\le0$ for every flat $g$, where $W(g)$ is the excess defined above.
 
 Consequently [squareSyzygy_free_grid_bound](../lean/Conway99/SquareSyzygyFlatDimension.lean) gives $5D\le19481+4g_9$. The existing bound $g_9\le126$ gives **$D\le3997$**. With the full block test,
-$$
+```math
  99m+L_V\le53893+C_V,\qquad 98m+L_V\le53991+\rho_V .
-$$
+```
 Either $C_V\le L_V+655$ or $\rho_V\le L_V+6$ suffices for $m\le550$. These are outstanding rank comparisons. The lower target $m\ge450$ requires $L_V\le5444+D+C_V$ by the exact balance.
 
 `lake build +Conway99.SquareSyzygyFlatDimension` succeeded. The 57 declarations in two further exports passed `leanchecker-paranoid` and used at most the three standard axioms. Two fresh readers checked the compiled definitions and the 11 and 15 principal statements respectively.
 
 ## Weighted root rows
 
-Use the [canonical matrices](#canonical-matrices-at-the-roots) $Y=(Y_i)_{i\in V}$ of one common triple function in $\ker Q_V$. Their space $\mathcal F$ has dimension $C=C_V$. Set $L=L_V$, $M=\mathrm{squareSpace}(G)$, $B(Y)_{ij}=Y_i(i,j)$ and
-$$
+Use the [canonical matrices](#canonical-matrices-at-the-roots) $`Y=(Y_i)_{i\in V}`$ of one common triple function in $\ker Q_V$. Their space $\mathcal F$ has dimension $C=C_V$. Set $L=L_V$, $M=\mathrm{squareSpace}(G)$, $`B(Y)_{ij}=Y_i(i,j)`$ and
+```math
  N=\pi\{Z=Z^\top: ZA=-4Z\},\qquad
  n=\dim\{Z=Z^\top: ZA=-4Z,\ \pi Z=0,\ \textstyle\sum_i Z_{ii}=0\}.
-$$
+```
 Every member of $M$ pairs to zero with $N$ for the entrywise pairing. Indeed $\pi$ is an orthogonal projection fixing $M$, and the mixed equation on $X\in M$ implies $\langle X,Z\rangle=0$ for every such negative form $Z$. Thus $M\cap N=0$. Since $\dim N=989-n$ by [negative_rank](../lean/Conway99/BalancedForms.lean), [the image of $Q$ in the quotient](../lean/Conway99/SquareSyzygyRootQuotient.lean) by $M+N$ has dimension $1090+n-m$.
 
 For arbitrary rational weights $r$ on vertices, define [the test](../lean/Conway99/SquareSyzygyWeightedRoots.lean)
-$$
+```math
  T_r(Y)=[\pi(\mathop{\mathrm{diag}}(r)B(Y))]\bmod(M+N),\qquad
  \eta_r=\dim\ker T_r .
-$$
+```
 Rank and nullity give $C+m\le1090+n+\eta_r$. The [weighted bound](../lean/Conway99/SquareSyzygyWeightTarget.lean) follows from the flat dimension estimate.
-$$
+```math
  500m+5L\le274411+4g_9+5(n+\eta_r).
-$$
+```
 Hence $n+\eta_r\le116+L$ at **one** weight suffices for $m\le550$. The precise sufficient inequality is $4g_9+5(n+\eta_r)\le1088+5L$. A [necessary condition](../lean/Conway99/SquareSyzygyWeightKernel.lean) for $m\ge551$ is a maximum-rank $r$ with
-$$
+```math
  117+L\le n+\eta_r,\qquad
  T_s(\ker T_r)\subseteq\mathop{\mathrm{im}} T_r\quad\text{for every }s .
-$$
+```
 The second inclusion follows by varying a regular member of a linear family. In particular every single row of $B(Y)$, isolated and projected to the quotient, must land in the same image when $T_r(Y)=0$. This gives no upper estimate on $\eta_r$ by itself.
 
 At unit weight let $\ell(Y)=\mathbf1^\top B(Y)$. The [column sum argument](../lean/Conway99/SquareSyzygyRootDetection.lean) gives $\eta_{\mathbf1}\le98+\dim(\ker T_{\mathbf1}\cap\ker\ell)$. If, on $\ker\ell$, the root table determines $Y$, is signed on the squares and satisfies $BA=3B$, then this intersection vanishes by [squareSyzygy_pure_root](../lean/Conway99/SquareSyzygyRootModes.lean). These hypotheses and $n\le18+L$ would suffice for $m\le550$. Both estimates remain open.
@@ -493,7 +493,7 @@ The field matters for another number printed by the program. The rank of the thr
 
 ## Reading a negative form locally
 
-Write $\mathcal N=\{Z=Z^\top:ZA=-4Z,\ \pi Z=0\}$, of dimension $n+1$. Subscripts on $\mathcal N$ indicate rows required to vanish. Let $S_x\subseteq\mathcal N_x$ additionally require the whole principal block on $N(x)$ to vanish. All these spaces include the zero form, and no normalization is imposed on the diagonal.
+Write $`\mathcal N=\{Z=Z^\top:ZA=-4Z,\ \pi Z=0\}`$, of dimension $n+1$. Subscripts on $\mathcal N$ indicate rows required to vanish. Let $S_x\subseteq\mathcal N_x$ additionally require the whole principal block on $N(x)$ to vanish. All these spaces include the zero form, and no normalization is imposed on the diagonal.
 
 If $Z\in\mathcal N_x$ then $Z_{ij}=0$ at any two distinct nonadjacent neighbors of $x$. Indeed the opposite diagonal contains $x$. The eigenvector equation at $x$ for row $i$ gives $Z_{ii}+Z_{ij}=0$ at its matched neighbor $j$, hence $Z_{ii}=Z_{jj}$. Thus the [whole block](../lean/Conway99/SquareSyzygyNegativeStar.lean) costs only seven more numbers after reading the root row. The [root row](../lean/Conway99/SquareSyzygyNegativeRows.lean) costs at most 44 by its eigenvalue.
 
@@ -519,10 +519,10 @@ The `--root-test` command also computes these ranks in the example of order 243.
 Let $S$ be any rational matrix space on the vertices of a graph with the prescribed parameters. Assume all matrices are symmetric, vanish at edges and on the diagonal, and a zero on one diagonal of a square forces a zero on the other. The last condition works with either sign convention. Suppose each nonzero row of each matrix has at least $d>0$ nonzero entries. Write $r_i(S)$ for the dimension of all possible rows at $i$, and $S_x$ for the kernel of reading row $x$.
 
 Here is a [dimension bound](../lean/Conway99/SquareSyzygyRowBound.lean) for such spaces.
-$$
+```math
  \dim S\le\sum_i F_d(r_i(S)),\qquad
  F_d(0)=0,\quad 3F_d(r)+(d+r-1)(F_d(r)-F_d(r-1))=r\quad (r>0).
-$$
+```
 For $d=1$ it gives $4\dim S\le\sum_i r_i(S)$. Larger $d$ reduces the cost. The following three ingredients explain the calculation.
 
 1. For $j\in N(x)$ let $c_j$ be the rank of row $j$ restricted to $N(x)$. Every matrix in $S_x$ vanishes there. Thus $r_j(S)-r_j(S_x)\ge c_j$. For $X,Y\in S$, read the rows of $X+w_jY$ at $j$, restricted to $N(x)$, with distinct rational weights $w_j$. If the readings all vanish and $xuyv$ is a square, then $X_{xy}+w_uY_{xy}=X_{xy}+w_vY_{xy}=0$. Both rows at $x$ are determined. This [two-row argument](../lean/Conway99/SquareSyzygyRowWeights.lean) proves [$\sum c_j\ge2r_x(S)$](../lean/Conway99/SquareSyzygyNeighborLoss.lean).
@@ -530,11 +530,11 @@ For $d=1$ it gives $4\dim S\le\sum_i r_i(S)$. Larger $d$ reduces the cost. The f
 3. Choose $x$ of least positive row rank. The [increments](../lean/Conway99/SquareSyzygyRowCost.lean) of $F_d$ are nonnegative and nondecreasing. By [convexity](../lean/Conway99/SquareSyzygyRowConvex.lean), at a row of rank at least $r$, a loss of $b$ dimensions decreases its cost by at least $bF_d(r)/r$. A loss of at least one decreases it by at least $F_d(r)-F_d(r-1)$. The [total decrease](../lean/Conway99/SquareSyzygyRowBudget.lean) from the root, its neighbors, and its active nonneighbors is therefore at least $r$, exactly the dimension lost on passing to $S_x$. Induct.
 
 For the positive eigenspace the guaranteed distance is [at least twelve](../lean/Conway99/SquareSyzygyPositiveDistance.lean). Let $P$ be the positive support of a real vector at eigenvalue 3 and $x$ a point of positive maximum. Then
-$$
+```math
  9 f_x\le 3\sum_{y\in N(x)\cap P} f_y
  \le f_x\sum_{y\in N(x)\cap P} |P\cap N(y)|
  \le 2(|P|-1) f_x .
-$$
+```
 For the [last inequality](../lean/Conway99/SquareSyzygyPositiveNeighbors.lean), count the occurrences of $x$ and its positive neighbors together, then use at most two common neighbors for each other vertex. This gives six positive entries. A nonzero vector is centered, so the same reasoning gives six negative entries. Lean proves the statements over $\mathbb Q$.
 
 `lake build +Conway99.SquareSyzygyPositiveDistance` succeeded. The 61 further declarations passed `leanchecker-paranoid` and used at most the three standard axioms. A fresh reader checked the compiled definitions and the 18 principal statements.
@@ -542,28 +542,28 @@ For the [last inequality](../lean/Conway99/SquareSyzygyPositiveNeighbors.lean), 
 ## Positive rows outside a neighborhood
 
 Let $\mathcal E$ consist of signed matrices with $ZA=3Z$, and $\mathcal S_x$ of members vanishing on every row in $N[x]$. The [anchor bound](../lean/Conway99/SquareSyzygyPositiveAxes.lean) gives
-$$
+```math
  \dim\mathcal E\le340+\dim\mathcal S_x.
-$$
+```
 Read row $x$ first at cost at most 40. When it vanishes the block on $N(x)$ is zero. At a matched pair $y,z$ in $N(x)$, the row at $y$ vanishes on the neighborhoods of $x,y$, at cost at most 29. With this row also zero, the row at $z$ is supported outside the three closed neighborhoods of $x,y,z$, so costs at most 18 by [outer_mode_ranks](../lean/Conway99/OuterModes.lean). These [row costs](../lean/Conway99/SquareSyzygyPositiveRows.lean) apply to the first six matched pairs. At the [last pair](../lean/Conway99/SquareSyzygyPositiveLast.lean) the two rows sum to zero. Both are supported outside all three neighborhoods, so the pair costs 18 together. This gives $40+6(29+18)+18=340$.
 
 For $i\in D_x$, put $r_i=r_i(\mathcal S_x)$. Let $x,u,i,v$ be the square determined by $x,i$. Row $i$ [lies in the positive eigenspace supported outside the closed neighborhoods of the four vertices](../lean/Conway99/SquareSyzygyPositiveExterior.lean). This is only an inclusion. Possible rows may have much smaller dimension. Define
-$$
+```math
  E_x=\sum_{i\in D_x}(r_i-13)_+,\qquad
  e=\dim\ker\ell-\dim(B(\ker\ell)\cap\mathcal E).
-$$
+```
 Here $B$ and $\ell$ act on the canonical fields. Thus $e$ counts the dimension lost on $\ker\ell$ through zero root tables and through tables outside $\mathcal E$. The earlier recovery hypothesis implies $e=0$.
 
 By row deletion and the [excess calculation](../lean/Conway99/SquareSyzygyPositiveExcess.lean),
-$$
+```math
  \dim\mathcal S_x\le\sum_{i\in D_x}F_{12}(r_i),\qquad
  4\dim\mathcal S_x\le822+E_x.
-$$
+```
 Indeed $84F_{12}(13)<823/4$ and each increment is at most $1/4$. The [root defect estimate](../lean/Conway99/SquareSyzygyPositiveDefect.lean) gives
-$$
+```math
  C_V\le438+\dim\mathcal S_x+e,\qquad
  495m+5L\le271151+4g_9+5(\dim\mathcal S_x+e).
-$$
+```
 It follows that $E_x+4e\le49+4L$ for **one** root suffices for $m\le550$. In particular if all 84 row ranks at one root are at most 13, then $\dim\mathcal S_x\le205$ and $\dim\mathcal E\le545$. In this case $e\le12+L$ suffices. Conversely, [squareSyzygy_square_obstruction](../lean/Conway99/SquareSyzygyPositiveTarget.lean) requires a square through **every** root supporting at least fourteen independent exterior positive modes if $m\ge551$ and $e\le12+L$. The bounds on $E_x$ and $e$ remain open.
 
 `lake build +Conway99.SquareSyzygyPositiveTarget` succeeded. The 28 further declarations passed `leanchecker-paranoid` and used at most the three standard axioms. A fresh reader checked the compiled definitions and the 18 principal statements.
@@ -571,33 +571,33 @@ It follows that $E_x+4e\le49+4L$ for **one** root suffices for $m\le550$. In par
 ## Counting single matches
 
 Keep the notation from [the flat dimension](#the-flat-dimension). Each ordered independent triple $(i,j,k)$ without a common neighbor has three turn counts $a=\tau_i(j,k)$, $b=\tau_j(i,k)$, $c=\tau_k(i,j)$. Write
-$$
+```math
  w(i,j,k)=2a-5[a=2]-2[b=2].
-$$
+```
 Let $s_i$ be its sum over the ordered pairs in the row at $i$ at level $t$, and $W_t=\sum_i s_i$. This choice [gives at least 33](../lean/Conway99/SquareSyzygySavingTotal.lean) for each ordered nonedge $(i,j)$ when summed over all 51 eligible $k$, regardless of the level. Indeed $\sum_k a\ge20$ by `turn_sum`, and by `sum_double` each of $a,b$ reaches two at most once. Thus $\sum_t W_t\ge274428$.
 
 At any level without a grid frame the [local inequality](../lean/Conway99/SquareSyzygySavingLoad.lean) is
-$$
+```math
  2s_i\le n_i\left(\sum_{j\sim i}n_j-3n_i-20\right).
-$$
+```
 For $n_i<8$ every positive turn forces $b=2$, hence $s_i\le0$. For $8\le n_i<12$ there is no double turn at $i$, so $K_i\le n_i$ and $2s_i\le4n_i\le n_i(5n_i-2K_i-20)$. For $n_i\ge12$ use $s_i+3K_i\le5n_i$ and $2K_i+20\le5n_i$ to get the same result. The estimate on the neighbors follows from the earlier square transfers.
 
 [Projecting the vector of counts](../lean/Conway99/SquareSyzygySavingProjection.lean) onto the negative eigenspace gives
-$$
+```math
  18W_t\le o_t(o_t-180).
-$$
+```
 If $180\le o_t\le216$ this gives $W_t\le12(o_t-180)$. The same follows above 216 from $W_t\le2o_t$. Thus the [level bound](../lean/Conway99/SquareSyzygySavingLevel.lean) is
-$$
+```math
  2160+W_t\le48F_t+4o_t+45Q_t.
-$$
+```
 This includes levels with $o_t=0$, since then $F_t\ge45$. It includes levels containing a grid frame by $W_t+5Q_t\le2o_t$, $36\le Q_t\le o_t$ and $o_t\le6F_t$.
 
 Summing gives $2160D\le8141364+1620g_9$. Equivalently [squareSyzygy_flat_saving](../lean/Conway99/SquareSyzygySavingTotal.lean) gives $20D\le75383+15g_9$. Hence **$D\le3863$**. With $L=L_V$ the [three upper tests](../lean/Conway99/SquareSyzygySavingTarget.lean) now read
-$$
+```math
  99m+L\le53759+C_V,\quad
  98m+L\le53857+\rho_V,\quad
  100m+L\le54849+n+\eta_r .
-$$
+```
 Each of $C_V\le789+L$, $\rho_V\le140+L$ or $n+\eta_r\le250+L$ for one $r$ suffices for $m\le550$.
 
 `lake build +Conway99.SquareSyzygySavingTarget` succeeded. The 30 declarations, including the boundary identity below, used at most the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 16 principal statements.
@@ -605,49 +605,49 @@ Each of $C_V\le789+L$, $\rho_V\le140+L$ or $n+\eta_r\le250+L$ for one $r$ suffic
 ## A single root defect
 
 For a square $x,u,y,v$ let $U$ be the set of neighbors of its four vertices, excluding the four vertices. There are 44 vertices in $U$. A vector at eigenvalue 3 vanishing on $U$ also vanishes on the square, by the four eigenvector equations. The [boundary identity](../lean/Conway99/SquareSyzygyBoundaryRank.lean) is
-$$
+```math
  \dim E_{\mathrm{out}}(x,u,y,v)=
  10+\dim\ker(4I+A_{U,U}-2J/11).
-$$
+```
 Here $E_{\mathrm{out}}$ is the space of positive modes supported outside all four closed neighborhoods. The restriction of the positive eigenspace to $U$ has the rank of the principal block of its orthogonal projection. The constant ten is $54-44$.
 
 To bound this dimension, take the three-vertex path $x,u,y$ and let $H$ be its neighbors outside the path. This uses the [connected triples argument](derivations/local_systems.md#an-exclusion-for-all-connected-triples) with a maximum principle. We have $|H|\ge35$. In $G[H]$ [each degree is at most four](../lean/Conway99/SquareSyzygyPathNeighbors.lean), and every vertex of degree four has a neighbor of degree at most three. In fact vertices adjacent to $u$ have degree at most three. For every other vertex the neighbors adjacent to $x,y$ contribute at most three altogether, and those adjacent to $u$ at most one.
 
-Suppose $f$ is supported on $H$ and annihilated by the positive projection. Write $c=(2/11)\sum_i f_i$, taking $c\ge0$ after a possible sign change. Then $4f+Af=c\mathbf1$. For $i\in H$, put $z_i=|f_i-c/8|-c/8$. The [shifted equation](../lean/Conway99/SquareSyzygyThinShift.lean) gives $4z_i\le\sum_{j\sim i,\,j\in H}z_j$. A positive maximum requires degree four and the same maximum on every neighbor, which is impossible. Thus $f\ge0$. The three neighborhood sums at $x,u,y$ equal $c$ each and cover the support. Hence $\sum f_i\le3c$, forcing $f=0$.
+Suppose $f$ is supported on $H$ and annihilated by the positive projection. Write $c=(2/11)\sum_i f_i$, taking $c\ge0$ after a possible sign change. Then $4f+Af=c\mathbf1$. For $i\in H$, put $z_i=|f_i-c/8|-c/8$. The [shifted equation](../lean/Conway99/SquareSyzygyThinShift.lean) gives $`4z_i\le\sum_{j\sim i,\,j\in H}z_j`$. A positive maximum requires degree four and the same maximum on every neighbor, which is impossible. Thus $f\ge0$. The three neighborhood sums at $x,u,y$ equal $c$ each and cover the support. Hence $\sum f_i\le3c$, forcing $f=0$.
 
 Evaluation on $H$ therefore has rank $|H|$. The [exterior positive dimension](../lean/Conway99/SquareSyzygyPathModes.lean) is at most 19 on every square, and each row in the shell satisfies the same bound. As $84F_{12}(19)<328$, the [dimension estimates](../lean/Conway99/SquareSyzygyDefectCeiling.lean) are
-$$
+```math
  \dim\mathcal S_x\le327,\quad \dim\mathcal E\le667,\quad
  C_V\le765+e,\quad 99m+L_V\le54524+e.
-$$
+```
 In particular **$e\le24+L_V$ implies $m\le550$**. The hypothesis `SquareSyzygyRootRecovery` alone now suffices. It says that on the kernel of the column sums the root table determines the canonical matrices, is signed on the squares and satisfies $BA=3B$. This is open. The weaker inequality on $e$ is also open.
 
 `lake build +Conway99.SquareSyzygyDefectCeiling` succeeded. The 23 further declarations used at most the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 15 principal statements.
 
 ## Canonical fields on a triangle
 
-Fix a triangle $i,a,b$. Write $U=N(i)\setminus\{a,b\}$ and use the [three matchings](../lean/Conway99/SquareSyzygyAxis.lean) $c\mapsto Lc$, $d\mapsto Rd$, $Rd\mapsto L\sigma d$ from the side at $i$ to the sides at $a,b$, and from the side at $b$ to that at $a$, respectively. For any canonical field $Y\in\mathcal F_V$ let
-$$
+Fix a triangle $i,a,b$. Write $`U=N(i)\setminus\{a,b\}`$ and use the [three matchings](../lean/Conway99/SquareSyzygyAxis.lean) $c\mapsto Lc$, $d\mapsto Rd$, $Rd\mapsto L\sigma d$ from the side at $i$ to the sides at $a,b$, and from the side at $b$ to that at $a$, respectively. For any canonical field $Y\in\mathcal F_V$ let
+```math
  \tau(c,d)=(\sigma d,c),\qquad
  H(c,d)=Y_{Rd}(i,Lc)+Y_c(Rd,a)+Y_{L\sigma d}(c,b).
-$$
+```
 A [common function](../lean/Conway99/SquareSyzygyFieldMoves.lean) $f$ on sets of vertices gives the differences $Y_t(j,k)=f(t,j,k)-f(t,u,v)$ for squares $j,u,k,v$ if **either** diagonal lies among the distinct nonneighbors of $t$. Outside the fixed points of $\tau$ the [three differences](../lean/Conway99/SquareSyzygyAxisStep.lean) telescope through the triples
-$$
+```math
  (i,Lc,Rd),\quad(a,c,Rd),\quad(c,b,L\sigma d),\quad(i,Rc,L\sigma d).
-$$
+```
 Indeed $c\ne d$ suffices for one choice of the three diagonals, $c\ne\sigma d$ for the other. Thus for **every** rational weight $w$ invariant under $\tau$ the [orbit identity](../lean/Conway99/SquareSyzygyAxisBalance.lean) is
-$$
+```math
  \sum_{c,d}w(c,d)H(c,d)=\sum_{d:\sigma d=d}w(d,d)H(d,d).
-$$
+```
 In particular each nontrivial orbit has total zero. With unit weight, [summing the rows](../lean/Conway99/SquareSyzygyAxisDefect.lean) gives
-$$
+```math
  \sum_d\big((Y_{Rd}A)_{ia}+(Y_dA)_{ab}+(Y_{L\sigma d}A)_{bi}\big)
  =\sum_{d:\sigma d=d}H(d,d).
-$$
+```
 The sum on the left uses the variables at the exterior vertices. In the reverse direction the normalization on the base triangle gives
-$$
+```math
  \sum_d\big(Y_b(\sigma d,a)+Y_i(b,L\sigma d)+Y_a(i,Rd)\big)=0 .
-$$
+```
 This is a sum over all twelve labels. It does not remove individual fixed terms of the first identity. These are linear tests on canonical fields. Their rank on independent local extensions and their effect on the root defect $e$ are open.
 
 `lake build +Conway99.SquareSyzygyAxisDefect` succeeded. All 18 declarations used at most the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 18 statements.
@@ -655,21 +655,21 @@ This is a sum over all twelve labels. It does not remove individual fixed terms 
 ## The case of thirty triples
 
 Let $g$ be flat and let $W$ be the independent triples without a common neighbor at one fixed value. Suppose $W$ is nonempty and contains no grid frame. Let $S$ be the set of vertices occurring in $W$. Write $A_S,A_{S^c}$ for the two induced adjacency matrices. The [partition alternative](../lean/Conway99/SquareSyzygyMinimalSpectrum.lean) is
-$$
+```math
  |W|\ge32 \quad\text{or}\quad
  \begin{cases}
  |W|=30,\quad |S|=45,\quad A\mathbf1_S=3\mathbf1_S+5\mathbf1,\\
  \dim\ker(A_S-2I)\ge15,\quad \dim\ker(A_{S^c}+3I)\ge15.
  \end{cases}
-$$
+```
 This does not require the level to be connected. There is no assumption that $S$ contains the third vertex of every triangle on an internal edge.
 
 Here is the structure in the second case. The $n_i$ of the [minimum argument](#the-flat-dimension) sum to 180. Equality in the projection gives [the pointwise equation](../lean/Conway99/SquareSyzygyMinimalLoad.lean) $An=3n+20\mathbf1$ on all vertices. On $S$ the turn estimates leave [only 4 and 12](../lean/Conway99/SquareSyzygyMinimalRows.lean) for $n_i$. For a label of load 4, take its one square $j,u,k,v$. The neighbors of $i$ in $S$ are the four pairs of common neighbors with $j,u,k,v$. Indeed each of the two diagonals gives four transfers, each worth four. An overlap would require a load of twelve, by [the two transfers at the meeting point](../lean/Conway99/SquareSyzygyMinimalLinks.lean), contradicting the neighbor sum of 32. Hence load 4 cannot meet load 12. A label of load 12 would then have neighbor sum 56 divisible by 12, which [rules out that load](../lean/Conway99/SquareSyzygyMinimalLabels.lean). Thus $n=4\mathbf1_S$ and every label of $S$ occurs in two triples.
 
 Join two labels when they occur in a common triple and let $B$ be the adjacency matrix on $S$. The [four neighbors](../lean/Conway99/SquareSyzygyMinimalMates.lean) of $i$ in $B$ are exactly the vertices of the square $j,u,k,v$. For a triple $i,j,k$, the neighbors of $j$ in $B$ are $i,k$ and the two common neighbors of $i,k$ in $G$. Consequently [the operator identity](../lean/Conway99/SquareSyzygyMinimalOperator.lean) is
-$$
+```math
  B^2=4I+B+A_S.
-$$
+```
 Impose one zero sum on each triple of $W$ on vectors supported in $S$. The [kernel](../lean/Conway99/SquareSyzygyMinimalKernel.lean) has dimension at least $45-30=15$. Each vector $w$ in it satisfies $Bw=-2w$, is centered and [satisfies](../lean/Conway99/SquareSyzygyMinimalModes.lean) $A_S w=2w$ on $S$. Extend by zero. The [transfer](../lean/Conway99/SquareSyzygyMinimalTransfer.lean) $u=Aw-2w$ vanishes on $S$ and satisfies $Au=6w-3u$. This proves both the dimension estimate outside and injectivity. Excluding the partition would exclude thirty, but larger levels and the changing fields would still need control.
 
 `lake build +Conway99.SquareSyzygyMinimalSpectrum` succeeded. The 39 additions passed `leanchecker-paranoid` and used at most the three standard axioms. A fresh reader checked the compiled definitions and the 23 principal statements.
@@ -679,14 +679,14 @@ Impose one zero sum on each triple of $W$ on vectors supported in $S$. The [kern
 Keep the hypotheses of [the case of thirty triples](#the-case-of-thirty-triples). The induced graph on $S$ cannot have eigenvalue 3. Thus $S$ is a star complement for 3. The classical reconstruction statement is [Bell, Cvetković, Rowlinson and Simić, Theorem 1.1](https://bibliotekanauki.pl/articles/744251.pdf#page=2). Our calculation needs a reason why these particular 45 vertices form a star complement.
 
 Let $B$ be the adjacency on the labels obtained from the triples. For every $i\in S$, [exactly two triples](../lean/Conway99/SquareSyzygyMinimalIncidence.lean) contain $i$. They give the [identity](../lean/Conway99/SquareSyzygyMinimalMetric.lean)
-$$
+```math
  w^\top(B+2I)w=\sum_{T\in W}\left(\sum_{j\in T}w_j\right)^2 .
-$$
+```
 If $A_S w=3w$, put $u=(B-3I)w$. Then $(B+2I)u=w$ and $A_S u=3u$ by $B^2-B-4I=A_S$. Since $B$ is symmetric, [the descent](../lean/Conway99/SquareSyzygyMinimalDescent.lean) gives
-$$
+```math
  \|u\|^2=\|w\|^2-5u^\top w,\qquad
  u^\top w=\sum_{T\in W}\left(\sum_{j\in T}u_j\right)^2.
-$$
+```
 For $w\ne0$, $u\ne0$ and at least one triple sum of $u$ is nonzero. Starting with an integral multiple of a nonzero rational $w$ would give a [strict descent](../lean/Conway99/SquareSyzygyMinimalLattice.lean) of positive integers.
 
 Every assignment on $S^c$ [extends uniquely](../lean/Conway99/SquareSyzygyMinimalExtension.lean) to a full eigenvector at 3. The eigenvectors at $-4$ [sum to zero on $S$](../lean/Conway99/SquareSyzygyMinimalBasis.lean), are determined by their restriction there and take arbitrary values on any 44 of its vertices. Finally, [`squareSyzygy_minimal_rigid`](../lean/Conway99/SquareSyzygyMinimalReconstruction.lean) says that any second graph on the same vertex type with the same parameters and the same adjacencies incident to $S$ equals the first graph. The second graph need not be supplied with a flat function. This uniqueness is for a specified set of incidences. It does not imply a graph automorphism.
@@ -698,31 +698,31 @@ Every assignment on $S^c$ [extends uniquely](../lean/Conway99/SquareSyzygyMinima
 Use only independent triples with no common neighbor. This subsystem has fewer equations and permits local extensions beyond the seven rotations. It does not impose the axis conditions above.
 
 For each vertex $i$ let $\mathcal Q_i$ consist of the unordered pairs of diagonals of squares contained entirely in $D_i$. Let $\mathcal W$ consist of the unordered independent triples without a common neighbor. The [counts](../lean/Conway99/SquareSyzygyExteriorTriples.lean) are
-$$
+```math
  |\mathcal W|=70686,\qquad |\mathcal Q_i|=1071,\qquad
  \sum_i|\mathcal Q_i|=106029.
-$$
-In fact, fixing $i$ leaves $84\cdot51=4284$ ordered pairs $(j,k)$ for which $\{i,j,k\}\in\mathcal W$. Each pair determines the square with diagonals $\{j,k\}$ and $\{u,v\}=N(j)\cap N(k)$. All four vertices are in $D_i$. The four ordered choices of diagonal have the same square signature.
+```
+In fact, fixing $i$ leaves $84\cdot51=4284$ ordered pairs $(j,k)$ for which $`\{i,j,k\}\in\mathcal W`$. Each pair determines the square with diagonals $`\{j,k\}`$ and $`\{u,v\}=N(j)\cap N(k)`$. All four vertices are in $D_i$. The four ordered choices of diagonal have the same square signature.
 
 For each signature choose one representative $(j,k)$ and define [two linear maps](../lean/Conway99/SquareSyzygyExteriorReadings.lean) into $\prod_i\mathbb Q^{\mathcal Q_i}$ by
-$$
+```math
  (R Y)_{i,jk}=Y_i(j,k),\qquad (T f)_{i,jk}=f(\{i,j,k\})-f(\{i,u,v\}).
-$$
+```
 Here $Y\in M^V$ has an independent matrix at each root and $f\in\mathbb Q^{\mathcal W}$. The equality $RY=Tf$ [holds on representatives exactly when it holds on all choices](../lean/Conway99/SquareSyzygyExteriorCondition.lean). Write $a_i=\dim\ker R_i$ for the nullity of the reading on a single copy of $M$, $D_o=\dim\ker T$, $C_o=\dim(\mathop{\mathrm{im}} R\cap\mathop{\mathrm{im}}T)$ and $L_o$ for the codimension of $\mathop{\mathrm{im}}R+\mathop{\mathrm{im}}T$. These quantities are for this subsystem alone.
 
 The [product kernel](../lean/Conway99/SquareSyzygyExteriorKernel.lean) and [dimension identity](../lean/Conway99/SquareSyzygyExteriorBalance.lean) give
-$$
+```math
  \boxed{99m+L_o=35343+\sum_i a_i +D_o+C_o}.
-$$
+```
 Every flat $f$ [extends by zero](../lean/Conway99/SquareSyzygyExteriorExtension.lean) to a flat function on the original move graph. For every value attained on $\mathcal W$, the [level inequality](../lean/Conway99/SquareSyzygyExteriorWeights.lean) is $2160+W_t\le12o_t+45Q_t$. Applying it only to these levels preserves the full sums of $o_t,W_t,Q_t$. The [resulting bound](../lean/Conway99/SquareSyzygyExteriorFlat.lean) is
-$$
+```math
  20D_o\le44583+15g_9,\qquad D_o\le2323.
-$$
+```
 Put $b=\sum_i a_i+C_o$. From the [target inequalities](../lean/Conway99/SquareSyzygyExteriorTargets.lean),
-$$
+```math
  m\ge450\quad\Longleftrightarrow\quad b+D_o\ge9207+L_o,\qquad
  99m+L_o\le37666+b.
-$$
+```
 Consequently $b\le16882+L_o$ suffices for $m\le550$, and $b\le6883+L_o$ suffices for $m<450$. No estimate on $b$ at either threshold is assumed.
 
 `lake build +Conway99.SquareSyzygyExteriorTargets` succeeded. The 28 declarations use only the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and 21 statements.
@@ -750,15 +750,15 @@ The extra changes in the two nonzero translation types show why the earlier boun
 ## Sampling the exterior fields
 
 The [field space](../lean/Conway99/SquareSyzygyExteriorFields.lean) is
-$$
+```math
  \mathcal Y=\{Y\in M^V:\exists f\in\mathbb Q^{\mathcal W},\ RY=Tf\}.
-$$
+```
 The rank of $R$ on $\mathcal Y$ is $C_o$ and its kernel has dimension $\sum_i a_i$. Thus $b=\dim\mathcal Y$ includes all local ambiguities. There is no normalization on $Y_i$.
 
 Read $P_F Y_i(i,\cdot)$ at all roots, with $P_F$ the projector onto adjacency eigenvalue $-4$. Its value at $i$ is zero by the row sum, diagonal and edge equations. The [cost per root](../lean/Conway99/SquareSyzygyExteriorProjection.lean) is at most 43. The kernel $\mathcal K$ consists exactly of families in $\mathcal Y$ for which every $Y_i(i,\cdot)$ has eigenvalue 3 or is zero. With $e_o=\dim\mathcal K$ the [projected bound](../lean/Conway99/SquareSyzygyExteriorRoot.lean) is
-$$
+```math
  99m+L_o\le41923+e_o .
-$$
+```
 Thus $e_o\le12625+L_o$ suffices for $m\le550$ and $e_o\le2626+L_o$ suffices for $m<450$.
 
 On $\mathcal K$, put $B(Y)_{ij}=Y_i(i,j)$. The [cost](../lean/Conway99/SquareSyzygyExteriorSamples.lean) of any row is at most 40, since it vanishes on the 14 neighbors. Let $r_H$ be the dimension in $\mathcal K$ with $B$ zero on rows in $H$. This gives two [necessary conditions](../lean/Conway99/SquareSyzygyExteriorObstruction.lean).
@@ -767,13 +767,13 @@ On $\mathcal K$, put $B(Y)_{ij}=Y_i(i,j)$. The [cost](../lean/Conway99/SquareSyz
 * $m\ge450$ forces $r_{H^c}\ge27+L_o$ for **every** set $H$ of 34 vertices. Only the rows of $B$ have to vanish outside $H$. The matrices $Y_i$ themselves may be nonzero there, and $B$ could even vanish everywhere.
 
 For $n$ arbitrary rational label weights $w_1,\ldots,w_n$, read the $n$ matrices
-$$
+```math
  \mathcal P_w(Y)_j=\sum_i w_j(i)Y_i\in M
-$$
+```
 on $\mathcal K$. Write $\eta(w)$ for the nullity. The [bound](../lean/Conway99/SquareSyzygyExteriorProbe.lean) and [sufficient conditions](../lean/Conway99/SquareSyzygyExteriorLimits.lean) are
-$$
+```math
  99m+L_o\le41923+n m+\eta(w).
-$$
+```
 
 | Weights | Additional hypothesis | Conclusion |
 |---:|---|---|

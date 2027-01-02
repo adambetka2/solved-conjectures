@@ -77,7 +77,7 @@ $$
 Call $P$ highest of weight $w$ if $[e,P]=0$ and $DP=wP$.
 Suppose $P$ has positive order $d$ and $w\ne0$. Let $A$ be its principal
 symbol and put $G=\xi\cdot\partial_y A$. With
-$\{P,Q\}=P_p\cdot Q_x-P_x\cdot Q_p$ for $p=(\xi,\eta)$, the symbol
+$`\{P,Q\}=P_p\cdot Q_x-P_x\cdot Q_p`$ for $p=(\xi,\eta)$, the symbol
 identities from $[e,P]=0$ and $[e,[F,P]]=wP$ are
 
 $$
@@ -85,22 +85,22 @@ $$
  y\cdot\partial_\xi G=wA .
 $$
 
-The symbol of $[[F,P],P]$ at order $2d$ is $-\{G,A\}$. To show it
+The symbol of $[[F,P],P]$ at order $2d$ is $`-\{G,A\}`$. To show it
 cannot vanish, let $\ell$ be the lowest degree in $\xi$ in $A$. Put
 $A_t(x,\xi,\eta)=t^{-\ell}A(x,t\xi,\eta)$ and
 $G_t=\xi\cdot\partial_y A_t$. Both extend across zero by
 [polynomiality in the momenta](../lean/WeakMitter/Scaling.lean), with
 $A_0\ne0$. The two symbol identities persist for $A_t,G_t$.
-If $\{G,A\}=0$, rescaling gives
+If $`\{G,A\}=0`$, rescaling gives
 
 $$
  \{G_t,A_t\}_{y,\xi}+t\{G_t,A_t\}_{z,\eta}=0 .
 $$
 
-Hence $\{G_0,A_0\}_{y,\xi}=0$. If $G_0$ were nonzero,
+Hence $`\{G_0,A_0\}_{y,\xi}=0`$. If $G_0$ were nonzero,
 $G_0^2(r-|x|^2-|p|^2)$ would have a positive interior maximum for
 sufficiently large $r$. There its bracket with $A_0$ in $(y,\xi)$ must
-vanish. By the product rule and $y\cdot\partial_\xi A_0=0$ the bracket
+vanish. By the product rule and $`y\cdot\partial_\xi A_0=0`$ the bracket
 is $-2G_0^3$, a contradiction. Thus $G_0=0$ and $wA_0=0$, also impossible.
 
 For integral $w\ge2$ the new operator is highest of weight $2w-2$.
@@ -220,7 +220,7 @@ $q=|y|^2/2$. Choose a model and block of [maximal dimension](../lean/WeakMitter/
 among these. Orthogonal changes and translations keep us within the same
 class. Any multiplier $k$ with $|\nabla k|^2=2k$ is a translated projection
 of this form, possibly zero. Indeed diagonalization and coefficient
-comparison give eigenvalues in $\{0,1\}$, zero linear terms along the
+comparison give eigenvalues in $`\{0,1\}`$, zero linear terms along the
 kernel and the required constant term. Its Laplacian is its rank.
 
 A multiplier independent of $y$ must be affine. Otherwise the projection
@@ -249,15 +249,15 @@ $$
  \tau(P)=\sum_\alpha(-1/2)^{|\alpha|}\partial^\alpha b_\alpha(x_0).
 $$
 
-It takes multipliers to their values at $x_0$. Write $\{A,B\}_+=AB+BA$
+It takes multipliers to their values at $x_0$. Write $`\{A,B\}_+=AB+BA`$
 and $D_i=\partial_i$. On a monomial the product rule gives
-$\tau(\{D_i,P\}_+)=0$. Moreover any additive functional vanishing on
-multipliers and on all $\{D_i,P\}_+$ vanishes on all differential
-operators. Indeed $\{D_i,b\partial^\alpha\}_+$ differs from
+$`\tau(\{D_i,P\}_+)=0`$. Moreover any additive functional vanishing on
+multipliers and on all $`\{D_i,P\}_+`$ vanishes on all differential
+operators. Indeed $`\{D_i,b\partial^\alpha\}_+`$ differs from
 $2b\partial^{\alpha+e_i}$ by a term of lower order.
 
 For affine $\ell$ vanishing at $x_0$, the functional
-$P\mapsto\tau(\{P,\ell\}_+)$ has these properties. In commuting the two
+$`P\mapsto\tau(\{P,\ell\}_+)`$ has these properties. In commuting the two
 anticommutators the error is $[P,[D_i,\ell]]=0$. Now use
 
 $$
@@ -313,9 +313,9 @@ Let $W$ be the highest operators of weight one and order at most one.
 We show $[C,W]\subset W$. For $P\in W$ write the order-one symbol as
 $A=p(y,z)\cdot\xi+b(y,z)\cdot\eta$. The condition $[e,P]=0$ gives
 $y\cdot p=0$. Since $[[C,P],P]\in J$, its order-two symbol vanishes.
-With $G=\{|\eta|^2/2,A\}=\eta\cdot\partial_z A$ this says $\{G,A\}=0$.
+With $`G=\{|\eta|^2/2,A\}=\eta\cdot\partial_z A`$ this says $`\{G,A\}=0`$.
 At $\eta=0$ this reads $|\nabla_z(p\cdot\xi)|^2=0$. Hence
-$G=\eta\cdot D_z b\,\eta$. We need to prove $G=0$ without a growth
+$`G=\eta\cdot D_z b\,\eta`$. We need to prove $G=0$ without a growth
 assumption on $b$.
 
 Suppose $G\ne0$. Choose $K$ so $Y=K-|y|^2$ is positive at a witness and
@@ -325,7 +325,7 @@ a fixed positive constant. By homogeneity and independence of $\xi$,
 $|G|YZ^4\le M|\eta|^2$ for all momenta, with equality at the maximum.
 Let $c$ be the signed value $GYZ^4$ there. The function
 $cGYZ^4-c^2|\eta|^2$ has a local maximum of zero in all variables.
-Taking its bracket with $A$ there and using $\{G,A\}=0$ and $y\cdot p=0$
+Taking its bracket with $A$ there and using $`\{G,A\}=0`$ and $y\cdot p=0$
 gives the [identity](../lean/WeakMitter/PeakEquation.lean#L84)
 
 $$

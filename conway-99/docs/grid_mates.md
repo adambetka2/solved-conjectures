@@ -21,9 +21,9 @@ these columns by the
 [three-line argument](outer_triangles.md#recovering-a-graph-at-equality).
 Write $v$ for its binary column of negative entries and $b$ for
 their number. Counting the 24 disagreements of common signs gives
-$$
+```math
  b-10=(A_i)_{r_0}+v_i+2A_i^tv
-$$
+```
 at each prescribed position $i$.
 
 For odd $b$ the contacts are opposite, and $v$ includes all grid
@@ -52,10 +52,10 @@ neighbours $p_{x+a}$ and $q_{x+a}$ in the two known fibres.
 
 For each $y$ the required number of contacts from the ten positions
 to $p_y$, and likewise to $q_y$, is
-$$
+```math
  2-2[y=0]-[y=5]-[y=j].
  \tag{1}
-$$
+```
 This subtracts the contributions of $p_0,q_0,r_j$ from the common
 counts. The [opposite mate](grid_columns.md#the-opposite-mate)
 excludes $j=5$. Here we show that the only remaining possibility
@@ -71,12 +71,12 @@ contacts exceptional, listing the one for $p$ first. The other
 positions are called ordinary. For each of the residues $d=1,2,3,4$
 the required count in each known fibre is $4-[d=h]$.
 
-Write $O=\{1,-1\}$, $I=\{2,-2\}$ in $\mathbb F_5$.
+Write $`O=\{1,-1\}`$, $`I=\{2,-2\}`$ in $\mathbb F_5$.
 For the moment suppose $h\in O$. The ordinary residues in the six
 fibres in table order are
-$$
+```math
  I,\ I,\ \{1\},\ O,\ O,\ \{3\}.
-$$
+```
 Each ordinary position in a fixed fibre contributes the same
 two counts on $O$, measured in the $p$ and $q$ fibres. Subtract
 the contributions of an exceptional position from these ordinary
@@ -103,20 +103,20 @@ To separate the two signs of each residue, let $S,T$ be the
 differences of the ordinary counts at $2$ and $-2$ in $s,t$.
 Let $V,W$ be the differences at $1$ and $-1$ in $v,w$. Measure
 the contact differences in the order
-$$
+```math
  (p_1-p_{-1},p_2-p_{-2},q_1-q_{-1},q_2-q_{-2})
-$$
+```
 where these subscripts denote residues for this calculation only.
 The target is $(-h,0,-h,0)$ with $h$ lifted to $\pm1$.
 The ordinary contributions from $s,t,v,w$ sum to
-$$
+```math
  (T+V-W,\ S-T-W,\ S-V+W,\ T-S-V).
  \tag{2}
-$$
+```
 Ordinary $u,z$ positions give zero differences.
 
 * For $(w,v)$ write the exceptional residues as $2e,2f$, with
-  $e,f\in\{1,-1\}$. Their contribution is $(-e,f,-f,e)$.
+  $`e,f\in\{1,-1\}`$. Their contribution is $(-e,f,-f,e)$.
   The two inner-residue equations (the second and fourth entries)
   give $V+W=e+f$. Subtract the first equation from the third
   and use the second to get $5W=4f+e$. Since $W$ is a sign, this
@@ -158,10 +158,10 @@ offset $a$ giving the contact at label five.
 
 Let $E$ be the signed contribution of the two exceptional positions.
 Then
-$$
+```math
  \sum_{i,d} L(i,d)c_{i,d} = b-E .
  \tag{3}
-$$
+```
 Here $b$ consists of two copies of $(\alpha,0,0,\beta)$ for $h\in O$,
 or two copies of $(0,\alpha,\beta,0)$ for $h\in I$. The only
 nonzero entry in each copy is $-(-1)^j$, in position $h$, by (1).
@@ -183,14 +183,14 @@ position. In the table $e=+$ and $e=-$ mean $1$ and $-1$.
 
 For explicit verification, the exceptional columns $E$ in the
 order of the four types are
-$$
+```math
  \begin{aligned}
  (z,u):\quad &L(z,3+e)-L(u,1+e),\\
  (w,v):\quad &-L(w,2e)+L(v,2e),\\
  (u,z):\quad &eL(u,1+2e)-eL(z,3+2e),\\
  (t,s):\quad &-eL(t,-e)-eL(s,-e).
  \end{aligned}
-$$
+```
 For example the first multiplier has zero product with the ordinary
 columns in $s,t,v$, and with $L(w,4)$. Its product with $L(w,1)$
 uses the following entries. The offsets $-2,-8$ from residue one land
@@ -214,11 +214,11 @@ For the surviving orientation $j=-1$, $e=-1$, the unsigned calculation
 gives one of each ordinary residue in $s,t$. Indeed $V=W=e$ and
 the first and third entries of (2) give $T=S=e-h=0$. The coefficient
 matrix of (3) on the ordered ordinary positions
-$$
+```math
  (s,2),(s,3),(t,2),(t,3),(u,1),(v,4),(w,4),(z,3)
-$$
+```
 is
-$$
+```math
  \begin{pmatrix}
  0&0&-1&0&0&0&1&-1\\
  1&0&0&-1&1&0&1&0\\
@@ -229,7 +229,7 @@ $$
  1&0&0&1&0&0&0&1\\
  0&1&0&0&1&0&1&0
  \end{pmatrix}.
-$$
+```
 Its determinant is $-3$, and the solution in this order is
 $(1,1,-1,1,1,-1,-1,-1)^t$. Restoring the two exceptional positions
 gives the following full column at $r_0$, in addition to

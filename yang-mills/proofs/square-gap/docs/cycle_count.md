@@ -32,7 +32,7 @@ W_A(D)=2^{-8}\sum_{\sigma\in\{\pm1\}^8}
 ```
 Group signs by axis. Each pair of axes gives four integer factors $100+23\sigma_u\sigma_v$. [SignBounds](../lean/SquareGap/Range/SignBounds.lean) identifies this expression for $A=E$ with the integer sum in [SignTable](../lean/SquareGap/Range/SignTable.lean) divided by $256\cdot100^{24}$. The kernel checks the integer bounds directly for all eight membership bits of $D$.
 
-| $\#D$ | Lower bound on $1000W_E(D)$ | Upper bound |
+| $`\#D`$ | Lower bound on $1000W_E(D)$ | Upper bound |
 |---|---:|---:|
 | 0 | 2170 | 2171 |
 | 2 | 1333, or 1421 for distinct axes | 1422 |

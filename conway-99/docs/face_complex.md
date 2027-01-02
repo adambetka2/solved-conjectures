@@ -77,10 +77,10 @@ For a nontrivial strongly regular graph with parameters $(n,d,1,2)$
 the three relation matrices are $I,A,F_0=J-I-A$.
 For each such $B$ the Jaeger algebra $\mathcal J_4$ acts on all
 ordered-pair arrays by the generators
-$$
+```math
  X\longmapsto BX,\qquad X\longmapsto XB,\qquad
  X\longmapsto B\circ X ,
-$$
+```
 where $\circ$ denotes entrywise multiplication. The last three operators
 as $B$ varies select the diagonal, edges and nonedges. The first two for
 $B=A$ are the endpoint moves $L,R$. Over $\mathbb C$ these five operators
@@ -94,7 +94,7 @@ Suppose $G$ has parameters $(99,14,1,2)$. Let $\mathcal F$ consist of
 symmetric arrays supported on nonedges, excluding the diagonal. Each
 nonedge $ij$ has two common neighbours $u,v$. These are nonadjacent
 since an edge has only one common neighbour. Thus $ij$ and $uv$ are the
-diagonals of a unique square. Write $(\sigma X)_{ij}=X_{uv}$ on $\mathcal F$.
+diagonals of a unique square. Write $`(\sigma X)_{ij}=X_{uv}`$ on $\mathcal F$.
 Let $S_\pm$ be its two eigenspaces and $P_-$ the orthogonal projection
 from all arrays onto $S_-$. On $\mathcal F$ we have $2P_-=I-\sigma$.
 
@@ -107,9 +107,9 @@ pair arrays in the first place.
 
 **Separation.** No element of $\mathcal J_4$ agrees with $\sigma$ on
 $\mathcal F$. The same holds for $P_-$. It suffices to test on
-$$
+```math
  W_3=\{X\in\mathcal F: AX=XA=3X\}.
-$$
+```
 Each endpoint move acts there by $3$, and the three masks act by
 $0,0,1$. Hence every element of $\mathcal J_4$ acts by a single scalar
 on all of $W_3$. This remains true if we adjoin transposition of arrays.
@@ -143,9 +143,9 @@ Here is an independent dimension argument on paper. The adjacency
 eigenvalues are $14,3,-4$, with multiplicities $1,54,44$ by the
 adjacency equation and trace. The projection $E$ onto the $3$-eigenspace
 and its action on matrices are
-$$
+```math
  E=\frac{A+4I-(2/11)J}{7},\qquad \Pi(X)=EXE .
-$$
+```
 The symmetric matrices in the image of $\Pi$ have dimension
 $54\cdot55/2=1485$. Vanishing on edges costs at most $693$ dimensions
 and then $3X_{ii}=(AX)_{ii}=0$. This recovers $\dim W_3\ge792$ directly.
@@ -155,19 +155,19 @@ For each sign the $2079$ squares give an orthonormal basis
 $b^\pm=(F_{ij}\pm F_{uv})/\sqrt2$ of $S_\pm$. The diagonal, edge and
 nonedge entries of $77E$ are $42,9,-2$. All four cross pairs are edges,
 so the Frobenius inner product gives
-$$
+```math
  \langle b^\pm,\Pi b^\pm\rangle
  =\frac{42^2+2^2\ \pm\ 2\cdot9^2}{77^2}.
-$$
+```
 Sum over the squares. The sum is independent of the orthonormal basis
 of $S_\pm$. Starting that basis with $W_3\cap S_\pm$ shows that each
 such direction contributes one, with all remaining terms nonnegative.
 Consequently
-$$
+```math
  \dim(W_3\cap S_+)\le\left\lfloor\frac{52110}{77}\right\rfloor=676,
  \qquad
  \dim(W_3\cap S_-)\le\left\lfloor\frac{43362}{77}\right\rfloor=563.
-$$
+```
 If $\sigma$ acted by one scalar on $W_3$, its square being the identity
 would force $W_3$ into one of these two spaces. Both are too small.
 Equivalently the two sign projections have ranks at least $116+k$
@@ -177,24 +177,24 @@ This proof does not use a bound on $m$.
 ### Recovering the sign projection
 
 Write $P_E,P_F$ for the edge and nonedge masks, and form
-$$
+```math
  B=P_F L P_E R P_F,\qquad B^t=P_F R P_E L P_F,\qquad C=B\circ B^t.
-$$
+```
 Here the transpose and the entrywise product act on the **operator
 matrices**, with rows and columns indexed by ordered pairs. This product
 differs from masking an input array by a relation matrix. For ordered
 nonedges $ij,uv$ the two entries are $A_{iu}A_{uj}A_{jv}$ and
 $A_{iu}A_{iv}A_{jv}$. Thus
-$$
+```math
  C_{ij,uv}=A_{iu}A_{iv}A_{ju}A_{jv}
-$$
+```
 on these indices and zero elsewhere. Both orders of the two moves
-must pass through an edge. It follows that $(CX)_{ij}=X_{uv}+X_{vu}$
-for the opposite diagonal $uv$, and $(C^2 X)_{ij}=2(X_{ij}+X_{ji})$.
+must pass through an edge. It follows that $`(CX)_{ij}=X_{uv}+X_{vu}`$
+for the opposite diagonal $uv$, and $`(C^2 X)_{ij}=2(X_{ij}+X_{ji})`$.
 Hence on **all** arrays
-$$
+```math
  \boxed{P_-=(C^2-2C)/8}.
-$$
+```
 Over $\mathbb Q$, [`square_words`, `square_schur_transpose` and
 `square_schur_projection`](../lean/Conway99/SquareSchur.lean) give
 these identities. The [closure statement](../lean/Conway99/SquareSchur.lean)
@@ -210,14 +210,14 @@ the number $m$ can be recovered indirectly from ordinary Jaeger traces.
 
 ### The cellular closure
 
-For $\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{I,A,J-I-A\}$ the
+For $`\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{I,A,J-I-A\}`$ the
 placement of the pair operators is
-$$
+```math
  \mathcal J_4(\mathcal A)
  \ \subsetneq\ \mathop{\mathrm{alg}}(\mathcal J_4(\mathcal A), P_-)
  \ \subseteq\ \mathop{\mathrm{alg}}(\mathcal J_4(\mathcal A), C)
  \ \subseteq\ \widehat{\mathcal A}^{(2)} .
-$$
+```
 The last algebra is the cellular 2-extension in
 [Smith, Section 2.3, Definition 6 and Lemmas 5–6](https://arxiv.org/pdf/1103.0262#page=4).
 It contains $\mathcal A\otimes\mathcal A$, hence both endpoint moves,
@@ -247,14 +247,14 @@ On ordered pairs use the free integral module of matrices, with
 $L(X)=AX$, $R(X)=XA$, transpose and the coordinate restrictions just described.
 Even for a general strongly regular graph $(n,d,\lambda,\mu)$, put
 $c=\mu-\lambda$, $f(t)=t^2+ct-(d-\mu)$ and
-$$
+```math
  D=L-R,\qquad K=L+R+cI,\qquad \Delta=c^2+4(d-\mu).
-$$
+```
 Since $f(A)=\mu J$ and the moves commute,
-$$
+```math
  DK=KD=\mu[J,\,\cdot\,],\qquad
  D^2+K^2=\Delta I+2\mu(J\,\cdot+\cdot\, J).
-$$
+```
 On matrices with all row and column sums zero these become $DK=KD=0$
 and $D^2+K^2=\Delta I$. Thus the alternating sequence of $D$ and $K$
 is exact where $\Delta$ is invertible. For instance $KX=0$ implies
@@ -286,14 +286,14 @@ plus the adjacency of this graph of pairs. On symmetric hollow matrices it
 takes $KX$ with $c=1$ and discards the diagonal.
 
 Let $F$ be the distance-two pairs. Use the three incidence matrices
-$$
+```math
  U_{e,T}=[e\subset T],\qquad V_{f,S}=[f\text{ is a diagonal of }S],
  \qquad B_{S,e}=[e\text{ is a side of }S].
-$$
+```
 Then $U^tU=3I$, $V^tV=2I$. The edge columns of $C$ are exactly
-$$
+```math
  C_{\mathcal E,\mathcal E}=UU^t,\qquad C_{F,\mathcal E}=VB .
-$$
+```
 Each edge can move to the other two sides of its triangle. Each square
 through it contributes its two diagonals. No other pair is reached.
 
@@ -308,7 +308,7 @@ Over the reals split the edge coordinates into $\ker U^t$ and
 $\mathop{\mathrm{im}}U$, and the square coordinates into $\mathop{\mathrm{im}}V$
 and $\ker V^t$. Using orthonormal coordinates in the four spaces in this order,
 the diameter-two matrix has the form
-$$
+```math
  C=\begin{pmatrix}
  0&0&L_0&0\\
  0&3I&Z&0\\
@@ -316,7 +316,7 @@ $$
  0&0&H_{-+}&H_{--}
  \end{pmatrix},\qquad
  Z=\sqrt{2/3}\,(BU)^t .
-$$
+```
 Thus $k=\dim\ker L_0^t$ and
 $m=\dim(\ker H_{+-}\cap\ker H_{--})$. For $m$ the missing diagonal
 equations hold because the input vanishes on edges. For $k$ a zero
@@ -328,9 +328,9 @@ The normalized splitting requires care at two and three.
 
 If $N$ is unsigned vertex-edge incidence and $h$ sums the opposite edges
 in squares, the integral edge Gram identity is
-$$
+```math
  UU^t+B^tB=(d-3)I+N^tN+h .
-$$
+```
 Distinct edges sharing a vertex are in one triangle or in one square.
 Disjoint edges contribute exactly through $h$. This recovers the
 [thin edge calculation](archive/flag_moves.md) at eigenvalue $-(d-3)$.
@@ -342,10 +342,10 @@ The letter $h$ occurs in several conventions. In the
 [39-vertex test](derivations/fringe_equations.md#testing-the-equations-on-39-vertices)
 it is a nullity. Write $\pi$ for the selected columns and entries in
 (O2), including the entries after applying $A+4I$. Then
-$$
+```math
  h=\dim\ker(\pi K|_{S^-}),\qquad h-m=\dim(\mathop{\mathrm{im}}(K|_{S^-})\cap\ker\pi),
  \qquad S^-=\ker V^t .
-$$
+```
 The second formula is rank-nullity on the partial kernel. With $c$ the number of components on the 36 neighbours of the
 triangle, taking the extra $c-1$ columns gives the paper bound
 $h-m\le15$ on the space of missed outputs. This $h$ differs from the opposite-edge operator above
@@ -380,11 +380,11 @@ Each square contributes two opposite pairs, whence $N_2+3P=2s$.
 
 There are $3(d/2-1)$ lines meeting any one line. Sum the squares of the
 Gram entries to obtain
-$$
+```math
  \boxed{\quad \frac94\mathop{\mathrm{tr}}((ZZ^t)^2)=
  \mathop{\mathrm{tr}}(R_0^2)=
  9t(d-2)^2+48t(d/2-1)+4s+12P .\quad}
-$$
+```
 At 99 the right side is $374220+12P$. Equivalently, with
 $Q=C_{\mathcal E,\mathcal E}$ and $W_0=C_{\mathcal E,F}C_{F,\mathcal E}$,
 $\mathop{\mathrm{tr}}(QW_0QW_0)=4\mathop{\mathrm{tr}}(R_0^2)$.
@@ -406,9 +406,9 @@ Here is a paper translation of the preceding moment into ordered-pair
 operators. Let $P_E,P_F$ mask edges and nonedges. Write $M=L+R$,
 $Q_o=P_E(I+M)P_E$, and let $I$ in the next formula denote the identity
 on all pair arrays. Put
-$$
+```math
  \Pi_T=Q_o(Q_o-2I)(Q_o+I)/12,\qquad B_o=P_F M\Pi_T .
-$$
+```
 On ordered edges the allowed moves within one triangle form a six-cycle.
 There are no moves to other triangles within the edge block. Hence $Q_o$
 has eigenvalues $3,2,0,-1$ there and vanishes off the block. The polynomial
@@ -418,9 +418,9 @@ $B_o$ has value $1/\sqrt6$ on an ordered nonedge precisely when its square
 uses a side of the triangle. Each square occurs in four orders, giving
 $B_o^* B_o$ on this basis equal to $\tfrac23 R_0$. It is zero on the
 orthogonal complement. Thus at 99
-$$
+```math
  \tfrac94\mathop{\mathrm{tr}}((B_o^* B_o)^2)=374220+12P.
-$$
+```
 This calculation uses only $\mathcal J_4$ and its given action on
 ordered pairs. It requires neither an extra exchange operator nor the
 choice of one orientation for each square. The projection formula uses
@@ -433,10 +433,10 @@ triangle by vertex incidence matrix and $I_s=BU$ for square by triangle
 incidence. On a nonedge $ij$ the corresponding square marks **four**
 triangles, two through each endpoint. Keep a second matrix $W$ of the
 other triangles through those same endpoints. In symbols
-$$
+```math
  S=V I_s,\qquad
  W_{ij,L}=H_{L,i}+H_{L,j}-S_{ij,L}.
-$$
+```
 Equivalently $W$ marks a line through one endpoint when the other
 endpoint has no neighbour on it. Its row sum is $d-4$.
 
@@ -452,9 +452,9 @@ For the middle entry of $R_1$, the common point is one endpoint. The
 other has as its two common neighbours with that point a choice of two
 vertices on distinct remaining lines. For the last entry choose one
 unmatched vertex on each line. Thus the difference has a simple form.
-$$
+```math
  R_1-2R_0=9J-5HAH^t+\left(4\binom{a-2}2+3\right)HH^t .
-$$
+```
 Here $n=2a^2+1$ by counting two-step paths. In particular the difference
 factors through the vertex space over the rationals. At 99 the coefficient
 on $HH^t$ is 43. The two forms agree up to scale on $\ker H^t$ because
@@ -466,17 +466,17 @@ between disjoint pairs respectively. For a join choose a line at each
 end other than its own. They are disjoint by uniqueness of the triangle
 on the join. The identity
 $(3-j)^4=81-65j+50\binom j2-36\binom j3$ for $0\le j\le3$ gives
-$$
+```math
  \mathop{\mathrm{tr}}(R_1^2)=
  t\left(9(n-3d+3)^2+\rho\left(4\binom{a-2}2\right)^2\right)
  +2(81D_0-65X_0+100s)-72P .
-$$
+```
 At 99 [`nonedge_values`, `nonedge_moment` and `nonedge_joint`](../lean/Conway99/ComplementMoment.lean)
 use one row per unordered nonedge. They give the entries above and
-$$
+```math
  \boxed{\mathop{\mathrm{tr}}(R_1^2)=15276492-72P,\qquad
  \mathop{\mathrm{tr}}(R_1^2)+6\mathop{\mathrm{tr}}(R_0^2)=17521812.}
-$$
+```
 This explains why the two counts alone cannot improve a prism bound by
 eliminating $P$. The matrices retain information beyond their traces.
 In particular, reducing **the very same $W$** modulo three tests a
@@ -490,10 +490,10 @@ are distinct by uniqueness of triangles and the two common neighbours
 of each diagonal. No third vertex meets another corner. Two such
 vertices on consecutive sides cannot be adjacent. Two on opposite
 sides are adjacent precisely when they complete a prism. Hence
-$$
+```math
  \mathop{\mathrm{tr}}(T^t T)=20s,\qquad
  \mathop{\mathrm{tr}}(A T^t T)=64s+6P.
-$$
+```
 Indeed the corners and the eight edges from corners to third vertices
 each contribute 32 to the second trace per square. Each prism is counted
 on three squares in two orders.
@@ -501,12 +501,12 @@ on three squares in two orders.
 give both identities at 99, with $T$ formed by matrix multiplication.
 
 There is a useful way to read this on the 99 vertices. For adjacency
-eigenvalue $b$, let $u_b=\|T E_b\|_F^2$ for the orthogonal spectral
+eigenvalue $b$, let $`u_b=\|T E_b\|_F^2`$ for the orthogonal spectral
 projection $E_b$. Since every row sums to 12,
-$$
+```math
  u_{14}=3024,\qquad u_3+u_{-4}=38556,\qquad
  3u_3-4u_{-4}=90720+6P .
-$$
+```
 In particular each unit increase in $P$ transfers $6/7$ of squared
 norm from the $-4$ eigenspace to the $3$ eigenspace. These are aggregate
 norms. Deciding whether a particular direction survives reduction
@@ -523,19 +523,19 @@ through $x$, and $H_{xyz}=T_{zx}T_{yz}T_{xy}$. View permutations as matrices.
 
 There are two ways to count the same failure of transport to preserve
 the local picture. Choose one orientation for each triangle and edge.
-$$
+```math
  \sum_{xyz\in\mathcal T}(\mathop{\mathrm{tr}}H_{xyz}-2)=2P,\qquad
  \sum_{xy\in\mathcal E}(\mathop{\mathrm{tr}}(J_xT_{yx}J_yT_{xy})-2)=6P .
-$$
+```
 The two base directions return. Each extra fixed point around a triangle
 is a partner triangle, and the two ends of the prism exchange roles.
 Across an edge each preserved exterior pair makes a prism in which this
 edge is a cross edge. It contributes two directions on each of three cross
 edges. In particular
-$$
+```math
  \sum_{xy\in\mathcal E}\|J_yT_{xy}-T_{xy}J_x\|_F^2
        =2(d-2)e-12P .
-$$
+```
 The fixed-point calculation refines the [three wing matchings](derivations/triangle_columns.md#counting-the-longer-links-by-comparing-three-matchings).
 Two exterior directions paired at the base, paired at both intermediate
 vertices and returning individually form the two other rows of a grid.
@@ -582,21 +582,21 @@ Let $H=\mathbb F_3^a/C_0$, with generator images $s_i$ as above. Write
 $\chi_p$ for the complex character associated with $p\in C_0^\perp$,
 and $\lambda(p)=2a-3\mathop{\mathrm{wt}}(p)$. In the character component
 $p$ a symmetric square weight has the form
-$$
+```math
  X_{xy}=\chi_p((x+y)/2)\,F((x-y)/2),\qquad
  F(\epsilon s_i+\eta s_j)=\epsilon\eta\,z_{ij}\quad(i<j),
-$$
+```
 with $F$ zero elsewhere and $\epsilon,\eta=\pm1$.
 This uses the signed rule on opposite diagonals. Translation is free on
 squares with a fixed pair of axes. Taking the second Fourier transform
 in the difference variable gives a scalar test on $\binom a2$ columns.
-Write $\tilde q_i\in\{0,1,-1\}$ for the integer representative of $q_i$.
+Write $`\tilde q_i\in\{0,1,-1\}`$ for the integer representative of $q_i$.
 Then the block consists precisely of the $z$ satisfying
-$$
+```math
  \sum_{i<j}\tilde q_i\tilde q_j z_{ij}=0
  \quad\text{for all }q\in C_0^\perp\text{ with }
  1+\lambda(p+q)+\lambda(p-q)\ne0 .
-$$
+```
 Indeed the transform of $F$ is the displayed quadratic times $-3$ with
 the unnormalized Fourier convention. The two endpoint eigenvalues
 supply the scalar preceding it. Division by two in the group changes
@@ -637,13 +637,13 @@ $\nabla f_{ij}=f_j-f_i$, $\nabla_F f$ for its restriction to nonedges
 extended by zero, and $E(f)=A\mathop{\mathrm{diag}}f+\mathop{\mathrm{diag}}f A$.
 Use symmetric hollow face matrices $Y$, constant on each triangle's edges
 and on each square's two diagonals. Consider
-$$
+```math
  R^{\mathcal E}\ \xrightarrow{\ B_1\ }\ R^{\mathcal T}\oplus R^{\mathcal S}\
  \xrightarrow{\ B_2\ }\ \mathop{\mathrm{Alt}}(F)/\nabla_F R^V ,
-$$
-$$
+```
+```math
  B_1W=KW-2\mathop{\mathrm{diag}}r(W),\qquad B_2Y=[A,Y]\pmod{\nabla_F}.
-$$
+```
 Here $\mathop{\mathrm{Alt}}(F)$ means alternating matrices supported on
 nonedges, also in characteristic two. Its quotient is free over $\mathbb Z$
 by choosing a spanning tree of the complement. On an edge the two external
@@ -665,11 +665,11 @@ For vertex weights $z$, let $Y_z$ assign to each face the sum of its
 vertex weights. Set $T=dI+A$.
 [`face_lift_commute` and `face_obstruction`](../lean/Conway99/FaceGradient.lean)
 give
-$$
+```math
  [A,Y_z]=\nabla_F(Tz),\qquad
  [A,Y]=\nabla_F g\ \Longrightarrow\
  \nabla((T-I)g)=2\nabla r(Y)
-$$
+```
 for symmetric $Y$ in the second formula.
 [`face_gradient_iff`](../lean/Conway99/FaceComplex.lean) makes the second
 test sufficient for **some** face matrix if the right side is replaced
@@ -685,11 +685,11 @@ representative $Ag$ in $\mathop{\mathrm{im}}A$. At 99 this gives exactly
 [54](../lean/Conway99/BinaryImage.lean) extra gradient directions compared
 with the zero-commutator test. In the notation of
 [`surface_identity`](../lean/Conway99/SurfaceIdentity.lean),
-$$
+```math
  \dim\ker B_1=98+h^1,\quad
  \dim(\ker B_2/\mathop{\mathrm{im}}B_1)=54+h^2,\quad
  m_2+h^1=253+h^2 .
-$$
+```
 Here the $h^i$ use the repository's original binary differentials.
 The old and new second cohomology groups differ.
 
@@ -711,10 +711,10 @@ The quotient consists of the nonedge unit and
 There is also a dual description. Let $U_\theta,U_\tau$ be the two
 nonconstant rational eigenspaces, of ranks $f,g$, and
 $M$ the signed square space. On their tensor product take the map
-$$
+```math
  \rho(u\otimes v)=(X|_{\mathcal E},\ (X_{ij}+X_{ab})_{ij,ab\text{ opposite}}),
  \qquad X=uv^t+vu^t .
-$$
+```
 Read one value per square. Its kernel is $M$. A functional on the target
 is a symmetric hollow matrix $Y$ with paired square entries and free
 edges. Its pairing with $\rho(u\otimes v)$ is $u^tYv$ using **unordered**
@@ -725,11 +725,11 @@ its centered block vanishes exactly for gradients.
 
 The integral change of variables
 [`face_shift_iff`](../lean/Conway99/FaceGradient.lean) reads
-$$
+```math
  [A,Y]=\nabla z \quad\Longleftrightarrow\quad
  [A,Y-E(z)]=-\nabla_F z.
-$$
-It follows from $[A,E(z)]_{ij}=(A^2)_{ij}(z_j-z_i)$ and changes no
+```
+It follows from $`[A,E(z)]_{ij}=(A^2)_{ij}(z_j-z_i)`$ and changes no
 nonedge entry. Normalize $z$ to have sum zero when $n$ is invertible.
 Over the rationals, and over the split rings at two used below,
 this gives an equivariant isomorphism $\ker\rho^t\simeq\ker B_2$.
@@ -739,16 +739,16 @@ answer by a constant edge weight.
 
 Taking dimensions cancels the entire edge term. In the rational
 representation ring of any automorphism group $\Gamma$ we obtain
-$$
+```math
  \boxed{[M]+[\ker B_1]-[\mathrm{periodSpace}]
        =[U_\theta\otimes U_\tau]-[\mathbb Q^{\mathcal S}]+[\mathbf1].}
-$$
+```
 This uses semisimplicity in characteristic zero and invariant pairings.
 The square representation on the right is the ordinary permutation
 representation. It measures **sums** of diagonals. A difference of
 diagonals on the left changes sign when the diagonals are exchanged.
 For any $\gamma\in\Gamma$ the right side has character
-$\chi_\theta(\gamma)\chi_\tau(\gamma)-\#\mathcal S^\gamma+1$.
+$`\chi_\theta(\gamma)\chi_\tau(\gamma)-\#\mathcal S^\gamma+1`$.
 For example at the identity it gives $m+k-p=fg-s+1$.
 
 | $(n,d)$ | $(\theta,\tau)$ | $(f,g)$ | $s$ | $fg-s+1$ |
@@ -786,16 +786,16 @@ At 99 the uncentered binary commuting space has dimension
 [$m_2+111$](../lean/Conway99/BoundaryTurnTriangles.lean).
 [`face_balance_section`, `face_row_rank` and `face_centered_rank`](../lean/Conway99/FaceBalance.lean)
 identify its row image with
-$$
+```math
  W_2=\ker_{\mathbb F_2} A\cap\mathbf1^\perp,\qquad
  \dim W_2=44,\qquad \dim C_1^0=m_2+67.
-$$
+```
 The section starts with $Y_z$ for $z\in W_2$ and removes the perimeter
 of the restriction of $Y_z$ to edges. This preserves its row sums.
 [`face_rows_power`](../lean/Conway99/FaceReduction.lean) gives exactly
-$$
+```math
  r(C_j)=4R_j\,\mathbf1+2^{j-1}W_2 .
-$$
+```
 Thus the 44 directions from $W_2$ disappear on reducing any lift modulo
 four back to binary. [`face_four_centered`](../lean/Conway99/FaceReduction.lean) also gives a
 centered representative for every surviving class at modulus four.
@@ -813,8 +813,8 @@ The additional cost of imposing the root conditions remains open.
 1. At all levels the signed equations force $X\mathbf1=0$.
    For clarity let $z=X\mathbf1$. The sum of $X$ on unordered distinct
    pairs in $N(i)$ is $-z_i$ by matching the opposite diagonals. Thus
-   $(AXA)_{ii}=-2z_i$. On those pairs the sum of $AX+XA$ is
-   $(A^2XA)_{ii}=2z_i+2(Az)_i$, since $(XA)_{ii}=0$.
+   $`(AXA)_{ii}=-2z_i`$. On those pairs the sum of $AX+XA$ is
+   $`(A^2XA)_{ii}=2z_i+2(Az)_i`$, since $`(XA)_{ii}=0`$.
    Hence $(I+2A)z=0$, and $I+2A$ is invertible over $R_j$.
    This avoids cancelling two in the [row calculation](archive/parity_defect.md#row-sums-over-arbitrary-coefficients).
 2. The two centered eigenspaces over $R_j$ are free of ranks 54 and 44,
@@ -850,10 +850,10 @@ For a fixed integral system multiplication by two identifies its solutions
 at level $j-1$ with the kernel of reduction modulo two at level $j$.
 The size at level zero is one. Taking successive ratios yields the
 following **candidate comparison at all levels**.
-$$
+```math
  \boxed{\quad\dim\mathop{\mathrm{red}}\nolimits_2 C_j=b_j+67+44[\,j=1\,],\qquad
  \dim\mathop{\mathrm{red}}\nolimits_2 C_j^0=b_j+66+[\,j\le2\,].\quad}
-$$
+```
 In Smith form the uncentered commuting system would have the same
 nonunit 2-primary elementary divisors as the signed system plus 44
 copies of 2. Centering replaces those extras by one copy of 4. This
@@ -865,9 +865,9 @@ first loss inequality and the total remaining loss. The two all-level
 equalities above have a larger scope. In particular neither implies a
 numerical bound on the final lifting depth.
 [`period_two_losses`](../lean/Conway99/SquareReduction.lean) gives
-$$
+```math
  p+(m_2-m)+(98+h^1-k)=53+h^2 .
-$$
+```
 The two parentheses measure different failures to lift. The target $p=k$
 amounts to $h^2-h^1=45+(m_2-m)$. The equations alone leave this open.
 
@@ -883,16 +883,16 @@ For example it would rule out 99. A single label would not do that.
 
 For a vertex function $z$ let $\partial z$ assign to a square with diagonals
 $ij,uv$ the signed difference
-$$
+```math
  (\partial z)_{ij}=z_i+z_j-z_u-z_v.
-$$
+```
 This is also the change $(z_j-z_u)-(z_v-z_i)$ of a directed difference
 under square transport. At each vertex $i$ there are $n-d-1$ squares,
 at an adjacent pair there are $d-2$, and a nonadjacent pair occurs once.
 With one signed coordinate per square this gives
-$$
+```math
  \partial^t\partial=(n-d-2)I+J-(d-1)A.
-$$
+```
 The transpose takes a signed matrix to its vector of row sums.
 At 99 the three Gram eigenvalues are $0,44,135$. The factors 2 and 3
 therefore enter even before imposing $KX=0$.
@@ -903,20 +903,20 @@ Let $a=d/2$, and assume $z_i+z_j+z_k=0$ on every triangle over
 $\mathbb F_3$. Then $Az=-az$. Put $B_z=\mathop{\mathrm{diag}} z$,
 $N_z=(z_i+z_j)_{ij}$ and $E_z=AB_z+B_zA$. The hollow symmetric
 matrix for $\partial z$ is
-$$
+```math
  X=N_z-AB_zA-2E_z-(a+2)B_z .
-$$
+```
 The diagonal vanishes by the equation on $Az$. On an edge the single
 common neighbour makes the entry zero by the triangle equation. On
 nonedges the two common neighbours give the opposite diagonal.
 Using $A^2=(d-2)I-A+2J$ and $Az=-az$ gives
-$$
+```math
  KX=3\big((a-1)N_z-AB_zA-aE_z-(3a-2)B_z\big)=0 .
-$$
+```
 Taking the difference of the moves instead gives
-$$
+```math
  \boxed{D X=(d-4)\nabla_F z\quad\text{over }\mathbb F_3.}
-$$
+```
 Indeed $D(AB_z A)=-(d-2)D B_z+2\nabla(Az)$ and
 $D E_z=2\nabla z-D B_z$, so the coefficient on $\nabla z$ is
 $d-4$ and that on $D B_z$ is $a-2$, its negative modulo three.
@@ -984,9 +984,9 @@ symmetric matrix supported only on nonedges. Set $b=Hz$ and
 $\ell=H^t b=(aI+A)z$. At 99
 [`ternary_complement_bridge` and `ternary_complement_iff`](../lean/Conway99/TernaryMomentBridge.lean)
 give an identity on every pair. On nonedges it reads
-$$
+```math
  \boxed{(K\partial z)_{ij}=(S b)_{ij}-\ell_i-\ell_j=-(WHz)_{ij}.}
-$$
+```
 Both sides are zero elsewhere when $W$ is extended by zero. To see the
 cancellation, set $Y=N_z-AB_z A+E_z$. At 99 in characteristic three,
 $\partial z=Y+H^t\mathop{\mathrm{diag}}(b)H$. The second summand
@@ -1014,11 +1014,11 @@ For the second question there is an exact test.
 [`ternary_recovery`](../lean/Conway99/TernaryMomentBridge.lean)
 states that over $\mathbb F_3$ at 99, for any matrix $X$ and any vertex
 function $z$,
-$$
+```math
  \boxed{X|_{\mathcal E}=0,\quad KX=0,\quad DX=\nabla_F z
        \quad\Longleftrightarrow\quad
        Hz=0,\quad X=N_z-AB_zA+E_z.}
-$$
+```
 In particular testing the commutator modulo the **same gradients used
 for the periods** selects the line labels among signed solutions.
 Here is the algebra behind the stronger forward implication. The mixed
@@ -1031,11 +1031,11 @@ $0=7\sum z_i=\gamma$. This removes the constant and proves the test.
 
 Write $r$ for the dimension of this space of matrices. By
 [`ternary_square_rank`](../lean/Conway99/TernarySquares.lean),
-$$
+```math
  r+1=\dim\ker H,\qquad
  r+\mathop{\mathrm{rank}}H=98,\qquad
  2r+\mathop{\mathrm{rank}}(J-HAH^t)=44.
-$$
+```
 The [lower bound 26 on the last rank](../lean/Conway99/LabelDimension.lean)
 gives $0\le r\le9$. A nonconstant ternary label is equivalent to
 $r>0$, or equivalently to the last rank being at most 42. A lower
@@ -1060,14 +1060,14 @@ constant to be zero since $2d+1=29$ is a unit modulo three. Pairing with
 $\partial z$ gives zero by the transpose formula.
 
 Let $\Lambda$ be the saturated integral signed kernel in one coordinate
-per square, $\Lambda^\#$ its dual lattice, $M(3)$ the full ternary kernel
+per square, $`\Lambda^\#`$ its dual lattice, $M(3)$ the full ternary kernel
 and $\bar\Lambda$ its integral reduction. For the ternary line kernel
 $K_{\rm line}$ this suggests the following more refined test, on paper.
-$$
+```math
  \dim K_{\rm line}-1\ \le\
  \underbrace{\dim M(3)-m}_{\text{failure to lift at three}}
  +\underbrace{\dim_{\mathbb F_3}(\Lambda^\#/\Lambda)[3]}_{\text{radical of the integral reduction}} .
-$$
+```
 Project the injected image to $M(3)/\bar\Lambda$. Its kernel lies in
 $\bar\Lambda\cap\bar\Lambda^\perp$. In an integral basis of the saturated
 kernel this intersection is the nullspace of its Gram matrix modulo
@@ -1091,11 +1091,11 @@ The signed support used for $m$ and the gradient quotient used for
 $p$ fit in one integral map. The two scalar identities below are in
 Lean. Their interpretation by Smith factors is a paper deduction. Let $S^-$ be the free module of symmetric matrices supported on
 nonedges with opposite signs on opposite diagonals. Put
-$$
+```math
  \Psi:S^-\longrightarrow \mathop{\mathrm{Sym}}(V)
      \oplus\left(\mathop{\mathrm{Alt}}(V)/\nabla_F\mathbb Z^V\right),
  \qquad X\longmapsto (KX,[DX]).
-$$
+```
 The second target includes **all** edges, with gradients extended by
 zero there. It is free by a spanning forest of the complement. This
 distinction is needed for the recovery theorem. The construction
@@ -1104,23 +1104,23 @@ under a swap of diagonals.
 
 Suppose $d>2$. The map is injective over the rationals. The torsion
 subgroup of its integral cokernel has exponent dividing
-$$
+```math
                     2(d-2)(4d-7).
-$$
+```
 Here is a direct argument using arbitrary coefficient rings. Write a
 kernel element as $KX=0$, $DX=\nabla_F z$. Then
 $0=KDX=K\nabla_F z=\nabla(((d-1)I+A)z)$.
 Write $((d-1)I+A)z=c\mathbf1$. Since $(2A+I)X=DX$ and
 $KDX=0$, we have
-$$
+```math
  (4d-7)X+8JX=(2A+I)^2X=D\nabla_F z.
-$$
+```
 The right hand side has zero diagonal because $\nabla_F z$ vanishes
 on edges. Hence $8JX=0$ by constancy down each column. Expand the
 right hand side to get
-$$
+```math
  (4d-7)X=(d-2)N_z-N_{Az}-2(d-2)B_z+E_z+2AB_z A .
-$$
+```
 On an edge $ij$ with third vertex $u$ this reduces to
 $2(d-2)(z_i+z_j)+2(z_i+z_j+z_u)-2c=0$.
 Subtract the equation at another edge of the triangle. Connectivity
@@ -1138,25 +1138,25 @@ The **signed** condition sharpens the exponent. Let $b=2(d-2)z_i$,
 independent of $i$. The edge equation says that twice the vertex sum
 on any triangle is $2c-2b$. At a nonedge $ij$ with opposite diagonal
 $uv$, the expansion gives
-$$
+```math
  (4d-7)X_{ij}=(2d-3)(z_i+z_j)+2(z_u+z_v)-2c.
-$$
+```
 Add the equation on the other diagonal. The signs cancel, so
 $(2d-1)(z_i+z_j+z_u+z_v)=4c$. Subtract $4b$ to see that three times
 the vertex sum on any square is $4c-4b$. Consequently $Y_{6z}$ is
 constant on edges and constant on nonedges. It is a linear combination
 of $A,J,I$ and commutes with $A$. The face lift identity now gives
-$$
+```math
  0=[A,Y_{6z}]=6\nabla_F((dI+A)z)=6\nabla_F z .
-$$
+```
 Apply $D$ to obtain $6(4d-7)X=0$. This is
 [`signed_exponent`](../lean/Conway99/SignedExponent.lean) over every
 commutative ring, including rings with zero divisors. Combine it with
 `signed_gradient_annihilator` by Bézout. The resulting paper bound on
 the exponent of the torsion subgroup is
-$$
+```math
  \boxed{2\gcd(3,d-2)(4d-7).}
-$$
+```
 This eliminates every prime except 2, 3 and 7 throughout the parameter
 list, since the eigenvalue gap divides 63. At 99 the bound is
 $294=2\cdot3\cdot7^2$. For the 99-vertex case the three tests are
@@ -1201,19 +1201,19 @@ A lift of the mixed equation by itself remains possible on this evidence.
 
 The same modulus is the first power of three at which two of the
 prism traces detect $P$ at all. The integral formulas at 99 give
-$$
+```math
  \mathop{\mathrm{tr}}(R_0^2)\equiv3P,\qquad
  \mathop{\mathrm{tr}}(AT^tT)\equiv6P\pmod9 .
-$$
+```
 Here $R_0=I_s^t I_s$ and $T=I_s H$. In particular reducing either
 trace only modulo three erases all dependence on $P$.
 
 For a concrete next comparison, lift a ternary class to an integral
 signed array $\widetilde X$ and form
-$$
+```math
  \left(K\widetilde X/3,\quad
        (D\widetilde X-\nabla_F\widetilde z)/3\right)
-$$
+```
 using any integral lift $\widetilde z$ of its label. This represents
 the class of $\Psi\widetilde X/3$ above. Reducing the pair modulo
 three and quotienting by the image of $\Psi$ modulo three makes the
@@ -1231,10 +1231,10 @@ The following calculation concerns the **ambient** lattice, before
 imposing edge or square support. It separates one arithmetic obstruction
 from all the geometric ones. Work over the 7-adic integers $R$ at 99.
 The sum-zero vertex lattice $L_0$ splits off because 99 is a unit. Put
-$$
+```math
  O=R[t]/((t-3)(t+4)),\qquad
  r=\mathop{\mathrm{rank}}\nolimits_{\mathbb F_7}(A-3I)|_{\mathbf1^\perp}.
-$$
+```
 The reduction of $I+2A-J$ kills constants and equals $2(A-3I)$ on
 the centered part. Thus $r$ is the [Seidel rank](archive/square_residues.md)
 with the convention there. The repository gives
@@ -1242,9 +1242,9 @@ with the convention there. The repository gives
 
 Let $R_b$ denote an eigenline for $t=b$. As $O$-modules the proposed
 description is
-$$
+```math
  L_0\simeq O^r\oplus R_3^{54-r}\oplus R_{-4}^{44-r}.
-$$
+```
 To see the gluing, let $E,F$ be the full integral eigenlattices.
 The projectors have denominator seven, so
 $E\oplus F\subset L_0\subset (E\oplus F)/7$ where the last term denotes
@@ -1258,11 +1258,11 @@ line. This proves the claimed count as an argument over $R$.
 
 On $L_0\otimes_R L_0$ set $a_0=54-r$ and $b_0=44-r$. The ordinary
 ordered-pair complex predicts
-$$
+```math
  \ker D/\mathop{\mathrm{im}}K\simeq\mathbb F_7^{a_0^2+b_0^2},
  \qquad
  \ker K/\mathop{\mathrm{im}}D\simeq\mathbb F_7^{2a_0b_0}.
-$$
+```
 Indeed any tensor block with an $O$ factor is exact. On $O\otimes_R W$
 write a vector as $u+t v$ with $A$ acting on $W$. The equation
 $(t-A)(u+t v)=0$ forces $u=(A+1)v$, so it is in the image of

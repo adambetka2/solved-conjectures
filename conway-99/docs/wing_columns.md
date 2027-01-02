@@ -14,16 +14,16 @@ question remains open. These arguments are outside Lean.
 For a prescribed position $i$ let $v_i$ be the binary column of its
 14 contacts. It is zero at $i$. We require contact symmetry at
 prescribed positions and
-$$
+```math
  v_i^tv_j=2-(v_i)_j\quad(i\ne j).
  \tag{1}
-$$
+```
 This gives inner product 49 between any two distinct columns
 $\mathbf1-e_i-2v_i$ and squared length 98.
 
 ## Changing the signs at infinity
 
-Use the triangle, wings $A,B,C$, axes $\{\infty\}\cup\mathbb F_5$
+Use the triangle, wings $A,B,C$, axes $`\{\infty\}\cup\mathbb F_5`$
 and the two copies of each of the six lines in the
 [incidence table](outer_triangles.md#a-partial-family-of-33-words).
 Write $P_x^+$ for the first copy and $P_x^-$ for the second, and
@@ -45,10 +45,10 @@ signs, now **the same on both copies**.
 
 In $C$ prescribe the six labels on axes $\infty,1,2$. On the two
 finite axes use the original finite-axis table for $C$ with
-$$
+```math
  (\alpha_1,\beta_1)=(1,-1),\qquad
  (\alpha_2,\beta_2)=(-1,-1).
-$$
+```
 
 These 33 columns satisfy (1). For pairs on finite axes, use the
 [finite-axis calculation](sign_design.md#at-most-three-axes-in-the-remaining-wing).
@@ -66,22 +66,22 @@ prescribed wing vertex has ten exterior contacts.
 
 At $P_x^+$ for $x=0,2$ take six positive wing labels, using the
 following axes.
-$$
+```math
  A:\ \infty,x,\qquad B:\ x+1,x-1,\qquad C:\ x+2,x-2.
-$$
+```
 Take the eight exterior contacts
-$$
+```math
  P_{x+1}^-,\quad S_{x+2}^+,\quad T_x^+,\quad Q_{x+3}^+,\quad
  R_{x+3}^-,\quad R_{x+4}^-,\quad U_{x+4}^-,\quad U_x^- .
  \tag{2}
-$$
+```
 At $Q_3^-$ take $A_\infty^-,A_3^+$ and the positive labels on
 $0,1$ in $B$ and $2,4$ in $C$. Its eight exterior contacts are
-$$
+```math
  Q_1^+,\quad R_4^+,\quad U_3^-,\quad P_2^-,\quad
  S_2^-,\quad S_0^-,\quad T_0^-,\quad T_3^- .
  \tag{3}
-$$
+```
 There are no other contacts of these three positions.
 
 For a check against prescribed wing labels, fix one new exterior
@@ -106,12 +106,12 @@ $G_i=e_{i+2}-e_{i-2}$ on the five finite axes.
 | $B$ | $(1,2)$ | $(1,2)$ | $(1,1)$ | $(1,2)$ | $(1,2)$ | $(1,1)$ |
 
 For example the finite signed sums, in the order of (2), are
-$$
+```math
 -e_1+F_2+D_0-e_3-E_3-E_4-G_4-G_0=-E_0-F_0 ,
-$$
-$$
+```
+```math
  -E_1-e_2+G_0-F_3+e_3+e_4+D_4+D_0=-e_0-F_0 .
-$$
+```
 Replacing each signed incidence summand by its unsigned incidence
 gives the totals in the table. Formula (3) and its $A,B$ counts
 follow from (2) at $x=0$ by the affine map $j\mapsto3-2j$ on
@@ -127,12 +127,12 @@ minus the corresponding unsigned counts in $A,B$, since each exterior
 position leaves precisely two axes unused. At infinity the counts
 are $(1,2)$ in (2) and $(2,1)$ in (3). For (2) the signed sums at
 a finite $j$ are obtained by summing the finite-axis table, giving
-$$
+```math
 \begin{array}{c|ccccc}
  j-x&0&1&2&3&4\\ \hline
  \text{signed sum}&\beta_j&\beta_j&0&0&-\beta_j-2\alpha_j .
 \end{array}
-$$
+```
 At $j=1,2$ these are $(-1,0)$ for $x=0$ and $(-1,-1)$ for $x=2$.
 For (3) the corresponding sums are
 $-\alpha_1-\beta_1+\beta_1=-1$ and
@@ -167,19 +167,19 @@ infinity. Write $a_z^\circ,b_z^\circ$ for their restrictions to the
 five finite axes, where the signs did not change. By the
 [signed relation on the six axes](sign_design.md#a-signed-relation-on-the-six-axes),
 with the matrix there denoted here by $Q_*$, one has
-$$
+```math
  Q_*(2a_z-b_z)=5t_z b_z,\qquad
  Q_*(a_z+2b_z)=5t_z a_z .
  \tag{4}
-$$
+```
 In particular, for any set $Z$ of exterior contacts put
 $w=\sum_{z\in Z}(2a_z-b_z)$. Write
 $M_k=\sum_{i\in\mathbb F_5}i^k w_i$ using $i^0=1$. Then
-$$
+```math
  M_0\equiv M_1\equiv0,\qquad w_\infty+M_2\equiv0
  \pmod 5 .
  \tag{5}
-$$
+```
 Indeed the infinity component of $Q_*w$ is $M_0$, and its finite
 components modulo five are
 $w_\infty+i^2M_0-2iM_1+M_2$, since the quadratic character is
@@ -194,9 +194,9 @@ mate $C_k^\eta$ by the triangle equation. It also selects
 $A_j^\epsilon,B_j^\epsilon$ and ten exterior contacts $Z$.
 Subtracting the common-neighbour equations at the two signs of
 each finite axis in $A,B$ gives
-$$
+```math
  \sum_Z a_z^\circ=\sum_Z b_z^\circ=-\epsilon e_j-\eta e_k .
-$$
+```
 Here $e_\infty$ denotes zero on the five finite coordinates. The
 zeroth moment in (5) excludes exactly one of $j,k$ being infinite.
 For finite indices the zeroth and first moments force $\eta=-\epsilon$
@@ -206,7 +206,7 @@ It follows that the ten exterior contacts all leave $j$ unused,
 with each signed label on every other axis occurring twice in
 each of $A,B$. The condition also holds with the old signs at
 infinity. For $j=\infty$ the infinity signs are unused. For finite
-$j$, indeed $(Q_*a_z)_j=(Q_*b_z)_j=0$ on these ten contacts
+$j$, indeed $`(Q_*a_z)_j=(Q_*b_z)_j=0`$ on these ten contacts
 by the signed relation, and both sums on the finite axes vanish.
 Hence the sums of both old infinity signs vanish as well. This
 restores the original two occurrences of each sign there.
@@ -225,21 +225,21 @@ axes of $C$. Its other six contacts split two per wing by the
 triangle equations. As in the
 [exterior calculation](sign_design.md#no-exterior-position-extends-the-27)
 subtract the equations for opposite finite labels. This gives
-$$
+```math
  \sum_Z a_z^\circ=-b_y^\circ-c^\circ,\quad
  \sum_Z b_z^\circ=-a_y^\circ-c^\circ,\quad
  w^\circ=a_y^\circ-2b_y^\circ-c^\circ .
  \tag{6}
-$$
+```
 
-Write $\pi=\sum_Z(a_z)_\infty$ and $\rho=\sum_Z(b_z)_\infty$
+Write $`\pi=\sum_Z(a_z)_\infty`$ and $`\rho=\sum_Z(b_z)_\infty`$
 using the old signs. From (4) and (6),
-$$
+```math
  5\sum_Z t_z(a_z)_\infty
  =\sum_i\left(-2a_y^\circ-b_y^\circ-3c^\circ\right)_i,\qquad
  5\sum_Z t_z(b_z)_\infty=\sum_i w_i^\circ .
  \tag{7}
-$$
+```
 
 No position $y$ on $R,S$ is possible, even when none of $C$ has
 been prescribed. Translate its centre to zero. The finite sums
@@ -311,10 +311,10 @@ and sign in the second possibility as well.
 
 Let $p$ count prescribed exterior positions on $P,Q$. Combining
 the four choices of type and sign gives
-$$
+```math
  p\le8+(5-k_+)+(5-k_-)=18-k_+-k_- .
  \tag{8}
-$$
+```
 
 ### The two remaining line names
 
@@ -335,10 +335,10 @@ their fourteen contacts among 70 positions, the thirty finite
 wing labels and the forty positions on $P,Q,R,S$. Let $\ell_j$
 count the contacts at these positions across the $t$ columns.
 By (1) and Cauchy,
-$$
+```math
  (14t)^2\le70\sum_j\ell_j^2
  =70(12t+2t^2).
-$$
+```
 Hence $t\le15$. Equality would give $\ell_j=3$ throughout. A
 prescribed $y$ on $P,Q$ has three contacts on $T,U$, five on
 $P,Q,R,S$ and five finite wing contacts. At equality it would
@@ -400,9 +400,9 @@ into the five positions with copy signs determined by the $\alpha$
 term of the finite-axis table and the five determined by $\beta$.
 On the four remaining finite axes, write the corresponding signed
 incidence vectors as $a',b'$. For each of these two parts the
-matrix $\sum |a'|\,|b'|^t$ is $J_4-I_4$, where absolute values
+matrix $`\sum |a'|\,|b'|^t`$ is $J_4-I_4$, where absolute values
 are entrywise. Their matrices $\sum a'(b')^t$ are respectively
-$$
+```math
  V=\begin{pmatrix}
  0&-1&1&1\\
  -1&0&-1&1\\
@@ -410,7 +410,7 @@ $$
  1&1&-1&0
  \end{pmatrix}
  \quad\text{and}\quad -V .
-$$
+```
 For the first sum use the rows $U_0,Q_1,R_2,R_3,Q_4$ of the
 incidence table and for the second $T_0,S_1,P_2,P_3,S_4$.
 Changing the copy reverses both finite vectors, preserving the
@@ -424,14 +424,14 @@ count past two they must share two wing labels within a single
 list (2) or (3). Index each list by $1,\ldots,8$ in the displayed
 order. From the signed pairs in (2), the repeated labels in $A$
 give the pairs of indices
-$$
+```math
  17,\ 58,\ 46,\ 35 ,
-$$
+```
 and those in $B$ give
-$$
+```math
  56,\ 14,\ 12,\ 37 .
-$$
-Here $17$ denotes $\{1,7\}$, and so forth. Translation and the
+```
+Here $17$ denotes $`\{1,7\}`$, and so forth. Translation and the
 affine map used above preserve these pairs of indices in all three
 lists. In $C$ the infinity label gives $78$. The repeated label
 on axis $1$ gives $25,47,26$ respectively in the lists for
@@ -450,9 +450,9 @@ the coordinate set of this test.
 Here is a common annihilator. Extend it by zero on prescribed
 positions. On the axes $0,3,4$ of $C$, in the order of signs
 $-,+$, take
-$$
+```math
  (-20,26),\quad (181,-163),\quad (-91,67).
-$$
+```
 Use the following exterior values, in the order of copies $+,-$.
 
 | Centre | $P$ | $Q$ | $R$ | $S$ | $T$ | $U$ |
@@ -466,10 +466,10 @@ Use the following exterior values, in the order of copies $+,-$.
 For a direct check, the six $C$ values sum to zero. Summing the
 exterior entries on the contacts of either $A$ or $B$ gives, in
 axis order $0,1,2,3,4,\infty$ and sign order $-,+$,
-$$
+```math
  (20,-26),\quad(0,0),\quad(0,0),\quad(-181,163),
  \quad(91,-67),\quad(0,0).
-$$
+```
 For example $A_\infty^+$ sums the $P$ column, giving
 $-79-23+30+36+36=0$. The six prescribed labels in $C$ have exterior
 sums zero. The three exterior lists (2) and (3) sum to

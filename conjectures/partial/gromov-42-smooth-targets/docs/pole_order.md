@@ -11,14 +11,14 @@ Let $R$ be the polynomial ring in map and connection jets, $D_i$ the horizontal 
 Take any prime $P$, any prime $Q\subseteq P$ minimal over $I$, and a characteristic zero field point $p:R\to K$ with kernel $Q$. A valuation ring $V\subseteq K$ is centered over $P$ if it contains $p(R)$ and its maximal ideal contracts to $P$. The two kinds of data use commuting derivations $T_i$ of $K$.
 
 1. If $Q$ is not horizontally stable, take $K=\mathop{\mathrm{Frac}}(p(R))$. Take a normalized basis of the space spanned by $(p(D_i f))_i$ for $f\in Q$. Place each basis vector in the row of its pivot in a matrix $N$, with other rows zero and pivot columns equal to the corresponding unit vectors. All entries must lie in $V$. Require
-   $$
+   ```math
    T_i(p(f))=\sum_j (\delta_{ij}-N_{ji})p(D_j f).
-   $$
+   ```
 2. The second kind requires $T_i p=pD_i$. Write $U_j=\partial_j X$, $H_{ij}=\partial_i\partial_j X+\Gamma(X)(U_i,U_j)$ evaluated at $p$. Take $a\ne0$, a covector $v$ and a symmetric array $y$, all with entries in $V$. Require some $y_s=1$, and $a=1$ or some $v_i=1$. The equations are
-   $$
+   ```math
    \sum_{i,j}\big(aH_{ij} y_{ij}+U_j(v_i y_{ij}+a T_i y_{ij})\big)=0,
    \qquad a(T_i v_j-T_j v_i)=(T_i a)v_j-(T_j a)v_i .
-   $$
+   ```
 
 [`frames_exist` and `bounded_pole`](../lean/Gromov/CurvedNonlinear/Tools/PoleOrder.lean) give the following.
 

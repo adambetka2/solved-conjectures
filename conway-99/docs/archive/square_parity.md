@@ -7,15 +7,15 @@ Keep the [locked statement](../../lean/Conway99/MathlibStatement.lean) and the [
 ## Reduction
 
 Modulo 2 the adjacency matrix satisfies $A^2=A$. Let $S$ be the space of symmetric matrices over $\mathbb F_2$ which vanish on the diagonal and on edges and are equal on the two diagonals of each square, so $\dim S=2079$. Put
-$$
+```math
 M_2=\{X\in S:AX+XA=X\},\qquad C_2=\{X\in S:AX=XA\}.
-$$
+```
 An integral basis of the primitive lattice in the square space stays independent modulo 2, so $m\le\dim M_2$. This is [`parity_dimension`](../../lean/Conway99/PrimeReduction.lean), which holds for every finite graph. It follows from `reduction_dimension`, the same comparison for any rational subspace and any prime, by the Smith normal form.
 
-Let $r$ be the rank over $\mathbb F_2$ of the map sending $X\in S$ to the sums $(AX+XA)_{xy}+(AX+XA)_{uv}$ over the diagonals $xy$, $uv$ of each square. For these graphs $r$ is also the rank of the matrix on squares whose entry at $(s,t)$ is the number, modulo 2, of pairs of diagonals $xy$ of $s$ and $xy'$ of $t$ with $y$ adjacent to $y'$. This description is not stated in Lean. Then
-$$
+Let $r$ be the rank over $\mathbb F_2$ of the map sending $X\in S$ to the sums $`(AX+XA)_{xy}+(AX+XA)_{uv}`$ over the diagonals $xy$, $uv$ of each square. For these graphs $r$ is also the rank of the matrix on squares whose entry at $(s,t)$ is the number, modulo 2, of pairs of diagonals $xy$ of $s$ and $xy'$ of $t$ with $y$ adjacent to $y'$. This description is not stated in Lean. Then
+```math
 2m+r\le2\dim M_2+r\le1968 .
-$$
+```
 This is [`parity_rank` and `square_rank`](../../lean/Conway99/ParityRank.lean). A lower bound $r\ge1068$ would give $m\le450$, and $r\ge1170$ would give $m\le399$.
 
 The proof uses four dimensions. First $\dim S\le2079$. Second, $M_2$ and $C_2$ lie in the kernel of the map and meet in zero, so $\dim M_2+\dim C_2+r\le2079$. Third, consider the matrices commuting with $A$. Those orthogonal to $S$ have codimension at most $2079-\dim M_2$ among them, since $M_2$ lies in the image of $X\mapsto AX+XA$. Adding transposes gives symmetric matrices with zero diagonal, equal on the diagonals of squares, which commute with $A$. Without the orthogonality condition the matrices $X+X^t$ with $AX=XA$ span at least $4851-54\cdot45=2421$ dimensions. Fourth, a matrix so obtained is constant on the three edges of every triangle, and there are 231 triangles. Therefore $\dim C_2\ge\dim M_2+2421-2079-231=\dim M_2+111$.

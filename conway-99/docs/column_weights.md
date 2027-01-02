@@ -18,23 +18,23 @@ first. Write $X_i=\mathbf1-e_i-2A_i$ for the columns, where $A_i$
 is the binary column of negative entries, and $b_i=\mathbf1^tA_i$.
 Let $y=X\mathbf1\ge0$, $T=\mathbf1^ty$. The orthogonal projection
 onto the column space is
-$$
+```math
  P=(XX^t-yy^t/77)/49 .
-$$
+```
 Its diagonal gives $y_i^2\ge77(75-49)$ on the first 76 rows and
 $y_i^2\ge77(76-49)$ elsewhere. Thus the respective lower bounds
 are 45 and 46 by parity. Every row has at most 15 negative entries.
 Since $X^ty=49\cdot77\mathbf1$,
-$$
+```math
  45(1+2b_i)\le T-49\cdot77,\qquad
  T\le 7\sqrt{99\cdot76\cdot77}<5330 .
-$$
+```
 Hence $b_i\le16$. On the 97 common signs of two columns there are
 24 disagreements, so
-$$
+```math
  b_i+b_j-24=A_{ij}+A_{ji}+2A_i^t A_j \quad(i\ne j).
  \tag{1}
-$$
+```
 Opposite parities would require one directed contact on every
 cross pair. Each index can have at most $15+16=31$ such contacts.
 Both parity classes cannot have size at most 31. Thus the weights
@@ -43,10 +43,10 @@ matrix $B$. Write $D^t$ for the remaining 23 rows.
 
 Put $e_i'=14-b_i$ and $e=\sum_i e_i'$. From
 $\mathbf1^tP\mathbf1\le99$, using the column sums $70+2e_i'$,
-$$
+```math
  4\left(77\sum_i(e_i')^2-e^2\right)+280e\le1127 .
  \tag{2}
-$$
+```
 
 ## Even weights
 
@@ -55,10 +55,10 @@ $T=5320-4C\ge3773+45\cdot33$, so $C\le15$.
 Otherwise $C\le0$. Since $\sum_i c_i^2\ge |C|$, (2) excludes
 $2\le C\le15$ by $672C-16C^2>1127$ there. For $C\le0$ a nonzero
 integer vector would give
-$$
+```math
  77\sum_i c_i^2-C^2=\sum_i c_i^2+\sum_{i<j}(c_i-c_j)^2
  \ge k+k(76-k)\ge76
-$$
+```
 for support size $k$, contradicting (2). At $C=1$, (2) forces
 $\sum_i c_i^2=1$.
 
@@ -80,20 +80,20 @@ gives $t\le40$. As $e=2t-76$ and $\sum(e_i')^2\ge76$, (2) gives
 $1776t-16t^2\le22103$, hence $t\le14$.
 Call a prescribed position ordinary if $u_i=0$ and exceptional
 otherwise. By (1)
-$$
+```math
  B_{ij}+A_i^t A_j=3-u_i-u_j\quad(i\ne j).
  \tag{3}
-$$
+```
 In particular $u_i\le3$.
 
 Write $\ell_j$ for the number of contacts in row $j$ of $A$,
 $w_j=15-\ell_j$, and $a_i$ for the number of contacts in the
 last 23 rows of column $i$. Thus $w_i=2u_i+a_i$ on the prescribed
 positions. Summing (3) at $i$ gives
-$$
+```math
  w_i+\sum_{j:A_{ji}=1} w_j=t+46u_i .
  \tag{4}
-$$
+```
 Indeed the left side is $15-\ell_i+15b_i-(A^tA\mathbf1)_i$.
 Call a prescribed position saturated if $w_i=0$. There is at least
 one. Otherwise at an ordinary $i$ the first term in (4) is $a_i$
@@ -103,15 +103,15 @@ contrary to $t\le14$.
 ### Projection on the rows
 
 Use the positive semidefinite matrix
-$$
+```math
  R=49\cdot77(I-P)=3773I-77XX^t+yy^t .
-$$
+```
 For a saturated $s$ and any prescribed $i$, we have
-$$
+```math
  R_{ii}=23+180w_i+4w_i^2,\qquad
  R_{si}=23-64w_i+308u_i .
  \tag{5}
-$$
+```
 In fact the diagonal follows from $y_i=45+2w_i$. For $s\ne i$,
 row $s$ has no contacts in the last 23 positions of the symmetric
 completion problem, so the two rows of $X$ have inner product
@@ -122,7 +122,7 @@ Gram representation of $R$, of squared norm 23.
 For ordinary $i$, Cauchy applied to (5) gives
 $4004w_i^2\le7084w_i$, hence $w_i\le1$.
 For exceptional $i$, $w_i\ge4$. Otherwise $u_i=1$ and
-$w_i\in\{2,3\}$, for which $R_{si}\ge139$ and
+$`w_i\in\{2,3\}`$, for which $R_{si}\ge139$ and
 $23R_{ii}\le23\cdot599<139^2$.
 Two ordinary positions with $w_i=w_j=1$ cannot use different
 tail rows. Otherwise their rows of $X$ have inner product 30 by
@@ -141,9 +141,9 @@ $76-14-15=47$.
 For a tail row $h\ne h_0$ let $E_h$ consist of the exceptional
 positions touching $h$ that have at least one neighbour in $S$.
 For $s\in S$ let $c_{sh}$ count its neighbours in $E_h$. Then
-$$
+```math
  R_{sh}=-45+64\ell_h-308c_{sh}.
-$$
+```
 This follows by expanding the row inner product
 $45-2\ell_h+4c_{sh}$. Thus $c_{sh}$ is constant over $s$.
 
@@ -153,9 +153,9 @@ $S$. The sets of neighbours in $S$ therefore partition $S$, and
 $c_{sh}=1$. Each member has at most eleven prescribed neighbours
 by (5), so $|E_h|\ge5$. Both members of every pair have $u_i=1$
 by (3). Moreover $|E_h|\le\ell_h\le8$, since
-$$
+```math
  (64\ell_h-353)^2\le23\big((76-2\ell_h)^2-27\cdot77\big)
-$$
+```
 fails at nine and the left side increases and the right decreases
 up to fifteen. Each member has $a_i=w_i-2\ge2$ tail contacts.
 
@@ -201,9 +201,9 @@ $h_0$, joining $h_0$ to the $k$ positions with $w_i=1$. Each of
 the latter has $2-w_{h_0}$ neighbours among the $k$ by (4), and
 each saturated position has three. Thus
 $3(75-k)=(12+w_{h_0})k$. Since $\ell_{h_0}\ge k$,
-$$
+```math
  225=(15+w_{h_0})k\le(30-k)k=225-(15-k)^2 .
-$$
+```
 Hence $k=15$ and $w_{h_0}=0$.
 The 75 ordinary columns have all their contacts in these 76
 positions, and (3) and these counts again give parameters
@@ -225,10 +225,10 @@ of a completion remains a separate condition.
 The following additional test uses just the prescribed columns.
 Take 76 sign columns as above and normalize them. Form $D$ of
 size $76$ by $23$ as above. Require
-$$
+```math
  \#\{j:e_j^t\in\mathop{\mathrm{row}}\nolimits_{\mathbb Z}(D)\}\ \ge11.
  \tag{6}
-$$
+```
 Here membership means an integer linear combination of rows.
 
 **Criterion.** A Conway graph exists if and only if there are 76
@@ -276,10 +276,10 @@ from the choice of row.
 For the justification put $z_x=|N(x)\cap U|$. The graph equations
 give $\sum_x z_x=14n$ and
 $\sum_x z_x^2=12n+2n^2-\sum_{x\in U}z_x$. Thus
-$$
+```math
  \sum_{x\notin U} z_x(z_x-L)
  \le n\left(12+2n-14L+(L-1)^2/4\right)
-$$
+```
 by bounding $(L-1)z_x-z_x^2$ on $U$. The five upper bounds are
 $-56,-1269/4,-220,-207/2,-705/4$, all strictly below $-36$.
 At most four earlier pivots are excluded, each contributing at

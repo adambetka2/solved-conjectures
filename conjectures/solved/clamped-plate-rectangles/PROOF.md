@@ -7,9 +7,13 @@ Among all open rectangles of fixed area (or fixed perimeter), the square uniquel
 ## Statement and scope
 
 For $d \ge 2$ and positive side lengths $a = (a_1, \dots, a_d) \in (0, \infty)^d$, let
-$$\Omega_a = \prod_{i=1}^d \left(-\frac{a_i}{2}, \frac{a_i}{2}\right) \subset \mathbb{R}^d.$$
+```math
+\Omega_a = \prod_{i=1}^d \left(-\frac{a_i}{2}, \frac{a_i}{2}\right) \subset \mathbb{R}^d.
+```
 Define the first Dirichlet biharmonic (clamped vibrating plate) eigenvalue and the first clamped buckling eigenvalue via their Rayleigh quotients on $C_c^\infty(\Omega_a)$ (dense in $H_0^2(\Omega_a)$):
-$$\Lambda_1(\Omega_a) = \inf_{\substack{u \in C_c^\infty(\Omega_a) \\ \int_{\Omega_a} u^2 > 0}} \frac{\int_{\Omega_a} (\Delta u)^2 \, dx}{\int_{\Omega_a} u^2 \, dx}, \qquad \Lambda_{\mathrm{buck}}(\Omega_a) = \inf_{\substack{u \in C_c^\infty(\Omega_a) \\ \int_{\Omega_a} |\nabla u|^2 > 0}} \frac{\int_{\Omega_a} (\Delta u)^2 \, dx}{\int_{\Omega_a} |\nabla u|^2 \, dx}.$$
+```math
+\Lambda_1(\Omega_a) = \inf_{\substack{u \in C_c^\infty(\Omega_a) \\ \int_{\Omega_a} u^2 > 0}} \frac{\int_{\Omega_a} (\Delta u)^2 \, dx}{\int_{\Omega_a} u^2 \, dx}, \qquad \Lambda_{\mathrm{buck}}(\Omega_a) = \inf_{\substack{u \in C_c^\infty(\Omega_a) \\ \int_{\Omega_a} |\nabla u|^2 > 0}} \frac{\int_{\Omega_a} (\Delta u)^2 \, dx}{\int_{\Omega_a} |\nabla u|^2 \, dx}.
+```
 
 Write $\Lambda_1(a, b) = \Lambda_1(\Omega_{(a,b)})$, $\Lambda_{\mathrm{buck}}(a, b) = \Lambda_{\mathrm{buck}}(\Omega_{(a,b)})$, and $\Lambda_1^{(3)}(a, b, c) = \Lambda_1(\Omega_{(a,b,c)})$.
 

@@ -25,10 +25,10 @@ For every pair of natural numbers $n,m$, every smooth real drift
 $f:\mathbb R^n\to\mathbb R^n$ and every list of $m$ smooth real functions
 $h_j$ on $\mathbb R^n$, form the real Lie algebra on smooth real functions
 generated under the commutator by multiplication by the $h_j$ and
-$$
+```math
 L\phi=\tfrac12\Delta\phi-f\cdot\nabla\phi
  -(\mathop{\mathrm{div}}f)\phi-\tfrac12\big(\sum_j h_j^2\big)\phi.
-$$
+```
 If this algebra is finite dimensional, then for every $j$ there exist
 $a_j\in\mathbb R^n$ and $b_j\in\mathbb R$ such that
 $h_j(x)=a_j\cdot x+b_j$ for every $x$. The positive dimensions of the

@@ -35,7 +35,7 @@ Both are $S$-modules, $N\subseteq W$, and $N$ is the $S$-span of the transferred
 a v+\sum_i \partial_{\zeta_i}a\,D_i u .
 ```
 
-Write $\mathfrak m_\xi=\ker(\mathrm{centre}_\xi)$ for evaluation of the parameters at zero and the symbol variables at $\xi$. Put $D_\xi^d=\mathfrak m_\xi^d F$. In this section, an observation is a $K$-linear functional $f$ on $F$. It has depth $d$ if it vanishes on $D_\xi^d$. [`finite_observations`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) proves $F/D_\xi^d$ finite-dimensional over $K$.
+Write $`\mathfrak m_\xi=\ker(\mathrm{centre}_\xi)`$ for evaluation of the parameters at zero and the symbol variables at $\xi$. Put $`D_\xi^d=\mathfrak m_\xi^d F`$. In this section, an observation is a $K$-linear functional $f$ on $F$. It has depth $d$ if it vanishes on $D_\xi^d$. [`finite_observations`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) proves $F/D_\xi^d$ finite-dimensional over $K$.
 
 [`transport_criterion`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) gives an equivalent way to exclude $I\subseteq P$. There must be a constant $c$ such that, for every $d$ and every $f$ vanishing on $N+D_0^d$, there is an observation $g$ of depth $d+c$ satisfying
 

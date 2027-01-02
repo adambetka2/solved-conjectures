@@ -22,32 +22,32 @@ A bound on $m$ alone therefore cannot settle existence. Another fact about the g
 Use the [surface complex](surface_cohomology.md) over $\mathbb F_2$, whose faces are the triangles and the 4-cycles. For an edge function $g$ let $\delta g$ be its sum around each face. Let $h^1$ and $h^2$ be the dimensions defined in that note. In $h^2$ a face function $Y$ counts as closed when $AY+YA=0$ modulo 2.
 
 For a vertex function $f$ let $\varphi_f$ be the face function whose value is the sum of $f$ over the vertices of the face. Put
-$$
+```math
  \Lambda=\{f:\ \varphi_f=\delta g\ \text{for some edge function } g\},\qquad \ell=\dim_{\mathbb F_2}\Lambda .
-$$
+```
 The constant function $1$ lies in $\Lambda$, with $g=1$. So $\ell\ge1$.
 
 **Theorem.** For every graph with parameters $99,14,1,2$,
-$$
+```math
  k+1\le\ell+h^1,\qquad p+46\le h^2+\ell .
-$$
+```
 
 These are [`kernel_lift` and `period_surfaces`](../../lean/Conway99/KernelLift.lean).
 
 *Proof of the first inequality.* The edge kernel is defined by $AX+XA+X=0$ for symmetric $X$ supported on edges and the diagonal. Its elements have zero diagonal and sum zero around every face, by `edge_diagonal`, `edge_triangle` and `shift_square` in [EdgeKernel](../../lean/Conway99/EdgeKernel.lean). Only this direction is used. The converse also holds, on paper. Adding the 84 square equations at each vertex and using the triangles gives $As=-13s$ for the vector $s$ of vertex sums. Since $-13$ is not an eigenvalue of $A$, $s=0$, which is the diagonal equation. Take a basis of its integral weights that stays independent modulo 2. It is enough to bound the dimension of the space $W$ of reductions modulo 2 of integral edge weights whose face sums are divisible by $4$.
 
-Every element of $W$ has zero face sums modulo 2. Modulo cuts these account for at most $h^1$ dimensions. Suppose $x$ is such an integral weight and its reduction is the cut $f_i+f_j$. Lift $f$ to integers $t_i\in\{0,1\}$. Then $x_{ij}-t_i-t_j$ is even, so
-$$
+Every element of $W$ has zero face sums modulo 2. Modulo cuts these account for at most $h^1$ dimensions. Suppose $x$ is such an integral weight and its reduction is the cut $f_i+f_j$. Lift $f$ to integers $`t_i\in\{0,1\}`$. Then $x_{ij}-t_i-t_j$ is even, so
+```math
  x_{ij}=t_i+t_j-2y_{ij}
-$$
+```
 with $y$ integral and symmetric. Around a face each vertex lies on two sides. The face sum of $x$ is $2\sum t-2\sum y$, with $t$ summed over the vertices of the face and $y$ over its sides. It is divisible by $4$, so $\sum y\equiv\sum t$ modulo 2. This says $\varphi_f=\delta y$, hence $f\in\Lambda$.
 
 Two functions give the same cut exactly when they differ by a constant, because the graph is connected. The cuts in $W$ thus have dimension at most $\ell-1$, and $\dim W\le\ell-1+h^1$. $\square$
 
 *Proof of the second.* Let $m_2$ be the dimension of the square space modulo 2. Then $m\le m_2$ and $m_2+h^1=253+h^2$ by [`parity_dimension`](../../lean/Conway99/PrimeReduction.lean) and [`surface_identity`](../../lean/Conway99/SurfaceIdentity.lean). With the first inequality,
-$$
+```math
  p=m+k-298\le(253+h^2-h^1)+(\ell+h^1-1)-298=h^2+\ell-46 .\qquad\square
-$$
+```
 
 The quantity $h^1$ cancels. The two error terms of $m=298+p-k$ are now bounded separately, each by a dimension over $\mathbb F_2$.
 

@@ -2,10 +2,10 @@
 
 The [76-column criterion](column_weights.md#an-equivalent-construction-on-76-columns)
 requires both
-$$
+```math
  B^2+B+DD^t=12I+2J,\qquad
  e_{j_1},\ldots,e_{j_{11}}\in\mathop{\mathrm{row}}\nolimits_{\mathbb Z}D
-$$
+```
 for symmetric hollow binary $B$ of order 76 and binary $76\times23$
 matrix $D$, with $[B\ D]$ of row sum 14 and all indices distinct.
 Here the integral condition holds at all 23 positions. The proposed
@@ -15,17 +15,17 @@ in Lean.
 ## Prescribed incidence
 
 Use grid points $g_i$ in the order
-$$
+```math
  \begin{matrix}p&q&r\\s&t&u\\v&w&z\end{matrix}
-$$
+```
 and ten exterior points $i_x$ in $X_i$ for each $i$, with
 $x\in\mathbb Z/10$. The grid is a rook graph. Join $g_i$ to $X_i$.
 Inside $X_i$ join opposite labels $x,x+5$. Between aligned sets
 use the identity matching. Set the order of the 99 vertices to
-$$
+```math
  (g_p,\ldots,g_u,\ X_r,\ldots,X_z\mid
  g_v,g_w,g_z,\ X_p,X_q).
-$$
+```
 For each of the following pairs $ij$ join $i_x$ to $j_{x+h}$
 for the two listed shifts $h$.
 
@@ -57,19 +57,19 @@ $D^tD+F^2+F=12I+2J$.
 ## An integer left inverse
 
 Write $e,f$ for the ten-tuples of standard coordinate rows on
-$X_p,X_q$ in the omitted block. Let $(Sa)_x=a_{x+1}$. The three rows
+$X_p,X_q$ in the omitted block. Let $`(Sa)_x=a_{x+1}`$. The three rows
 of $D$ on $g_s,g_t,g_u$ are the coordinate rows of $g_v,g_w,g_z$.
 The rows on $X_r$ give $R=e+f$. Subtract the appropriate grid
 coordinate from every row on $X_w$ and $X_v$. Subtracting $R$ from
 the former and $(S^3+S^{-3})R$ from the latter gives
-$$
+```math
  U=(S^2+S^{-2}-1)e,\qquad V=(1-S^3-S^{-3})e.
-$$
+```
 Since $S^{10}=1$ we have
-$$
+```math
  W=-(S^4+S^7)V=(1+S)e,\qquad
  e=U-(S+S^{-2}-1-S^{-1})W,\qquad f=R-e .
-$$
+```
 This specifies an integer $23\times76$ matrix $L$ with $LD=I_{23}$.
 Only the three grid rows and the rows on $X_r,X_v,X_w$ are used.
 
@@ -147,9 +147,9 @@ pairs has two common neighbours under the proposed matching.
 
 Consequently the only allowable residues modulo five in those six
 sets are respectively
-$$
+```math
  (2,3),\ (2,3),\ (1),\ (1,4),\ (1,4),\ (3).
-$$
+```
 For each displayed residue let $c$ record the number of selected
 even labels minus the number of selected odd labels. In the displayed
 order this gives ten integers with $|c_i|\le1$ and $|c_{10}|=1$.
@@ -175,9 +175,9 @@ $$
 
 Combining rows with coefficients $(-4,-3,1,-2,-2,-4,5,0)$ and
 $(4,-2,-1,2,2,-1,0,5)$ gives
-$$
+```math
  10c_7=3(c_9+c_{10}),\qquad 5c_2=-8c_9+7c_{10}.
-$$
+```
 The first forces $c_9=-c_{10}$ and the second forces
 $|c_2|=3$. This contradiction excludes the opposite mate.
 
@@ -195,9 +195,9 @@ degree two between nonaligned sets. In each $X_i$ choose an arbitrary
 signing opposite on matched pairs. Let $h_i$ be the resulting vector
 divided by $\sqrt{10}$ and extended by zero. Write $H$ for the matrix
 of these nine orthonormal columns and set
-$$
+```math
  T=H^tAH,\qquad L=AH-HT,
-$$
+```
 where $A$ is adjacency. Call $j$ preserved if $L_j=0$, so that
 in every set the neighbour sum of the $j$th signing is proportional
 to the chosen signing there.
@@ -210,7 +210,7 @@ $m$. This cannot equal $-9$.
 Let $W$ be the nonempty set of unpreserved indices and $G$ its
 complement. For each $j\in G$ the off-diagonal entries $T_{ij}$
 are $\pm1$ on aligned sets and $0,\pm2$ on the others. Since
-$\|Ah_j\|^2=13$, exactly two of the four nonaligned sets have
+$`\|Ah_j\|^2=13`$, exactly two of the four nonaligned sets have
 coefficient zero. If $|T_{ij}|$ is one on a matching or two on a
 block of degree two, the reverse map also takes $h_i$ to
 $T_{ij}h_j$. This follows either by equality in the operator norm

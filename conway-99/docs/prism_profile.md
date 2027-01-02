@@ -81,9 +81,9 @@ It includes [`second_test`](../lean/Conway99/EdgeEight.lean) and the inequalitie
 * [`prism_rectangle`](../lean/Conway99/PrismProjection.lean) shows that the compatible counts are exactly $0,\ldots,849$ if and only if $344\le m\le714$. Zero prisms also pass at every other $m$ in the interval.
 
 One witness for the whole interval $344\le m\le714$ at $P=849$ is
-$$
+```math
 k=6,\quad p=m-292,\quad g=52,\quad u=C=D=0,\quad K=39708,\quad F=740544 .
-$$
+```
 At $m=344$ it has $p=g$. Increasing $m$ only increases $p$ and uses the slack in the mixed estimate up to the [`PrismSupport.cap`](../lean/Conway99/PrismSupport.lean) bound of 714.
 
 These are witnesses for inequalities. The definition omits graph realizability and extra conditions such as the full [operator residual](mixed_test.md#tests-on-subspaces). Even imposing $P\le839$ externally leaves $P=839$ throughout the crossing window.

@@ -34,7 +34,7 @@ The row sums give $(ZA+Z)A=12Z$, so $KA=12Z-DA$. Transposition and the exchange 
 ```math
 K=DA+(DA)^t-12(Z+Z^t).
 ```
-At $xy$ the left hand side vanishes and $(DA)_{xy}=D_{xu}=D_{xy}$. Combining the three edge equations gives the [error formula](../../lean/Conway99/PairExchange.lean)
+At $xy$ the left hand side vanishes and $`(DA)_{xy}=D_{xu}=D_{xy}`$. Combining the three edge equations gives the [error formula](../../lean/Conway99/PairExchange.lean)
 ```math
 D_{xy}=6(Z_{xy}+Z_{yx}+Z_{xu}+Z_{ux}-Z_{yu}-Z_{uy}).
 ```

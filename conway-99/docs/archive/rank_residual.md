@@ -35,7 +35,7 @@ $$
 
 The strict threshold uses integer rank. Subtract 1578 for $m\le500$, 1679 for $m\le399$, or 1791 for $m\le287$. The trace on the right is $a\mathop{\mathrm{tr}}(KW)-b\mathop{\mathrm{tr}}((KW)^2)$. It already uses quantities in the present test. Taking $b=0$ and $a=2/205$ at the parameters of `tip_upper` recovers the current normalization.
 
-In a square basis subtract the signed two-step contribution and the edge correction **before squaring each entry**. For the last term use $S^*VS=aS^*KS-b(KS)^*(KS)-bt(S^*KS)^2$. Look for identities that make large terms cancel on the same pair of squares, as happens for the prism contribution in [sandwich_prism](../../lean/Conway99/PrismTrim.lean). Keep the common prism variable until the end. Bounding each chain count in absolute value separately can charge twice for contributions of opposite sign.
+In a square basis subtract the signed two-step contribution and the edge correction **before squaring each entry**. For the last term use $`S^*VS=aS^*KS-b(KS)^*(KS)-bt(S^*KS)^2`$. Look for identities that make large terms cancel on the same pair of squares, as happens for the prism contribution in [sandwich_prism](../../lean/Conway99/PrismTrim.lean). Keep the common prism variable until the end. Bounding each chain count in absolute value separately can charge twice for contributions of opposite sign.
 
 ### Decide whether the calculation is worth formalizing
 

@@ -57,7 +57,7 @@ for equal, disjoint and adjacent faces respectively. Pair their sum $w$ with $D$
 B=192\left(\frac1{16v^4}+\frac{179}{8u^8}+
                            12\frac{v+3}{32u^6v}\right).
 ```
-Apply the [variational inequality](magnetic_trial.md) to $1+4uS+t w$ with $t=((192u)^2-48)_+/B$. The cross term vanishes by symmetry of $P_b$ and $E_\nu D=E_\nu SD=0$. The linear contribution uses $E_\pi S\ge192u$. For the quadratic one integrate $(S-192u)^2\ge0$. At zero use the constant test.
+Apply the [variational inequality](magnetic_trial.md) to $1+4uS+t w$ with $`t=((192u)^2-48)_+/B`$. The cross term vanishes by symmetry of $P_b$ and $`E_\nu D=E_\nu SD=0`$. The linear contribution uses $E_\pi S\ge192u$. For the quadratic one integrate $(S-192u)^2\ge0$. At zero use the constant test.
 
 [ThresholdOrder](../lean/SquareGap/Range/ThresholdOrder.lean) uses $`a_j(b)\ge b/(2(j+2)+b\,U_{j+1}(b))`$ on consecutive ratios $a_j=I_{j+2}/I_{j+1}$. Here $U_j$ is the upper rational bound [from the angular estimate](angular_error.md). The monotonicity of $F$ uses $u=a_0$, $v=a_0a_1$ and the monotonicity of both ratios on $b\ge0$.
 

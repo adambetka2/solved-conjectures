@@ -26,13 +26,13 @@ In the rook graph and in G1 every two triangles at a vertex span a grid, and $p+
 ## The test
 
 Let $\mathcal S$ be the 2079-dimensional space of symmetric matrices supported on nonadjacent pairs and equal on the two diagonals of every square, and $\Pi$ its orthogonal projection. Let $C\subset\mathcal S$ be the matrices commuting with $A$ and $C_0$ those with zero row sums. Then $\dim C_0=m+66$ by [`dual_square_identity`](../../lean/Conway99/BalancedMargins.lean) and [`centered_dual_rank`](../../lean/Conway99/BalancedPeriods.lean). For any self-adjoint operator $R\neq0$ on $\mathcal S$ that vanishes on $C_0$,
-$$
+```math
 m\le2013-\frac{(\mathop{\mathrm{tr}}R)^2}{\mathop{\mathrm{tr}}R^2}.
-$$
+```
 Use
-$$
+```math
 R=U+\sum_\lambda w_\lambda\,\mathrm{row}_\lambda+w_1M^*\Theta M+w_2M^*\Theta'M .
-$$
+```
 Here $U(X)=\Pi(12X-\tfrac12(AX+XA)-AXA)$. The form of $\mathrm{row}_\lambda$ is the squared norm of the projection of $X\mathbf1$ to the eigenspace of $\lambda$. The map $M$ takes $X$ to the values of $AXA+\tfrac12(AX+XA)$ on edges. The projections $\Theta$ and $\Theta'$ go to the thin edge weights, of dimension 364, and to the weights spanned by triangles and vertex stars and orthogonal to the stars, of dimension 230.
 
 Every term vanishes on $C_0$. The rows do so by definition. For $X\in C_0$ the identity $A^2=12I-A+2J$ gives $AXA=12X-AX$. Hence $U(X)=0$, and $AXA+AX=12X$ is zero on edges.
@@ -43,7 +43,7 @@ All traces involve at most two factors $\Pi$. Those known exactly are, for prism
 | --- | --- |
 | $\mathop{\mathrm{tr}}U$ | $20790$ |
 | $\mathop{\mathrm{tr}}U^2$ | $2079\cdot214$ plus a small multiple of $P$ and $3K$ |
-| $\mathop{\mathrm{tr}}\,\mathrm{row}_{14},\ \mathrm{row}_3,\ \mathrm{row}_{-4}$ | $84,\ 1566,\ 429$ |
+| $`\mathop{\mathrm{tr}}\,\mathrm{row}_{14},\ \mathrm{row}_3,\ \mathrm{row}_{-4}`$ | $84,\ 1566,\ 429$ |
 | eigenvalues of the rows | $84,\ 29,\ 9.75$ |
 
 At 243 vertices the corresponding formulas agree with the measured pairings of $U$ with the rows to within 0.5 percent in G1, G5 and G7. The terms with $\Theta$ and $\Theta'$ were calibrated on those graphs.
@@ -64,7 +64,7 @@ Weights that are polynomials in the operator joining opposite edges improve the 
 
 1. The trace of $U^2$, from the [square count](square_value.md#second-moment) with the sign of the exchanged diagonal reversed.
 2. The pairings of $U$ with the rows. Their structure dependence is one sum over opposite edges of the values of an eigenvector at the third vertices.
-3. The trace and the squared norm of $\Theta M\Pi M^*\Theta$. On thin weights $M\Pi M^*$ is a multiple of $144-(H-1)^2+\Theta A\sigma A\Theta$, where $\sigma$ exchanges diagonals.
+3. The trace and the squared norm of $`\Theta M\Pi M^*\Theta`$. On thin weights $`M\Pi M^*`$ is a multiple of $144-(H-1)^2+\Theta A\sigma A\Theta$, where $\sigma$ exchanges diagonals.
 4. The same for $\Theta'$, and the pairings of $U$ with both.
 
 The third and fourth items carry the risk. The unweighted rows alone do not beat 741.
@@ -72,9 +72,9 @@ The third and fourth items carry the risk. The unweighted rows alone do not beat
 ## A source for triangle weights
 
 Let $B$ be a symmetric edge weight that is constant on every triangle and has zero row sums. Such weights form a space of dimension 132 at 99 vertices. Let $S(B)$ be the matrix whose value on a nonedge is the sum of $B$ over the four sides of its square. It lies in $\mathcal S$, and the off-diagonal part of $AB+BA$ away from edges is $S(B)$. From $A^2=12I-A+2J$ one gets
-$$
+```math
 U(S(B))=3\,\Pi\big(ABA+\tfrac12(AB+BA)\big),\qquad \langle S(B),U S(B)\rangle=99\|B\|^2-9\langle B,ABA\rangle .
-$$
+```
 So $S$ can be used in [`weighted_rank`](../../lean/Conway99/EntryTrace.lean) on the dual side as thin weights are used on the square side. For thin $B$ the same source gives $U(S(B))=0$, so it does not help there. These identities are derived on paper and are not in Lean.
 
 Both tests with their own source, computed numerically:

@@ -29,9 +29,9 @@ used to assert equality of their reductions.
 **1. Construct the pair algebra.** Put $\Omega=[q]^n$ and
 $G=S_q^n\rtimes S_n$. Independently permute the alphabet in each
 coordinate, and permute the coordinates. On $\Omega^2$ take
-$$
+```math
  \mathcal C=\mathop{\mathrm{End}}\nolimits_G(\mathbb C^{\Omega^2}).
-$$
+```
 It has a zero-one basis, the indicators of orbits on four words.
 Indeed a commuting matrix is constant on each orbit. Transposition
 permutes these relations, their entrywise products are zero or
@@ -39,14 +39,14 @@ themselves, and ordinary products remain invariant. This is a concrete
 cellular algebra.
 
 **2. Recover the vertices and adjacency.** The subset
-$\Delta=\{(x,x):x\in\Omega\}$ is invariant. On this diagonal the orbits
+$`\Delta=\{(x,x):x\in\Omega\}`$ is invariant. On this diagonal the orbits
 of pairs of vertices are indexed by the number $h$ of coordinates
 where the two symbols differ. Denote their matrices by $A_h$.
 Take $A=A_1$. It is symmetric and hollow. Equivalently, writing
 $L=J_q-I_q$, this is
-$$
+```math
  A=\sum_{i=1}^n I^{\otimes(i-1)}\otimes L\otimes I^{\otimes(n-i)} .
-$$
+```
 Every row has $n(q-1)$ ones. Each move changes one coordinate, and
 correcting each differing coordinate in turn realizes distance $h$.
 This proves existence of the Hamming graph on the diagonal.
@@ -54,9 +54,9 @@ This proves existence of the Hamming graph on the diagonal.
 **3. Verify the parameters.** From a pair at distance $h$, changing
 one symbol decreases the distance in $h$ ways, preserves it in
 $h(q-2)$ ways and increases it in $(n-h)(q-1)$ ways. In particular
-$$
+```math
  A^2=n(q-1)I+(q-2)A+2A_2 .
-$$
+```
 For $n=2$ this gives every parameter set
 $(q^2,2(q-1),q-2,2)$. In order $q=4,5,6,7,8$ these are respectively
 $(16,6,2,2)$, $(25,8,3,2)$, $(36,10,4,2)$, $(49,12,5,2)$
@@ -68,9 +68,9 @@ are $i,j$, the two common neighbours correct $i$ and $j$ in opposite
 orders. They differ in those same two coordinates. Thus the other
 diagonal is unique. In ordered-pair coordinates the required operator
 has coefficients
-$$
+```math
  C_{xy,uv}=(A_2)_{xy}(A_2)_{uv}A_{xu}A_{xv}A_{yu}A_{yv}.
-$$
+```
 This is the masked [cylindric relation](https://arxiv.org/pdf/1103.0262#page=4).
 On symmetric distance-two arrays $T=C/2$ exchanges the two diagonals.
 The extension by zero of the negative projection is
@@ -79,11 +79,11 @@ $P_-=(C^2-2C)/8$. These formulas include both orientations of a pair.
 ## Equality with the pair centralizer
 
 **Bridge theorem.** For the Hamming scheme
-$\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{A_0,\ldots,A_n\}$,
-$$
+$`\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{A_0,\ldots,A_n\}`$,
+```math
  \boxed{\widehat{\mathcal A}^{(2)}
  =\mathop{\mathrm{End}}\nolimits_{S_q^n\rtimes S_n}(\mathbb C^{\Omega^2}).}
-$$
+```
 This proves that the algebra used in step 1 is exactly the cellular
 2-extension of the scheme recovered in steps 2 and 3. For background
 see [Smith, Section 2.3](https://arxiv.org/pdf/1103.0262#page=4) and
@@ -94,10 +94,10 @@ The binary pair centralizer is studied by
 *Proof.* Every generator of the 2-extension is invariant, so it remains
 to recover the four-word orbits. For words $x_1,\ldots,x_4$, write
 $m(x,z)=n-d(x,z)$ and form
-$$
+```math
  F(t_1,\ldots,t_4)=
  \sum_{z\in\Omega}\prod_{i=1}^4 t_i^{m(x_i,z)} .
-$$
+```
 Each coefficient is an entry of a matrix in the 2-extension. For
 specified distances $a,b,c,d$ take
 $(A_a\otimes A_b)P_\Delta(A_c\otimes A_d)$, where $P_\Delta$ is the
@@ -105,12 +105,12 @@ diagonal mask in the pair space. Its entry from $(x_1,x_2)$ to
 $(x_3,x_4)$ counts exactly the possible intermediate $(z,z)$.
 
 In one coordinate the four symbols define a partition $\pi$ of
-$\{1,2,3,4\}$ by equality. If this partition occurs $n_\pi$ times,
+$`\{1,2,3,4\}`$ by equality. If this partition occurs $n_\pi$ times,
 independence of coordinates gives
-$$
+```math
  F=\prod_{\pi}
  \left(q-|\pi|+\sum_{B\in\pi}\prod_{i\in B}t_i\right)^{n_\pi}.
-$$
+```
 Each factor in parentheses is irreducible over $\mathbb Q$. In any
 factorization of this multiaffine polynomial the variable sets must
 be disjoint. Two variables from different blocks cannot lie in
@@ -153,9 +153,9 @@ give the same difference.
 **3. Specialize to five.** The $1+5+\binom52=16$ distinct sums of
 weight at most two exhaust the quotient. A step is never a sum of
 two steps. It follows that
-$$
+```math
  A_F^2=5I+2(J-I-A_F),
-$$
+```
 which proves the existence of the diamond-free graph with parameters
 $(16,5,0,2)$. This is the degree-five member of the complementary
 pair sometimes called the Clebsch graph.
@@ -185,17 +185,17 @@ For **even** $n\ge6$ the same equality holds. The only ambiguity in
 choosing a shortest representative is at distance $n/2$. Here is an
 orbit reconstruction that accounts for that ambiguity.
 
-Represent the four classes by sign words $x_i\in\{\pm1\}^n$. Put
-$$
+Represent the four classes by sign words $`x_i\in\{\pm1\}^n`$. Put
+```math
  g_{ij}=\sum_a x_i(a)x_j(a),\qquad
  t=\sum_a x_1(a)x_2(a)x_3(a)x_4(a).
-$$
+```
 The six $g_{ij}$ and $t$ determine the four-word orbit up to changing
 the four representative signs. Indeed for any sign column $v$ the
 number of columns equal to $v$ or $-v$ is
-$$
+```math
  \frac18\left(n+\sum_{i<j}g_{ij}v_iv_j+t v_1v_2v_3v_4\right).
-$$
+```
 This is the expansion of the indicator of the two opposite columns.
 Coordinates can be permuted and individually complemented.
 
@@ -266,11 +266,11 @@ Changing the four word representatives acts by translation on this
 group, so a four-word orbit in the folded cube is an orbit of a
 multiset of $n$ column types. A nonidentity translation has four
 two-cycles. Averaging the fixed multiset counts gives
-$$
+```math
  \dim\widehat{\mathcal A(F_n)}^{(2)}
  =\frac18\left(\binom{n+7}{7}
        +7[2\mid n]\binom{\lfloor n/2\rfloor+3}{3}\right).
-$$
+```
 At $n=5,6,7$ the dimensions are $99,232,429$ respectively. At five
 there are 99 basis relations on the $16^2$ ordered pairs. This number
 is a dimension, with no identification of these relations as the
@@ -308,7 +308,7 @@ $$
 $$
 
 Take the all-zero multiset as root. For each nonzero $a$, exactly
-two other normalized multisets are supported on $\{0,a\}$. They
+two other normalized multisets are supported on $`\{0,a\}`$. They
 contain two or four copies of $a$. Taking these two as the other
 vertices of a triangle suggests $t=q-1$. This is an extra choice.
 Under that choice,
@@ -324,14 +324,14 @@ The first gives a triangle.
 ### The seven Fano lines
 
 At $q=8$, regard the seven nonzero types as the points of the Fano
-plane. Its lines are triples $\{a,b,a+b\}$ for distinct nonzero $a,b$.
+plane. Its lines are triples $`\{a,b,a+b\}`$ for distinct nonzero $a,b$.
 The 84 labels left after choosing the root and its 14 neighbours
 have a canonical partition into seven sets of size 12.
 
 To see this, take the set of types of odd multiplicity. Its sum
 is zero. For each Fano line $L$ the following labels belong to it.
 
-* **Three.** If the odd set is a singleton, it is $\{0\}$. After
+* **Three.** If the odd set is a singleton, it is $`\{0\}`$. After
   removing the root and its neighbours the multiset consists of zero
   and two doubled distinct nonzero types. Assign it to the line
   through those types. There are three choices of the pair on $L$.
@@ -448,7 +448,7 @@ $$
 $$
 
 Write $D$ for the identity relation on the diagonal
-$\Delta=\{(x,x):x\in W\}$ and $E$ for folded-cube adjacency there.
+$`\Delta=\{(x,x):x\in W\}`$ and $E$ for folded-cube adjacency there.
 Both are single basis relations. Every $VJ_P$ has identical rows on
 $\Delta$ by transitivity. Thus $Z=E-5D$ satisfies $ZVJ_P=0$ for all
 $V$. Its coefficient sum is $1-5=-4$, so under the basis
@@ -526,8 +526,8 @@ rank-one change cannot connect them.
 Here is an assignment attaining the minimum, using only distances
 one and two. Write $a_i$ for the label with $i$ copies of $a$ and
 $5-i$ zeros. For each Fano line choose an ordering $a,b,c$, with
-$c=a+b$. Write $L=\{a,b,c\}$, $D_{uv}=\{0,u,u,v,v\}$ and
-$T_p=L\sqcup\{p,p\}$, using multiset union. Assign the following
+$c=a+b$. Write $`L=\{a,b,c\}`$, $`D_{uv}=\{0,u,u,v,v\}`$ and
+$`T_p=L\sqcup\{p,p\}`$, using multiset union. Assign the following
 two neighbours to each label.
 
 | Label | Neighbours |
@@ -538,7 +538,7 @@ two neighbours to each label.
 | $D_{ca}$ | $c_2,a_2$ |
 | $D_{ab}$ | $a_4,c_2$ |
 | $D_{bc}$ | $a_2,c_4$ |
-| $T_p$ for the four $p\notin L\cup\{0\}$ | In any bijection with the four mixed multiplicities on $ab,bc$ |
+| $T_p$ for the four $`p\notin L\cup\{0\}`$ | In any bijection with the four mixed multiplicities on $ab,bc$ |
 
 This uses every pair from distinct directions on the line exactly
 once. To check the distances for rank two, expand the columns in
@@ -578,7 +578,7 @@ nonzero types**. The formula gives
 |---|---|---:|
 | Zero and rank one | $0,\ \pm e_a$ | 15 |
 | $D_{ab}$ | $e_a+e_b$ | 21 |
-| $T_c$ for $L=\{a,b,c\}$ | $-e_a-e_b$ | 21 |
+| $T_c$ for $`L=\{a,b,c\}`$ | $-e_a-e_b$ | 21 |
 | $T_0$ | $-\mathbf1_L$ | 7 |
 | $T_p$ for $p\in L^c$ | $-\mathbf1_L+e_p$ | 28 |
 | $V\setminus L$ | $-\mathbf1_{L^c}$ | 7 |
@@ -727,10 +727,10 @@ including $H(2,6)$ where the ternary fixed dimension vanishes.
 
 For binary words use four coordinates. Write
 $v_{ij}(x)=(-1)^{x_i+x_j}$, $B_{ij}=v_{ij}v_{ij}^t$ and
-$$
+```math
  X_+= B_{12}+B_{34}-B_{13}-B_{24},\qquad
  (X_-)_{xy}=(-1)^{x_1+x_2+x_3+x_4}(X_+)_{xy}.
-$$
+```
 The first array depends on $x+y$ and vanishes at weights zero and one.
 It is invariant under complementing either word, so it also vanishes
 at weights three and four. It is nonzero at difference $e_1+e_2$.
@@ -761,9 +761,9 @@ maps $[E,\cdot],[F,\cdot]$. The labels $+,0,-$ mean $1,0,-1$.
 These components are obtained by applying the interpolation polynomials
 $p_0(t)=1-t^2$ and $p_\pm(t)=(t^2\pm t)/2$ in the respective maps.
 Then
-$$
+```math
  S=-I-E-F+6Z_{00}+3(Z_{+-}+Z_{-+})+9[Z_{++},Z_{--}].
-$$
+```
 To verify it let $P=J_3/3$, $Q=I-P$ and $H_{11}=P\otimes P$,
 $H_{10}=P\otimes Q$, $H_{01}=Q\otimes P$, $H_{00}=Q\otimes Q$.
 The components of $Z$ are the blocks $H_{ij}ZH_{kl}$ grouped by
@@ -810,7 +810,7 @@ difference is one of the coordinate steps $s_i$. The weight condition
 ensures that differences of weight at most two are represented
 uniquely. Thus there are $|H|\binom n2/4$ squares and a sign projection
 $P_-$ on the distance-two relation. The ordinary cube takes $C=0$.
-The folded cube takes the repetition code $\{0,\mathbf1\}$.
+The folded cube takes the repetition code $`\{0,\mathbf1\}`$.
 
 Put $D(X)=AX-XA$, $K_c(X)=AX+XA+cX$ and
 $R=P_-D^4P_-$. For diameter greater than two we use $c=2$ only as
@@ -823,9 +823,9 @@ For $p\in C^\perp$, put $\chi_p(x)=(-1)^{p\cdot x}$. These characters
 form a basis over $\mathbb F_3$, since their pairwise dot products
 are zero and their squared lengths are $|H|$, a unit. The same
 decomposition works over $\mathbb Q$. In component $p$ write
-$$
+```math
  X_{xy}=\chi_p(x) f(x+y),\qquad S=\mathop{\mathrm{supp}}p,\quad k=|S|.
-$$
+```
 Every difference $x+y$ gives an independent character expansion in
 $x$. Translating both ends by $s_i$ for a difference $s_i+s_j$
 changes to the other diagonal. The sign rule requires $i,j\in S$.
@@ -834,14 +834,14 @@ Thus $P_-$ simply retains the $\binom k2$ pair coordinates in $S$.
 The plus sign on symmetric arrays retains pairs outside $S$.
 
 Writing $\tau_i f(t)=f(t+s_i)$ gives
-$$
+```math
  D=-2\sum_{i\in S}\tau_i,\qquad K_c=cI+2\sum_{i\notin S}\tau_i.
-$$
+```
 The translations commute and square to identity. In characteristic
 three this gives $D^3=D$, so the compressed operator is
-$$
+```math
  R=P_-\left(4kI+8\sum_{\{i,j\}\subset S}\tau_i\tau_j\right)P_- .
-$$
+```
 
 ### Two distinct effects of short relations
 
@@ -866,10 +866,10 @@ and folding at six give different phenomena.
 ### Fixed dimensions
 
 If there is no such weight-six relation, on the retained pairs
-$$
+```math
  R-I=(k+1)I-B_k^tB_k,\qquad B_kB_k^t=(k+1)I+J
  \quad\text{over }\mathbb F_3 .
-$$
+```
 For $k\ge3$ the transpose is injective, since $b_i+b_j=0$ on all
 pairs forces $b=0$ in odd characteristic. When $k+1\ne0$, every fixed
 vector is $B_k^tb$ with $\sum b_i=0$, and conversely. When $k+1=0$,
@@ -877,22 +877,22 @@ the fixed vectors form $\ker B_k$. For $k=2$ the only coordinate has
 eigenvalue $8\equiv2$ for $R$.
 
 Define
-$$
+```math
  f(k)=
  \begin{cases}
  0&k<3,\\
  k(k-3)/2&k\ge3,\ k\equiv2\pmod3,\\
  k-1&\text{otherwise}.
  \end{cases}
-$$
+```
 Consequently, for the identity operator $I$ on arrays,
-$$
+```math
  \boxed{\begin{aligned}
  \dim\ker(R_{Q_n}-I)&=\sum_{k=0}^n\binom nk f(k),\\
  \dim\ker(R_{F_n}-I)&=\sum_{k\ \mathrm{even}}\binom nk f(k)
                          +9\, [n=6]\qquad(n\ge5).
  \end{aligned}}
-$$
+```
 The even condition is precisely descent of a character through
 antipodal identification. For $F_6$ only $S=[6]$ changes. All
 disjoint pairs are now joined in addition to those meeting once.
@@ -904,13 +904,13 @@ $\ker J$ of dimension 14 in place of $f(6)=5$.
 For signed $X$ the condition $D^2X=X$ implies $RX=X$. The converse
 can fail. The two formulas for the dimensions above remain valid
 for $D^2X=X$ on the signed space if $f$ is replaced by
-$$
+```math
  g(k)=
  \begin{cases}
  0&k<3,\\
  k-1+[k=5]&k\ge3 .
  \end{cases}
-$$
+```
 Indeed the omitted outputs of $D^2$ in an ordinary cube are at zero
 and the four-subsets of $S$. They require the total sum and the
 sum of the six weights on each four-subset to vanish. Vectors
@@ -938,9 +938,9 @@ at $n=5$ is given next.
 
 For **every** $Q_n$ with $n\ge4$ and **every** $F_n$ with $n\ge5$,
 each four-subset $S$ supplies a three-dimensional space
-$$
+```math
  f_{ij}=-f_{S\setminus\{i,j\}} .
-$$
+```
 These are precisely the $f_{ij}=b_i+b_j$ with zero total vertex
 weight on $S$. Opposite pairs cancel in the total and four-subset
 sums. Thus they satisfy the uncompressed equation and give

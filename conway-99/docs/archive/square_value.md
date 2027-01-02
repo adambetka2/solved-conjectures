@@ -26,17 +26,17 @@ The target of 300 includes the statement $g\le14$. The [prism inequalities](../.
 ## Second moment
 
 The upper bound $\mathop{\mathrm{tr}}Z^2\le232848+3P$ is `prism_moment_bound` in [ExactMoment](../../lean/Conway99/ExactMoment.lean). The exact formula below, including the cube term, is on paper only. For the operator $Z$ of [diagonal moves](diagonal_moves.md) and a square $q=xuyv$ with impulse $d$,
-$$
+```math
  \tfrac14\|Zd\|^2=108+\tfrac12(\varepsilon_q+c_q-h_q).
-$$
+```
 Here $\varepsilon_q$ and $c_q$ count the prisms and cubes having $q$ as a face. The term $h_q$ counts pairs of disjoint triangles joined by exactly two edges whose unmatched vertices are opposite corners of $q$. Summing with $N_2=4158-3P$ from part 21 of [PROOF.md](../../PROOF.md) gives
-$$
+```math
  \mathop{\mathrm{tr}}Z^2=222453+3(P+K),
-$$
+```
 where $K$ is the number of cubes. The estimate of [DoubleRank](../../lean/Conway99/DoubleRank.lean) becomes
-$$
+```math
  361\,m\le305088+3(P+K).
-$$
+```
 With $P\le852$ and $K\le3118$ this would give $m\le878$. The cube bound is in [Zhang's note](https://github.com/mxym/math/blob/3d2ce621c392e47246540d39a83c8283016c5305/research/conway-99/progress/2026-12-27-cube-prism/README.md), from at most three cubes on each ordered nonedge. Even $P=K=0$ leaves $m\le845$ in this estimate. The general form $c^2/2+3c+(\varepsilon_q+c_q-h_q)/2$ with $c$ two less than the degree agrees with direct evaluation at every square through one vertex in the two existing graphs. Both have $h_q=0$, so that term was not tested.
 
 ## Higher moments

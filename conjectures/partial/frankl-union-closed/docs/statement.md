@@ -102,7 +102,7 @@ In the first two conditions the two relative frequencies add to at most one. For
 
 ## One shared bit
 
-For an equal pair as above let $C=F\vee G$. Ask whether $F$ embeds in $C\times\{0,1\}$. This asks for one bit for the entire input, including when the pair is a Cartesian power. Show equivalence with the original statement by amplification. Test separately the stronger requirement that the output union contains the input. If some subfamily of four rows has only three possible containing unions, its powers obstruct any fixed finite supply of labels under that additional requirement.
+For an equal pair as above let $C=F\vee G$. Ask whether $F$ embeds in $`C\times\{0,1\}`$. This asks for one bit for the entire input, including when the pair is a Cartesian power. Show equivalence with the original statement by amplification. Test separately the stronger requirement that the output union contains the input. If some subfamily of four rows has only three possible containing unions, its powers obstruct any fixed finite supply of labels under that additional requirement.
 
 ## Exchanging bits
 
@@ -111,7 +111,9 @@ Can a single bit choose between the original word and applying the same involuti
 ## Two positions
 
 Test the preceding flip rule at length two. For a subfamily $U$ whose containing outputs lie in $V$, test $U$ in the first position and its image under the involution in the second. Whichever bit is selected, one of the outputs must belong to $V$. This requires
-$$|U|^2\le 2|V|\,|F\vee G|.$$
+```math
+|U|^2\le 2|V|\,|F\vee G|.
+```
 Look for an equal pair violating this inequality by using two blocks of 104 and 98 coordinates. One family can vary the second block freely above the full first block. The opposite family must miss at most one coordinate of the second block. Use intersections of intervals in the complements to meet the degree equations.
 
 ## Symmetric test

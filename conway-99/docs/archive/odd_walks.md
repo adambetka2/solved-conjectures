@@ -14,7 +14,7 @@ Each such $u$ has a unique neighbor in $N(y)\setminus L$. Indeed $y,u$ are nonad
 
 If the row sum is $d_x$, then $W_{xy}+W_{xz}=d_x$ on every triangle at $x$. Summing over the seven triangles gives $d_x=7d_x$, whence $d_x=0$. The transpose satisfies the same hypothesis, so its row sums and pair sums vanish too.
 
-Let $A$ be the adjacency matrix. On an edge $xy$, the unique common neighbor $z$ gives $(WA)_{xy}=W_{xz}=-W_{xy}$. On a distinct nonedge, the two paths around its square give $(WA)_{xy}=-(AW)_{xy}$. The diagonal entries vanish by the row and column sums. We obtain
+Let $A$ be the adjacency matrix. On an edge $xy$, the unique common neighbor $z$ gives $`(WA)_{xy}=W_{xz}=-W_{xy}`$. On a distinct nonedge, the two paths around its square give $`(WA)_{xy}=-(AW)_{xy}`$. The diagonal entries vanish by the row and column sums. We obtain
 ```math
  S=WA+W=-AW-W.
 ```

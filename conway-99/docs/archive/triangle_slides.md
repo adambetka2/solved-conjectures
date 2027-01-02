@@ -60,20 +60,20 @@ The global equation follows by linearity.
 
 For a centered slide, [SlideWitness](../../lean/Conway99/SlideWitness.lean)
 uses the matrix
-$$
+```math
 U_X=27Z_X-63E_X-315\mathop{\mathrm{diag}}(r_X)
   +16(r_X\mathbf1^\top+\mathbf1 r_X^\top).
-$$
+```
 By `Slide.witness_tests` it pairs to zero with every old test.
 For any slide $Y$, `Slide.witness_pair` gives
 $\mathop{\mathrm{tr}}(U_X Z_Y)=9(3\mathop{\mathrm{tr}}(XY)-4\mathop{\mathrm{tr}}(E_XE_Y))$.
 
 [SlideRank](../../lean/Conway99/SlideRank.lean) proves `slide_rank`,
 `slide_lower` and `slide_twelve`. For every `SlideFamily` $H$,
-$$
+```math
 \dim H\le p,\qquad 289+\dim H\le m,\qquad
 \dim H\ge12\ \Longrightarrow\ m\ge301 .
-$$
+```
 A family with 12 dimensions has yet to be forced.
 
 The five modules built with `lake build +Conway99.SlideRank`.

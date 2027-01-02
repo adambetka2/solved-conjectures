@@ -18,14 +18,14 @@ the root to all directions, opposite directions to one another and
 outer vertices to their parents. They are fixed throughout.
 
 For each signed direction $a$, match the twelve vertices in
-$X_a=\{x:a\in P(x)\}$. Add 140 triples of outer vertices, each vertex
+$`X_a=\{x:a\in P(x)\}`$. Add 140 triples of outer vertices, each vertex
 in five triples. Use each matching pair and each pair of a triple at
 most once in total. Joining these pairs gives $84+420=504$ edges.
 Write $N(x)$ for the twelve outer neighbours of $x$. Two conditions
 remain, for every signed direction $a$ and all distinct outer $x,y$.
 
 1. **Step 7.** The count $|N(x)\cap X_a|$ is at most
-   $2-|P(x)\cap\{a,-a\}|$.
+   $`2-|P(x)\cap\{a,-a\}|`$.
 2. **Step 8.** The count $|N(x)\cap N(y)|+|P(x)\cap P(y)|$ is at most
    $2-[y\in N(x)]$.
 
@@ -153,10 +153,10 @@ to $X$ maps to a neighbour of the colour, while for an edge from
 $y$ to $U$ the third vertex must map to the colour by uniqueness
 of the common neighbour in $T_0$. Hence the degree of $y$ in $U$
 is $d_y$. Now
-$$
+```math
  \sum_{U}d_y=14a,\qquad
  \sum_{U}d_y^2=14a+2a(a-1)=2au-14a.
-$$
+```
 The two expressions for the second sum count walks of length two
 from $X$ to $X$ and from $X$ to $U$, respectively. They agree by
 the pairing. Thus $u=a+13$, and Cauchy–Schwarz gives
@@ -166,9 +166,9 @@ $14a\le14(99-a)$, so $a=1$. This proves injectivity.
 Write $B$ for Golay adjacency. For the indicator $x$ of any 99
 cosets inducing $e$ edges, put $z=(B-4I)x-7\mathbf1$. Expanding
 with $B^2+B=20I+2J$ and $B\mathbf1=22\mathbf1$ gives
-$$
+```math
  0\le\sum_i z_i(z_i-1)=10044-18e .
-$$
+```
 Thus $e\le558$, whereas $G$ needs 693. Every construction on 99
 distinct cosets must introduce at least 135 edges outside the Golay
 relation. If all 231 triangles are affine lines, at least 47 must use
@@ -245,7 +245,7 @@ $(CR)_{xx}=2t_x+12-24+2$. The last term follows from step 7 at
 the two parents of $x$. The prescribed triples give $t_x\ge5$.
 
 If $t_x>5$, the Rayleigh quotient of $v$ gives at least $3+3/35$.
-Otherwise $v\perp r$. Put $s=\|r\|^2$.
+Otherwise $v\perp r$. Put $`s=\|r\|^2`$.
 As $r$ is integral with $Dr=0$, its entries sum to zero. Squared
 norm two would require two equal columns of $D$, which are excluded
 by the labels. Squared norm is even, so $s\ge4$. Each of the positive
@@ -276,35 +276,35 @@ requested $91/30$ suffices. Here is the full argument.
 Suppose $R\ne0$ and let $\delta=1/14$. Put $B=(C+4I)^2P$ and
 $T_1=(C+4I)R$. Both vanish on $K^\perp$. On $K$ the assumed
 bound gives $T_1\preceq\delta B$. By the local identities above
-$$
+```math
  0\le (T_1)_{xx}=2(t_x-5)\le(70/3)\delta=5/3 .
-$$
+```
 Thus $T_1$ has zero diagonal. Each edge has its prescribed third
 vertex, possibly a parent, so $R$ is nonnegative on edges. Since
 $(CR)_{xx}=0$, it vanishes on edges.
 
 Let $L=\mathop{\mathrm{im}} R$, with projector $Q$. For $r=Re_x$
-let $s_x=\|r\|^2$. Call $x$ active if $s_x>0$ and let $n$ count
+let $`s_x=\|r\|^2`$. Call $x$ active if $s_x>0$ and let $n$ count
 active sites. Put $v=(C+4I)Qe_x$. Then $(C-3I)v=r$ and
 $v^tr=(T_1)_{xx}=0$. On active sites the determinant of the
 compression of $(3+\delta)I-C$ to $v,r$ gives
-$$
+```math
  s_x\le\delta\|v\|^2(3+\delta-r^tCr/s_x).
-$$
+```
 The incidence matrix $H_1$ of the 231 specified triangles satisfies
-$H_1H_1^t=A+7I$. Hence $C\succeq-7I$, and $\|v\|^2\le70/3$
+$H_1H_1^t=A+7I$. Hence $C\succeq-7I$, and $`\|v\|^2\le70/3`$
 gives $s_x<17$. As above $s_x$ is even, at least four, and
 $r^tCr\ge-s_x^2/2$. Consequently
-$$
+```math
  a_x=\|v\|^2/49\ \ge\ f(s_x),\qquad f(s)=4s/(43+7s).
-$$
+```
 
 For $s_x\le8$ and $y$ in the support of $r$, the pair $xy$ is
 a nonedge and $|R_{xy}|\le2$. With $b,s$ the overlap and signed
 overlap [defined below](#a-reversible-change-of-variables),
-$$
+```math
  B_{xy}=R_{xy}-14/15-7b_{xy}/10-7s_{xy}/6 .
-$$
+```
 Indeed expand $(C+4I)^2$ and subtract the contributions of the
 three parent spaces. The correction after $R_{xy}$ lies between
 $-7/3$ and zero since the two labels differ. The positive
@@ -338,10 +338,10 @@ by concavity and the endpoints. Hence $a=\sum_x a_x\ge cn$.
 
 Finally let $y=3-\lambda$ range over the shifted eigenvalues on $L$.
 They satisfy $y\ge-1/14$ and $y\ne0,7$. We have
-$$
+```math
  a=\sum_L(y-7)^2/49,\qquad
  b_1=\sum_L y^2/49\le5n/14.
-$$
+```
 Indeed $Qe_x=0$ at inactive sites and the diagonal of
 $(3I-C)^2P$ is $21-(81+150+63)/84=35/2$. From
 $\mathop{\mathrm{tr}}R=\mathop{\mathrm{tr}}CR=0$ one obtains
@@ -350,19 +350,19 @@ Since $C$ preserves $L\cap\mathbb Z^{84}$, a full lattice in $L$,
 the absolute determinant of $3I-C$ on $L$ is a positive integer.
 
 Use the majorant
-$$
+```math
  \log|y|\le p(y)=
  \log7+(y-7)/7+(y-7)^2(y/12-13/200).
-$$
+```
 For $y\ge39/50$ use the tangent at seven. For $0<y<39/50$,
 replacing the square by 49 gives an affine lower bound for $p$
 above the tangent to $\log y$ at $1/4$, by slope comparison and
 $\log28>637/200$. On $[-1/14,0)$ the polynomial is increasing and
 $p(-1/14)>\log(1/14)$ by $\log98>4.58$. Consequently
-$$
+```math
  0\le\log|\det_L(3I-C)|\le
  a(\log7-837/200)+b_1\log7 .
-$$
+```
 Using $\log7<1.946$ gives $a<cn$, a contradiction. All three log
 bounds follow by writing $\log7=3\log2-\log(8/7)$ and expanding
 $\log u=2\sum_{j\ge0}t^{2j+1}/(2j+1)$ for $t=(u-1)/(u+1)$,
@@ -380,10 +380,10 @@ None supplies the required upper bound.
 
 Label the axes by $i\in\mathbb Z/7$. Use the type $\alpha^i$ in
 $\mathbb F_8$ with $\alpha^3=\alpha+1$, so the lines used to assign
-the folded labels are the translates of $\{0,1,3\}$. In this cyclic
+the folded labels are the translates of $`\{0,1,3\}`$. In this cyclic
 notation 0 denotes an axis. Orient a support $ij$ from $i$ to $j$
-when $j-i$ belongs to $Q=\{1,2,4\}$. Write $ij(a,b)$ for the
-vertex with signs $a,b\in\{1,-1\}$ in that order.
+when $j-i$ belongs to $`Q=\{1,2,4\}`$. Write $ij(a,b)$ for the
+vertex with signs $`a,b\in\{1,-1\}`$ in that order.
 
 The translations and multiplications by $Q$ act transitively on the
 21 directed supports. In each of the four rows below, translate all
@@ -398,7 +398,7 @@ by 2 takes each row to a cyclic rotation followed by translation.
 | $M_3$ | 01 | 52 | 46 | omitted axis 3 |
 | $M_5$ | 01 | 24 | 63 | omitted axis 5 |
 
-For $L_5$, at each signed parent $i^a$ of a line $\{i,j,k\}$,
+For $L_5$, at each signed parent $i^a$ of a line $`\{i,j,k\}`$,
 pair $ij(a,b)$ with $ik(a,ab)$. The notation here lists $i$ first
 regardless of orientation. The rule is symmetric in $j,k$ since
 $a^2=1$. The three lines through $i$ partition the other six axes
@@ -811,7 +811,7 @@ an equitable 21-cell partition.
 
 Use the signs and oriented supports of the two-plane construction.
 At the parents use the lines $L_3$ and match $ij(a,b)$ with
-$ik(a,-ab)$ at $i^a$. For each length $d\in\{1,2,4\}$ put
+$ik(a,-ab)$ at $i^a$. For each length $`d\in\{1,2,4\}`$ put
 $E_i=(i,i+d)$. The one-contact blocks at this length form a
 complete graph on its seven cells. Use the triples of supports
 
@@ -819,7 +819,7 @@ $$
  E_i,\ E_{i+d},\ E_{i+3d}.
 $$
 
-Each pair occurs once by the six nonzero differences of $\{0,1,3\}$.
+Each pair occurs once by the six nonzero differences of $`\{0,1,3\}`$.
 For each triple, insert the four triangles with signs
 $(a,b),(-b,ab),(ab,-a)$. Each map is bijective and consecutive
 supports use opposite signs on their common axis.
@@ -827,12 +827,12 @@ supports use opposite signs on their common axis.
 The two-contact blocks form seven triangles of supports, the translates
 of $(E,F,G)=(01,52,46)$. For each $u,v=\pm1$ insert the two triangles
 
-$$
+```math
  (E(u,u), F(uv,uv), G(u,v)),
-$$
-$$
+```
+```math
  (E(uv,-uv), F(v,-v), G(u,v)).
-$$
+```
 
 The first two cells are joined by two complete bipartite graphs on
 two plus two points, grouped by sign product. For fixed $G(u,v)$ the
@@ -861,7 +861,7 @@ triangle by the same-length triple based at 45. They must have
 opposite signs at 5. Otherwise their edge already has a second
 common neighbour at that parent. The only other contacts at 5
 are the two in 52. Step 7 forces those two to have different first
-signs as well. Translation and multiplication by $\{1,2,4\}$
+signs as well. Translation and multiplication by $`\{1,2,4\}`$
 carry this requirement to each directed transition
 $E\to F\to G\to E$ in the doubled triples. This uses the symmetry
 of the prescribed supports only.
@@ -1026,7 +1026,7 @@ $$
 
 This bipartite graph is one eight-cycle. Its two alternating
 matchings are unique up to exchange and are the permutations
-$(i\,j)(k\,l)$ and $(i\,k\,j\,l)$, read from row to column.
+$`(i\,j)(k\,l)`$ and $`(i\,k\,j\,l)`$, read from row to column.
 Thus precisely one end of each edge has type $K$. This gives
 three marks on the triple, since no cell contributes twice.
 
@@ -1093,7 +1093,7 @@ By $WB=0$ and symmetry, the principal submatrix on the other 14
 supports determines all of $B$. This gives at most 105 independent
 integer entries before the quadratic conditions.
 
-* Each diagonal $8-2e_A$ belongs to $\{0,2,4,6,8\}$, by positivity
+* Each diagonal $8-2e_A$ belongs to $`\{0,2,4,6,8\}`$, by positivity
   and the nonnegative internal edge count $e_A$.
 * For distinct intersecting supports $A,B'$ the entry $-B_{AB'}$
   counts edges between cells. At each axis the four retained
@@ -1275,7 +1275,7 @@ $$
 $$
 
 give projectors of ranks 2, 5 and 3. Orient each cell $A$ as
-$i\to j=i+2^t$ modulo seven, where $t\in\{0,1,2\}$.
+$i\to j=i+2^t$ modulo seven, where $`t\in\{0,1,2\}`$.
 In its four site coordinates use the orthonormal basis
 $1/2,a/2,b/2,ab/2$ extended by zero off $A$. Write $f_{A,i},f_{A,j}$
 for the two single-sign vectors and $p_A$ for the product vector.
@@ -1315,7 +1315,7 @@ after scaling $\Gamma$ by 56 and $C$ by eight.
 
 There is an obstruction independent of the chosen planar vectors
 and of equitability. For two distinct cells $A,B$ through axis $i$,
-let $m^+_{AB},m^-_{AB}$ be the total weights between them on pairs
+let $`m^+_{AB},m^-_{AB}`$ be the total weights between them on pairs
 with equal and opposite signs at $i$, respectively. Then
 
 $$
@@ -1325,8 +1325,8 @@ $$
 This follows by pairing $F-7\Gamma$ with the two coordinate signs.
 For nonnegative $C$ satisfying step 7, each of the four vertices
 in $A$ has total weight one to vertices with the opposite sign at
-$i$. Therefore the sum of $m^-_{AB}$ over the other five cells is
-at most four. A nonnegative correlation requires $m^-_{AB}\ge2$.
+$i$. Therefore the sum of $`m^-_{AB}`$ over the other five cells is
+at most four. A nonnegative correlation requires $`m^-_{AB}\ge2`$.
 At least three of the five correlations must be strictly negative.
 
 In the real lift above each incidence is correlated with at most
@@ -1387,16 +1387,16 @@ correlation inequality. No graph follows from it.
 **Paper criterion for a projection.** Assume $\Gamma$ is a real
 orthogonal projector supported on $K$ with diagonal $5/14$. Then
 $C=F-7\Gamma$ is hollow and satisfies both matrix equations. Put
-$$
+```math
  \epsilon_{xy}=\mathop{\mathrm{dist}}(C_{xy},[0,1]),\qquad
  e_x=\sum_y\epsilon_{xy}.
-$$
+```
 If $e_x\le3/8$ for every row, rounding gives a Conway graph.
 The tolerance applies to the sum in each row.
 
 Let $\Delta=A'-C$ with $A'$ the symmetric binary rounding as above.
 Since $\sum_y C_{xy}(1-C_{xy})=0$, the preceding argument gives
-$\|\Delta_x\|_1\le3e_x+2e_x^2\le45/32$. The degree error is an
+$`\|\Delta_x\|_1\le3e_x+2e_x^2\le45/32`$. The degree error is an
 integer of absolute value at most one. If it is one, the positive
 mass is at most $77/64$. The 14 parent sums of that row of $\Delta$
 are integers summing to two, each at most one. Two distinct sums
@@ -1411,43 +1411,43 @@ For any label, its two parents require disjoint sets of other
 labels to balance its rounding error. Hence $|\Delta_{xy}|\le L_x/2$.
 Writing $L=L_x$ and $e=e_x$, the interior and exterior contributions
 to $\sum_y C_{xy}(1-C_{xy})$ give
-$$
+```math
  2(L-e)=\sum_y\Delta_{xy}^2\le L^2.
-$$
+```
 Since $L<1$ and $e\le3/8$, this implies $L\le1/2$. Suppose
 $L\ge19/40$. Then $L/2\le e\le L$. The exterior errors have
 absolute mass $e$ and the remaining errors have mass $2L-e$.
 For fixed mass the sum of squares is largest by filling entries
 to the cap $L/2$ before starting a new one. Thus
-$$
+```math
  2(L-e)\le3(L/2)^2+(e-L/2)^2+(L-e)^2 .
-$$
+```
 Subtracting the left side gives $2L^2-(2+3e)L+2e+2e^2$,
 increasing in $e$ and decreasing in $L$ on the indicated range.
 Its maximum at $(19/40,3/8)$ is $-3/1600$. Thus $L_x<19/40$.
 
 The rounded residual $R'$ has zero diagonal and row sums and
 $DR'=0$ since step 7 holds. By the product inequality above,
-$$
+```math
  R'_{xy}\le L_x+L_y+\langle\epsilon_x,\epsilon_y\rangle<2
  \quad(x\ne y).
-$$
+```
 If a row is nonzero it has two positive entries at distinct $y,z$.
 Indeed a single positive unit would require a single negative unit,
 contradicting distinct columns of $D$. Put $u=\epsilon_x$ and
 $v=\epsilon_y+\epsilon_z$. Symmetry gives $u_j+v_j\le3/8$.
 With $U=\sum u_j$, $V=\sum v_j$, Cauchy–Schwarz gives
-$$
+```math
  \sum_j u_jv_j\le(3/8)\sum_j\frac{u_jv_j}{u_j+v_j}
  \le(3/8)\frac{UV}{U+V}\le3/32,
-$$
+```
 omitting zero denominators. Consequently
-$2\le R'_{xy}+R'_{xz}<4(19/40)+3/32=319/160<2$.
+$`2\le R'_{xy}+R'_{xz}<4(19/40)+3/32=319/160<2`$.
 This proves the criterion.
 
 For the [slot construction](#explicit-real-lift-with-prescribed-cell-sums)
 the four zero correlations through each axis of a cell force
-$m^-_{AB}-m^+_{AB}=2$ on four other cells. The internal block
+$`m^-_{AB}-m^+_{AB}=2`$ on four other cells. The internal block
 vanishes and the total opposite-sign weight at that axis is four.
 Thus the sum of the four same-sign totals and the remaining
 opposite-sign total is $4-8=-4$. The two axes count disjoint
@@ -1474,34 +1474,34 @@ both complementary projections matter.
 
 A Conway graph exists if and only if $K=N\perp M$ is an orthogonal
 direct sum with
-$$
+```math
  56\pi_N\in\mathbb Z^{84\times84},\qquad
  105\pi_M\in\mathbb Z^{84\times84},
-$$
+```
 where $\pi$ denotes orthogonal projection extended by zero on $K^\perp$.
 The dimensions, diagonal entries and allowed inner products need not
 be specified.
 
 Indeed, in [the reversible change of variables](#a-reversible-change-of-variables)
 take $\Gamma=\pi_N$ and write
-$$
+```math
  P=I+J/60-b/20-s/24,\qquad
  W=7P-F=4I-2J/15-b/10-s/6 .
-$$
+```
 Both $8F$ and $15W$ are integral, the latter since $b\equiv s\bmod 2$.
 The two expressions
-$$
+```math
  C=F-7\pi_N=7\pi_M-W
-$$
+```
 give respectively $8C$ and $15C$ integral under the stated assumptions.
 Thus $C$ is integral. Conversely integral $C$ forces both conditions.
 
 For any such splitting the two real equations hold and every row
 sums to 12. On the diagonal of step 8 we have
 $\sum_y C_{xy}^2+C_{xx}=12$. Subtracting the row sum gives
-$$
+```math
  C_{xx}^2+\sum_{y\ne x}C_{xy}(C_{xy}-1)=0.
-$$
+```
 Every term is a nonnegative integer. Hence $C$ is hollow and binary.
 This gives the graph by adjoining the 189 prescribed edges. Its trace
 condition gives $\dim N=\mathop{\mathrm{tr}}(F)/7=30$. Conversely any
@@ -1516,8 +1516,8 @@ must supply 7 by their diagonals $5/14$ and $10/21$.
 ### Discriminant groups and the rank modulo seven
 
 Write $\Lambda=K\cap\mathbb Z^{84}$ and $L_U=U\cap\mathbb Z^{84}$
-for a rational subspace $U$. The exponent of $L_U^*/L_U$ is the
-least denominator of $\pi_U$. Indeed $\pi_U\mathbb Z^{84}=L_U^*$,
+for a rational subspace $U$. The exponent of $`L_U^*/L_U`$ is the
+least denominator of $\pi_U$. Indeed $`\pi_U\mathbb Z^{84}=L_U^*`$,
 since each integral linear functional on the primitive lattice $L_U$
 extends to $\mathbb Z^{84}$ and is represented there by an integral
 vector. Thus $d\pi_U$ is integral exactly when $dL_U^*\subset L_U$.
@@ -1532,10 +1532,10 @@ unit vectors, and one column has sum two. Thus the row lattice has
 index two in its saturation by Smith normal form. Its saturation
 and its primitive orthogonal complement have the same determinant,
 so
-$$
+```math
  \det\Lambda=\det(DD^t)/4
  =24\cdot10^6\cdot12^7/4=2^{21}3^8 5^6.
-$$
+```
 
 Under the criterion, $\Lambda/(L_N\oplus L_M)$ injects by projection
 into each discriminant group, since each summand is primitive. Its
@@ -1543,10 +1543,10 @@ exponent divides $\gcd(56,105)=7$. Write its order as $7^a$.
 The product of the two determinants is $7^{2a}\det\Lambda$. Each
 7-part has order at least $7^a$, and all the other primes are forced
 to one side by the exponents. Thus
-$$
+```math
  \det L_N=2^{21}7^a,\qquad
  \det L_M=3^8 5^6 7^a .
-$$
+```
 
 In fact $a=r-14$ for the [Seidel rank](face_complex.md#the-eigenvalue-gap-at-seven)
 $r$ over $\mathbb F_7$. On $\Lambda$, the reduction of $3I-C=7\pi_N$
@@ -1616,10 +1616,10 @@ in $K^{30}$. Approximating a large multiple of any real frame by this
 translate incurs bounded error, proving density after rescaling.
 
 For a rational plane passing these local tests one has
-$$
+```math
  \det L_N=2^{21}7^a q,\qquad q\ge1,\qquad
  p\nmid q\quad(p\in S).
-$$
+```
 Indeed at two $\pi_M$ is integral, so the lattice splits there and
 the entire 2-part belongs to $L_N$. At the other primes in $S$ except
 seven, $\pi_N$ is integral. **The missing condition is $q=1$.**
@@ -1641,10 +1641,10 @@ The following argument is in ordinary finite-rank Euclidean lattices.
 Let $U\subset\Lambda/7\Lambda$ be totally isotropic of dimension $a$.
 For lifts $u_i$ of a basis take $a$ successive kernels of the maps
 $x\mapsto(x,u_i)\bmod7$ on the current lattice. This gives
-$$
+```math
  \Lambda_U=\{x\in\Lambda:\bar x\in U^\perp\},\qquad
  [\Lambda:\Lambda_U]=7^a.
-$$
+```
 Each step has index seven by nonsingularity of the reduced form.
 In particular $7\Lambda\subseteq\Lambda_U$.
 
@@ -1662,10 +1662,10 @@ $\Lambda$ onto either summand is again the local dual. Thus the
 quotient by $L_N\oplus L_M$ there is isomorphic to either local
 discriminant group. At two, three and five the lattice already
 splits. At seven the index is $7^a$. Hence
-$$
+```math
  \det L_M=3^8 5^6 7^a q,\qquad
  [\Lambda_U:L_N\oplus L_M]=q .
-$$
+```
 
 For an integral lattice $L$ write $w_L$ for a wedge of a basis
 in the ambient coordinate basis. At infinity its norm is
@@ -1673,10 +1673,10 @@ $\sqrt{\det L}$. For primitive $L$ the finite contributions to
 $h(w_L)$ are zero by primitivity of its minors. Apply the same
 height to $w_{L_N}\otimes w_{L_M}$ and subtract the determinant
 change from the $a$ line quotients. The exact residual is
-$$
+```math
  h(w_{L_N}\otimes w_{L_M})-h(w_\Lambda)-a\log7
  =\log[\Lambda_U:L_N\oplus L_M]=\log q .
-$$
+```
 Here $w_\Lambda$ is primitive. Replacing it by $w_{\Lambda_U}$
 in the height would lose the index since the latter wedge is just
 $\pm7^a w_\Lambda$.
@@ -1697,9 +1697,9 @@ The following criterion eliminates the unknown rational plane.
 A graph exists precisely when for some totally isotropic $U$ of
 even dimension at most 28, the integral lattice $\Lambda_U$ admits
 an orthogonal direct sum $L_1\perp L_2$ with
-$$
+```math
  \gcd(\det L_1,15)=1,\qquad 2\nmid\det L_2 .
-$$
+```
 Indeed a graph gives the sum above with $q=1$. Conversely let $N,M$
 be the real spans of the summands. At two $\pi_M$ is integral by
 inversion of its Gram matrix, so $56\pi_N=56(P-\pi_M)$ is integral
@@ -1741,13 +1741,13 @@ The local modifications give another paper criterion, this time
 allowing separate choices at all 84 sites. Fix any totally isotropic
 $U\subset\Lambda/7\Lambda$. For each label $i$ independently take the
 possible vectors $t\in K$ satisfying
-$$
+```math
  F e_i-t\in\mathbb Z^{84},\qquad \bar t\in U,\qquad
  \|t-(7/2)Pe_i\|^2\le245/24 .
-$$
+```
 Reduction at seven is defined since $8F$ is integral. When nonempty,
 the first two conditions give a translate of
-$\{x\in\Lambda:\bar x\in U\}$, the lattice $7\Lambda_U^*$ locally at
+$`\{x\in\Lambda:\bar x\in U\}`$, the lattice $7\Lambda_U^*$ locally at
 seven. Write $Y_i=F e_i-t$ for the resulting column.
 
 **Criterion.** A Conway graph exists if and only if there is such a
@@ -1763,11 +1763,11 @@ image of $7\pi_N$ on $\Lambda$ modulo seven, since $P$ is integral
 at seven. They have constant total 12. Conversely each column
 $y=Y_i$ has the required parent counts and sum 12 because $Dt=0$.
 Using $P_{ii}=5/6$, $Ft=3t$ and $F^2+F=12I+2J-D^tD$ gives
-$$
+```math
  \|t-(7/2)Pe_i\|^2-245/24
  =\|y\|^2+y_i-12
  =y_i^2+\sum_{j\ne i}y_j(y_j-1).
-$$
+```
 Hence every lift is on the boundary and gives a binary column with
 zero in position $i$. Two distinct choices at one site differ by a
 vector of squared norm 14, since this norm is even, divisible by
@@ -1777,32 +1777,32 @@ Draw all columns independently to give a matrix $Y$, possibly
 asymmetric. For $i\ne j$ let
 $n_{ij}=Y_i^tY_j+(D^tD)_{ij}$. Expanding
 $(F e_i-Y_i)^t(F e_j-Y_j)$ using $F|_K=3I$ gives
-$$
+```math
  n_{ij}\equiv2+3(Y_{ij}+Y_{ji})\pmod7 .
-$$
+```
 Thus the least possible counts for zero, one and two directed
 contacts are respectively 2, 5 and 1. In particular
-$$
+```math
  n_{ij}\ge 2-(Y_{ij}+Y_{ji})/2+(7/2)|Y_{ij}-Y_{ji}|.
-$$
+```
 Put $d=Y\mathbf1-12\mathbf1$ and let $H$ count unordered pairs with
 a single directed contact. Summing over ordered pairs gives
-$\|d\|^2\ge7H$ because the left side of the count inequality sums
-to $84\cdot154+\|d\|^2$, and the first two terms on the right sum
+$`\|d\|^2\ge7H`$ because the left side of the count inequality sums
+to $`84\cdot154+\|d\|^2`$, and the first two terms on the right sum
 to $84\cdot154$.
 
 Write $p=\mathbb E Y$, $b=\mathbb E d$ and
 $V=\sum_{ij}p_{ij}(1-p_{ij})$. Independence across columns gives
-$$
+```math
  \mathbb E\|d\|^2=\|b\|^2+V,\qquad
  \mathbb E H=V+\sum_{i<j}(p_{ij}-p_{ji})^2 .
-$$
-In particular $\|b\|^2\ge6\mathbb E H+\sum_{i<j}(p_{ij}-p_{ji})^2$.
+```
+In particular $`\|b\|^2\ge6\mathbb E H+\sum_{i<j}(p_{ij}-p_{ji})^2`$.
 But $b=(p-p^t)\mathbf1$, so by the assumed range bound
-$$
+```math
  \|b\|^2=\sum_{i<j}(b_i-b_j)(p_{ij}-p_{ji})
  \le6\sum_{i<j}|p_{ij}-p_{ji}|\le6\mathbb E H .
-$$
+```
 This forces $p=p^t$, then $b=0$ and $\mathbb E H=V=0$. Thus the
 columns are deterministic, symmetric and regular. The count inequalities
 are all equalities by their total. These are precisely step 8.
@@ -1835,17 +1835,17 @@ Indeed a graph gives the columns of $S=I+2A-J$ since
 $S^2=49(I+J)$, with every count 14. Conversely write the words as
 $e_i+2Y_i-\mathbf1$ for binary columns $Y_i$ of sum 14 with zero at
 $i$. For $i\ne j$ put $n_{ij}=Y_i^tY_j$. Orthogonality gives
-$$
+```math
  41+2(Y_{ij}+Y_{ji})+4n_{ij}\equiv0\pmod7.
-$$
+```
 Thus the least counts for zero, one and two directed contacts are
 again 2, 5 and 1. Put $d=Y\mathbf1-14\mathbf1$ and count unilateral
 pairs by $H$. Summing over ordered pairs gives
-$99\cdot14\cdot13+\|d\|^2\ge99\cdot14\cdot13+7H$.
+$`99\cdot14\cdot13+\|d\|^2\ge99\cdot14\cdot13+7H`$.
 For deterministic choices,
-$$
+```math
  \|d\|^2=\sum_{i<j}(d_i-d_j)(Y_{ij}-Y_{ji})\le6H .
-$$
+```
 Hence $H=0$, $d=0$ and all the lower bounds hold with equality.
 The fractional argument above applies unchanged with 14 replacing
 12. The recovered graph joins $i$ to the fourteen positive coordinates
@@ -1874,10 +1874,10 @@ First take two copies of the 49 points of the affine plane over
 $\mathbb F_7$ and one extra point. Try to generate the words by
 simultaneous translations on the two copies. This fails already
 for one orbit. If $s,t$ are the sums on the two copies, then
-$$
+```math
  0=\sum_g (w,gw)=s^2+t^2+49w_\infty^2
  \quad\text{in }\mathbb F_7.
-$$
+```
 Since $-1$ is a nonsquare, $s=t=0$. Each required word sums to
 $14-84=-70$, so $w_\infty=0$. Thus the only possible zero is the
 extra point. This applies to any regular actions of the same group
@@ -1889,16 +1889,16 @@ other approaches.
 Use [a triangle and its three wings](exterior_squares.md#setting).
 There are 3 triangle vertices, 36 wing vertices and 60 exterior
 vertices. Denote the wings by $A,B,C$. Label each wing by the signs
-on the six axes $\{\infty\}\cup\mathbb F_5$. A wing vertex selects
+on the six axes $`\{\infty\}\cup\mathbb F_5`$. A wing vertex selects
 its triangle vertex, its mate in the wing, its identical label in
 each other wing and ten exterior vertices. In $A,B$ the mate reverses
 the sign. We start by prescribing just the triangle and $A,B$, so
 the matching inside $C$ is still free.
 
 For every $x\in\mathbb F_5$ put
-$$
+```math
  H=(\infty,x),\qquad L=(x+1,x-1),\qquad R=(x+2,x-2).
-$$
+```
 Each line of the table gives two exterior vertices, one with the
 displayed signs and one with all four signs reversed. The signed
 axes in a wing are exactly the wing vertices selecting this exterior
@@ -1961,10 +1961,10 @@ $\alpha_0\beta_0=-\alpha_1\beta_1$. Thus each sign pair occurs once.
 Let $V$ be the resulting 33 by 99 binary array, $I_S$ the same rows
 of the identity, and $B_S$ its 33 by 33 principal block. The checks
 give
-$$
+```math
  V\mathbf1=14\mathbf1,\qquad
  B_S=B_S^t,\qquad VV^t+B_S=12I+2J.
-$$
+```
 Consequently the rows of $I_S+2V-J$ are mutually orthogonal modulo
 seven. The diagnostic also checks that no two remaining sites have
 more than two common neighbours among these 33. These checks do
@@ -1982,22 +1982,22 @@ Let $Q_{ji}=\chi(i-j)$ for finite axes and
 $Q_{\infty i}=Q_{i\infty}=1$ for finite $i$, with $Q_{\infty\infty}=0$.
 For an exterior vertex $y$ use the two signed incidence vectors
 $a_y,b_y$ on all six axes. For each axis $j$, the vector
-$$
+```math
  ((Qa_y)_j,(Qb_y)_j)
-$$
+```
 is $\pm(1,2)$ if $A$ uses $j$, $\pm(2,-1)$ if $B$ uses $j$,
 and zero otherwise. To check this identity by multiplication,
 on the ordered pairs $H,L,R$ at center $x$ use $E=(1,1)$ and
 $D=(1,-1)$, with subscripts for the pair. Then
-$$
+```math
  QE_H=E_H+2E_L,\qquad QD_H=-D_H+2E_R,
-$$
-$$
+```
+```math
  QE_L=2E_H-E_L,\qquad QE_R=2D_H+E_R,
-$$
-$$
+```
+```math
  QD_L=D_L+2D_R,\qquad QD_R=2D_L-D_R .
-$$
+```
 These six equations follow from $\chi(\pm1)=1,\ \chi(\pm2)=-1$.
 
 Consider a vertex in $C$ labelled $j^\epsilon$ with mate $k^\eta$.
@@ -2026,10 +2026,10 @@ of each factor of a one-factorization of $K_6$, twice each. No
 relation between the signs on the two copies is assumed.
 
 Fix a wing and an axis $i$ there. For each other axis $j$, the pair
-$\{i,j\}$ occurs in two orders of the other wings, twice each.
+$`\{i,j\}`$ occurs in two orders of the other wings, twice each.
 Call the means of the signs at $i$ on the two respective pairs of
 copies $h_j,h'_j$. The four sign pairs at $i,j$ must occur once
-each. Thus $h'_j=-h_j$, with $h_j$ in $\{-1,0,1\}$.
+each. Thus $h'_j=-h_j$, with $h_j$ in $`\{-1,0,1\}`$.
 
 Form a five by five matrix $L$ whose column $j$ is zero at $j$,
 $+1$ on the other wing's first pair and $-1$ on its second pair,
@@ -2069,12 +2069,12 @@ before choosing a root. This gives another way to attempt the
 [whole code](#a-certificate-on-all-99-coordinates). All statements
 in this section are paper arguments.
 
-Let $L=\{x\in\mathbb Z^{99}:\sum x_i=0\}$, the root lattice
+Let $`L=\{x\in\mathbb Z^{99}:\sum x_i=0\}`$, the root lattice
 $A_{98}$ of determinant 99, as seen from the basis $e_i-e_{99}$.
 For a totally isotropic $W\subset L/7L$ put
-$$
+```math
  L_W=\{x\in L:\bar x\in W^\perp\}.
-$$
+```
 The centered restriction costs nothing for a certificate because
 all the specified words are centered modulo seven. The criterion
 is existence of such a $W$ for which $L_W=L_-\perp L_+$ as integral
@@ -2087,9 +2087,9 @@ that for $L_+$, and obtain the other projection by subtraction.
 At seven use $7L\subseteq L_W$ and that $P$ is integral there.
 At every other prime both determinants are units since the index
 of $L_W$ in $L$ is a power of seven. Consequently the two expressions
-$$
+```math
  A=3I+J/9-7P_-=7P_+-4I+2J/11
-$$
+```
 give both $9A$ and $11A$ integral. The resulting integral symmetric
 matrix has row sum 14, acts on the two subspaces by $-4$ and 3,
 and hence satisfies $A^2+A=12I+2J$. The diagonal minus the row
@@ -2116,33 +2116,33 @@ norm at least 98 unless zero.
 Suppose $Sx=0$, $\sum x_i=0$, and $X=\mathop{\mathrm{supp}}x$ has
 size $1\le t\le11$. Then $Ax=3x$ over $\mathbb F_7$. Write $d_i$
 for the degree of $i$ inside $X$, necessarily at least one.
-For $i\in X$ put $r_i=|\{j\in X:x_j=-x_i\}|$.
+For $i\in X$ put $`r_i=|\{j\in X:x_j=-x_i\}|`$.
 
 Every exterior neighbour of $i$ touches at least two points of $X$.
 If it touches exactly two, the second has coefficient $-x_i$.
 Thus at most $2r_i$ exterior neighbours touch exactly two, by the
 common-neighbour bound. The sum over exterior neighbours of the
 number of *other* contacts with $X$ is
-$$
+```math
  2(t-1)-d_i-\sum_{j\sim i,\ j\in X}(d_j-1).
-$$
+```
 Indeed count common neighbours with each other point of $X$ and
 subtract the internal contributions. The same sum is at least
 $2(14-d_i)-2r_i$. Rearranging gives
-$$
+```math
  2r_i\ge30-2t+\sum_{j\sim i,\ j\in X}(d_j-2).
-$$
+```
 In particular $2r_i\ge30-2t-\ell_i$, where $\ell_i$ counts
 neighbours of internal degree one.
 
-Group the nonzero coefficients into classes $\{a,-a\}$. In a
+Group the nonzero coefficients into classes $`\{a,-a\}`$. In a
 class of size $k$, the sum of $2r_i$ is $4k_+k_-\le k^2$.
 An internal leaf has its neighbour in a different class because
 the neighbour's coefficient is three times the leaf's coefficient.
 Thus the sum of $\ell_i$ in the class is at most $t-k$ and
-$$
+```math
  k^2\ge k(30-2t)-(t-k)\ge9k-11 .
-$$
+```
 If two or more classes occur, the smallest has size at most five.
 The displayed inequality is impossible for $2\le k\le5$ by
 concavity of $9k-11-k^2$ and the endpoints. A singleton requires
@@ -2152,7 +2152,7 @@ coefficients. The singleton, eight leaves and four opposites are
 disjoint, impossible.
 
 With just one class every internal degree is at least three, since
-one or two summands from $\{a,-a\}$ cannot give $\pm3a$ modulo
+one or two summands from $`\{a,-a\}`$ cannot give $\pm3a$ modulo
 seven. The full inequality now gives $2r_i\ge33-2t\ge11$.
 Summing would give $t^2\ge11t$, with strict inequality in the
 upper estimate $4k_+k_-\le t^2$ when $t=11$. This is impossible.
@@ -2161,9 +2161,9 @@ upper estimate $4k_+k_-\le t^2$ when $t=11$. This is impossible.
 
 Write $E=\mathbb F_7^9$ and $F=\mathbb F_7^{11}$. For totally
 isotropic $U\subset E$, $V\subset F$, consider
-$$
+```math
  W=(U\otimes F)+(U^\perp\otimes V).
-$$
+```
 The two summands are totally isotropic and orthogonal to each
 other. This realizes the first condition of the certificate at
 once, including dimension 49 if $\dim U=4,\ \dim V=5$.
@@ -2194,9 +2194,9 @@ $v_i\in V$. For two indices $i,j$ and ratio $r=u_j/u_i$, the
 vector $rw_i-w_j$ belongs to $V$ and has zero squared norm modulo
 seven. Let $d$ count disagreements between these two rows where
 neither sign is zero. Summing $d$ over all 99 words gives
-$$
+```math
  \sum d=11\cdot24=264.
-$$
+```
 Indeed for the two vertices at any one column the neighbourhoods
 differ in 24 other positions. This is $2(14-2)$ for a nonedge and
 $2(14-1-1)$ for an edge.
@@ -2205,7 +2205,7 @@ $2(14-1-1)$ for an edge.
   have $4(11-d)=0\bmod7$, so $d\ge4$. This exceeds the total
   budget. No two entries of $u$ are opposites.
 * If $r=2$, the 88 words with no zero in row $j$ have
-  $\|2w_i-w_j\|^2=11+8d$ over the integers, including when row
+  $`\|2w_i-w_j\|^2=11+8d`$ over the integers, including when row
   $i$ has a zero. Thus $d\ge3$ and $88\cdot3=264$. Every word
   with its zero in row $j$ must have $d=0$.
 
@@ -2220,7 +2220,7 @@ one of $3,4$. For $b_i=u_i-1$ one has $\sum b_i=0$ and
 $\sum b_i^2=5$ in $\mathbb F_7$, by isotropy and normalization.
 There are $k\le5$ nonzero deviations, which must take two
 different values since their sum vanishes. These values are
-$4$ and $c\in\{2,3\}$. Summing
+$4$ and $`c\in\{2,3\}`$. Summing
 $b_i^2=(4+c)b_i-4c$ on nonzero entries gives $4ck=2\bmod7$.
 For $c=3$ this requires $k=6\bmod7$, impossible. For $c=2$ it
 requires $k=2$, but $4+2\ne0\bmod7$.
@@ -2242,7 +2242,7 @@ that all codes are contained in a space of this form.
 ## Equiangular sign vectors
 
 This paper argument uses ordinary integer dot products. Let $M$ be the
-maximum size of a family of vectors in $\{-1,0,1\}^{99}$ each having
+maximum size of a family of vectors in $`\{-1,0,1\}^{99}`$ each having
 exactly one zero and with absolute dot product 49 between any two
 distinct members. There is no prescribed number of positive entries.
 The [locked existence problem](../lean/Conway99/MathlibStatement.lean)
@@ -2264,18 +2264,18 @@ the difference of the three signs is odd.
 
 For 99 members put the oriented vectors in the columns of $S$,
 ordered to have zero diagonal. Then
-$$
+```math
  S^tS=49(I+J).
-$$
+```
 Write $y=S\mathbf1$. Conjugating this identity by $S$ and using
 $S^ty=4900\mathbf1$ gives $SS^t=49I+yy^t/100$. Each row has
 squared norm 98, so $|y_i|=70$. Negate rows as needed to make all
 row sums $-70$. The column sums are then also $-70$. Write
 $S=I+2A-J$ for a binary hollow matrix $A$. Its row and column
 sums are 14. For $i\ne j$ the Gram equation gives
-$$
+```math
  A_{ij}+A_{ji}+2(A^tA)_{ij}=4.
-$$
+```
 Parity forces symmetry, then the common-neighbour counts follow.
 Conversely any graph gives the required columns by the
 [Seidel identity](#a-certificate-on-all-99-coordinates).
@@ -2289,9 +2289,9 @@ perpendicular to the columns with squared norm $49\cdot99$.
 Indeed the vector of signed maximal minors has squared norm
 $\det(X^tX)=7^{196}\cdot99$ by Cauchy–Binet, so divide it by $7^{97}$.
 The projection $X(X^tX)^{-1}X^t$ equals $I-gg^t/(49\cdot99)$. Thus
-$$
+```math
  99XX^t=99\cdot49 I+yy^t-gg^t.
-$$
+```
 The diagonal shows $g_i^2$ integral, hence $g_i$ integral.
 
 For $i\le98$ the row has 97 signs, so $y_i$ is odd, at most 97,
@@ -2303,10 +2303,10 @@ of 297 between 4 and 8. None exists. The odd divisors in the interval
 for $a$ are 27 and 33. Consequently $y_i$ is 69 or 71.
 
 Let $h$ count the rows among these 98 with sum 71. Since
-$\|y\|^2=49\cdot98\cdot99$, we obtain
-$$
+$`\|y\|^2=49\cdot98\cdot99`$, we obtain
+```math
  y_{99}^2=8820-280h.
-$$
+```
 Thus the squarefree integer 70 divides $y_{99}$. The last diagonal
 equation $y_{99}^2-g_{99}^2=4851$ and $y_{99}\le98$ give
 $y_{99}=70$, $h=14$. Choose $g_{99}=7$. The last column of the
@@ -2315,11 +2315,11 @@ the known squares this gives $g_i=-3$ for $y_i=69$ and $g_i=17$
 for $y_i=71$.
 
 It follows that
-$$
+```math
  z=(y-10g)/99
-$$
+```
 has entries $+1,-1,0$ respectively on the rows of sum $69,71,70$.
-Also $X^tz=49\mathbf1$ and $\|z\|^2=98$. This is the missing column.
+Also $X^tz=49\mathbf1$ and $`\|z\|^2=98`$. This is the missing column.
 The only other real solution with these dot products and norm is
 $(y+10g)/99$, whose last coordinate is $140/99$. Undoing the sign
 and coordinate choices gives a unique completing line.
@@ -2358,18 +2358,18 @@ $1+(98-t)c_t\ge0$.
 For completeness $c_{97-t}=c_t$ since the product of all signs is
 positive. Multiplying a product of $t$ signs by the total sign sum
 49 gives
-$$
+```math
  (97-t)c_{t+1}=49c_t-tc_{t-1}.
-$$
+```
 Starting at $c_0=1,c_1=49/97$, the ratio $c_{t+1}/c_t$ is at
 least $1/3$ through $t=6$, since $(49-3t)/(97-t)\ge1/3$ there.
 For $8\le t\le89$, Walsh Parseval applied to the uniform probability
 mass function on the weight-24 layer gives
-$$
+```math
  \binom{97}{t}c_t^2\le
  \sum_{j=0}^{97}\binom{97}{j}c_j^2
  =2^{97}/\binom{97}{24}.
-$$
+```
 Since $98^2 2^{97}<\binom{97}{8}\binom{97}{24}$, this gives
 $|c_t|<1/98$ on the middle interval. This verifies positivity
 and shows why this particular semidefinite bound cannot separate
@@ -2380,9 +2380,9 @@ realizability of 87 words remains undecided.
 
 **Paper argument, outside Lean.** Let $M$ be the maximum in
 [equiangular sign vectors](#equiangular-sign-vectors). Then
-$$
+```math
  M\le 87\quad\text{or}\quad M=99.
-$$
+```
 In the second case a Conway graph exists. More precisely, every
 family of 88 such lines extends uniquely to 99. The argument proves existence
 of a completion from the stated partial data. It assumes no initial
@@ -2394,29 +2394,29 @@ Orient all dot products to be positive as before. Order the holes
 first and put the columns in a $99$ by $88$ matrix $X$. Change row
 signs so that $y=X\mathbf1\ge0$. Since $X^t X=49(I+J)$, the orthogonal
 projection onto the column space is
-$$
+```math
  (XX^t-yy^t/89)/49 .
-$$
+```
 Its diagonal is at most one. On the first 88 rows $y_i$ is odd with
 $y_i^2\ge89(87-49)$, hence at least 59 in value. On the others it is
 even with $y_i^2\ge89(88-49)$, hence at least 60. Each row has at most
 14 negative entries. Put $T=\sum y_i$. By Cauchy–Schwarz
-$$
+```math
  T^2\le99\cdot49\cdot88\cdot89 <6164^2.
-$$
+```
 In column $j$ let $b_j$ count the negative signs. Since
 $X^ty=49\cdot89\mathbf1$,
-$$
+```math
  59(1+2b_j)\le y_j+2\sum_{X_{ij}=-1}y_i=T-4361<1803.
-$$
+```
 Thus $b_j\le14$. Also $T=70\cdot88+2\sum(14-b_j)$, so there is at most
 one unit of total deficiency.
 
 Write $B$ for the negative-entry indicator. For distinct columns
 $i,j$ the 97 common signs disagree 24 times. Consequently
-$$
+```math
  b_i+b_j-B_{ij}-B_{ji}-2(B^tB)_{ij}=24.
-$$
+```
 If one column had weight 13, it would have exactly one directed
 contact with each of the 87 others. Its row and column together have
 at most 27 contacts. Hence all weights are 14, and the same equation
@@ -2427,10 +2427,10 @@ forces $B_{ij}=B_{ji}$ for all prescribed indices.
 For $j\le88$ put $r_j=e_j+2B_j$ with $B_j$ the column of $B$.
 These vectors have sum of coordinates 29, and their Gram matrix is
 $49I+8J$ since $X_j=\mathbf1-r_j$. On $\mathbf1^\perp$ prescribe
-$$
+```math
  u_j=e_j-\mathbf1/99\longmapsto
  w_j=(r_j-29\mathbf1/99)/7 .
-$$
+```
 The two Gram matrices agree and $u_i^tw_j=u_j^tw_i$. The spans of
 $u_j+w_j$ and $u_j-w_j$ are therefore perpendicular. Act by $-1$ on
 the latter span and by $+1$ on its orthogonal complement in
@@ -2441,15 +2441,15 @@ and inverting its Gram matrix.
 Let $R$ be seven times the involution there and act by 29 on the
 constants. Then $A=(R-I)/2$ is rational and symmetric, agrees with
 the 88 columns of $B$ and satisfies
-$$
+```math
  A\mathbf1=14\mathbf1,\qquad A^2+A=12I+2J .
-$$
+```
 The trace is divisible by seven because the remaining 98 eigenvalues
 are 3 or $-4$ and $14+98\cdot3=308$. Every integral row is binary
 and hollow, by the identity
-$$
+```math
  A_{ii}^2+\sum_{j\ne i} A_{ij}(A_{ij}-1)=0 .
-$$
+```
 It remains to show that a matrix with these properties and at most
 11 nonintegral rows admits an integral completion preserving all its
 integral rows. We allow a change to the nonintegral block.
@@ -2457,28 +2457,28 @@ integral rows. We allow a change to the nonintegral block.
 ### Counts on the nonintegral block
 
 Suppose there are $s>0$ nonintegral rows. Order them last and write
-$$
+```math
  A=\begin{pmatrix} C&D\\ D^t&F\end{pmatrix},
  \qquad G=F+I/2,\qquad d=F\mathbf1,\qquad a=D\mathbf1 .
-$$
+```
 All entries of $C,D$ are binary and $C$ is hollow. We have
-$$
+```math
  D^t\mathbf1=14\mathbf1-d,\quad
  D^tD=\tfrac{49}4 I+2J-G^2,\quad
  DF=2J-(C+I)D .
-$$
+```
 In particular $d_i$ is integral and nonnegative since
-$\|G_i\|^2=d_i+1/4$. The sum of the $d_i$ is even by the degree
+$`\|G_i\|^2=d_i+1/4`$. The sum of the $d_i$ is even by the degree
 equations on $C$. Both $F^2+F$ and $DF$ are integral.
 
 Let $v_i$ denote row $i$ of $F$ modulo $\mathbb Z^s$, a nonzero
 element of $(\mathbb Q/\mathbb Z)^s$. Their sum is zero. Each row
 of $D$ selects a zero-sum subfamily, so no $a_j$ is one. Summing
 the displayed Gram equation gives
-$$
+```math
  L:=\sum_j a_j(a_j-2)=s(2s-16)-\sum_i d_i(d_i-1).
  \tag{1}
-$$
+```
 In particular $8\le s\le11$. Partition the indices by equality of
 $v_i$ up to sign. For any union $U$ of classes, a row of $D$
 meeting $U$ exactly once must have size at least three. In fact
@@ -2487,11 +2487,11 @@ this holds for any $U$ with no opposite pair across its cut.
 Put $k=|U|$, $b=\sum_{i\in U}d_i$ and let $\sigma$ count such rows.
 For $z=D\mathbf1_U$, the pointwise bound
 $[z_j=1]\ge2z_j-z_j^2$ gives
-$$
+```math
  \sigma\ge (63/4-2k)k-2b+\|G\mathbf1_U\|^2
  \ge (63/4-2k)k-2b+(b+k/2)^2/s .
  \tag{2}
-$$
+```
 The last step uses $G\mathbf1=d+\mathbf1/2$. In particular
 $\sigma\ge(67/4-2k)k-s$ by completing the square.
 
@@ -2515,11 +2515,11 @@ Here are the consequences of (1) and (2) for the classes.
   $8(14-d_i)+d_i(d_i-1)\le66$, impossible.
 * If two indices $i,j$ lie outside, $s=11$. Apply (2) to this pair.
   With $b=d_i+d_j$,
-  $$
+  ```math
   66\ge3\sigma+d_i(d_i-1)+d_j(d_j-1)
   \ge 141/2-7b+3(b+1)^2/11+d_i^2+d_j^2.
   \tag{3}
-  $$
+  ```
   The last expression is at least $974/17>56$, using $d_i^2+d_j^2\ge b^2/2$
   and completing the square. Thus at most one of the $\sigma$
   rows has size four or larger, since each costs at least five
@@ -2541,17 +2541,17 @@ just proved shows that each exceptional row represents $2v$ or
 $-2v$. Thus $v_i=x_i v$ where $x_i=\pm1$ in the large class,
 $x_i=\pm2$ elsewhere. Choose the sign so some $x_i=1$.
 By symmetry, with $\alpha=F_{ii}\bmod1$ at such an index,
-$$
+```math
  F=K+\alpha xx^t,\qquad K\text{ integral and symmetric}.
-$$
+```
 Indeed $F_{ji}\equiv x_j F_{ii}$ and $F_{j\ell}\equiv x_j F_{i\ell}$.
 Write $q>1$ for the reduced denominator of $\alpha$. Set $n=x^tx$.
 The sum condition and the integrality of $F^2+F$ yield
-$$
+```math
  q\mid\mathbf1^t x,\qquad q\mid n,\qquad
  2x_i(Gx)_i\equiv n\alpha\pmod q\quad (|x_i|=1).
  \tag{4}
-$$
+```
 In fact the diagonal of $F^2+F$ at a unit position, modulo integers,
 is $\alpha(2x_i(Kx)_i+1+n\alpha)$. Writing $\alpha=p/q$ in lowest
 terms and multiplying by $q^2$ gives $q\mid n$. Substitution gives
@@ -2611,9 +2611,9 @@ If $q=2$, all entries of $F$ are half integers with fractional
 part $1/2$. Expanding $F^2+F$ with $F=H+J/2$ and $H$ integral shows
 that all $d_i$ have the same parity. Indeed $(HJ+JH)/2$ is integral,
 since $(10/4+1/2)J$ is integral. Also
-$$
+```math
  d_i=2+G_{ii}^2+2h_i
-$$
+```
 for some nonnegative integer $h_i$, since each of the nine other
 squares is $1/4$ plus an even integer. If all $d_i$ were odd, (1)
 would require $60\le40$. Hence they are even and $G_{ii}$ is even.
@@ -2636,25 +2636,25 @@ and divisible by five, so it vanishes. Hence $r=2$ if positive.
 To exclude $r=2$, put $z_i=2x_i(Gx)_i$. These are odd integers,
 all congruent modulo ten by (4) and parity. Orthogonal projection
 of row $i$ of $G$ onto the perpendicular vectors $\mathbf1,x$ gives
-$$
+```math
  z_i^2\le4\big(10(d_i+1/4)-(d_i+1/2)^2\big)\le90.
-$$
+```
 Since $x^tG^2 x=490/4-25r$, we would have $\sum z_i^2=290$.
 Up to an overall sign, a common odd residue with $|z_i|\le9$
-allows only $\{1,-9\}$, $\{3,-7\}$ or $\{5,-5\}$. The first
+allows only $`\{1,-9\}`$, $`\{3,-7\}`$ or $`\{5,-5\}`$. The first
 would require $80\mid(290-10)$ and the last gives 250. Thus
 there must be five 3s and five $-7$s, up to sign. Their sum
 is divisible by four. Yet
-$$
+```math
  \sum z_i=2x^tFx+10\equiv2\pmod4 .
-$$
+```
 Indeed $x^tKx\equiv\mathbf1^tK\mathbf1=\sum d_i\bmod2$ and
 $100\alpha$ is even. This excludes $r=2$.
 
 We now have $Dx=0$, so $2Gx=\varepsilon7x$ as above. Replace
-$$
+```math
  F\quad\text{by}\quad F'=F-\varepsilon7xx^t/10 .
-$$
+```
 This reverses the sign of $G$ on $\mathbb R x$ and preserves $G^2$,
 $DF$ and $d$. Thus the full symmetric matrix still satisfies both
 graph equations and has trace divisible by seven. By (4),
@@ -2709,9 +2709,9 @@ For comparison, one can ask for an integral matrix $R$ with
 $R^tR=49I+8J$ of order 99 whose reduction modulo two is a permutation
 matrix. These conditions alone suffice for a graph. To see this,
 let $y=R\mathbf1$. Then
-$$
+```math
  RR^t=49I+8yy^t/29^2,\qquad \|y\|^2=99\cdot29^2.
-$$
+```
 The diagonal implies $29\mid y_i$ and parity makes every $y_i$ odd.
 Thus every $|y_i|=29$. Normalize row signs and permute rows to give
 $y=29\mathbf1$ and $R\equiv I\bmod2$. The column sums are 29 by
@@ -2750,27 +2750,27 @@ of $i$ of degree one in $X$. Call an index of $X$ ordinary if its
 coefficient is one, and let $u$ count ordinary indices. Every exterior
 vertex sees coefficients summing to one. Thus it has at least one
 contact, and a single contact is ordinary. There are at least
-$$
+```math
  2(99-t)-14t+\sum_{i\in X}d_i=198-16t+\sum_{i\in X}d_i
  \tag{5}
-$$
+```
 single contacts. This is at most $14u$, so $u\ge2$.
 
-For a nonordinary index $i$ put $r_i=|\{j\in X:x_j=1-x_i,\ j\ne i\}|$.
+For a nonordinary index $i$ put $`r_i=|\{j\in X:x_j=1-x_i,\ j\ne i\}|`$.
 An exterior neighbour of $i$ has at least two contacts and for
 exactly two contacts the other coefficient is $1-x_i$. The same
 count as in [the centered estimate](#a-restriction-on-the-dual-code)
 therefore gives
-$$
+```math
  2r_i\ge30-2t+\sum_{j\sim i,\ j\in X}(d_j-2)
        \ge8-l_i .
  \tag{6}
-$$
+```
 A degree-one vertex with coefficient $a$ has neighbour of coefficient
 $1+3a$. In particular ordinary leaves are attached only to coefficient
 four.
 
-Consider a class $\{a,1-a\}$ of nonordinary coefficients with
+Consider a class $`\{a,1-a\}`$ of nonordinary coefficients with
 $a\ne4$, of total size $k>0$. Its two sides are distinct. All leaves
 attached to it are nonordinary, so summing (6) gives
 $k^2\ge8k-(t-u)\ge8k-9$. This excludes $2\le k\le6$ by concavity.
@@ -2816,10 +2816,10 @@ its indicator satisfies $Ax=3x+\mathbf1$ over the integers.
 The [earlier estimate](#a-restriction-on-the-dual-code) leaves only
 $t=12$. Now $Ax=3x$ in the field. For $r_i$ counting coefficients
 opposite to $x_i$, the same argument gives
-$$
+```math
  2r_i\ge6+\sum_{j\sim i,\ j\in X}(d_j-2)\ge6-l_i.
  \tag{7}
-$$
+```
 There are no isolated vertices. A leaf has neighbour of coefficient
 three times its own. Its own number of opposite coefficients is at
 least $(4+d_j)/2$ when the neighbour is $j$.
@@ -2910,11 +2910,11 @@ possible nonzero classes up to sign. If all three occur at least
 four times, their sizes are $4,4,5$. Four of each already contribute
 $4(1+4+9)=0$ modulo seven, and the extra square cannot vanish.
 Choose a smallest class, allowing empty classes, and scale it to
-$\{\pm3\}$. Let $k\le3$ be its size and $a,b$ the sizes for
-$\{\pm1\},\{\pm2\}$. Isotropy gives
-$$
+$`\{\pm3\}`$. Let $k\le3$ be its size and $a,b$ the sizes for
+$`\{\pm1\},\{\pm2\}`$. Isotropy gives
+```math
  a+b=13-k,\qquad 3b\equiv1-k\pmod7 .
-$$
+```
 Leaves attached to coefficients $\pm3$ have coefficients $\pm1$,
 respectively.
 
@@ -2929,7 +2929,7 @@ exterior coordinates, impossible.
 
 If $k=2$, the two centres together need at least four leaves, so
 $b\le7$ and the congruence gives $b=2$. Those two indices in turn
-need four leaves of class $\{\pm3\}$, impossible.
+need four leaves of class $`\{\pm3\}`$, impossible.
 
 If $k=3$, at least two of one sign need two leaves each, so $b=4$
 and $a=6$. All three centres cannot have the same sign since each
@@ -2955,9 +2955,9 @@ over the integers, with squared norm 28.
 
 Since $Sz=0$ modulo seven and $z$ is centered, the two orthogonal
 eigencomponents
-$$
+```math
  u=(A+4I)z/7,\qquad v=(3I-A)z/7
-$$
+```
 are integral and have eigenvalues 3 and $-4$, respectively.
 If $z=u$, each of the three positive twos must see positive mass
 at least six among the available seven. This requires the other two
@@ -2970,19 +2970,19 @@ Suppose both components are nonzero. The
 [positive support bound](../lean/Conway99/SquareSyzygyPositiveDistance.lean#L41)
 gives $|\mathop{\mathrm{supp}}u|\ge12$. For clarity, at a positive
 maximum $u_i$ with $P$ its positive set,
-$$
+```math
  9u_i\le3\sum_{j\sim i,\ j\in P}u_j
  \le u_i\sum_{j\sim i,\ j\in P}|N(j)\cap P|\le2(|P|-1)u_i .
-$$
+```
 The last inequality combines the contribution from $i$ and its
 positive neighbours, using one common neighbour on an edge. Apply
 this also to $-u$. For $v$ the [negative eigenvector estimate](archive/earlier_results.md#eigenvectors-and-lattices)
-gives $\|v\|^2\ge14$ and, with $h=\sum v_i^+$,
-$\|v\|^2\le h^2-5h$, by adding the two inequalities of Step 56.
-The norms are even and sum to 28. Thus $\|u\|^2\le14$ and
-$\|v\|^2\le16$. Both vectors have only entries $0,\pm1$. A larger
+gives $`\|v\|^2\ge14`$ and, with $h=\sum v_i^+$,
+$`\|v\|^2\le h^2-5h`$, by adding the two inequalities of Step 56.
+The norms are even and sum to 28. Thus $`\|u\|^2\le14`$ and
+$`\|v\|^2\le16`$. Both vectors have only entries $0,\pm1$. A larger
 magnitude in $u$ would cost at least $12+3$. For $v$ it would give
-$2h\le\|v\|^2-2\le14$, hence $\|v\|^2\le14$ and then $2h\le12$,
+$`2h\le\|v\|^2-2\le14`$, hence $`\|v\|^2\le14`$ and then $2h\le12$,
 a contradiction. The supports overlap in exactly ten vertices since
 their symmetric difference consists of the eight odd entries of $z$.
 
@@ -2990,9 +2990,9 @@ Both sign sets of $v$ are independent. Indeed each has size
 $h=7$ or 8. Write $e_+,e_-$ for their internal edge counts and
 $p_j$ for the number of positive neighbours. The adjacency equation
 gives
-$$
+```math
  2h(h-1)-2e_+=\sum_j p_j(p_j-1)\ge12h+16e_- .
-$$
+```
 For the inequality, on a negative vertex with $b$ negative neighbours
 use $p_j=4+b$ and $(4+b)(3+b)\ge12+8b$. Interchanging signs gives
 $18(e_++e_-)\le4h(h-7)\le32$. The two counts agree by counting
@@ -3000,7 +3000,7 @@ cross edges from both sides, hence vanish. When $h=7$ equality
 also implies that every exterior vertex sees at most one member of
 each sign set of $v$.
 
-If $\|u\|^2=12$ then its sign sets are prisms by the centered
+If $`\|u\|^2=12`$ then its sign sets are prisms by the centered
 classification. Each meets an independent set in at most two
 vertices. The total overlap is at most eight, impossible.
 

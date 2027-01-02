@@ -1,6 +1,6 @@
 # Simultaneous crossings on a weighted basis
 
-Let $G$ have parameters $(99,14,1,2)$. Give the triangles arbitrary orderings. Fix any [binary triangle basis](binary_bases.md) $U$ and any sign set $s$. Write $D=[B_L]_{L\in U}$ for the paired differences and $E$ for the rational $3$-eigenspace. Use $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and
+Let $G$ have parameters $(99,14,1,2)$. Give the triangles arbitrary orderings. Fix any [binary triangle basis](binary_bases.md) $U$ and any sign set $s$. Write $D=[B_L]_{L\in U}$ for the paired differences and $E$ for the rational $3$-eigenspace. Use $`J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)`$ and
 ```math
  M(t)=\sum_{L\in U} B_L J B_L^\top + t\, W_{\mathrm{out}},
  \qquad W_{\mathrm{out}}=\sum_{L\notin U} (-1)^{[L\in s]} B_L J B_L^\top .
