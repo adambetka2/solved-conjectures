@@ -1,5 +1,7 @@
 module
 
+public import Digitization.Capacity.RegisterGrowth
+public import Digitization.Capacity.TraceTests
 public import Digitization.MultiLinkForm
 public import Digitization.GaugeGround
 public import Digitization.AgmonWeight
@@ -10,3 +12,9 @@ public import Digitization.AlmostCommuting
 public import Digitization.GaugeCoordinates
 public import Digitization.BoundaryPacking
 public import Digitization.ChargedMatter
+public import Digitization.CoreEquivalence
+public import Digitization.ConcreteShellSystem
+public import Digitization.OperatorLiebRobinson
+public import Digitization.HiggsTail
+public import Digitization.TermPrediction
+public import Digitization.GalerkinLocality
