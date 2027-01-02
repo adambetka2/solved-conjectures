@@ -30,7 +30,7 @@ The sum on the left counts each edge twice. In the elimination, $2d^t X A d=-d^t
 * [triple_balance](../../lean/Conway99/EdgeProducts.lean) gives $\sum_x\sum_{y\sim x}X_{xy}Y_{xy}Z_{xy}=0$ for any three edge-kernel weights. The three may coincide. This follows by polarization.
 * [cubic_matrix](../../lean/Conway99/EdgeProducts.lean) gives
 $$
- L(X^{\circ 3})+3(X^{\circ 2}X+XX^{\circ 2})=8\operatorname{diag}(u).
+ L(X^{\circ 3})+3(X^{\circ 2}X+XX^{\circ 2})=8\mathop{\mathrm{diag}}(u).
 $$
 Here $L(Y)=AY+YA+Y$. The two paths between distinct nonneighbors cancel in the cubic identity. The paths returning to their starting vertex give the diagonal term.
 

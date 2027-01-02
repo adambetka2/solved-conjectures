@@ -42,7 +42,7 @@ All are nonnegative integers with sum 2079, so these counts do not exclude a ker
 
 **Conjecture.** On thin weights $h\ge-\tfrac d2$ for $d\ge6$.
 
-For $d=14$ this says $h\ge-7$, far from the value $-11$ needed by the edge kernel. It would give $k=0$ and $m\ge298$. In matrix form it reads $\operatorname{tr}(AXAX)\ge-(\tfrac d2+1)\operatorname{tr}X^2$ for the matrix $X$ of a thin weight.
+For $d=14$ this says $h\ge-7$, far from the value $-11$ needed by the edge kernel. It would give $k=0$ and $m\ge298$. In matrix form it reads $\mathop{\mathrm{tr}}(AXAX)\ge-(\tfrac d2+1)\mathop{\mathrm{tr}}X^2$ for the matrix $X$ of a thin weight.
 
 | Graph | $d$ | Least $h$ on thin weights | $-d/2$ | Edge kernel |
 | --- | --- | --- | --- | --- |

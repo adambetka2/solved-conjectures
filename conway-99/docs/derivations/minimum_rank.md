@@ -6,7 +6,7 @@ Paper calculations from 30 December 2026. Equation labels refer to the full sequ
 
 ## Classification at rank two
 
-**Theorem on paper.** Over $\mathbb C$, the nonzero elements of $M$ with $\operatorname{rank}(P_F X P_E)\le2$ are exactly the nonzero scalar multiples of single triangle rotations. In particular every representative of a nonzero class modulo rotations has block rank at least **three**. The remaining interval up to rank 29 in the real witness test is substantial.
+**Theorem on paper.** Over $\mathbb C$, the nonzero elements of $M$ with $\mathop{\mathrm{rank}}(P_F X P_E)\le2$ are exactly the nonzero scalar multiples of single triangle rotations. In particular every representative of a nonzero class modulo rotations has block rank at least **three**. The remaining interval up to rank 29 in the real witness test is substantial.
 
 In fact the classification holds in the [larger space](restricted_periods.md#a-test-for-the-lower-bound-at-the-same-triangle)
 $$
@@ -27,7 +27,7 @@ $$
 $$
 We can arrange that $q,s\in F$. Indeed all matrices $\sum_x e_x' Z_x$ for $e'\in E$ form a linear subspace on which the determinant vanishes by $P_E X P_E=0$. Such a subspace has a common left or right null direction. Fix a rank-one member. Every other nonzero member shares either its column direction or its row direction, since their sum is singular. Two members sharing only different directions with the fixed one would have nonsingular sum. This proves the assertion, including the trivial subspace. By transposing if necessary and applying a change on the left of determinant one, make the bottom row vanish throughout that subspace. Centering now puts both bottom functions in $F$.
 
-For $M$ one can take $p,r\in E$ as well, by factoring the mixed block. Then $\sum_{y\sim x}Z_y=D_*Z_x$ with $D_*=\operatorname{diag}(3,-4)$. In the proof for $\mathcal B$ only the bottom-row equation is available.
+For $M$ one can take $p,r\in E$ as well, by factoring the mixed block. Then $\sum_{y\sim x}Z_y=D_*Z_x$ with $D_*=\mathop{\mathrm{diag}}(3,-4)$. In the proof for $\mathcal B$ only the bottom-row equation is available.
 
 Write $S=\{x:Z_x\ne0\}$. Factor the nonzero matrices as $Z_x=t_x a_i b_j^t$ for $x$ in a cell $C_{ij}$. Here $a_i,b_j$ are fixed representatives of the two projective coordinates, with distinct directions within each list, and $t_x\ne0$. Let $a,b$ count the directions in the two lists. Both are at least two. The four independent vertex functions in the entries of $Z$ would otherwise be dependent.
 
@@ -66,8 +66,8 @@ $$
  \begin{split}
  R_{ij}&=2(v_i h_j-1)-(v-v_i)(v_i-1)-(h-h_j)(h_j-1)\\
  &=\sum_{y\sim_W x}w(y)
-   +\sum_{z\sim x,\ z\notin S}\big(|N(z)\cap C_{ij}|-1\big)\ \ge0. \tag{R2}
- \end{split}
+   +\sum_{z\sim x,\ z\notin S}\big(|N(z)\cap C_{ij}|-1\big)\ \ge0.
+ \end{split}\tag{R2}
 $$
 Indeed their count is $2(v_i h_j-1)-w(x)$. Vertical and horizontal paths give the subtracted products, while internal paths give $\sum_{y\sim_W x}(w(y)-1)$. In particular $R_{ij}=0$ forbids internal edges in the cell.
 
@@ -195,7 +195,7 @@ The same isolation holds at the ordinary rank-four points of $\mathcal B$. We re
 
 **Support of a lift.** For $X\in\mathcal B$, let $S$ be the set of its nonzero columns. Then
 $$
- 2\dim\big(\operatorname{im} X\cap F\big)\ \ge\ \operatorname{rank}X .
+ 2\dim\big(\mathop{\mathrm{im}} X\cap F\big)\ \ge\ \mathop{\mathrm{rank}}X .
 $$
 Indeed $X E\subseteq F$, and its dimension equals the rank of $P_E X$ by transposition. Since $X$ is centered the kernel of $P_E$ on the image of $X$ is precisely the intersection on the left. Consequently, unless $X$ is zero or a single rotation, at least **three independent** $-4$-eigenvectors are supported on $S$. This uses the new rank-four exclusion. It does not require the image of $X$ to be invariant under adjacency.
 

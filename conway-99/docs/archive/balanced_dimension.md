@@ -30,17 +30,17 @@ The domain should have dimension at least 1684, since the close restriction of a
 
 Use $b=\dim\mathrm{balancedSpace}$, $k=\dim\mathrm{edgeKernel}$ and $s=\dim\mathrm{silent}$. Here $s$ counts skew edge matrices whose commutator with adjacency vanishes on all distinct nonedges. Use $D$ for the space of opposite signs, $Z$ for symmetric matrices supported on the diagonal and edges, $R=\ker L$ on symmetric matrices and $m=\dim(D\cap R)$. All the statements below hold for every graph with the locked parameters.
 
-The [contact partition](../../lean/Conway99/BalancedContact.lean) gives $b+\operatorname{rank} U=1386+s$, where $U$ is the reduced operator of [square correspondences](square_correspondence.md). For $T=PLP$ on $D$ it also gives $b+693-s=\dim\ker T+98$. To see the correction of 98, the difference between $T$ and $U$ on $D$ comes from functions on the vertices modulo constants. On these functions the action is $(14I-A)/2$, invertible on the complement of the constants.
+The [contact partition](../../lean/Conway99/BalancedContact.lean) gives $b+\mathop{\mathrm{rank}} U=1386+s$, where $U$ is the reduced operator of [square correspondences](square_correspondence.md). For $T=PLP$ on $D$ it also gives $b+693-s=\dim\ker T+98$. To see the correction of 98, the difference between $T$ and $U$ on $D$ comes from functions on the vertices modulo constants. On these functions the action is $(14I-A)/2$, invertible on the complement of the constants.
 
 Define the orthogonal complement inside symmetric matrices
 $$
 C=(D+Z+R)^\perp.
 $$
-The [dual characterization](../../lean/Conway99/BalancedDual.lean) identifies $C$ with symmetric matrices supported on distinct nonedges, equal on the diagonals of every square and commuting with $A$. The nontrivial point is commutation. The commutator $K=[A,X]$ of $X\in C$ vanishes on edges by pairing against commutators of skew edge matrices. Add a skew matrix $W$ supported on edges to make $K+W$ have zero row sums. Then $[A,K+W]\in R$. Pairing with $X$ gives $\operatorname{tr}K^2=0$, so $K=0$.
+The [dual characterization](../../lean/Conway99/BalancedDual.lean) identifies $C$ with symmetric matrices supported on distinct nonedges, equal on the diagonals of every square and commuting with $A$. The nontrivial point is commutation. The commutator $K=[A,X]$ of $X\in C$ vanishes on edges by pairing against commutators of skew edge matrices. Add a skew matrix $W$ supported on edges to make $K+W$ have zero row sums. Then $[A,K+W]\in R$. Pairing with $X$ gives $\mathop{\mathrm{tr}}K^2=0$, so $K=0$.
 
 The [edge calculation](../../lean/Conway99/BalancedMargins.lean) gives $\dim C=m+67$. It counts 595 dimensions of circulating skew edge matrices. The restriction of their commutator to the diagonal and edges has a 231-dimensional kernel, with one cyclic weight per triangle. Its image has dimension 364 and consists of the symmetric edge weights with zero row and triangle sums.
 
-Let $C_0$ be the radical of $(X,Y)\mapsto\operatorname{tr}(L(X)Y)$ on $C$. The [image theorem](../../lean/Conway99/BalancedRadical.lean) gives $L(\ker T)=C_0$. On centered symmetric matrices $L^2X=49X-[A,[A,X]]$. For the reverse inclusion write $L(X)=D'+Z'+R'$ in $D+Z+R$ for $X\in C_0$. The close term $Z'$ is the restriction of $[A,W]$ for a circulating skew edge matrix $W$. Replacing $Z'$ by $-\partial W$ therefore leaves the result of applying $L$ unchanged. Division by 49 gives a preimage. Its ambiguity has dimension $m$. In particular `balanced_radical_identity` and `balanced_radical_threshold` give
+Let $C_0$ be the radical of $(X,Y)\mapsto\mathop{\mathrm{tr}}(L(X)Y)$ on $C$. The [image theorem](../../lean/Conway99/BalancedRadical.lean) gives $L(\ker T)=C_0$. On centered symmetric matrices $L^2X=49X-[A,[A,X]]$. For the reverse inclusion write $L(X)=D'+Z'+R'$ in $D+Z+R$ for $X\in C_0$. The close term $Z'$ is the restriction of $[A,W]$ for a circulating skew edge matrix $W$. Replacing $Z'$ by $-\partial W$ therefore leaves the result of applying $L$ unchanged. Division by 49 gives a preimage. Its ambiguity has dimension $m$. In particular `balanced_radical_identity` and `balanced_radical_threshold` give
 $$
 b+662=\dim C+\dim C_0+s,
 \qquad
@@ -78,15 +78,15 @@ lake env leanchecker-paranoid --from-export "$export_path"
 
 ## Negative eigenspace test
 
-Next use all symmetric rational $X$ with $AX=-4X$, $\operatorname{tr}X=0$ and $X_{xy}=X_{uv}$ on opposite diagonals. There is no restriction on the entries at edges. Under the same unrestricted graph assumption, test whether this space meets $L(Z)+\mathbb QJ$ only at zero, then whether its dimension reaches 57. This would give $b\ge100$ using the present edge bound. [Davis and Codex](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/conway-99-transport/PROOF.md) require sparse support of the commuting matrix itself. Here the proposed intersection argument treats a sparse preimage under $L$. The method compares triangle sums of this preimage with the diagonal of its image.
+Next use all symmetric rational $X$ with $AX=-4X$, $\mathop{\mathrm{tr}}X=0$ and $X_{xy}=X_{uv}$ on opposite diagonals. There is no restriction on the entries at edges. Under the same unrestricted graph assumption, test whether this space meets $L(Z)+\mathbb QJ$ only at zero, then whether its dimension reaches 57. This would give $b\ge100$ using the present edge bound. [Davis and Codex](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/conway-99-transport/PROOF.md) require sparse support of the commuting matrix itself. Here the proposed intersection argument treats a sparse preimage under $L$. The method compares triangle sums of this preimage with the diagonal of its image.
 
 For the [triangle identity](../../lean/Conway99/BalancedTriangles.lean), take $Y\in Z$ centered and $X=L(Y)$. Set $w_T=Y_{ij}+Y_{jk}+Y_{ki}$ and $d_T=Y_{ii}+Y_{jj}+Y_{kk}$ for a triangle $T=ijk$. If $(XA)_{ii}=-4X_{ii}$ for all $i$, then
 $$
-\operatorname{tr}(YX)=\sum_T\big(w_T^2+(w_T+d_T)^2\big).
+\mathop{\mathrm{tr}}(YX)=\sum_T\big(w_T^2+(w_T+d_T)^2\big).
 $$
 The sum in `triangle_squares` runs over ordered edges, counting each triangle six times. Indeed $X_{ii}=-Y_{ii}$ and $X_{ij}=w_T+Y_{ii}+Y_{jj}$ on edges. Write $a_i=Y_{ii}$. Expanding the trace gives $2\sum_T w_T^2-3\sum_i a_i^2$. The diagonal equation gives $2\sum_{T\ni i}w_T=-10a_i-(Aa)_i$. Multiply by $a_i$ and sum, then use $\sum_T d_T^2=7\sum_i a_i^2+a^tAa$. This gives the identity.
 
-If $XA=-4X$, then $L(X)=-7X$, and $X$ and its preimage $Y$ are centered. Hence $\operatorname{tr}(X^2)=-7\operatorname{tr}(YX)\le0$. Symmetry gives $X=0$, as in `negative_shift_zero`. For a trace-free $X=L(Y)+cJ$ with $XA=-4X$, testing against $I,A,J$ first gives $c=0$.
+If $XA=-4X$, then $L(X)=-7X$, and $X$ and its preimage $Y$ are centered. Hence $\mathop{\mathrm{tr}}(X^2)=-7\mathop{\mathrm{tr}}(YX)\le0$. Symmetry gives $X=0$, as in `negative_shift_zero`. For a trace-free $X=L(Y)+cJ$ with $XA=-4X$, testing against $I,A,J$ first gives $c=0$.
 
 Write $n$ for the dimension of the [trace-free negative forms](../../lean/Conway99/BalancedNegative.lean) with equal diagonals on every square. They are perpendicular to $D+R$. The identity shows that their intersection with the old tests vanishes, whence `negative_balance` gives
 $$
@@ -96,13 +96,13 @@ On all symmetric forms with $XA=-4X$, let $p$ be the rank of $P$. The [projectio
 
 The eight additional theorems in `BalancedTriangles`, `BalancedNegative` and `BalancedForms` passed a fresh statement review. Their joint replay with the preceding 25 theorems passed with the same three axioms. To include them, use `Conway99.BalancedForms` as the build, import and export module and append `,Triangles,Negative,Forms` to the brace expansion in the commands above.
 
-The next test over the same field and graph hypothesis concerns vertex functions $f$. Let $F$ be projection onto the negative eigenspace. Compute $P(F\operatorname{diag}(f)F)$ and decide whether any of these matrices give a nonzero trace-free negative test. This uses the vertex action in [square correspondences](square_correspondence.md) and the [Davis and Codex negative projection](https://github.com/1337isnot1337/conway-99/blob/main/research/eigenlattices/square_certificate.md). Their principal-minor condition concerns the projection itself.
+The next test over the same field and graph hypothesis concerns vertex functions $f$. Let $F$ be projection onto the negative eigenspace. Compute $P(F\mathop{\mathrm{diag}}(f)F)$ and decide whether any of these matrices give a nonzero trace-free negative test. This uses the vertex action in [square correspondences](square_correspondence.md) and the [Davis and Codex negative projection](https://github.com/1337isnot1337/conway-99/blob/main/research/eigenlattices/square_certificate.md). Their principal-minor condition concerns the projection itself.
 
 ## Triangle paths
 
 [Vertex potentials](../../lean/Conway99/BalancedPotentials.lean) give the formula
 $$
-882P(F\operatorname{diag}(f)F)=B((6I+A)f).
+882P(F\mathop{\mathrm{diag}}(f)F)=B((6I+A)f).
 $$
 Here $Bf$ takes the value $f_u+f_v-f_x-f_y$ at $xy$ on a circuit $x,u,y,v$. The eigenvalues of $6I+A$ are nonzero and the kernel of $B$ consists of constants. Hence the image has dimension 98. The only possible negative forms with zero projection in this family are multiples of $F$, and trace zero removes these.
 
@@ -116,7 +116,7 @@ The [path identity](../../lean/Conway99/BalancedPaths.lean) holds as stated. Mor
 $$
 49P(FXF)=P(AXA)+\tfrac1{18}B((A-3I)f).
 $$
-Subtract $\operatorname{diag}(f)$ to center $X$. For the centered part, $P$ removes $X$ and $L(X)$ in the expansion, leaving only $P(AXA)$. On a diagonal matrix $P(A\operatorname{diag}(f)A)=Bf/2$ by the two common neighbors rule. Use the vertex formula for the removed part and take $X=\chi_T\chi_T^t$.
+Subtract $\mathop{\mathrm{diag}}(f)$ to center $X$. For the centered part, $P$ removes $X$ and $L(X)$ in the expansion, leaving only $P(AXA)$. On a diagonal matrix $P(A\mathop{\mathrm{diag}}(f)A)=Bf/2$ by the two common neighbors rule. Use the vertex formula for the removed part and take $X=\chi_T\chi_T^t$.
 
 Let $d$ be the dimension of the span of the vertex forms and all triangle forms, and let $e$ be the dimension spanned by the vertex potentials and the $H_T$. The [rank comparison](../../lean/Conway99/BalancedPathRank.lean) gives
 $$
@@ -163,9 +163,9 @@ The [independence calculation](../../lean/Conway99/BalancedIndependence.lean) gi
 $$
 q+298=m+k,\qquad b+2k=67+s+q+q_0.
 $$
-The space $L(Z)+\mathbb QJ+L(\mathrm{balancedSpace})$ has dimension $\dim(L(Z)+\mathbb QJ)+q_0$ by the residual preimage formula. If a negative test $X$ is in this enlarged space, write $X=L(W)+cJ+L(Y)$ with $W\in Z$ and $Y$ balanced. Pairing with $I,A,J$ gives $c=0$ since $\operatorname{tr}(WJ)=\operatorname{tr}(WA)+\operatorname{tr}W$. The matrix $W+Y+X/7$ is mixed and hence centered, so $W$ is centered. Since $L(Y)$ vanishes on edges and the diagonal, the diagonal of $L(W)A$ equals $-4$ times the diagonal of $L(W)$. The triangle identity now applies. Orthogonality to $Y$ gives
+The space $L(Z)+\mathbb QJ+L(\mathrm{balancedSpace})$ has dimension $\dim(L(Z)+\mathbb QJ)+q_0$ by the residual preimage formula. If a negative test $X$ is in this enlarged space, write $X=L(W)+cJ+L(Y)$ with $W\in Z$ and $Y$ balanced. Pairing with $I,A,J$ gives $c=0$ since $\mathop{\mathrm{tr}}(WJ)=\mathop{\mathrm{tr}}(WA)+\mathop{\mathrm{tr}}W$. The matrix $W+Y+X/7$ is mixed and hence centered, so $W$ is centered. Since $L(Y)$ vanishes on edges and the diagonal, the diagonal of $L(W)A$ equals $-4$ times the diagonal of $L(W)$. The triangle identity now applies. Orthogonality to $Y$ gives
 $$
-\operatorname{tr}(X^2)=-7\operatorname{tr}(XW)=-7\operatorname{tr}(W L(W))\le0.
+\mathop{\mathrm{tr}}(X^2)=-7\mathop{\mathrm{tr}}(XW)=-7\mathop{\mathrm{tr}}(W L(W))\le0.
 $$
 Consequently $X=0$. Counting inside $(D+R)^\perp$ yields `negative_periods` and `negative_square_upper`,
 $$
@@ -188,7 +188,7 @@ g+n_f+q_0\le q+1,\qquad
 $$
 The [grid bound](grid_tests.md) counts the grids against $q$ with a loss of one. Its witnesses use values of $X$ on vertices and edges, total sums, row sums and the sum over a grid. Test the same functionals on the additional subspaces introduced above, to establish independence in the larger quotient. The claim is for every grid count, including zero.
 
-Write $H=(D+R)^\perp$ inside symmetric matrices, $E=L(Z)+\mathbb QJ+L(\mathrm{balancedSpace})$ and $U$ for the common kernel of the [grid witnesses](../../lean/Conway99/GridTests.lean). The [witness calculation](../../lean/Conway99/BalancedWitnesses.lean) gives $E\le U$. Indeed, if $X$ is symmetric, centered and zero on the diagonal and edges, then $\operatorname{tr}(W_S X)=2079\operatorname{tr}(J_S X)$, where $J_S$ is the outer square of the grid indicator. For balanced $Y$ the shift $X=L(Y)$ satisfies these conditions. Pairing $L(J_S)$ with $Y$ gives zero by centeredness and the opposed signs. For a negative test $X$ vanishing on the diagonal and edges the same trace against $J_S$ is zero by $L(X)=-7X$, since $L(J_S)$ equals $7J_S$ up to a row term and its transpose.
+Write $H=(D+R)^\perp$ inside symmetric matrices, $E=L(Z)+\mathbb QJ+L(\mathrm{balancedSpace})$ and $U$ for the common kernel of the [grid witnesses](../../lean/Conway99/GridTests.lean). The [witness calculation](../../lean/Conway99/BalancedWitnesses.lean) gives $E\le U$. Indeed, if $X$ is symmetric, centered and zero on the diagonal and edges, then $\mathop{\mathrm{tr}}(W_S X)=2079\mathop{\mathrm{tr}}(J_S X)$, where $J_S$ is the outer square of the grid indicator. For balanced $Y$ the shift $X=L(Y)$ satisfies these conditions. Pairing $L(J_S)$ with $Y$ gives zero by centeredness and the opposed signs. For a negative test $X$ vanishing on the diagonal and edges the same trace against $J_S$ is zero by $L(X)=-7X$, since $L(J_S)$ equals $7J_S$ up to a row term and its transpose.
 
 For a grid coefficient vector $c$ with $\sum c_S J_S\in U$, one has $11\,\mathrm{overlaps}\,c=9(\sum c_S)\mathbf 1$. The overlaps matrix has nonzero determinant. The quotient image of $H$ modulo $U$, together with one scalar recording the sum, therefore has dimension at least $g$. Since the negative tests are disjoint from $E$, this gives `grid_independence` and `grid_paired_lower`,
 $$
@@ -232,7 +232,7 @@ The [coloring obstruction](../../lean/Conway99/BalancedColoring.lean) uses $B=D_
 $$
 Q=\frac{B^2+4B}{21}-\frac{13H}{126}
 $$
-is idempotent. Since $\operatorname{tr} B=0$, $\operatorname{tr} B^2=486$ and $\operatorname{tr} H=54$, one has $\operatorname{tr} Q=123/7$, contradicting integrality of the rank.
+is idempotent. Since $\mathop{\mathrm{tr}} B=0$, $\mathop{\mathrm{tr}} B^2=486$ and $\mathop{\mathrm{tr}} H=54$, one has $\mathop{\mathrm{tr}} Q=123/7$, contradicting integrality of the rank.
 
 The converse follows from the grid tests and $J$. In particular `vector_test_span` identifies the sum of the old tests $L(Z)+\mathbb QJ$ and the span of all such outer squares with `gridTests`. If a graph has no grids, this entire construction contributes zero to the quotient. A lower bound in that case requires a different construction or an exclusion of the case itself.
 
@@ -262,7 +262,7 @@ If $EZE=0$ and $Z$ is close, the triangle identity kills $LZ$. Conversely $LZ=0$
 
 For [orthogonality](../../lean/Conway99/BalancedPositive.lean) take any symmetric $X$ with $XA=3X$ orthogonal to these positive projections. Testing the edge Laplacian $(e_i-e_j)(e_i-e_j)^t$ gives $2X_{ij}=d_i+d_j$ at every edge, where $d_i=X_{ii}$. Summing at a vertex gives $(A+8I)d=0$, so $d=0$ and every edge entry vanishes. Conversely every element of $\mathcal E_0$ is orthogonal to all the projected edge Laplacians. The whole positive block has dimension $54\cdot55/2=1485$. This proves `positive_far_rank`.
 
-The [joint image](../../lean/Conway99/BalancedCancellation.lean) $I=P\mathcal E_0+P\mathcal F$ has orthogonal complement $D\cap R$ in $D$. To see this, suppose $X\in D$ is orthogonal to $I$. The vertex potentials belong to $P\mathcal F$, so $X$ is centered. Testing against $P(FXF)$ gives $FXF=0$. Consequently $LX=7EXE$ has eigenvalue 3 on the right, and $LX$ vanishes on edges and the diagonal since $X$ has opposite signs. Hence $LX\in\mathcal E_0$. Testing against $P(LX)$ gives $\operatorname{tr}(X\,LX)=0$ and thus $\|LX\|^2=0$. The reverse inclusion follows from orthogonality of the different shift eigenspaces.
+The [joint image](../../lean/Conway99/BalancedCancellation.lean) $I=P\mathcal E_0+P\mathcal F$ has orthogonal complement $D\cap R$ in $D$. To see this, suppose $X\in D$ is orthogonal to $I$. The vertex potentials belong to $P\mathcal F$, so $X$ is centered. Testing against $P(FXF)$ gives $FXF=0$. Consequently $LX=7EXE$ has eigenvalue 3 on the right, and $LX$ vanishes on edges and the diagonal since $X$ has opposite signs. Hence $LX\in\mathcal E_0$. Testing against $P(LX)$ gives $\mathop{\mathrm{tr}}(X\,LX)=0$ and thus $\|LX\|^2=0$. The reverse inclusion follows from orthogonality of the different shift eigenspaces.
 
 The [dimension calculation](../../lean/Conway99/BalancedSplitting.lean) now reads
 $$
@@ -297,7 +297,7 @@ $$
 \dim\mathcal B=q_0,\qquad
 \langle X,(I-2P)X\rangle\ge0\quad (X\in\mathcal B)
 $$
-with equality precisely for paired modes. Here $\langle X,Y\rangle=\operatorname{tr}(XY)$ on symmetric matrices. The [paired result](../../lean/Conway99/BalancedExchange.lean) only counts exact exchange. The [residual commutator inequality](column_recovery.md) concerns balanced input matrices. This test acts on their positive components after the removal of close forms. The idea is to use the sum of squares on triangles for the unique trace-free correction, then use orthogonality of the two eigenvalues.
+with equality precisely for paired modes. Here $\langle X,Y\rangle=\mathop{\mathrm{tr}}(XY)$ on symmetric matrices. The [paired result](../../lean/Conway99/BalancedExchange.lean) only counts exact exchange. The [residual commutator inequality](column_recovery.md) concerns balanced input matrices. This test acts on their positive components after the removal of close forms. The idea is to use the sum of squares on triangles for the unique trace-free correction, then use orthogonality of the two eigenvalues.
 
 [The interval](../../lean/Conway99/BalancedInterval.lean) holds as proposed. The exact equality and $a\le q_0\le t$ give
 $$
@@ -305,7 +305,7 @@ $$
 $$
 This yields `matching_ceiling` with the weaker hypothesis $n+2t\le32+k$. In particular $q\le16$ would give $b\le99$. If $q\le17$ and $101\le b$, `matching_extremal` forces $b=101$, $s=k=n=0$ and $t=q=q_0=17$.
 
-For [the representatives](../../lean/Conway99/BalancedRepresentatives.lean) put $\mathcal K=\{X-Y : X\in\mathcal E_0,\ Y\in\mathcal F,\ \operatorname{tr}Y=0,\ PX=PY\}$. The linear map $(L+7I)/14$ takes $X-Y$ to $X$. Its image on $\mathcal K$ is $\mathcal M$, since subtracting a multiple of the projector $F$ makes $Y$ trace-free while preserving its sign projection. Its kernel is the negative tests. Hence $\dim\mathcal K=q$. Pairing a member of $\mathcal K$ with $X$ gives $\|X\|^2$, whereas $\mathcal Z$ is orthogonal to $\mathcal E_0$. An element of $\mathcal K\cap\mathcal Z$ must therefore be a negative test in $\mathcal Z$, which is zero. Counting dimensions gives the [direct sum](../../lean/Conway99/BalancedDirect.lean) $\mathcal H=\mathcal Z\oplus\mathcal K$. The same projection carries $\mathcal U\cap\mathcal K$ injectively onto $\mathcal B$ because the negative tests are disjoint from $\mathcal U$. Therefore $\dim\mathcal B=\dim(\mathcal U/\mathcal Z)=q_0$.
+For [the representatives](../../lean/Conway99/BalancedRepresentatives.lean) put $\mathcal K=\{X-Y : X\in\mathcal E_0,\ Y\in\mathcal F,\ \mathop{\mathrm{tr}}Y=0,\ PX=PY\}$. The linear map $(L+7I)/14$ takes $X-Y$ to $X$. Its image on $\mathcal K$ is $\mathcal M$, since subtracting a multiple of the projector $F$ makes $Y$ trace-free while preserving its sign projection. Its kernel is the negative tests. Hence $\dim\mathcal K=q$. Pairing a member of $\mathcal K$ with $X$ gives $\|X\|^2$, whereas $\mathcal Z$ is orthogonal to $\mathcal E_0$. An element of $\mathcal K\cap\mathcal Z$ must therefore be a negative test in $\mathcal Z$, which is zero. Counting dimensions gives the [direct sum](../../lean/Conway99/BalancedDirect.lean) $\mathcal H=\mathcal Z\oplus\mathcal K$. The same projection carries $\mathcal U\cap\mathcal K$ injectively onto $\mathcal B$ because the negative tests are disjoint from $\mathcal U$. Therefore $\dim\mathcal B=\dim(\mathcal U/\mathcal Z)=q_0$.
 
 For the [norm estimate](../../lean/Conway99/BalancedLift.lean), let $X-Y\in\mathcal U\cap\mathcal K$. Testing against $I,A,J$ gives $X-Y=L(W+B)$ with $W$ close and centered and $B$ balanced. Both $X$ and $L B$ vanish on the diagonal and edges, so the diagonal of $(L W)A$ is $-4$ times the diagonal of $L W$. The triangle identity and self-adjointness give
 $$

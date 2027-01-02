@@ -909,7 +909,7 @@ Summing over the rows gives $\sum_{i<j}N_{ij}^2\le2\sum_{i<j}N_{ij}$.
 But $\sum_{i<j}N_{ij}=156-D_2/2$ by the contact identity. Thus
 $$
  \sum_{i<j}(2-N_{ij})^2\le D_2,\qquad
- \operatorname{tr}G^4\le3D_2+b/2+13/16 .
+ \mathop{\mathrm{tr}}G^4\le3D_2+b/2+13/16 .
  \tag{13}
 $$
 Now $D_2=V+2b-13\le2b$ and $b\le26$ by Cauchy–Schwarz.
@@ -940,7 +940,7 @@ For dimension $r$ the total weight is $14\cdot2^{r-1}$, so $r\le3$.
 At $r=3$ every nonzero word has weight eight. For $B=2F\bmod2$
 the diagonal equation $4F^2+4F\equiv0\bmod4$ forces
 $$
- \operatorname{wt}(B_i)\equiv 2B_{ii}\pmod4.
+ \mathop{\mathrm{wt}}(B_i)\equiv 2B_{ii}\pmod4.
 $$
 This would make $B$ alternating of rank three, impossible.
 

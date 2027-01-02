@@ -28,9 +28,9 @@ This is zero through five axes, then five and fourteen.
 **Theorem on paper.** Even on just the squares containing $x$ or a label in $L$,
 $$
 \begin{aligned}
- \operatorname{rank}(u\mapsto\Delta U(u))&=29n,\\
- \operatorname{rank}(f\mapsto\Delta V(f))&\ge19n-\tau(b),\\
- \operatorname{rank}((u,f)\mapsto\Delta(U(u)+V(f)))&\ge48n-11b-\tau(b).
+ \mathop{\mathrm{rank}}(u\mapsto\Delta U(u))&=29n,\\
+ \mathop{\mathrm{rank}}(f\mapsto\Delta V(f))&\ge19n-\tau(b),\\
+ \mathop{\mathrm{rank}}((u,f)\mapsto\Delta(U(u)+V(f)))&\ge48n-11b-\tau(b).
 \end{aligned}
 $$
 In the last bound $11b$ can be reduced if a matched pair of readings has further constraints. For all fourteen labels the three lower bounds are 406, 252 and 581. For twelve labels omitting one label on each of two different axes the second map is injective on its 228 parameters. When at most one label per axis is chosen, **the joint map is injective**.
@@ -158,19 +158,19 @@ Use $I_-$ and $n_+$ from [the one-sided test](restricted_periods.md#a-test-for-t
 $$
 \begin{aligned}
  \mathcal D(L)
- &=\{(U,f):U\in\operatorname{Sym}^2 E,\quad
+ &=\{(U,f):U\in\mathop{\mathrm{Sym}}\nolimits^2 E,\quad
           f_a\in F_{N[x]\cup N[a]}\ (a\in L),\quad
           \Delta(U+V(f))=0\}/\langle(P_E,0)\rangle,\\
  \mathcal I(L)
  &=\{Y\in I_-:Y e_a\perp F_{N[x]\cup N[a]}\text{ for every }a\in L\}.
 \end{aligned}
 $$
-Here $U$ is now **arbitrary** in $\operatorname{Sym}^2 E$, and the conditions use **all** the squares. Denote the dimensions by $d(L),\eta(L)$. Then
+Here $U$ is now **arbitrary** in $\mathop{\mathrm{Sym}}\nolimits^2 E$, and the conditions use **all** the squares. Denote the dimensions by $d(L),\eta(L)$. Then
 $$
  \boxed{m=595-19n+d(L)-\eta(L).} \tag{L3}
 $$
 
-To see this, project the defining pairs of $\mathcal D(L)$ to $f$. The kernel has dimension $n_+$. To decide if $f$ occurs, test $\Delta V(f)$ against the annihilator of $\Delta(\operatorname{Sym}^2 E)$. A functional on the square differences is represented by a signed square matrix $X\in D$, using the entrywise pairing. It belongs to this annihilator precisely when $P_E X P_E=0$, so $X\in\mathcal B$. Pairing with $V(f)$ gives $14\sum_a f_a^t Y(X)e_a$. The rank of these tests is $\dim I_- -\eta(L)=595+n_+-m-\eta(L)$. Subtract this rank from $19n$ and add $n_+$ to obtain (L3).
+To see this, project the defining pairs of $\mathcal D(L)$ to $f$. The kernel has dimension $n_+$. To decide if $f$ occurs, test $\Delta V(f)$ against the annihilator of $\Delta(\mathop{\mathrm{Sym}}\nolimits^2 E)$. A functional on the square differences is represented by a signed square matrix $X\in D$, using the entrywise pairing. It belongs to this annihilator precisely when $P_E X P_E=0$, so $X\in\mathcal B$. Pairing with $V(f)$ gives $14\sum_a f_a^t Y(X)e_a$. The rank of these tests is $\dim I_- -\eta(L)=595+n_+-m-\eta(L)$. Subtract this rank from $19n$ and add $n_+$ to obtain (L3).
 
 This gives the following implications at **every** root. The second column lists the interval required for the difference $d(L)-\eta(L)$. In the third column we count independent classes of positive forms $U$ modulo $P_E$ for which a correcting $f$ exists if $m\ge551$. The count subtracts the [sharpened bound](#why-the-negative-kernel-needs-all-seven-axes) on invisible $f$, at most three if every label is present, zero otherwise.
 

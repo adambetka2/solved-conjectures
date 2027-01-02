@@ -11,7 +11,7 @@ On [page 5 of Gromov's survey](https://www.ihes.fr/~gromov/wp-content/uploads/20
 Write $X(x)=(\cos x_i,\sin x_i)_{i=1}^3$, with periods $2\pi$, $X_0=(X,0)$ and $g_0=I_3$. Write $\Phi(F)=(dF)^T dF$. The proposed conclusions are as follows.
 
 1. In every smooth neighborhood of $X_0$ there is a real analytic embedding $F$ with $\Phi(F)=g_0$ satisfying [RegularFlatTorusImmersion 3 7](../../gromov-local-embeddings/lean/Gromov/LocalDecomp/Statement.lean#L115). Consequently for every smooth neighborhood of $X_0$, every smooth metric in a sufficiently small smooth neighborhood of $g_0$ has an isometric embedding in that map neighborhood.
-2. For every $0\lt r\lt R$ and $\epsilon>0$ there is $\eta>0$ such that a real analytic metric extending holomorphically to $|\operatorname{Im}x_i|\lt R$ with $\|g-g_0\|_R\lt\eta$ has a real analytic isometric embedding $Y$ with $\|Y-X_0\|_r\lt\epsilon$. The norms here are supremum norms on the indicated strips. There is also a proposed version for real analytic metrics small in a finite smooth norm, with no prescribed output strip.
+2. For every $0\lt r\lt R$ and $\epsilon>0$ there is $\eta>0$ such that a real analytic metric extending holomorphically to $|\mathop{\mathrm{Im}}x_i|\lt R$ with $\|g-g_0\|_R\lt\eta$ has a real analytic isometric embedding $Y$ with $\|Y-X_0\|_r\lt\epsilon$. The norms here are supremum norms on the indicated strips. There is also a proposed version for real analytic metrics small in a finite smooth norm, with no prescribed output strip.
 
 Gromov does not fix a topology in that paragraph. Neither assertion requires analytic dependence on a perturbation parameter. In fact differentiable lifting of every path through $X_0$ fails. For $i\ne j$ the $(i,j)$ entry of $D\Phi_{X_0}V$ is a sum of two periodic derivatives, so it has mean zero. A constant off-diagonal change violates this. The aim is openness at $X_0$ through exact flat embeddings arbitrarily close to it.
 
@@ -126,7 +126,7 @@ $$
 Indeed arbitrary symbol rows give $dF(E\xi)=0$ and $dF$ is isometric. For the normal rows use the rows of the universal polynomial matrix
 
 $$
-\det(U^T U) I_7-U\operatorname{adj}(U^TU)U^T .
+\det(U^T U) I_7-U\mathop{\mathrm{adj}}(U^TU)U^T .
 $$
 
 They annihilate $U$ identically and become the normal projection. All the $F_{ij}$ are normal since the metric is constant. Thus these rows and the symbol rows form a stack with six columns and all maximal minors zero. No choice of a moving normal before specialization is needed.

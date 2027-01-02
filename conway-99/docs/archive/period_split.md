@@ -17,7 +17,7 @@ $$
 
 *Proof.* For $X\in C$ the product $AX$ is symmetric. Its diagonal is zero because $X$ vanishes on edges. Let $f$ be its values on edges. From $A^2=12I-A+2J$ the sum of $f$ over the edges at a vertex is twice the row sum of $X$.
 
-Let $B$ be a symmetric edge weight and $L(B)=AB+BA+B$. Since $X$ commutes with $A$ and vanishes on edges, $\operatorname{tr}(XL(B))=2\operatorname{tr}(fB)$. A period has zero row sums and is orthogonal to $L(B)$ for every thin $B$, meaning zero sums at vertices and on triangles. Hence $f$ has zero vertex sums and is orthogonal to the thin weights. The symmetric edge weights with zero vertex sums have dimension $693-99=594$, since $A+14I$ is invertible. The thin weights have dimension 364. So $f$ lies in a space of dimension $594-364=230$. The periods with $f=0$ are the quiet matrices.
+Let $B$ be a symmetric edge weight and $L(B)=AB+BA+B$. Since $X$ commutes with $A$ and vanishes on edges, $\mathop{\mathrm{tr}}(XL(B))=2\mathop{\mathrm{tr}}(fB)$. A period has zero row sums and is orthogonal to $L(B)$ for every thin $B$, meaning zero sums at vertices and on triangles. Hence $f$ has zero vertex sums and is orthogonal to the thin weights. The symmetric edge weights with zero vertex sums have dimension $693-99=594$, since $A+14I$ is invertible. The thin weights have dimension 364. So $f$ lies in a space of dimension $594-364=230$. The periods with $f=0$ are the quiet matrices.
 
 Conversely let $X$ be quiet. The row sums of $X$ vanish by the formula for vertex sums. So $X$ is orthogonal to $J-I-A$ and to all $L(B)$ with $B$ thin, which are the conditions for a period. The second inequality is [`period_rank`](../../lean/Conway99/BalancedPeriods.lean). $\square$
 

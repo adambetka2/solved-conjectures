@@ -41,7 +41,7 @@ After division by four the left side is the $ab$ entry of $(W+W^t)/2-PW$. The su
 The [projection and rank estimates](../../lean/Conway99/DistantRank.lean) yield
 $$
  \|(I-P)R\|_F^2\ge218,\qquad \ell(D)\ge693/2,\qquad
- \operatorname{rank} U\ge538,\qquad b\le848+\kappa\le859 .
+ \mathop{\mathrm{rank}} U\ge538,\qquad b\le848+\kappa\le859 .
 $$
 The rank calculation uses $t=84$ in the fourth-moment formula. This leaves the upper bound target open.
 

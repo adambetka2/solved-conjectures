@@ -314,7 +314,7 @@ two and reducing modulo two. The sign columns $r_i-\mathbf1$ then
 have mutual dot product 49. Set
 $$
  f_i=3e_i-a_i+\mathbf1/9,\quad
- U=\operatorname{span}_{\mathbb Q}\{f_i:i\in K\},\quad
+ U=\mathop{\mathrm{span}}\nolimits_{\mathbb Q}\{f_i:i\in K\},\quad
  \Lambda=U\cap\mathbb Z^{99} .
 $$
 Require $\dim U=44$. Let $\Delta$ be the Gram determinant of an
@@ -407,7 +407,7 @@ the corresponding row together contain at most 27 positives.
 Consequently $B$ is symmetric by the same parity test.
 
 Work now modulo seven. The first test is
-$\operatorname{rank} B=\operatorname{rank} X$. If it fails there
+$\mathop{\mathrm{rank}} B=\mathop{\mathrm{rank}} X$. If it fails there
 is a nonzero vector in the column span vanishing on $I_0$, violating
 the distance bound in any extension. If it holds, choose **any**
 $j\notin I_0$. Solve

@@ -8,7 +8,7 @@ $$
 $$
 Here $U=N(T)\setminus T$ is the set of 36 neighbors of the triangle, $c_T$ is the number of connected components on $U$, and
 $$
- a_T=\operatorname{rank}_{\mathbb Q}\big(M\to\operatorname{Mat}_{99,36},\ X\mapsto X_{*,U}\big).
+ a_T=\mathop{\mathrm{rank}}\nolimits_{\mathbb Q}\big(M\to\mathop{\mathrm{Mat}}\nolimits_{99,36},\ X\mapsto X_{*,U}\big).
 $$
 Use the full space $M$ in the [square dimension question](square_interval.md) and its dimension $m$. See [fringeRank and fringe_rank_exact](../lean/Conway99/OuterColumns.lean). By the [support calculation](derivations/outer_support.md#matrices-supported-outside-a-triangle), (F1) would give $m\le550$ on paper, including for a graph with trivial automorphism group. It is a sufficient condition. For instance, for connected $U$ it requires $a_T\le531$, whereas $m=550$ would allow $a_T$ above 531 whenever fewer than 19 dimensions vanish on $U$.
 
@@ -35,7 +35,7 @@ Each of the six sets consisting of the two vertices of an axis $b\ne a$ and $C_{
 
 Let $W=T\cup U$, $O=V(G)\setminus W$ and $j$ be the number of triangles wholly in $U$. Put
 $$
- b_T=\operatorname{rank}(X\mapsto X_{WW}),\quad
+ b_T=\mathop{\mathrm{rank}}(X\mapsto X_{WW}),\quad
  \eta_T=\dim\{X_{UO}:X\in M,\ X_{WW}=0\}.
 $$
 The three columns on $T$ are recovered from the columns on $U$. Indeed for the difference of two readings, $XA=-(A+I)X$ implies that the span of the columns on $T$ is invariant under $A$, which there acts through the negative of the all-ones matrix of order three. Neither $0$ nor $-3$ is an eigenvalue of $A$. Consequently

@@ -216,7 +216,7 @@ Let $q=|H|$, the least common denominator of $F$. For a generator $v$
 write $v_i=x_i v$. The nondegenerate pairing gives
 $$
  F=K+\alpha xx^t,\quad K\text{ integral},\quad
- \operatorname{den}(\alpha)=q,\quad
+ \mathop{\mathrm{den}}(\alpha)=q,\quad
  q\mid \mathbf1^t x,\quad q\mid x^t x .
 $$
 For the last assertion expand $F^2+F$ and use that the entries
@@ -710,7 +710,7 @@ are coprime. Indeed any such prime dividing $q$ divides $n$ to
 the same multiplicity by the congruence, and cancels in $q'$.
 Since both denominators divide $n$ and their difference in
 coefficients is $\varepsilon7/n$, one has
-$\operatorname{lcm}(q,q')=n$ away from seven.
+$\mathop{\mathrm{lcm}}(q,q')=n$ away from seven.
 
 If neither choice gives an integral row, then $n\ge72$. Indeed
 both denominators exceed six by the preceding exclusions. If seven

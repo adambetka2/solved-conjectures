@@ -8,9 +8,9 @@ A spin atlas gives local orthonormal frames $E_i$ and smooth transition lifts $s
 
 A kernel model consists of a finite-dimensional graded equivariant module $A$ and an injective linear map onto **all** smooth solutions, intertwining the three actions. Its zero condition is that some $B$ and $A\oplus B$ both admit an extra generator. At the level of graded modules this is the usual vanishing in the cokernel of restriction. Indeed if
 $$
- A\oplus\operatorname{res} F\oplus C \cong \operatorname{res} E\oplus C,
+ A\oplus\mathop{\mathrm{res}} F\oplus C \cong \mathop{\mathrm{res}} E\oplus C,
 $$
-add $C'$ with the same group action, opposite grading and negated generators. On $C\oplus C'$ the operator $(v,w)\mapsto(-w,v)$ is an extra generator. Take $B=\operatorname{res} F\oplus C\oplus C'$. The reverse implication follows by subtraction. This explanation of the cokernel convention is mathematical background. The formal proof in dimension five supplies an extra generator directly.
+add $C'$ with the same group action, opposite grading and negated generators. On $C\oplus C'$ the operator $(v,w)\mapsto(-w,v)$ is an extra generator. Take $B=\mathop{\mathrm{res}} F\oplus C\oplus C'$. The reverse implication follows by subtraction. This explanation of the cokernel convention is mathematical background. The formal proof in dimension five supplies an extra generator directly.
 
 ## Finite dimensionality
 
@@ -27,9 +27,9 @@ Compare the classical finite-dimensionality theorem in [Dai, Dirac operators and
 
 Let $\epsilon$ denote grading. Form the multiset $\mathcal S$ of both signs of group matrices times ordered subwords of $\epsilon,c_0,\dots,c_4$, retaining multiplicities. It is invariant under left and right multiplication by these operators. The squaring map on an odd-order group is a permutation, even for a nonabelian group. Sum the signed square contributions of the Clifford words by parity. [`SpinModule.five_square_trace`](../lean/FiniteGLR/CliffordWords.lean) gives
 $$
-  \sum_{T\in\mathcal S} \operatorname{tr}(T^2)=-16\,|G|\dim V^G.
+  \sum_{T\in\mathcal S} \mathop{\mathrm{tr}}(T^2)=-16\,|G|\dim V^G.
 $$
-With the averaged inner product, [`skewAverage`](../lean/FiniteGLR/SkewAverage.lean) sends $z$ to $\sum_T (\langle z,Tx\rangle Ty-\langle z,Ty\rangle Tx)$. This is skew and commutes with the whole action. Sum its matrix coefficients with $x=e_i,y=e_j,z=e_i$ against $e_j$. The sum is $\sum_T(\operatorname{tr} T)^2-\sum_T\operatorname{tr}(T^2)>0$ for $V\ne0$, since the identity occurs.
+With the averaged inner product, [`skewAverage`](../lean/FiniteGLR/SkewAverage.lean) sends $z$ to $\sum_T (\langle z,Tx\rangle Ty-\langle z,Ty\rangle Tx)$. This is skew and commutes with the whole action. Sum its matrix coefficients with $x=e_i,y=e_j,z=e_i$ against $e_j$. The sum is $\sum_T(\mathop{\mathrm{tr}} T)^2-\sum_T\mathop{\mathrm{tr}}(T^2)>0$ for $V\ne0$, since the identity occurs.
 
 Thus a nonzero such skew map exists. Normalize on a negative eigenspace of its square and recurse on the invariant orthogonal complement. [`SpinModule.five_complex`](../lean/FiniteGLR/CliffordStructure.lean) gives a commuting complex structure $J$. The product $D=\epsilon c_0\cdots c_4$ squares to $+1$ and anticommutes with the six factors, so $JD$ is the [extra generator](../lean/FiniteGLR/CliffordIndex.lean). This proves [`odd_five_index`](../lean/FiniteGLR/FiniteCover.lean) in the [locked model](../lean/FiniteGLR/KernelStatement.lean). A zero class does not assert that the kernel itself vanishes.
 

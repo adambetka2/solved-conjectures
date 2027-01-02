@@ -18,7 +18,7 @@ Apply the bilinear map $(u,v)\mapsto P_F X(u)v$ to this tensor identity.
 
 **Proposition.** At least $40k$ scalar equations from these vector equations are independent on the $28875$-dimensional space of local readings. In particular $d\ge40k$.
 
-**Proof.** Write $D_T=\operatorname{span}\{v_j:j\in T\}$ for a triangle. There is a rational quotient $\pi:F\to\mathbb Q^4$ such that
+**Proof.** Write $D_T=\mathop{\mathrm{span}}\{v_j:j\in T\}$ for a triangle. There is a rational quotient $\pi:F\to\mathbb Q^4$ such that
 $$
  \dim \pi D_T=3,\qquad
  \bigcap_{T\ni i}\pi D_T=\mathbb Q\pi v_i .

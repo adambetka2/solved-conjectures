@@ -17,7 +17,7 @@ Put $`S=K[[t_*,t_1,\ldots,t_n]][\zeta_1,\ldots,\zeta_n]`$, $F=S^{s_n}$, and let 
 ```
 Here $D_j$ denotes the transferred horizontal derivative. The extra product-rule terms lie in $N$, so this map on the kernel is $S$-linear.
 
-[SymbolFrame](../lean/Gromov/CurvedNonlinear/Tools/SymbolFrame.lean) constructs an exact first-order deformation from any scalar $f$ killing this response, rescaling the first-order product by $f$. More generally if $bN\subseteq\operatorname{im}A\subseteq N$, one uses $fb$ and lifts $bu$ for $u\in N$. This allows a family generating only after localization. The [support argument](../lean/Gromov/CurvedNonlinear/Remaining/DefectSupport.lean) applies to that rescaled product.
+[SymbolFrame](../lean/Gromov/CurvedNonlinear/Tools/SymbolFrame.lean) constructs an exact first-order deformation from any scalar $f$ killing this response, rescaling the first-order product by $f$. More generally if $bN\subseteq\mathop{\mathrm{im}}A\subseteq N$, one uses $fb$ and lifts $bu$ for $u\in N$. This allows a family generating only after localization. The [support argument](../lean/Gromov/CurvedNonlinear/Remaining/DefectSupport.lean) applies to that rescaled product.
 
 Let $\mathfrak m$ denote the origin in $t,\zeta$ and $r_d$ the dimension over $K$ of the image of $C_V$ in $F/(N+\mathfrak m^dF)$. If $I\subseteq P$, [Frame.growth](../lean/Gromov/CurvedNonlinear/Tools/FrameGrowth.lean) gives
 ```math
@@ -27,7 +27,7 @@ The family and its tails stay fixed for all depths. This removes the dependence 
 
 For a finite family $E$ of actual adjacent pairs, let $U,V$ be their transferred leading and lower rows. Let $H$ be the span of transfers of universal polynomial syzygies of their leading rows. Such a syzygy lowers the order of the universal equation, so its next row already belongs to $L$. Thus $C_V(H)=0$. If $U$ generates $N$, [rank_bound](../lean/Gromov/CurvedNonlinear/Tools/RelationLoss.lean) gives
 ```math
- r_d\le\dim_K\operatorname{im}
+ r_d\le\dim_K\mathop{\mathrm{im}}
  \left(\ker A\to S^{|E|}/(H+\mathfrak m^{d+1}S^{|E|})\right).
 ```
 The extra degree pays for differentiating $z$. A finite family generating $N$ exists after transfer. No finite generation of $L$ is required.
@@ -39,14 +39,14 @@ Take a field extension $j:K\to K'$ and a nonzero $\xi\in(K')^n$ at which every e
 1. For every cover, [new_relation](../lean/Gromov/CurvedNonlinear/Tools/RelationLoss.lean) gives $z\in\ker A$ outside $H$ even after this localization. Clearing denominators and applying [stays_on_line](../lean/Gromov/CurvedNonlinear/Tools/FrameGrowth.lean) gives the assertion for one $z$ against every denominator. [minimal_rows](../lean/Gromov/CurvedNonlinear/Tools/RankObstruction.lean) gives an irredundant cover. In such a cover every coefficient of a Taylor syzygy vanishes on the line.
 2. [polynomial_gap](../lean/Gromov/CurvedNonlinear/Tools/PolynomialRelations.lean) gives a syzygy over $K[\zeta]$ outside the localized span of specializations of universal syzygies. The proof goes by contraposition. If the proposed syzygies generate on the fiber, they generate over the series ring locally, since these particular syzygies already lift. [RelationDescent](../lean/Gromov/CurvedNonlinear/Tools/RelationDescent.lean) and [SeriesDescent](../lean/Gromov/CurvedNonlinear/Tools/SeriesDescent.lean) cancel one regular parameter at a time and use Nakayama's lemma. Directly setting $t=0$ in a nonzero class could lose it.
 3. For a finite set $T$ of exponents use the [matrix](../lean/Gromov/CurvedNonlinear/Tools/ShiftRank.lean) with columns $\zeta^a U_i^{\rm univ}$ for $a\in T$. Its entries are indexed by symmetric slot and output monomial. Call $T$ sufficient if syzygies supported in $T$ generate the polynomial kernel locally on the line. For fixed $p,E$, [sufficient_exists](../lean/Gromov/CurvedNonlinear/Tools/FiniteProjection.lean) gives a finite set whose every enlargement suffices for every extension and direction.
-4. For **every** cover and sufficient $T$, [single_drop](../lean/Gromov/CurvedNonlinear/Tools/FiniteProjection.lean) gives strictly smaller rank at $p$ than over $\operatorname{Frac}(R)$. Indeed if rank were retained, [project_relations](../lean/Gromov/CurvedNonlinear/Tools/KernelProjection.lean) would give a scalar $d$ with $p(d)\ne0$ and polynomial kernel vectors $P_i$ satisfying $\sum_i z_i p(P_i)=p(d)z$ for every specialized kernel vector $z$. This would lift every short relation.
+4. For **every** cover and sufficient $T$, [single_drop](../lean/Gromov/CurvedNonlinear/Tools/FiniteProjection.lean) gives strictly smaller rank at $p$ than over $\mathop{\mathrm{Frac}}(R)$. Indeed if rank were retained, [project_relations](../lean/Gromov/CurvedNonlinear/Tools/KernelProjection.lean) would give a scalar $d$ with $p(d)\ne0$ and polynomial kernel vectors $P_i$ satisfying $\sum_i z_i p(P_i)=p(d)z$ for every specialized kernel vector $z$. This would lift every short relation.
 5. [circuit_gap](../lean/Gromov/CurvedNonlinear/Tools/CircuitTest.lean) and [MinimalRelation](../lean/Gromov/CurvedNonlinear/Tools/MinimalRelation.lean) restrict to a set of $m$ columns of generic rank $m$ and specialized rank $m-1$. The unique relation up to scale uses all the columns. Extending by zero and assembling its monomials still gives a relation outside the localized span in step 2.
 
 ## Which derivatives detect the loss
 
 For any polynomial matrix $B$ with finitely many columns and $p(B)z=0$, a valid map-jet variation $D$ gives a class
 ```math
- [D(B)z]\in \operatorname{coker}p(B).
+ [D(B)z]\in \mathop{\mathrm{coker}}p(B).
 ```
 A valid variation is an additive derivation at $p$ killing any polynomial whose positive-order map-jet partials all vanish at $p$. [factor and upper](../lean/Gromov/CurvedNonlinear/Tools/NormalVariation.lean) give a single linear map from variations to $K^n$ through which every joint family of these responses factors. Thus the joint image is finite-dimensional of dimension at most $n$. At the prime setting all connection jets to zero while leaving the map jets independent, [flat_zero](../lean/Gromov/CurvedNonlinear/Tools/NormalVariation.lean) gives zero. This bounds first variations. It gives no upper bound on $r_d$.
 
@@ -72,7 +72,7 @@ Let $S_0$ be a set of jet variables algebraically independent modulo $P$. For a 
 ```
 In the universal matrix of leading rows replace jet variable $a$ by $y_a$ for $a\in B$ and by its value at $p$ otherwise. Call the resulting synthesis map $U_B$. Let $e_B:A_B\to K[\zeta]$ set $y_a=p(a)$ and keep the symbol variables free, and put $J_B=\ker e_B$. Use the following submodule of $K[\zeta]^{|E|}$.
 ```math
- V_{B,d}=\operatorname{span}_{K[\zeta]}
+ V_{B,d}=\mathop{\mathrm{span}}\nolimits_{K[\zeta]}
  \left\{e_B(w)\ \middle|\ w\in A_B^{|E|},\
  U_B w\in J_B^d A_B^{s_n}\right\}.
 ```

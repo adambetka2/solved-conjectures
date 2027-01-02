@@ -10,7 +10,7 @@ W=\sum_L(-1)^{[L\in s]}W_L,\quad R=11A+44I-2J,\quad M=3I-A+RWR,\quad D=\det M.
 ```
 Define
 ```math
-U_L=RB_L,\qquad X_L=\operatorname{adj}(M)U_L,\qquad Y_L=77WX_L-DB_L .
+U_L=RB_L,\qquad X_L=\mathop{\mathrm{adj}}(M)U_L,\qquad Y_L=77WX_L-DB_L .
 ```
 The identities $AX_L=3X_L$ and $AY_L=-4Y_L$ hold for every $L$ and $s$. For $U_L^tX_L=-a_L Q$ the weight at $L\notin s$ that makes the compression of the modified skew form singular is $(a_L-D)/a_L$. Both $a_L$ and $D$ are odd. Only some choices of $s,L$ are known to put this weight in the interval $(-1,1)$.
 

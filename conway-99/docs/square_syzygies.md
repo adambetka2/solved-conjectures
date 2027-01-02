@@ -4,9 +4,9 @@
 
 For a finite simple graph with Mathlib parameters $99,14,1,2$ seek $450\le m\le550$ for $m=\dim_{\mathbb Q}\mathrm{squareSpace}(G)$. A strict crossing on this same dimension would answer [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) negatively, including asymmetric graphs. Use the [locked statement](../lean/Conway99/MathlibStatement.lean), [current bounds](../PROOF.md#current-bounds) and [prior-work comparison](literature_status.md#before-starting-work). [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) lists the problem as open.
 
-Over $\mathbb Q$ let $V$ have basis $x_i$ indexed by the vertices. Define $Q\subseteq\operatorname{Sym}^2 V$ as the 2079-dimensional span of $x_i x_j-x_u x_v$ for squares $iujv$. Let $E,F$ be the adjacency eigenspaces of eigenvalues $3,-4$. The derivation taking $x_i$ to the sum of its neighbors acts on the symmetric matrix of a quadratic by $X\mapsto AX+XA$. Thus $m=\dim(Q\cap EF)$, with $EF$ denoting products of linear forms from the indicated spaces. The earlier [square tensors](archive/tensor_geometry.md) work in degree two.
+Over $\mathbb Q$ let $V$ have basis $x_i$ indexed by the vertices. Define $Q\subseteq\mathop{\mathrm{Sym}}\nolimits^2 V$ as the 2079-dimensional span of $x_i x_j-x_u x_v$ for squares $iujv$. Let $E,F$ be the adjacency eigenspaces of eigenvalues $3,-4$. The derivation taking $x_i$ to the sum of its neighbors acts on the symmetric matrix of a quadratic by $X\mapsto AX+XA$. Thus $m=\dim(Q\cap EF)$, with $EF$ denoting products of linear forms from the indicated spaces. The earlier [square tensors](archive/tensor_geometry.md) work in degree two.
 
-Consider the kernel of multiplication $V\otimes Q\to\operatorname{Sym}^3 V$. Every square generator times $x_t$ gives an edge between the two monomials $x_t x_i x_j$ and $x_t x_u x_v$. The linear relations are exactly flows with zero divergence. The question is whether the $3,-4$ decomposition forces a sufficiently large image of these flows in the mixed square space, or enough independent restrictions on that space to give the upper target. No rank implication is assumed.
+Consider the kernel of multiplication $V\otimes Q\to\mathop{\mathrm{Sym}}\nolimits^3 V$. Every square generator times $x_t$ gives an edge between the two monomials $x_t x_i x_j$ and $x_t x_u x_v$. The linear relations are exactly flows with zero divergence. The question is whether the $3,-4$ decomposition forces a sufficiently large image of these flows in the mixed square space, or enough independent restrictions on that space to give the upper target. No rank implication is assumed.
 
 ## Multiplying the complementary quadrics
 
@@ -99,7 +99,7 @@ $$
 |---|---|
 | $b+u\le3960+e$ | $m\le550$ |
 | $e\le5444+b+u$ | $m\ge450$ |
-| $b+u_H\le476+e_H$ for one $|H|=95$ | $m<450$ |
+| $b+u_H\le476+e_H$ for one $\lvert H\rvert=95$ | $m<450$ |
 
 All three conditions remain open. `lake build +Conway99.SquareSyzygyEdgeTargets` succeeded. The 22 new declarations used only the same three axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 14 principal statements.
 
@@ -218,7 +218,7 @@ The following estimates are open.
 |---|---|
 | $L_V\le5444+D+C_V$ | $450\le m$ |
 | $D+C_V\le4652+L_V$ | $m\le550$ |
-| $D+C_H\le3461+L_H$ for one $|H|=93$ | $m<450$ |
+| $D+C_H\le3461+L_H$ for one $\lvert H\rvert=93$ | $m<450$ |
 
 `lake build +Conway99.SquareSyzygyBlockQuotient` and `lake build +Conway99.SquareSyzygyReducedFlat` succeeded. The two exports contained 31 and 45 further declarations. All used only the three standard axioms and passed `leanchecker-paranoid`. Two fresh readers checked the compiled definitions and the 15 and 17 principal statements.
 
@@ -244,7 +244,7 @@ For example, the original normalized system in the first subspace was entirely f
 
 For $f\in\ker Q_V$ let $Y_i$ be the unique extension of $R_i f$ with $(Y_i A)_{ab}=0$ on matched pairs $a,b\in N(i)$. Put $B_{ij}=Y_i(i,j)$. Each row of $B$ has zero sum and vanishes on the diagonal and on edges. Write $\ell=\mathbf1^\top B$.
 
-For `--canonical` in the Golay model the code chooses extensions, removes the triangle rotations, and checks the mixed equation, the fixed exterior block and the matched pairs. At both primes the five spaces with translation 0 and sign 0 gave $\operatorname{rank} B$ as a linear reading equal to the full change dimension in the table. All these $B$ were symmetric, were signed on squares, and satisfied $BA=4B$. In the two spaces with translation 1 or 2 and twist 0 the column sums detected the one change each. These checks are per character space.
+For `--canonical` in the Golay model the code chooses extensions, removes the triangle rotations, and checks the mixed equation, the fixed exterior block and the matched pairs. At both primes the five spaces with translation 0 and sign 0 gave $\mathop{\mathrm{rank}} B$ as a linear reading equal to the full change dimension in the table. All these $B$ were symmetric, were signed on squares, and satisfied $BA=4B$. In the two spaces with translation 1 or 2 and twist 0 the column sums detected the one change each. These checks are per character space.
 
 With `--invariant 3 4 5` the same code uses the automorphisms of each given graph to test the fully invariant sector. Add `--with igraph` to the `uv` command. The respective reduced kernel dimensions were 12, 16 and 11 at both primes. All were flat, so these sectors give no test on a nonzero change.
 
@@ -263,11 +263,11 @@ On $\mathcal F_H$ the [column sums](../lean/Conway99/SquareSyzygyRootSum.lean) $
 $$
  B_u X=\sum_{i\in H} u_i X_i,\qquad
  E(X)(u,v,Y)=\langle B_vX,B_uY\rangle-\langle B_uX,B_vY\rangle ,
- \qquad \rho_H=\operatorname{rank}(X\mapsto E(X)).
+ \qquad \rho_H=\mathop{\mathrm{rank}}(X\mapsto E(X)).
 $$
 The pairing takes the ordinary dot product over all ordered matrix entries. By [squareSyzygy_curvature_zero](../lean/Conway99/SquareSyzygyCurvature.lean), $X\in\ker E$ exactly when $\langle X_i,Y_j\rangle=\langle X_j,Y_i\rangle$ for every $i,j\in H$ and $Y\in P_H$.
 
-[Regular elements of flat bilinear forms](https://luis.impa.br/papers/compos.pdf#page=4), especially Lemma 5, suggest this argument. The [rational pencil lemma](../lean/Conway99/SquareSyzygyPencil.lean) gives $B_v(\ker B_u)\subseteq\operatorname{im}B_u$ for any $u$ maximizing rank. The [exchange lemma](../lean/Conway99/SquareSyzygyExchange.lean) then makes $B_u$ injective on $\ker E$. The proof works with two different source spaces and over $\mathbb Q$. In particular, $\dim P_H\le m+\rho_H$.
+[Regular elements of flat bilinear forms](https://luis.impa.br/papers/compos.pdf#page=4), especially Lemma 5, suggest this argument. The [rational pencil lemma](../lean/Conway99/SquareSyzygyPencil.lean) gives $B_v(\ker B_u)\subseteq\mathop{\mathrm{im}}B_u$ for any $u$ maximizing rank. The [exchange lemma](../lean/Conway99/SquareSyzygyExchange.lean) then makes $B_u$ injective on $\ker E$. The proof works with two different source spaces and over $\mathbb Q$. In particular, $\dim P_H\le m+\rho_H$.
 
 The [bounds](../lean/Conway99/SquareSyzygyExchangeBounds.lean) are
 $$
@@ -459,7 +459,7 @@ Every member of $M$ pairs to zero with $N$ for the entrywise pairing. Indeed $\p
 
 For arbitrary rational weights $r$ on vertices, define [the test](../lean/Conway99/SquareSyzygyWeightedRoots.lean)
 $$
- T_r(Y)=[\pi(\operatorname{diag}(r)B(Y))]\bmod(M+N),\qquad
+ T_r(Y)=[\pi(\mathop{\mathrm{diag}}(r)B(Y))]\bmod(M+N),\qquad
  \eta_r=\dim\ker T_r .
 $$
 Rank and nullity give $C+m\le1090+n+\eta_r$. The [weighted bound](../lean/Conway99/SquareSyzygyWeightTarget.lean) follows from the flat dimension estimate.
@@ -469,7 +469,7 @@ $$
 Hence $n+\eta_r\le116+L$ at **one** weight suffices for $m\le550$. The precise sufficient inequality is $4g_9+5(n+\eta_r)\le1088+5L$. A [necessary condition](../lean/Conway99/SquareSyzygyWeightKernel.lean) for $m\ge551$ is a maximum-rank $r$ with
 $$
  117+L\le n+\eta_r,\qquad
- T_s(\ker T_r)\subseteq\operatorname{im} T_r\quad\text{for every }s .
+ T_s(\ker T_r)\subseteq\mathop{\mathrm{im}} T_r\quad\text{for every }s .
 $$
 The second inclusion follows by varying a regular member of a linear family. In particular every single row of $B(Y)$, isolated and projected to the quotient, must land in the same image when $T_r(Y)=0$. This gives no upper estimate on $\eta_r$ by itself.
 
@@ -708,7 +708,7 @@ For each signature choose one representative $(j,k)$ and define [two linear maps
 $$
  (R Y)_{i,jk}=Y_i(j,k),\qquad (T f)_{i,jk}=f(\{i,j,k\})-f(\{i,u,v\}).
 $$
-Here $Y\in M^V$ has an independent matrix at each root and $f\in\mathbb Q^{\mathcal W}$. The equality $RY=Tf$ [holds on representatives exactly when it holds on all choices](../lean/Conway99/SquareSyzygyExteriorCondition.lean). Write $a_i=\dim\ker R_i$ for the nullity of the reading on a single copy of $M$, $D_o=\dim\ker T$, $C_o=\dim(\operatorname{im} R\cap\operatorname{im}T)$ and $L_o$ for the codimension of $\operatorname{im}R+\operatorname{im}T$. These quantities are for this subsystem alone.
+Here $Y\in M^V$ has an independent matrix at each root and $f\in\mathbb Q^{\mathcal W}$. The equality $RY=Tf$ [holds on representatives exactly when it holds on all choices](../lean/Conway99/SquareSyzygyExteriorCondition.lean). Write $a_i=\dim\ker R_i$ for the nullity of the reading on a single copy of $M$, $D_o=\dim\ker T$, $C_o=\dim(\mathop{\mathrm{im}} R\cap\mathop{\mathrm{im}}T)$ and $L_o$ for the codimension of $\mathop{\mathrm{im}}R+\mathop{\mathrm{im}}T$. These quantities are for this subsystem alone.
 
 The [product kernel](../lean/Conway99/SquareSyzygyExteriorKernel.lean) and [dimension identity](../lean/Conway99/SquareSyzygyExteriorBalance.lean) give
 $$

@@ -55,7 +55,7 @@ This is [`outer_budget`](../../lean/Conway99/DegreeBudget.lean). It follows from
 
 The second moment of the [two-endpoint operator](diagonal_moves.md) equals a constant plus three times the numbers of prisms and cubes. A pair of opposite corners lies in at most three cubes. Three cubes force either a skew path or a capped coincidence. Hence, with $B$ the number of capped walks, [`moment_capped`](../../lean/Conway99/CapCeiling.lean) gives
 $$
-\operatorname{tr}Z^2\le228690+3P+\tfrac38\Omega+\tfrac3{16}B .
+\mathop{\mathrm{tr}}Z^2\le228690+3P+\tfrac38\Omega+\tfrac3{16}B .
 $$
 
 ## The star square

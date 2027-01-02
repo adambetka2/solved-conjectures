@@ -6,9 +6,9 @@ Let $G$ have parameters $(99,14,1,2)$. Order the vertices of each triangle arbit
 ```
 [`Corners.transfer_binary_rank`, `Corners.transfer_rational_rank` and `Corners.crossing_rational_rank`](../lean/Conway99/TransferDimension.lean) give
 ```math
- \operatorname{rank}_{\mathbb F_2}(Y_U\bmod2)\ge12,\quad
- \operatorname{rank}_{\mathbb Q}Y_U\ge12,\quad
- \operatorname{rank}_{\mathbb Q}C_U\ge12.
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb F_2}(Y_U\bmod2)\ge12,\quad
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb Q}Y_U\ge12,\quad
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb Q}C_U\ge12.
 ```
 This applies in particular to the triangles at a [single orientation with simultaneous crossings](archive/simultaneous_crossings.md). The bound does not require the flips to be pivotal or the source columns to be independent.
 

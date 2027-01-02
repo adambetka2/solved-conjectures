@@ -16,7 +16,7 @@ R_{i+1}=R_i\cap\ker O\cap T^{-1}R_i\cap K^{-1}R_i,\qquad
 H_i=R_i\cap Z.
 $$
 
-* [`reading_dimension`, `reading_rank` and `reading_first`](../../lean/Conway99/ReadingRanks.lean) give $\dim D=1981$, $\operatorname{rank}(O|_D)\le594$ and $R_1=D\cap\ker O$. The edge values have zero row sums by $L^3X=49LX$. In particular $\dim R_1\ge1387$.
+* [`reading_dimension`, `reading_rank` and `reading_first`](../../lean/Conway99/ReadingRanks.lean) give $\dim D=1981$, $\mathop{\mathrm{rank}}(O|_D)\le594$ and $R_1=D\cap\ker O$. The edge values have zero row sums by $L^3X=49LX$. In particular $\dim R_1\ge1387$.
 * [`reading_force_zero`](../../lean/Conway99/ReadingSpace.lean) uses $\langle X,KX\rangle=\|LX\|^2$ on opposed matrices. By [`reading_hidden_step` and `reading_interval`](../../lean/Conway99/ReadingSteps.lean), $T(R_{i+1}),K(R_{i+1})\subset H_i$ and
 
 $$
@@ -81,10 +81,10 @@ All nine declarations compiled with `lake build +Conway99.ReadingModes`, use onl
 The revised targets on 30 December are $450\le m\le550$ with the same graph and coefficient field. Consider the positive projection $E$ at eigenvalue 3, and set
 $$
 B_-=\{X\in D:EXE=0\},\quad
-n_+=\dim\{Y=Y^t:AY=3Y,\ PY=0,\ \operatorname{tr}Y=0\},\quad
+n_+=\dim\{Y=Y^t:AY=3Y,\ PY=0,\ \mathop{\mathrm{tr}}Y=0\},\quad
 q_-=\dim L(B_-).
 $$
-On paper, $\dim B_-=595+n_+$. Indeed $P$ on the 1485 positive forms has rank $1484-n_+$, including the 98 vertex potentials in its range. To see the latter, project $E\,\operatorname{diag}(b)\,E$ onto opposite signs. On a nonedge $ij$ with opposite $uv$ the difference between the two entries of this form, multiplied by $49$, is
+On paper, $\dim B_-=595+n_+$. Indeed $P$ on the 1485 positive forms has rank $1484-n_+$, including the 98 vertex potentials in its range. To see the latter, project $E\,\mathop{\mathrm{diag}}(b)\,E$ onto opposite signs. On a nonedge $ij$ with opposite $uv$ the difference between the two entries of this form, multiplied by $49$, is
 $$
  -\frac{19}{11}(b_i+b_j-b_u-b_v)
  -\frac{2}{11}((Ab)_i+(Ab)_j-(Ab)_u-(Ab)_v).

@@ -47,7 +47,7 @@ four forms are independent. The dimensions are therefore
 $1,2,3,4,3,2,1$, summing to 16. In $C_0$ the additional plane
 column from infinity is constant and already in that span. The
 infinity coordinate $s$ is recovered from the leading part $sP$.
-Consequently $\operatorname{rank} C=\operatorname{rank} C_0=16$.
+Consequently $\mathop{\mathrm{rank}} C=\mathop{\mathrm{rank}} C_0=16$.
 The [prescribed symmetric block](conference_columns.md#the-interpolation-test)
 has rank two more, since $C\mathbf1=0$ and $\mathbf1^t\mathbf1=1$
 in $\mathbb F_7$. All remaining rows lie in its row span as shown

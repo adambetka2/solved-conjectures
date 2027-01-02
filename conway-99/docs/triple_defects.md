@@ -30,7 +30,7 @@ It remains to show that changes preserving $b$ induce every change of $r$ in $\k
 $$
  t_i=l_i^tq_z\quad (i\sim z,\ i\in U).
 $$
-We show $t\in\operatorname{im} N^t$. Each $i$ has at least eight neighbors in $O$, since its neighbors in $U$ number at most $\sum_{a\in W}|N(i)\cap N(a)|=6-|S_i|$. Each shared site has an outer neighbor seeing no other shared site. Any two shared sites have a label in common and so share at most one outer neighbor, with at most five competitors. At such a neighbor each label also occurs privately. Thus it suffices to show $t$ constant on each $P_a$.
+We show $t\in\mathop{\mathrm{im}} N^t$. Each $i$ has at least eight neighbors in $O$, since its neighbors in $U$ number at most $\sum_{a\in W}|N(i)\cap N(a)|=6-|S_i|$. Each shared site has an outer neighbor seeing no other shared site. Any two shared sites have a label in common and so share at most one outer neighbor, with at most five competitors. At such a neighbor each label also occurs privately. Thus it suffices to show $t$ constant on each $P_a$.
 
 Join two sites in $N(a)$ when they share an outer neighbor, giving the [graph $J_a$](triple_support.md#geometry) of minimum degree eight. The function $t$ is constant on components of $J_a[P_a]$. For $n=|P_a|$ the minimum degree there is at least $n-6$. Disconnection requires $n=10$ and two cliques of five. Every private site must then be joined in $J_a$ to all four shared sites at $a$. Its mate in the matching on $N(a)$ lies in the opposite clique since mates already have a unique common neighbor.
 
@@ -285,7 +285,7 @@ variables. This is a system for the classes modulo rotations. It uses no unknown
 
 There is an exact dual description independent of the dimension count for $m$. Let $\Sigma C$ be the vector of the 2079 sign sums of $[A,C]$ as $C$ ranges over centered skew nonedge weights. For a square vector $v$, let $D_v$ put its value on both diagonals, symmetrically, and vanish on edges and the diagonal. Denote by $P(B)$ the square perimeters of a symmetric edge weighting $B$.
 
-**Image test.** A vector $v$ belongs to $\operatorname{im}\Sigma$ precisely if
+**Image test.** A vector $v$ belongs to $\mathop{\mathrm{im}}\Sigma$ precisely if
 
 * its total sum is zero,
 * on each triangle, the sums of $v$ over squares on each of its three edges are equal,
@@ -295,7 +295,7 @@ To prove the test, a vector $q$ annihilates $\Sigma$ exactly when $[A,D_q]$ rest
 
 For any symmetric edge weight $B$ of sum zero on each triangle, put $r=B\mathbf1$. Then
 $$
- L(B)=D_{P(B)}+2\operatorname{diag}(r),\qquad
+ L(B)=D_{P(B)}+2\mathop{\mathrm{diag}}(r),\qquad
  [A,L(B)]=2[J,B].
 $$
 In particular $[A,D_{P(B)}]_{ij}=2(r_j-r_i)$ on nonedges. Every centered $r$ occurs since the incident sums of the three weights on a triangle realize all centered triples and the graph is connected. Thus subtracting an appropriate $P(B)$ removes the entire gradient. What remains commutes with $A$, since the edge commutators were zero already. Conversely both types of weights annihilate $\Sigma$.
@@ -329,7 +329,7 @@ Restrict these vectors to functionals on $B_u$ by quotienting out the three vect
 
 Indeed $\langle D,X\rangle=0$ on $M$ by the two eigenblocks. For $X$ vanishing on columns $x,y$, the only possible contributions are twice the pairing of $\omega_D$ with column $u$. Conversely, extend any functional on $B_u$ annihilating the attainable third columns to a symmetric matrix supported on column and row $u$. On $M$ it factors through the first two columns since it annihilates their joint kernel. Subtract a representative on those two columns to annihilate all of $M$. The first two columns use no squares through the 82 available pairs, since $x,y$ are nonadjacent to $u$ and neither equals the available site.
 
-The orthogonal complement of $M$ is the sum of the orthogonal complements of the signed square space and of the mixed space. The former term has equal entries on the diagonals of every square. The latter is $L(H)$ for a symmetric $H$, by self-adjointness. Replace $H$ by $H-\operatorname{diag}(H\mathbf1)$. This changes $L(H)$ only on the diagonal and edges. The new $H$ is centered, so $D=L(H)$ is centered and commutes with $A$ by $[A,L(H)]=[A^2+A,H]=0$. It has precisely the desired square differences up to the factor of two from symmetric entries. This proves equality.
+The orthogonal complement of $M$ is the sum of the orthogonal complements of the signed square space and of the mixed space. The former term has equal entries on the diagonals of every square. The latter is $L(H)$ for a symmetric $H$, by self-adjointness. Replace $H$ by $H-\mathop{\mathrm{diag}}(H\mathbf1)$. This changes $L(H)$ only on the diagonal and edges. The new $H$ is centered, so $D=L(H)$ is centered and commutes with $A$ by $[A,L(H)]=[A^2+A,H]=0$. It has precisely the desired square differences up to the factor of two from symmetric entries. This proves equality.
 
 **Uniqueness at $c$.** Use the system on $S$ with $W=\{x,y,c\}$. In $T_W$ take the kernel of the last sign test and read the columns of the recovered $X$ modulo $\rho R$. Let $j_c$ be the nullity of that reading on this kernel. Let $a_c$ be the dimension of all rotations vanishing at $W$ minus $e_c$. Then
 $$
@@ -339,7 +339,7 @@ Indeed the class with zero reading modulo $\rho R$ has a representative with the
 
 **What is missing.** The required estimate is
 $$
- a_c+j_c+\dim\operatorname{span}\{\omega_D|_{B_u}\}\le3.
+ a_c+j_c+\dim\mathop{\mathrm{span}}\{\omega_D|_{B_u}\}\le3.
 $$
 The four-condition estimate controls the consistency of the last sign equations at $c$, not the nullity $j_c$ after imposing them. At $u$ there is no estimate of the required strength on the commuting differences. The pair rank above and the [checked lower bound](../lean/Conway99/EdgeNine.lean) do guarantee at least two classes outside rotations with the first two columns zero, since
 $$

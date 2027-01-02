@@ -62,7 +62,7 @@ There is a different eight-vertex set on which we can account for **all** combin
 **Theorem on paper.** Some square $Q$ satisfies
 $$
  \boxed{\quad\lambda_{S(Q)}\le317,\qquad
- \dim\operatorname{image}(M_{S(Q)}\to M/R)\ge m-548.\quad}
+ \dim\mathop{\mathrm{image}}(M_{S(Q)}\to M/R)\ge m-548.\quad}
 $$
 In particular $m\ge551$ forces three independent classes that have representatives vanishing on all eight columns simultaneously. At these eight vertices all corresponding closed neighborhood blocks vanish as well. This result is independent of the projected block condition in the preceding section. The argument works directly from the ordered-triangle readings, without the six-grid exclusion or a numerical cap on grids or prisms.
 

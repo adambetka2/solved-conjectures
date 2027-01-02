@@ -137,7 +137,7 @@ These are finite algebraic calculations. To reproduce them start at
 $T_0=I_6$ and use
 $(T_{r+1})_{ij}=\sum_{\ell\ne j}(T_r)_{i\ell}\chi_{uv}(\delta_{\ell j})$
 with $\omega^2=-1-\omega$ for the primitive cube root. Newton's identity
-$j a_j=-\sum_{r=1}^j a_{j-r}\operatorname{tr}T_r$, $a_0=1$, gives the
+$j a_j=-\sum_{r=1}^j a_{j-r}\mathop{\mathrm{tr}}T_r$, $a_0=1$, gives the
 coefficient of $x^{6-j}$. All factors have roots in $(-5,4)$.
 For the cubics this follows from their signs at the two endpoints
 and positivity of the derivative outside the interval. The quadratics

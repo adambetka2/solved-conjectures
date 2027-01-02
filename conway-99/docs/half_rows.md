@@ -185,7 +185,7 @@ $v$. By symmetry of $F$, the $j$th entry of $v$ is $\beta w_j$
 modulo one for some rational $\beta$. Write
 $$
  F=K+\beta ww^t,\qquad K\text{ integral},\qquad
- q=\operatorname{den}(\beta)>1.
+ q=\mathop{\mathrm{den}}(\beta)>1.
 $$
 Since $DF$ and $F\mathbf1$ are integral, $Dw$ and $\mathbf1^tw$
 are divisible by $q$. The diagonal of $F^2+F$ gives

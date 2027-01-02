@@ -14,7 +14,7 @@ $$
 $$
 The next target is to use the entries of $W$ on the four neighborhoods to prove
 $$
- \operatorname{tr} U^4\le49\operatorname{tr} U^2-\frac{2079}{4}\cdot240.
+ \mathop{\mathrm{tr}} U^4\le49\mathop{\mathrm{tr}} U^2-\frac{2079}{4}\cdot240.
 $$
 A trace estimate with $U^2+tU$ could then improve the lower bound of 505 on the rank of $U$. The term $(I-P)R$ measures the part on equal diagonals and on the diagonal and edges. Estimating these separately makes it possible to strengthen the test. The method uses local identities and sums over all squares, with no case search.
 
@@ -26,7 +26,7 @@ Let $M=2A+I$ so $M^2=49I+8J$. Since $[A,L(d)]=2[J,d]$, the symmetric and skew pa
 $$
  49\|Td\|_F^2+8\|t\|^2-116s^tt+396\|s\|^2=49\|Td\|_F^2 .
 $$
-This gives the first identity. Define $\mathcal B(X,Y)=\operatorname{tr}(X A Y(A+I))$. The [reflection](../../lean/Conway99/ReflectedShift.lean) $W=(I-2P)L(d)$ has squared norm $100$ since $L^2(d)$ has value $25$ on the first diagonal and $-25$ on the other. Also $W\mathbf1=s+2As$ has squared norm $196$. Thus
+This gives the first identity. Define $\mathcal B(X,Y)=\mathop{\mathrm{tr}}(X A Y(A+I))$. The [reflection](../../lean/Conway99/ReflectedShift.lean) $W=(I-2P)L(d)$ has squared norm $100$ since $L^2(d)$ has value $25$ on the first diagonal and $-25$ on the other. Also $W\mathbf1=s+2As$ has squared norm $196$. Thus
 $$
  \tfrac14\|[A,W]\|_F^2=
  \tfrac12\big(12\|W\|_F^2+2\|W\mathbf1\|^2-\mathcal B(W,W)\big)
@@ -70,13 +70,13 @@ is at least $481/2$. The identities above give
 $$
  \ell(d)=\tfrac{187}4\|Td\|_F^2+\tfrac94\|Ud\|_F^2-\|U^2d\|_F^2-935/2 .
 $$
-The $2079$ matrices $d/2$ form an orthonormal basis of the opposite-sign space, taking one orientation per square. Summing and using $\operatorname{tr}T^2-\operatorname{tr}U^2=10395/2$ gives the [fourth trace bound](../../lean/Conway99/FourthTrace.lean)
+The $2079$ matrices $d/2$ form an orthonormal basis of the opposite-sign space, taking one orientation per square. Summing and using $\mathop{\mathrm{tr}}T^2-\mathop{\mathrm{tr}}U^2=10395/2$ gives the [fourth trace bound](../../lean/Conway99/FourthTrace.lean)
 $$
- \operatorname{tr}U^4\le49\operatorname{tr}U^2-\tfrac{2079}4\cdot\tfrac{481}2 .
+ \mathop{\mathrm{tr}}U^4\le49\mathop{\mathrm{tr}}U^2-\tfrac{2079}4\cdot\tfrac{481}2 .
 $$
 For each rational $a$ with $4a\ge209$, take the trace of $(2U^2+U-aI)^2$ on the image of $U$. The [rank test](../../lean/Conway99/FourthRank.lean) combines this nonnegative trace with the first three moments. For every common lower bound $z$ on $\ell(d)$ it gives
 $$
- a^2\operatorname{rank}U\ge2772a+(4a-209)\tfrac{43659}2+64449+2079z .
+ a^2\mathop{\mathrm{rank}}U\ge2772a+(4a-209)\tfrac{43659}2+64449+2079z .
 $$
 Using $a=88$ and $z=481/2$ yields [rank at least 508](../../lean/Conway99/ReflectedOverlap.lean). Consequently $b\le878+\kappa\le890$ and $m\le1121$. These bounds remain compatible with existence.
 
@@ -86,11 +86,11 @@ Run `lake build +Conway99.ReflectedOverlap +Conway99.Audit` for the targeted bui
 
 ## Scope of the test
 
-The next question is whether increasing $z$ alone in this particular rank test could certify a two-digit upper bound. Under the same unrestricted hypothesis the proposed ceiling on its right side is $1258a^2$. The approach is to bound $49\operatorname{tr}U^2-\operatorname{tr}U^4$ in the other direction using $(2U^2-49I)^2$ on the image, then use $b\ge43+\kappa$.
+The next question is whether increasing $z$ alone in this particular rank test could certify a two-digit upper bound. Under the same unrestricted hypothesis the proposed ceiling on its right side is $1258a^2$. The approach is to bound $49\mathop{\mathrm{tr}}U^2-\mathop{\mathrm{tr}}U^4$ in the other direction using $(2U^2-49I)^2$ on the image, then use $b\ge43+\kappa$.
 
-The [ceiling](../../lean/Conway99/MomentCeiling.lean) follows by taking that trace. For $r=\operatorname{rank} U$,
+The [ceiling](../../lean/Conway99/MomentCeiling.lean) follows by taking that trace. For $r=\mathop{\mathrm{rank}} U$,
 $$
- 2079z\le196\operatorname{tr} U^2-4\operatorname{tr} U^4
+ 2079z\le196\mathop{\mathrm{tr}} U^2-4\mathop{\mathrm{tr}} U^4
  \le2401r\le2401\cdot1343 .
 $$
 Substituting in the rank test gives
@@ -107,11 +107,11 @@ Keep the same graph hypotheses and rank test. A sharper ceiling should follow by
 
 For each link $\Lambda_{xy}$ the two common neighbors of $x,y$ have link degree one and are unlinked to each other. Thus $\langle Ld,\Lambda_{xy}\rangle\ge-4$. Rotating gives $\langle Ld,Ld-2Td\rangle\ge-20$ since $\langle Ld,d\rangle=4$. Consequently [contact_energy_limit and contact_moment_limit](../../lean/Conway99/ContactWindow.lean) give
 $$
- \|Td\|^2\le60,\qquad 43659/2\le u=\operatorname{tr}U^2\le51975/2.
+ \|Td\|^2\le60,\qquad 43659/2\le u=\mathop{\mathrm{tr}}U^2\le51975/2.
 $$
-Write $r=\operatorname{rank}U$. Taking the trace of $(2U^2-38I)^2$ on the range yields
+Write $r=\mathop{\mathrm{rank}}U$. Taking the trace of $(2U^2-38I)^2$ on the range yields
 $$
- 2079z\le 196u-4\operatorname{tr}U^4\le44u+1444r\le3079854,
+ 2079z\le 196u-4\mathop{\mathrm{tr}}U^4\le44u+1444r\le3079854,
  \qquad r\le1341.
 $$
 The [coefficient tests](../../lean/Conway99/RankLimits.lean) concern the expression

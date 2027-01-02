@@ -52,7 +52,7 @@ $$
 $$
 This penalty applies to the whole trace. In Theorem 6 of the draft $a_r$ modifies only the mean. The two penalties agree at $a=2$ and on a pure mean at general $a$.
 
-[`cylinder_costs`](../lean/FiniteGLR/PureMode.lean) gives exactly the entries of the preceding table times $2\pi$ with $x=1$ and $k=\operatorname{dist}(q,\mathbb Z)$ for $z=e^{2\pi iq}$. [`projected_costs`](../lean/FiniteGLR/PureMode.lean) gives the same formula with $k=1$ if $z=1$ and only the inner trace is required to have zero mean. For this projection, $a=2$ and Dirichlet outer condition, every value exceeds $4\pi$.
+[`cylinder_costs`](../lean/FiniteGLR/PureMode.lean) gives exactly the entries of the preceding table times $2\pi$ with $x=1$ and $k=\mathop{\mathrm{dist}}(q,\mathbb Z)$ for $z=e^{2\pi iq}$. [`projected_costs`](../lean/FiniteGLR/PureMode.lean) gives the same formula with $k=1$ if $z=1$ and only the inner trace is required to have zero mean. For this projection, $a=2$ and Dirichlet outer condition, every value exceeds $4\pi$.
 
 The proof takes [shifted Fourier coefficients](../lean/FiniteGLR/Angular.lean). Integration by parts at the seam gives the multiplier $i(q+m)$ for the angular derivative. The [radial estimate](../lean/FiniteGLR/Radial.lean) applies separately to the real and imaginary parts. For a missing frequency the inner trace coefficient is zero, so its contribution is nonnegative regardless of its values farther out. [`Section.normal_lower`](../lean/FiniteGLR/Cylinder.lean) sums the lower bounds over finite sets and uses Parseval to pass to the limit. [`achieves`](../lean/FiniteGLR/PureMode.lean) realizes equality with a pure wave.
 

@@ -53,9 +53,9 @@ The build `lake build +Conway99.LineStarBounds` succeeded. The 38 lemmas and the
 
 There is a special choice $t=-5$. Write
 $$
- D=XA+2X,\qquad W=\operatorname{edge}(XA),\qquad Y=D-W .
+ D=XA+2X,\qquad W=\mathop{\mathrm{edge}}(XA),\qquad Y=D-W .
 $$
-Here $\operatorname{edge}$ retains entries on edges and puts zero elsewhere. For any period $X$, $Y$ is symmetric and far, meaning supported on distinct nonedges. If $T=\{x,a,a'\}$ and $U=\{x,b,b'\}$ then
+Here $\mathop{\mathrm{edge}}$ retains entries on edges and puts zero elsewhere. For any period $X$, $Y$ is symmetric and far, meaning supported on distinct nonedges. If $T=\{x,a,a'\}$ and $U=\{x,b,b'\}$ then
 $$
  M_x(-5)_{TU}=-(Y_{ab}+Y_{ab'}+Y_{a'b}+Y_{a'b'}).
 $$
@@ -159,7 +159,7 @@ The build `lake build +Conway99.LineStarAngleSums` succeeded. The 34 lemmas and 
 
 ## A pair of matrices with prescribed row spaces
 
-For a period $X$ form $K=\operatorname{edge}(XA)$, $D=2X+XA-K$ and
+For a period $X$ form $K=\mathop{\mathrm{edge}}(XA)$, $D=2X+XA-K$ and
 $$
  Q=L_3(4X+XA)=DA+4D,\qquad N=L_{-4}(3X-XA)=3D-DA.
 $$

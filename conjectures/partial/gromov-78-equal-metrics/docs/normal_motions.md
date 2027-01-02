@@ -14,7 +14,7 @@ Use the two possible orthogonal extensions of the tangent identification at each
 
 ## Checked scope
 
-The [proof](../PROOF.md#codimension-one) applies to $n\ge3$. The choice of two rows with one sign and a third with the other is essential. For $n=2$ the algebraic Gauss identity alone permits $A=\operatorname{diag}(2,1/2)$ and $B=I$. Their determinants agree, while the first row of $A-B$ and the second row of $A+B$ span the plane. This is a pointwise test only.
+The [proof](../PROOF.md#codimension-one) applies to $n\ge3$. The choice of two rows with one sign and a third with the other is essential. For $n=2$ the algebraic Gauss identity alone permits $A=\mathop{\mathrm{diag}}(2,1/2)$ and $B=I$. Their determinants agree, while the first row of $A-B$ and the second row of $A+B$ span the plane. This is a pointwise test only.
 
 The independent statement review compared [NormalTarget](../lean/Gromov/EqualMetrics/NormalTarget.lean) and [TupleTarget](../lean/Gromov/EqualMetrics/TupleTarget.lean) with item 78. A witness on one Euclidean source refutes the universal assertion. The Lean norm is the maximum norm, so its closed unit ball is a cube. The tuple statement quantifies over each integer regularity from two through infinity, excluding the analytic index. The combined differential has the same kernel as either derivative when the metric tensors agree.
 

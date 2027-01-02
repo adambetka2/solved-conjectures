@@ -29,7 +29,7 @@ No restriction of $r$ to these values is assumed. The required bounds on $t$ in 
 
 ## Structure of the remaining equations
 
-For integral eigenvectors $e,f$ with $e=f\bmod 7$, write $z=(e-f)/7$. Then $(A-3I)z=f$. Conversely the two integer matrices $11(A+4I)-2J$ and $9(3I-A)+J$ have columns at eigenvalues $3,-4$. Modulo seven they are nonzero scalar multiples of $S$. This gives $E\cap F=\operatorname{im} S$.
+For integral eigenvectors $e,f$ with $e=f\bmod 7$, write $z=(e-f)/7$. Then $(A-3I)z=f$. Conversely the two integer matrices $11(A+4I)-2J$ and $9(3I-A)+J$ have columns at eigenvalues $3,-4$. Modulo seven they are nonzero scalar multiples of $S$. This gives $E\cap F=\mathop{\mathrm{im}} S$.
 
 For $X$ counted by $t$, one has $AX=3X$ in $\mathbb F_7$. Write $d_i=X_{ii}$ and $\lambda_T$ for the sum of the three edge entries on a triangle $T$. On an edge $ij$ of $T$, add the equations at $ij,ji$. Off the triangle, the terms cancel in pairs by opposite square signs. This gives
 $$
@@ -41,11 +41,11 @@ Hence $d$ is constant along every edge. The diagonal equations give $\sum_{j\sim
 
 In the lattice `canonLat` of [RannouLattice](../../lean/Conway99/RannouLattice.lean) take the 99 points $b_x=27e_x-9Ae_x+\mathbf 1$. These are the canonical vectors for $3e_x$ and $k=1$. The lattice inner product $b_x^t b_y/63$ is $(b_y)_x$, so $27I-9A+J=BQB^t$ for the matrix $B$ of their integral coordinates in a basis and the integral Gram matrix $Q$. This reduces to $-S$.
 
-The [lattice descent](../../lean/Conway99/LatticeDescent.lean) gives $49\mid\det Q$. The dual satisfies $QR=7I$ over the integers. Thus $\operatorname{adj}(Q)=(\det Q/7)R$ vanishes modulo seven, and the rank of the reduced $44$ by $44$ matrix is at most 42. Indeed if the kernel had dimension one, a nonzero coordinate of a generator would give a column that can be replaced to obtain a nonsingular matrix. Every such replacement has determinant zero by the adjugate formula. This proves $\operatorname{rank} S\le42$ inside Lean without a hypothesis on the automorphism group.
+The [lattice descent](../../lean/Conway99/LatticeDescent.lean) gives $49\mid\det Q$. The dual satisfies $QR=7I$ over the integers. Thus $\mathop{\mathrm{adj}}(Q)=(\det Q/7)R$ vanishes modulo seven, and the rank of the reduced $44$ by $44$ matrix is at most 42. Indeed if the kernel had dimension one, a nonzero coordinate of a generator would give a column that can be replaced to obtain a nonsingular matrix. Every such replacement has determinant zero by the adjugate formula. This proves $\mathop{\mathrm{rank}} S\le42$ inside Lean without a hypothesis on the automorphism group.
 
-Lean proves equality of the overlap with the Seidel image by a dimension argument. The difference of integral lifts gives $E\cap F\subseteq\operatorname{im} S$. The sum $E+F$ is contained in $H=\ker(A-3I)$ over $\mathbb F_7$. Every vector of $H$ has sum zero, so $H\subseteq\ker S$, and the all-ones vector is in $\ker S$ outside $H$. Hence
+Lean proves equality of the overlap with the Seidel image by a dimension argument. The difference of integral lifts gives $E\cap F\subseteq\mathop{\mathrm{im}} S$. The sum $E+F$ is contained in $H=\ker(A-3I)$ over $\mathbb F_7$. Every vector of $H$ has sum zero, so $H\subseteq\ker S$, and the all-ones vector is in $\ker S$ outside $H$. Hence
 $$
-98\le \dim E+\dim F\le \dim H+\operatorname{rank} S\le98.
+98\le \dim E+\dim F\le \dim H+\mathop{\mathrm{rank}} S\le98.
 $$
 This forces equality throughout.
 
@@ -77,7 +77,7 @@ Here are restrictions on the image. For $ij$ an edge, matching opposite edges of
 
 The [diagnostic program](../../experiments/square_residues.py) uses the [existing graphs](../../experiments/sister_graphs.py) with 243 vertices and degree 22. In this experiment use $3$ in place of $7$, reduce integral eigenspaces for $4,-5$, and impose zero diagonal and zero triangle sums explicitly, along with opposite square signs. Here $H$ in the column headings denotes $E+F$. These ranks are diagnostics outside Lean.
 
-| Graph | $\dim U$ | $\dim H$ | Full kernel | Inside $\operatorname{Sym}^2 U$ | Inside $U\odot H$ | Zero column 0 | All edges zero | Vertex differences in full kernel |
+| Graph | $\dim U$ | $\dim H$ | Full kernel | Inside $\mathop{\mathrm{Sym}}\nolimits^2 U$ | Inside $U\odot H$ | Zero column 0 | All edges zero | Vertex differences in full kernel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | G7 | 104 | 138 | 215 | 109 | 215 | 78 | 29 | 137 |
 | G6 | 105 | 137 | 204 | 110 | 204 | 68 | 27 | 136 |
@@ -198,8 +198,8 @@ On a square the left side takes equal values at opposite corners and the right s
 
 Now take $\mathcal F$ to be the symmetric matrices zero on edges and the diagonal and taking opposite values on each square. Define
 $$
-\nu=\operatorname{rank}\left(\mathcal F\longrightarrow
-     \operatorname{Mat}_{99}(\mathbb F_7)/(W+\mathcal A_s S),\quad X\longmapsto XS\right).
+\nu=\mathop{\mathrm{rank}}\left(\mathcal F\longrightarrow
+     \mathop{\mathrm{Mat}}\nolimits_{99}(\mathbb F_7)/(W+\mathcal A_s S),\quad X\longmapsto XS\right).
 $$
 Thus the kernel asks whether $X$ admits a **symmetric** edge adjustment $B$ such that $(X-B)S$ is skew. The quotient here uses $\mathcal A_s S$, a smaller space than the $J_*$ above.
 

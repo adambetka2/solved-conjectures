@@ -93,7 +93,7 @@ with $n$ points, adjacency $A$ and $t$ triangles in the point graph,
 put $f(z)=(z-3)(z+4)^2$. Since $t\ge7n/3$,
 
 $$
- 36n\le 6t+22n=\operatorname{tr} f(A)\le f(14)=3564.
+ 36n\le 6t+22n=\mathop{\mathrm{tr}} f(A)\le f(14)=3564.
 $$
 
 The upper bound uses $f(z)\le0$ for $z\le3$. At $n=99$ every
@@ -118,7 +118,7 @@ $f_a(z)=(z-a)(z+a+1)^2$. When $\lambda_2\le a$,
 
 $$
  n\big(k(a+3)-a(a+1)^2\big)\le
- \operatorname{tr} f_a(A)\le f_a(k).
+ \mathop{\mathrm{tr}} f_a(A)\le f_a(k).
 $$
 
 The coefficient of $n$ is $2(a^2+2a+3)>0$. Division gives
@@ -184,7 +184,7 @@ Conversely the projector of $G$ at eigenvalue $-4$, normalized
 to diagonal one, is $(27I-9A+J)/28$. Its entries on edges are
 $-2/7$. Pulling it back under a homomorphism $T_0\to G$ would
 give a positive semidefinite $Y$ with trace 243 and
-$\operatorname{tr}(BY)=-(44/7)\cdot243$. This contradicts
+$\mathop{\mathrm{tr}}(BY)=-(44/7)\cdot243$. This contradicts
 $B+5I\succeq0$. The argument leaves open constructions changing
 adjacency and does not decide the extremal equality.
 
@@ -283,7 +283,7 @@ Thus $T_1$ has zero diagonal. Each edge has its prescribed third
 vertex, possibly a parent, so $R$ is nonnegative on edges. Since
 $(CR)_{xx}=0$, it vanishes on edges.
 
-Let $L=\operatorname{im} R$, with projector $Q$. For $r=Re_x$
+Let $L=\mathop{\mathrm{im}} R$, with projector $Q$. For $r=Re_x$
 let $s_x=\|r\|^2$. Call $x$ active if $s_x>0$ and let $n$ count
 active sites. Put $v=(C+4I)Qe_x$. Then $(C-3I)v=r$ and
 $v^tr=(T_1)_{xx}=0$. On active sites the determinant of the
@@ -344,7 +344,7 @@ $$
 $$
 Indeed $Qe_x=0$ at inactive sites and the diagonal of
 $(3I-C)^2P$ is $21-(81+150+63)/84=35/2$. From
-$\operatorname{tr}R=\operatorname{tr}CR=0$ one obtains
+$\mathop{\mathrm{tr}}R=\mathop{\mathrm{tr}}CR=0$ one obtains
 $\sum_L y=7b_1$, $\dim L=a+b_1$ and $\sum_L y(y-7)^2=0$.
 Since $C$ preserves $L\cap\mathbb Z^{84}$, a full lattice in $L$,
 the absolute determinant of $3I-C$ on $L$ is a positive integer.
@@ -729,7 +729,7 @@ a second internal neighbour impossible. Hence both single flips occur,
 giving the excluded case of 21 grids.
 
 Otherwise $R$ is a positive semidefinite integral Gram matrix of
-rank at most six, by $7\operatorname{rank}R=\operatorname{tr}R\le42$.
+rank at most six, by $7\mathop{\mathrm{rank}}R=\mathop{\mathrm{tr}}R\le42$.
 Its nonzero vectors $v_A$ generate a root lattice $L$. On their span
 the sum of the operators $v_Av_A^t$ is $7I$, so $7L^*\subseteq L$.
 The determinant of $L$ must be a power of seven. By the
@@ -892,7 +892,7 @@ the product on contrasts exactly one term survives, with value
 $\pm1$. The number of actual triangles across $E,F,G$ is therefore
 
 $$
- \operatorname{tr}(U_{EF}U_{FG}U_{GE})=8\pm1.
+ \mathop{\mathrm{tr}}(U_{EF}U_{FG}U_{GE})=8\pm1.
 $$
 
 Seven cannot supply the specified eight triangles. Nine would put
@@ -1145,7 +1145,7 @@ $$
 $$
 
 Every inverse has row sum 12. The hollow condition on $C$ becomes
-$\Gamma_{xx}=5/14$, so $\operatorname{tr}\Gamma=30$. The error of
+$\Gamma_{xx}=5/14$, so $\mathop{\mathrm{tr}}\Gamma=30$. The error of
 step 8 is exactly
 
 $$
@@ -1175,7 +1175,7 @@ $$
 $$
 
 These are entrywise bounds, including the diagonal. Indeed
-$0\le C_{xy}\le1$ and $\operatorname{tr}C=210-7\cdot30=0$ force
+$0\le C_{xy}\le1$ and $\mathop{\mathrm{tr}}C=210-7\cdot30=0$ force
 zero diagonal. The diagonal of step 8 gives $\sum_y C_{xy}^2=12$.
 Since $\sum_y C_{xy}=12$, every entry equals its square. The
 prescribed 189 edges and this binary matrix now give the required
@@ -1236,14 +1236,14 @@ to recovering a graph.
 ### Purification of the two-plane example
 
 The [two-plane construction](#two-fano-planes-give-steps-4-to-7)
-gives $\operatorname{tr}\Gamma^2=\operatorname{tr}\Gamma=30$ and
+gives $\mathop{\mathrm{tr}}\Gamma^2=\mathop{\mathrm{tr}}\Gamma=30$ and
 nonzero error. Some occupation bound must fail. Applying the
 [McWeeny polynomial](https://arxiv.org/pdf/2004.04174#page=18)
 $3\Gamma^2-2\Gamma^3$ changes the trace to $30+288/49$.
-Indeed $\operatorname{tr}(CR)=6\cdot168$ from the extra outer
+Indeed $\mathop{\mathrm{tr}}(CR)=6\cdot168$ from the extra outer
 triangles, where $R$ denotes the step 8 error. Since $FR=3R$ and
-$\operatorname{tr}R=0$, the trace increment is
-$2\operatorname{tr}(CR)/343$. This tests one use of the formula
+$\mathop{\mathrm{tr}}R=0$, the trace increment is
+$2\mathop{\mathrm{tr}}(CR)/343$. This tests one use of the formula
 outside the occupation interval.
 
 There is a stronger obstruction. Simultaneous translation of the
@@ -1343,7 +1343,7 @@ $\Gamma_{xx}=5/14$. For $C=F-7\Gamma$ put
 
 $$
  d=\max_x 49(\Gamma-\Gamma^2)_{xx},\qquad
- e=\max_x\sum_y\operatorname{dist}(C_{xy},[0,1]).
+ e=\max_x\sum_y\mathop{\mathrm{dist}}(C_{xy},[0,1]).
 $$
 
 If $3(d+e+e^2)<1$, rounding $C$ at $1/2$ gives a Conway completion.
@@ -1360,7 +1360,7 @@ counts. The positive part of each row of $A'-C$ therefore has
 sum at most $b/2$.
 
 For real entries $c,c'$ and their rounded bits $a,a'$, write
-$\epsilon(c)=\operatorname{dist}(c,[0,1])$. We have
+$\epsilon(c)=\mathop{\mathrm{dist}}(c,[0,1])$. We have
 
 $$
  aa'-cc'\le(a-c)_++(a'-c')_++\epsilon(c)\epsilon(c').
@@ -1388,7 +1388,7 @@ correlation inequality. No graph follows from it.
 orthogonal projector supported on $K$ with diagonal $5/14$. Then
 $C=F-7\Gamma$ is hollow and satisfies both matrix equations. Put
 $$
- \epsilon_{xy}=\operatorname{dist}(C_{xy},[0,1]),\qquad
+ \epsilon_{xy}=\mathop{\mathrm{dist}}(C_{xy},[0,1]),\qquad
  e_x=\sum_y\epsilon_{xy}.
 $$
 If $e_x\le3/8$ for every row, rounding gives a Conway graph.
@@ -1504,7 +1504,7 @@ $$
 $$
 Every term is a nonnegative integer. Hence $C$ is hollow and binary.
 This gives the graph by adjoining the 189 prescribed edges. Its trace
-condition gives $\dim N=\operatorname{tr}(F)/7=30$. Conversely any
+condition gives $\dim N=\mathop{\mathrm{tr}}(F)/7=30$. Conversely any
 graph gives this splitting at every root, with $N,M$ the $-4,3$
 eigenspaces inside $K$.
 
@@ -1649,7 +1649,7 @@ Each step has index seven by nonsingularity of the reduced form.
 In particular $7\Lambda\subseteq\Lambda_U$.
 
 For a plane passing the local tests above take
-$U=\operatorname{im}(7\pi_N\bmod7)$ acting on $\Lambda/7\Lambda$.
+$U=\mathop{\mathrm{im}}(7\pi_N\bmod7)$ acting on $\Lambda/7\Lambda$.
 This makes sense locally at seven. The operator is symmetric and
 square-zero modulo seven, hence the image is totally isotropic.
 Its rank is $a$ because the projection of the unimodular lattice
@@ -2096,7 +2096,7 @@ and hence satisfies $A^2+A=12I+2J$. The diagonal minus the row
 sum forces binary entries with zero diagonal just as in the
 [rooted calculation](#two-integral-projections).
 
-Conversely for a graph use $W=\operatorname{im}(I+2A-J)\bmod7$.
+Conversely for a graph use $W=\mathop{\mathrm{im}}(I+2A-J)\bmod7$.
 On $L$, $7P_-=3I-A$ is congruent to $-(I+2A-J)/2$ modulo seven.
 Thus $x\in L_W$ exactly when $P_-x$ is integral, equivalently both
 components are integral. This gives the required splitting. The
@@ -2113,7 +2113,7 @@ In particular the lattice $L_W$ for the Seidel image has squared
 minimum at least 12. Vectors vanishing modulo seven have squared
 norm at least 98 unless zero.
 
-Suppose $Sx=0$, $\sum x_i=0$, and $X=\operatorname{supp}x$ has
+Suppose $Sx=0$, $\sum x_i=0$, and $X=\mathop{\mathrm{supp}}x$ has
 size $1\le t\le11$. Then $Ax=3x$ over $\mathbb F_7$. Write $d_i$
 for the degree of $i$ inside $X$, necessarily at least one.
 For $i\in X$ put $r_i=|\{j\in X:x_j=-x_i\}|$.
@@ -2619,7 +2619,7 @@ squares is $1/4$ plus an even integer. If all $d_i$ were odd, (1)
 would require $60\le40$. Hence they are even and $G_{ii}$ is even.
 A nonzero $G_{ii}$ would give $d_i\ge6$ and
 $\sum d_j(d_j-1)\ge30+9\cdot2>40$. Thus $G$ has zero diagonal,
-so $\operatorname{tr}F=-5$, contrary to divisibility by seven.
+so $\mathop{\mathrm{tr}}F=-5$, contrary to divisibility by seven.
 
 Otherwise $q=5$ or 10. The sum of the signs is even, divisible by
 $q$, and cannot have magnitude ten because some pair cancels.
@@ -2968,7 +2968,7 @@ nine. Both negative twos must neighbour all three, again impossible.
 
 Suppose both components are nonzero. The
 [positive support bound](../lean/Conway99/SquareSyzygyPositiveDistance.lean#L41)
-gives $|\operatorname{supp}u|\ge12$. For clarity, at a positive
+gives $|\mathop{\mathrm{supp}}u|\ge12$. For clarity, at a positive
 maximum $u_i$ with $P$ its positive set,
 $$
  9u_i\le3\sum_{j\sim i,\ j\in P}u_j

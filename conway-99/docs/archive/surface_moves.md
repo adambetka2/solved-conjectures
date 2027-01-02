@@ -59,14 +59,14 @@ If $Z(c)\in R$, then $c'$ is an even-size Eulerian edge set in the complement. S
 
 ### The dimension count
 
-Put $H=\ker\partial/Z$. The [surface calculation](parity_defect.md#what-the-surfaces-measure) gives $m_2=253+\dim H-\beta_1$. Each closed chain contains an even number of triangles, by summing all edge incidences. Hence $w$ has even coordinate sum. Its image on $Z$ is exactly $\operatorname{im}A$, since the nonedge graph is connected, $\delta\mathcal N$ is the even-sum hyperplane and $A\mathbf1=0$ on an odd number of vertices. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean) the dimension of this image is 54.
+Put $H=\ker\partial/Z$. The [surface calculation](parity_defect.md#what-the-surfaces-measure) gives $m_2=253+\dim H-\beta_1$. Each closed chain contains an even number of triangles, by summing all edge incidences. Hence $w$ has even coordinate sum. Its image on $Z$ is exactly $\mathop{\mathrm{im}}A$, since the nonedge graph is connected, $\delta\mathcal N$ is the even-sum hyperplane and $A\mathbf1=0$ on an odd number of vertices. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean) the dimension of this image is 54.
 
 Therefore
 $$
- H\longrightarrow (\mathbf1^\perp/\operatorname{im}A)\oplus\mathbb F_2,\qquad
+ H\longrightarrow (\mathbf1^\perp/\mathop{\mathrm{im}}A)\oplus\mathbb F_2,\qquad
  [c]\longmapsto([w(c)],\ell(c))
 $$
-has rank at most $98-54+1=45$. Its kernel is $R/B$. Indeed one can correct $w$ inside $\operatorname{im}A$ by adding an element of $Z$ without changing $\ell$, and the allowed changes in $R$ were computed above. This gives the proposed bound. Surjectivity onto those 45 dimensions is unnecessary.
+has rank at most $98-54+1=45$. Its kernel is $R/B$. Indeed one can correct $w$ inside $\mathop{\mathrm{im}}A$ by adding an element of $Z$ without changing $\ell$, and the allowed changes in $R$ were computed above. This gives the proposed bound. Surjectivity onto those 45 dimensions is unnecessary.
 
 ## Clearing a triangle
 

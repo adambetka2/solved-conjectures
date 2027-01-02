@@ -168,7 +168,7 @@ $$
 $$
 The cubic graph has 54 edges, of which 18 are paired within the groups of twelve. Its remaining 36 edges use three per internal triangle or one per triangle completed outside. Therefore $t(W)=1+18+j+(36-3j)=55-2j$. Each outside vertex has eight neighbors outside, so exactly $240$ edges are disjoint from $W$. The skew calculation uses $3081$ pairs meeting $W$, of which $693-240=453$ are edges. Hence the local system has $2628$ variables on nonedges and $g(W)=831+18c$.
 
-Put $h=\operatorname{rank}\rho_W$. Substituting gives two formulas with no private-neighbor hypothesis,
+Put $h=\mathop{\mathrm{rank}}\rho_W$. Substituting gives two formulas with no private-neighbor hypothesis,
 $$
  m=z(W)-776-18c-2j+h,\qquad 0\le h\le126+18c .
 $$

@@ -8,14 +8,14 @@ Paper calculations from 30 December 2026. Equation labels refer to the full sequ
 
 In the [binary calculation](binary_tests.md#seventy-one-equations-at-a-vertex) there is a large family of automatic solutions. For an arbitrary binary edge weight $w$ put
 $$
- (\delta w)(Q)=\sum_{e\in Q}w_e,\qquad \mathcal P=\operatorname{im}\delta .
+ (\delta w)(Q)=\sum_{e\in Q}w_e,\qquad \mathcal P=\mathop{\mathrm{im}}\delta .
 $$
 Each edge contributes a cut at one endpoint, so $\mathcal P\subseteq\ker\beta$. Only square coordinates are used here. In particular **no triangle equation** is imposed on $w$. Compare the [surface complex](../archive/surface_cohomology.md), where triangles are also coordinates.
 
 Write $L_x$ for the 1008 squares meeting $N[x]$, and $E_x$ for the 1071 others. Identify vectors on $E_x$ with vectors extended by zero. Define
 $$
  c_x^{\rm per}=\dim(\mathcal P\cap\mathbb F_2^{E_x}),\qquad
- \eta_x=\dim\operatorname{image}
+ \eta_x=\dim\mathop{\mathrm{image}}
    \big(\ker\beta_{*,E_x}\longrightarrow\mathbb F_2^{2079}/\mathcal P\big).
 $$
 **Theorem on paper.** For every vertex,

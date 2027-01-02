@@ -12,10 +12,10 @@ These are research notes. No new statement in this file has been verified in Lea
 
 Work in the $4851$-dimensional space $\Omega$ of symmetric zero-diagonal matrices over $\mathbb F_2$. Pair matrices by the dot product on **unordered** pairs. The sum over ordered pairs would be identically zero. Write $U$ for the 693 edge coordinates and $B$ for the 4158 nonedge coordinates. The square space $S$ of equal diagonals has dimension 2079 since the squares pair off the nonedges. Inside $B$ it equals its orthogonal complement. Thus $S^\perp=U\oplus S$ in $\Omega$.
 
-Put $D(X)=AX+XA$. It is self-adjoint on unordered pairs, since moving one endpoint along an edge is reversible. Also $D^2=D$ by $A^2=A$. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean), $\dim\operatorname{im} A=54$, leaving 45 dimensions in $\ker A$. Identify $u\wedge v$ with $uv^t+vu^t$. The operator $D$ acts by $Au\wedge v+u\wedge Av$, hence as the identity on mixed wedges and zero on the two pure parts. Consequently
+Put $D(X)=AX+XA$. It is self-adjoint on unordered pairs, since moving one endpoint along an edge is reversible. Also $D^2=D$ by $A^2=A$. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean), $\dim\mathop{\mathrm{im}} A=54$, leaving 45 dimensions in $\ker A$. Identify $u\wedge v$ with $uv^t+vu^t$. The operator $D$ acts by $Au\wedge v+u\wedge Av$, hence as the identity on mixed wedges and zero on the two pure parts. Consequently
 $$
- \operatorname{rank}D=54\cdot45=2430,\qquad
- K=\ker D,\quad \dim K=2421,\quad K^\perp=\operatorname{im}D.
+ \mathop{\mathrm{rank}}D=54\cdot45=2430,\qquad
+ K=\ker D,\quad \dim K=2421,\quad K^\perp=\mathop{\mathrm{im}}D.
 $$
 
 For $X\in S$, $D(X)$ vanishes on edges. At an edge $xy$ the common triangle contributes zero, and every remaining term at $x$ is paired with an equal term at $y$ by the opposite diagonal of the corresponding square. It follows that the kernel of [`turning`](../../lean/Conway99/ParityRank.lean) on $S$ consists of $X\in S$ such that $D(X)\in S$. Splitting $X$ into $X+D(X)$ and $D(X)$ gives
@@ -39,11 +39,11 @@ The inequality $r+2m\le1968$ already follows in Lean from `square_rank`. Equalit
 
 ## What the surfaces measure
 
-Use the graph with the triangles and squares attached as faces. Let $\partial$ take a face to its boundary edges over $\mathbb F_2$, and write $\beta_1=595-\operatorname{rank}\partial$, since the graph is connected. Keep $\beta_1$ in the calculation. For example, Theorem 6.1 of [Kempton, Münch and Yau](https://arxiv.org/pdf/1710.01264#page=12) on cycle spaces excludes characteristic two.
+Use the graph with the triangles and squares attached as faces. Let $\partial$ take a face to its boundary edges over $\mathbb F_2$, and write $\beta_1=595-\mathop{\mathrm{rank}}\partial$, since the graph is connected. Keep $\beta_1$ in the calculation. For example, Theorem 6.1 of [Kempton, Münch and Yau](https://arxiv.org/pdf/1710.01264#page=12) on cycle spaces excludes characteristic two.
 
 A closed face chain is determined by its square coordinates, because each edge lies in just one triangle. The closed face chains have dimension
 $$
- 2079+231-\operatorname{rank}\partial=1715+\beta_1 .
+ 2079+231-\mathop{\mathrm{rank}}\partial=1715+\beta_1 .
 $$
 For each nonedge $ij$, take the coefficients on squares in $X\mapsto D(X)_{ij}$ for $X\in S$, and add the four triangles on the sides of the square through $ij$. This is the chain $z_{ij}$ of [the surfaces proposal](square_parity.md#surfaces).
 

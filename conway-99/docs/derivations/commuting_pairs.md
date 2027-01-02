@@ -66,7 +66,7 @@ Let $Z$ be the symmetric binary matrix given by a value on both diagonals of eac
 Write $b_x$ for the dimension of this binary space. Then
 $$
  w_x\le b_x,\qquad
- \operatorname{rank}_{\mathbb F_2}(\text{listed conditions})\ge981
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb F_2}(\text{listed conditions})\ge981
  \quad\Longrightarrow\quad m\le550 . \tag{W2}
 $$
 One may omit redundant sums, which are displayed to describe the common block.
@@ -97,7 +97,7 @@ Define $D_k$ to consist of the vectors $v\bmod2$ for which $Lz=2^k v$ over the i
 $$
  \rho_x+(\dim D_k-\dim D_0)+d_k=1071. \tag{W3}
 $$
-[`commuting_stable`](../../lean/Conway99/CommutingSaturation.lean) proves $d_k=w_x$ for all sufficiently large $k$. The [integer correction lemma](../../lean/Conway99/BinarySaturation.lean) uses stabilization of the increasing submodules $\{v:2^k v\in\operatorname{im} L\}$. After stabilization, $Lz=2^{k+1}v$ implies $Ly=2^kv$ for some integral $y$. Then $z-2y$ is exact and has the same parity. No numerical stabilization depth follows here.
+[`commuting_stable`](../../lean/Conway99/CommutingSaturation.lean) proves $d_k=w_x$ for all sufficiently large $k$. The [integer correction lemma](../../lean/Conway99/BinarySaturation.lean) uses stabilization of the increasing submodules $\{v:2^k v\in\mathop{\mathrm{im}} L\}$. After stabilization, $Lz=2^{k+1}v$ implies $Ly=2^kv$ for some integral $y$. Then $z-2y$ is exact and has the same parity. No numerical stabilization depth follows here.
 
 Thus [`commuting_defect_iff`](../../lean/Conway99/CommutingDefects.lean) gives
 $$
@@ -114,8 +114,8 @@ $$
 $$
 This condition allows a diagonal entry of order two. Reducing $C$ modulo two gives the respective tests
 $$
- \operatorname{tr}(D(Z)C)=0\quad(s=1),\qquad
- \operatorname{tr}((Z+D(Z))C)=0\quad(s=-1).
+ \mathop{\mathrm{tr}}(D(Z)C)=0\quad(s=1),\qquad
+ \mathop{\mathrm{tr}}((Z+D(Z))C)=0\quad(s=-1).
 $$
 Indeed the corresponding lifted member of the pair is symmetric with zero diagonal, so its trace pairing with $H$ vanishes. The two matrix equations and the square signs cancel the terms other than $-2C$. Division by two leaves the binary test.
 

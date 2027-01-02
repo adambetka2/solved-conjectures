@@ -21,7 +21,7 @@ $$
 [Ocone's degree bound](../lean/WeakMitter/Polynomiality.lean#L855),
 stated as [Theorem 2.11 of the survey](https://bimsa.net/doc/publication/15097.pdf#page=7),
 gives a polynomial of degree at most two for each such $g$. Briefly, the
-principal symbol of $(\operatorname{ad}L)^d g$ at order $d$ is
+principal symbol of $(\mathop{\mathrm{ad}}L)^d g$ at order $d$ is
 $(p\cdot\nabla_x)^d g$. It vanishes for $d$ above the order bound.
 Taylor's formula along lines gives a common degree bound. A polynomial
 of degree $d>2$ would give one of degree $2d-2>d$ by taking the square
@@ -48,14 +48,14 @@ functions stay affine.
 
 ## Dilation and the order filtration
 
-Set $e=q$, $H=[L,e]$, $Y=[H,L]/2$, $N=\operatorname{ad}e$ and
-$D=\operatorname{ad}H$. Then $[H,e]=2e$ and $[e,Y]=H$. The order-one
+Set $e=q$, $H=[L,e]$, $Y=[H,L]/2$, $N=\mathop{\mathrm{ad}}e$ and
+$D=\mathop{\mathrm{ad}}H$. Then $[H,e]=2e$ and $[e,Y]=H$. The order-one
 symbol of $H$ is $y\cdot\xi$, where $(\xi,\eta)$ are dual to $(y,z)$.
 The order-two symbol of $Y$ is $-|\xi|^2/2$. Consequently $(D+2)Y$
 has order at most one and is killed by $N$.
 
 To [complete the triple](../lean/WeakMitter/Triple.lean), put
-$V_k=\ker N\cap\operatorname{im} N^k$. For $v=N^ku$ in $V_k$,
+$V_k=\ker N\cap\mathop{\mathrm{im}} N^k$. For $v=N^ku$ in $V_k$,
 the bracket relations give
 
 $$

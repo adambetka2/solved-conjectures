@@ -163,13 +163,13 @@ $$
  \mathbb E Z&=99\binom{84}{11}/\binom{99}{11}>14.5,\\
  \mathbb E Z^2&=\mathbb E Z+
  (99\cdot14\binom{72}{11}+99\cdot84\binom{71}{11})/\binom{99}{11},
- \qquad \operatorname{Var}Z<4.
+ \qquad \mathop{\mathrm{Var}}Z<4.
  \end{aligned}
 $$
 By Cauchy–Schwarz applied to $(Z-13)\mathbf1_{Z>13}$,
 $$
  \Pr(Z\ge14)\ge
- \frac{(\mathbb E Z-13)^2}{\operatorname{Var}Z+(\mathbb E Z-13)^2}
+ \frac{(\mathbb E Z-13)^2}{\mathop{\mathrm{Var}}Z+(\mathbb E Z-13)^2}
  >\frac9{25}.
 $$
 

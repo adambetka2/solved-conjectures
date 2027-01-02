@@ -40,7 +40,7 @@ Put $L(X)=AX+XA+X$ and $C(X)=AX-XA$. For balanced $X$, the identity $A^2=12I-A+2
 $$
 L^2(X)+C^2(X)=49X.
 $$
-For $X\in R_c$ there is a symmetric $B$ supported on edges and the diagonal with $L(X)=L(B)$. If $C(X)=0$, pairing $L^2(X)=49X$ with $X-B$ gives $49\operatorname{tr}(X^2)=0$ since $L$ is self-adjoint and $\operatorname{tr}(XB)=0$. This gives [residual_commuting](../../lean/Conway99/ColumnRecovery.lean#L239). Pairing the displayed identity with $X$ instead gives [residual_strict](../../lean/Conway99/ColumnRecovery.lean#L265) for every nonzero $X\in R_c$,
+For $X\in R_c$ there is a symmetric $B$ supported on edges and the diagonal with $L(X)=L(B)$. If $C(X)=0$, pairing $L^2(X)=49X$ with $X-B$ gives $49\mathop{\mathrm{tr}}(X^2)=0$ since $L$ is self-adjoint and $\mathop{\mathrm{tr}}(XB)=0$. This gives [residual_commuting](../../lean/Conway99/ColumnRecovery.lean#L239). Pairing the displayed identity with $X$ instead gives [residual_strict](../../lean/Conway99/ColumnRecovery.lean#L265) for every nonzero $X\in R_c$,
 $$
 \|L(X)\|_F^2=49\|X\|_F^2-\|C(X)\|_F^2<49\|X\|_F^2.
 $$

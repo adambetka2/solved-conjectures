@@ -2,7 +2,7 @@
 
 The [proof for all dimensions](../PROOF.md#proof-in-all-dimensions) covers the higher nullity range beginning at $12\to79$. This calculation concerns the [earlier rescaling argument](lifting_estimates.md#earlier-approach-to-step-12). For a finite coordinate set $I$, field $K$ and valuation subring $V$ with residue field $k$, put
 ```math
-S(A)=\operatorname{im}(A\cap V^I\longrightarrow k^I),\qquad A\subseteq K^I\text{ a linear subspace}.
+S(A)=\mathop{\mathrm{im}}(A\cap V^I\longrightarrow k^I),\qquad A\subseteq K^I\text{ a linear subspace}.
 ```
 The target is $\dim_k S(A)=\dim_K A$, with strict inclusions preserved and proper relation spaces remaining proper. The approach is to normalize a pivot, eliminate it integrally, and recurse. This is a linear algebra tool, with no novelty claim.
 

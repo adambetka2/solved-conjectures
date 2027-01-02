@@ -67,7 +67,7 @@ Indeed, the orthogonal projection $Q$ onto the image of the weight space satisfi
 
 The [mixed projection](../../lean/Conway99/MixedDimension.lean) sends $X$ to $E X F+(E X F)^t$, where $E$ and $F$ are the spectral projections at $3$ and $-4$. Its range is $R$. Taking traces gives $\dim R=54\cdot44=2376$, $\dim S=4950$ and $\dim Z=792$. The [projection onto $D$](../../lean/Conway99/DiagonalSigns.lean) uses one quarter of $X_{xy}+X_{yx}-X_{uv}-X_{vu}$ at a nonedge $xy$ with common neighbors $u,v$. Its trace is $99\cdot84/4=2079$.
 
-For $Y\in D$, $L(Y)$ vanishes on the diagonal and the edges. At an edge $xy$, the external neighbors match across the twelve squares, so the two sums cancel. Also $\operatorname{tr}(YJ)=0$, by pairing $Y$ with $L(A)=24I-A+4J$. Thus $D+R$ is orthogonal to $L(Z)+\mathbb Q J$ for the trace pairing. To see the extra dimension from $J$, suppose $L(X)=J$ for $X\in Z$. Write $a=\operatorname{tr}(X)$, $b=\operatorname{tr}(XA)$, $d=\operatorname{tr}(XJ)=a+b$. Testing against $I,A,J$ gives
+For $Y\in D$, $L(Y)$ vanishes on the diagonal and the edges. At an edge $xy$, the external neighbors match across the twelve squares, so the two sums cancel. Also $\mathop{\mathrm{tr}}(YJ)=0$, by pairing $Y$ with $L(A)=24I-A+4J$. Thus $D+R$ is orthogonal to $L(Z)+\mathbb Q J$ for the trace pairing. To see the extra dimension from $J$, suppose $L(X)=J$ for $X\in Z$. Write $a=\mathop{\mathrm{tr}}(X)$, $b=\mathop{\mathrm{tr}}(XA)$, $d=\mathop{\mathrm{tr}}(XJ)=a+b$. Testing against $I,A,J$ gives
 $$
  a+2b=99,\qquad 24a-b+4d=1386,\qquad 29d=9801.
 $$
@@ -90,9 +90,9 @@ Fix an arbitrary ordering $c$ of every triangle. Over $\mathbb Q$ let $P_c$ deno
 
 Put $B=AW-WA$ and $d=W\mathbf 1$. For a lift of $Y\in P_c$, $B-Y$ lies in $Z$. Since $Y$ has zero row sums and vanishes on edges and the diagonal, the row sum of $B$ at $i$ is $B_{ii}+(BA)_{ii}$. The first term is $-2d_i$. For the second, $AWA$ is skew and $WA^2=12W-WA+2WJ$, giving $-d_i$. Hence $(A-14I)d=-3d$, which forces $d=0$ since $11$ is absent from the spectrum. Now $L(B)=[A^2+A,W]=2[J,W]=0$. This puts the [remainder](../../lean/Conway99/EdgeLift.lean) $B-Y$ in the edge kernel.
 
-If the remainder vanishes then $B$ vanishes on edges, so $W_{xy}=W_{yz}=W_{zx}$ around each triangle. Also $YA$ is skew on edges. The equation for the cyclic sum of $YA$ gives $\operatorname{tr}(YAW)=0$ after summing over triangles. Consequently
+If the remainder vanishes then $B$ vanishes on edges, so $W_{xy}=W_{yz}=W_{zx}$ around each triangle. Also $YA$ is skew on edges. The equation for the cyclic sum of $YA$ gives $\mathop{\mathrm{tr}}(YAW)=0$ after summing over triangles. Consequently
 $$
- \operatorname{tr}(Y^2)=\operatorname{tr}(YB)=2\operatorname{tr}(YAW)=0.
+ \mathop{\mathrm{tr}}(Y^2)=\mathop{\mathrm{tr}}(YB)=2\mathop{\mathrm{tr}}(YAW)=0.
 $$
 This forces $Y=0$. On the space of pairs $(Y,W)$ the kernel of the remainder map is therefore contained in the kernel of projection to $Y$. The latter projection has rank at most $k$. The inequality $\dim P_c-k\ge54-13=41$ follows.
 
@@ -134,7 +134,7 @@ Run `lake build +Conway99.LocalColumns` from the repository root. The [audit](..
 ## Upper bound problem
 
 The 24 statements above passed a blind statement review against [Conway's source](https://oeis.org/A248380/a248380.pdf). The upper bound has to concern the very same space of balanced matrices over the rationals. For any finite $G$ with the locked parameters, [the edge estimate](../../lean/Conway99/BoundaryRank.lean) gives
-$
+$$
  \dim\ker(\mathrm{boundary}|_{\mathrm{skewEdges}})\le k,\qquad
  \dim\mathrm{Balanced}\le 1386+k\le1399.
 $$
@@ -146,7 +146,7 @@ First, the [skew case](../../lean/Conway99/SkewCommutant.lean) of the [Davis and
 
 Thus if $\partial W=0$, the map $W\mapsto AW-WA$ is injective on this kernel and lands in the edge kernel by the lift calculation with $Y=0$. Consequently the image of $\partial$ in $D$ has dimension at least $693-13=680$. For a balanced matrix $X$, both $XA$ and $AX$ vanish on edges. This gives
 $$
- \operatorname{tr}(X\partial W)=\operatorname{tr}((XA-AX)W)=0.
+ \mathop{\mathrm{tr}}(X\partial W)=\mathop{\mathrm{tr}}((XA-AX)W)=0.
 $$
 The two spaces in $D$ are orthogonal, so the sum of their dimensions is at most $2079$.
 
@@ -154,8 +154,8 @@ The two spaces in $D$ are orthogonal, so the sum of their dimensions is at most 
 
 With the same unrestricted $G$ let $P$ denote the trace-orthogonal projection to $D$, $T=PLP$ and $H=(14I-A)/2$. The [contact trace](../../lean/Conway99/ContactTrace.lean) and [rank estimate](../../lean/Conway99/RankEnergy.lean) over $\mathbb Q$ are
 $$
- \operatorname{tr}(T^2)\ge27027,\qquad
- \operatorname{tr}(T^2)-\operatorname{tr}(H^2)
+ \mathop{\mathrm{tr}}(T^2)\ge27027,\qquad
+ \mathop{\mathrm{tr}}(T^2)-\mathop{\mathrm{tr}}(H^2)
  \le49(1399-\dim\mathrm{Balanced}).
 $$
 The first tests the response on the diagonals when an endpoint moves one step. The second removes the part coming from edge commutators and bounds the rest by the spectral gap $7$. Together these imply $\dim\mathrm{Balanced}\le953$. A much smaller upper bound is needed.
@@ -173,15 +173,15 @@ Indeed $L(AW-WA)=2(JW-WJ)$, and applying $L$ to a matrix supported on edges and 
 
 Consequently $U=T-BR$ kills all edge outputs. It kills the balanced matrices by their defining equations. It factors through $P$, so the [rank argument](../../lean/Conway99/ContactRange.lean) gives
 $$
- \operatorname{rank} U+\dim\mathrm{Balanced}\le1399.
+ \mathop{\mathrm{rank}} U+\dim\mathrm{Balanced}\le1399.
 $$
-The trace identity $\operatorname{tr}U^2=\operatorname{tr}T^2-\operatorname{tr}H^2$ follows by cycling the products, with $\operatorname{tr}H^2=10395/2$. On $D$ the operator $U$ is self-adjoint because $T$ is, and $\operatorname{tr}((Bf)X)=-4 f^t X\mathbf1$. Thus its image is orthogonal to all $Bf$ and consists of matrices with zero row sums.
+The trace identity $\mathop{\mathrm{tr}}U^2=\mathop{\mathrm{tr}}T^2-\mathop{\mathrm{tr}}H^2$ follows by cycling the products, with $\mathop{\mathrm{tr}}H^2=10395/2$. On $D$ the operator $U$ is self-adjoint because $T$ is, and $\mathop{\mathrm{tr}}((Bf)X)=-4 f^t X\mathbf1$. Thus its image is orthogonal to all $Bf$ and consists of matrices with zero row sums.
 
 On this image $UX=PL(X)$. Write $C=A+I/2$. Since $C^2=(49/4)I+2J$ and $X\mathbf1=0$, the squared Frobenius norm of $CX$ is $(49/4)\|X\|^2$. Therefore
 $$
  \|UX\|^2\le\|CX+XC\|^2\le49\|X\|^2.
 $$
-In a rational orthogonal basis of its image each diagonal entry of $U^2$ is at most $49$. Hence $\operatorname{rank}U\ge\lceil(43659/2)/49\rceil=446$ and $\dim\mathrm{Balanced}\le953$.
+In a rational orthogonal basis of its image each diagonal entry of $U^2$ is at most $49$. Hence $\mathop{\mathrm{rank}}U\ge\lceil(43659/2)/49\rceil=446$ and $\dim\mathrm{Balanced}\le953$.
 
 The lower bound of $41$ and the upper bound of $953$ are compatible. No restriction on the automorphism group enters either estimate. Run `lake build +Conway99.RankEnergy` to include the upper bound.
 
@@ -197,7 +197,7 @@ This would reduce the question $b<100$ to $m\le307$, using $\kappa\le13$. The me
 
 ### Counting the lifts
 
-Put $\Phi W=[A,W]-\partial W$, and $\mathcal O=\operatorname{im}\partial$ on skew edge matrices. The kernel of $\Phi$ consists of cyclic weights on triangles. The [projection onto this kernel](../../lean/Conway99/TurnProjection.lean) first takes the skew part on the edges, then averages over the three turns in each directed triangle. Its trace is $1386/6=231$. The restriction of $\partial$ to this kernel is injective by skew commutant rigidity.
+Put $\Phi W=[A,W]-\partial W$, and $\mathcal O=\mathop{\mathrm{im}}\partial$ on skew edge matrices. The kernel of $\Phi$ consists of cyclic weights on triangles. The [projection onto this kernel](../../lean/Conway99/TurnProjection.lean) first takes the skew part on the edges, then averages over the three turns in each directed triangle. Its trace is $1386/6=231$. The restriction of $\partial$ to this kernel is injective by skew commutant rigidity.
 
 Let $B$ be symmetric, supported on edges, with row sums zero and triangle sums zero. The [section](../../lean/Conway99/EdgeSection.lean) of $\Phi$ is the skew edge matrix defined by
 $$
@@ -232,8 +232,8 @@ Running `lake build +Conway99.SquareExcess` includes these bounds. The eleven st
 
 For every finite simple graph with the locked parameters, still over $\mathbb Q$, write $O=2(T-P)$. The [three-step count](../../lean/Conway99/CubicContact.lean) and [rank estimate](../../lean/Conway99/CubicRank.lean) give
 $$
- \operatorname{tr}O^3\le108108,\qquad
- 505\le \operatorname{rank} U,\qquad b\le881+\kappa .
+ \mathop{\mathrm{tr}}O^3\le108108,\qquad
+ 505\le \mathop{\mathrm{rank}} U,\qquad b\le881+\kappa .
 $$
 Together with [the bound $k\le12$](../../lean/Conway99/BalancedSurplus.lean) this gives
 $$
@@ -247,28 +247,28 @@ $$
  (FX)_{xy}=(KX)_{yx},\qquad
  (CX)_{xy}=(KX)_{uv}+(KX)_{vu}.
 $$
-Put $M=K+F$ and $Z=M-C=4PK$. Then $PZ=Z$, $ZP=O$ and $\operatorname{tr}Z=0$. Cycling the factors gives $\operatorname{tr}O^3=\operatorname{tr}Z^3$. All three step matrices are entrywise nonnegative.
+Put $M=K+F$ and $Z=M-C=4PK$. Then $PZ=Z$, $ZP=O$ and $\mathop{\mathrm{tr}}Z=0$. Cycling the factors gives $\mathop{\mathrm{tr}}O^3=\mathop{\mathrm{tr}}Z^3$. All three step matrices are entrywise nonnegative.
 
-* [Keeping a corner](../../lean/Conway99/FixedCorner.lean) gives $\operatorname{tr}M^3\le83160$. Terms containing $F$ cannot close. For $K^3$ there are at most ten choices of first step per ordered nonedge, since the two triangles at $y$ through $u$ or $v$ do not survive whole outside $N[x]$. The same file gives $\operatorname{tr}CM^2\ge\operatorname{tr}CF^2=16632$. For each ordering of $u,v$ the third vertex of the edge $vy$ gives a forced return.
-* [Two changes of diagonal](../../lean/Conway99/SharedCorner.lean) give $\operatorname{tr}C^2K\le16632$. After moving to $(u,z)$ with $z\sim v$, a return forces $z$ to be the third point of $xv$. Write $w$ for the common neighbor of $u,z$ other than $x$. Then $w\ne y$. Of the at most two common neighbors of $w,y$ one is $u$, which lies in $N[x]$. At most one remains for a closing step.
-* For [the reversed return](../../lean/Conway99/BentCorner.lean) we get $\operatorname{tr}C^2F\le8316$. Put $e=(x,v)$, $f=(u,y)$ and let $i,w$ be the third points of $ux,uy$ respectively. Each return through $(u,z)$ gives two consecutive opposite moves $e\to(i,z)\to(u,w)$. The last dart bends $f$ within its triangle. For fixed $e,f$ the middle dart is determined if it exists. The bound of six bent arrivals at neighbors of each $e$ gives $1386\cdot6$.
+* [Keeping a corner](../../lean/Conway99/FixedCorner.lean) gives $\mathop{\mathrm{tr}}M^3\le83160$. Terms containing $F$ cannot close. For $K^3$ there are at most ten choices of first step per ordered nonedge, since the two triangles at $y$ through $u$ or $v$ do not survive whole outside $N[x]$. The same file gives $\mathop{\mathrm{tr}}CM^2\ge\mathop{\mathrm{tr}}CF^2=16632$. For each ordering of $u,v$ the third vertex of the edge $vy$ gives a forced return.
+* [Two changes of diagonal](../../lean/Conway99/SharedCorner.lean) give $\mathop{\mathrm{tr}}C^2K\le16632$. After moving to $(u,z)$ with $z\sim v$, a return forces $z$ to be the third point of $xv$. Write $w$ for the common neighbor of $u,z$ other than $x$. Then $w\ne y$. Of the at most two common neighbors of $w,y$ one is $u$, which lies in $N[x]$. At most one remains for a closing step.
+* For [the reversed return](../../lean/Conway99/BentCorner.lean) we get $\mathop{\mathrm{tr}}C^2F\le8316$. Put $e=(x,v)$, $f=(u,y)$ and let $i,w$ be the third points of $ux,uy$ respectively. Each return through $(u,z)$ gives two consecutive opposite moves $e\to(i,z)\to(u,w)$. The last dart bends $f$ within its triangle. For fixed $e,f$ the middle dart is determined if it exists. The bound of six bent arrivals at neighbors of each $e$ gives $1386\cdot6$.
 
-Using $\operatorname{tr}C^3\ge0$ now gives
+Using $\mathop{\mathrm{tr}}C^3\ge0$ now gives
 $$
- \operatorname{tr} Z^3\le83160-3\cdot16632+3(16632+8316)=108108.
+ \mathop{\mathrm{tr}} Z^3\le83160-3\cdot16632+3(16632+8316)=108108.
 $$
-Expansion of $O=2(T-P)$ gives $\operatorname{tr} T=2079$ and $\operatorname{tr}T^3\le3\operatorname{tr}T^2+18711/2$. Subtracting the [first three moments](../../lean/Conway99/ReducedMoments.lean) of $H$, namely $693,10395/2,164241/4$, gives
+Expansion of $O=2(T-P)$ gives $\mathop{\mathrm{tr}} T=2079$ and $\mathop{\mathrm{tr}}T^3\le3\mathop{\mathrm{tr}}T^2+18711/2$. Subtracting the [first three moments](../../lean/Conway99/ReducedMoments.lean) of $H$, namely $693,10395/2,164241/4$, gives
 $$
- \operatorname{tr} U=1386,\qquad
- \operatorname{tr} U^2\ge43659/2,\qquad
- \operatorname{tr} U^3\le3\operatorname{tr} U^2-64449/4.
+ \mathop{\mathrm{tr}} U=1386,\qquad
+ \mathop{\mathrm{tr}} U^2\ge43659/2,\qquad
+ \mathop{\mathrm{tr}} U^3\le3\mathop{\mathrm{tr}} U^2-64449/4.
 $$
 On the image of $U$ the energy estimate gives $U+7I\ge0$. Apply it to $(2U-13I)X$ and take traces there. The polynomial $(t+14)(t-13)^2=t^3-12t^2-195t+2366$ at $t=2U$ gives
 $$
- 2366\operatorname{rank} U
- \ge390\operatorname{tr}U+48\operatorname{tr}U^2-8\operatorname{tr}U^3
+ 2366\mathop{\mathrm{rank}} U
+ \ge390\mathop{\mathrm{tr}}U+48\mathop{\mathrm{tr}}U^2-8\mathop{\mathrm{tr}}U^3
  \ge1193346.
 $$
-This forces rank at least $505$. The [partition](../../lean/Conway99/BalancedContact.lean) gives $b+\operatorname{rank}U=1386+\kappa$. Finally $m+\kappa\le b+231+k$, $m+k\ge298$ and $b\ge43+\kappa$ give the stated intervals. To rule out every graph by the balanced dimension alone would require a strict contradiction, for instance $b\le42+\kappa$.
+This forces rank at least $505$. The [partition](../../lean/Conway99/BalancedContact.lean) gives $b+\mathop{\mathrm{rank}}U=1386+\kappa$. Finally $m+\kappa\le b+231+k$, $m+k\ge298$ and $b\ge43+\kappa$ give the stated intervals. To rule out every graph by the balanced dimension alone would require a strict contradiction, for instance $b\le42+\kappa$.
 
 Run `lake build +Conway99.CubicRank` for the combined bounds. The 60 statements through this calculation passed blind statement reviews and a joint kernel check. The axiom audit reported only the standard axioms.

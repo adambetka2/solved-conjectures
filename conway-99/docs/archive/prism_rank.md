@@ -10,7 +10,7 @@ All results below use `Conway99.PrismRank`. The hypotheses are Mathlib's `G.IsSR
 
 Over $\mathbb F_7$ let $B$ have triangles as rows, vertices as columns and entries given by membership. Set
 ```math
-S=I+2A-J,\qquad H=BSB^t,\qquad r=\operatorname{rank} S .
+S=I+2A-J,\qquad H=BSB^t,\qquad r=\mathop{\mathrm{rank}} S .
 ```
 The rank comparison in the [ProofAtlas line Gram discussion](https://www.proofatlas.ai/collaboration/conways-99-graph-conjecture/) motivates the use of triangles. The normalization here has diagonal 6. The two matrices $H$ and $S$ both square to zero. Since $B^tB=A$ in this field and $AS=3S$, one recovers $B^tHB=2S$. In particular $H$ has rank $r$. For disjoint triangles with $m$ crossing edges the entry is $2m-9$. Distinct intersecting triangles have entry zero. Thus entry 4 detects precisely an ordered pair of prism partners. See [recover and rank_eq](../../lean/Conway99/PrismRank.lean#L118), [prism_iff](../../lean/Conway99/PrismRank.lean#L196) and [gram_square](../../lean/Conway99/PrismDeletion.lean#L36).
 
@@ -24,14 +24,14 @@ To see why, let $v$ be in the image of $S$ and suppose its sum on each retained 
 
 For a triangle $L$, let $d_L$ count its prism partners. Let $R_L$ be the principal submatrix of $H$ obtained by deleting precisely those partners, retaining $L$ itself. Every partner is disjoint from $L$ and all its vertices see $L$, so the retained set includes the exterior triangles for $T=L$. [residual_rank and square_rank](../../lean/Conway99/PrismDeletion.lean#L58) give
 ```math
-\operatorname{rank} R_L=r,\qquad
-\operatorname{rank}(R_L^2)\le d_L .
+\mathop{\mathrm{rank}} R_L=r,\qquad
+\mathop{\mathrm{rank}}(R_L^2)\le d_L .
 ```
 Indeed $R_L^2=-XX^t$ where $X$ is the block between retained and deleted triangles. [square_budget](../../lean/Conway99/PrismDeletion.lean#L82) sums this over all roots. Writing $P$ for the number of unordered prism pairs and $U$ for the number of squares in no prism, the [structural moment inequality](../../lean/Conway99/PrismBounds.lean) gives
 ```math
-39\sum_L\operatorname{rank}(R_L^2)+2U\le 78P+2U\le66528.
+39\sum_L\mathop{\mathrm{rank}}(R_L^2)+2U\le 78P+2U\le66528.
 ```
-This uses no diagram classification from the later bound $P\le849$. Let $b$ count roots with $\operatorname{rank}(R_L^2)\le7$. The other roots contribute at least eight each. [many_roots](../../lean/Conway99/PrismDeletion.lean#L124) proves $156b\ge2772+U$, hence $b\ge18$. The inequality for the square does not imply $d_L\le7$ at each such root.
+This uses no diagram classification from the later bound $P\le849$. Let $b$ count roots with $\mathop{\mathrm{rank}}(R_L^2)\le7$. The other roots contribute at least eight each. [many_roots](../../lean/Conway99/PrismDeletion.lean#L124) proves $156b\ge2772+U$, hence $b\ge18$. The inequality for the square does not imply $d_L\le7$ at each such root.
 
 ## Where the attempted contradiction stops
 

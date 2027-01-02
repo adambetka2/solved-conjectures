@@ -1,6 +1,6 @@
 # Triangle forests and complementary determinants
 
-Suppose $G$ is an $\operatorname{srg}(99,14,1,2)$. Let $A$ be its adjacency matrix over $\mathbb Q$. In [`RationalProjector`](../../lean/Conway99/RationalProjector.lean) the orthogonal projector onto $E=\ker(A-3I)$ is
+Suppose $G$ is an $\mathop{\mathrm{srg}}(99,14,1,2)$. Let $A$ be its adjacency matrix over $\mathbb Q$. In [`RationalProjector`](../../lean/Conway99/RationalProjector.lean) the orthogonal projector onto $E=\ker(A-3I)$ is
 ```math
 P=\tfrac17(A+4I-\tfrac{2}{11}J).
 ```
@@ -10,9 +10,9 @@ Choose $27$ distinct triangles with orderings $(x_i,y_i,z_i)$ and form the $54$ 
 
 ## Full projected rank
 
-Assume $\operatorname{rank}(PB)=54$. [`triangle_forest_classification`](../../lean/Conway99/TriangleForest.lean) gives a forest $H$ with $45$ components, including isolated vertices. [A component](../../lean/Conway99/TriangleForest.lean) containing $m_i$ selected triangles has size $s_i=2m_i+1$. For any indexing of the components by $`\mathrm{Fin}\,45`$, write $Z$ for their indicator columns. Then
+Assume $\mathop{\mathrm{rank}}(PB)=54$. [`triangle_forest_classification`](../../lean/Conway99/TriangleForest.lean) gives a forest $H$ with $45$ components, including isolated vertices. [A component](../../lean/Conway99/TriangleForest.lean) containing $m_i$ selected triangles has size $s_i=2m_i+1$. For any indexing of the components by $`\mathrm{Fin}\,45`$, write $Z$ for their indicator columns. Then
 ```math
- \operatorname{im}B=\ker Z^T,\qquad
+ \mathop{\mathrm{im}}B=\ker Z^T,\qquad
  \det(B^TB)=\det(Z^TZ)=\prod_i s_i,\qquad
  \det(B^TPB)=\det(Z^T(I-P)Z).
 ```
@@ -22,7 +22,7 @@ Indeed, column independence of $B$ rules out a cycle by summing signed edge diff
 
 ## Arithmetic of the partition
 
-Let $e_{ij}$ count ordered adjacent pairs from component $i$ to component $j$ in $G$. Set $c_i=\sum_{j\ne i} e_{ij}$. The cut Laplacian $L$ has diagonal $c_i$ and off-diagonal entries $-e_{ij}$. Define $M=11\operatorname{diag}(s)-L$. By [`componentQuotient_map_eq` and `complementary_gram_entry`](../../lean/Conway99/ComponentArithmetic.lean),
+Let $e_{ij}$ count ordered adjacent pairs from component $i$ to component $j$ in $G$. Set $c_i=\sum_{j\ne i} e_{ij}$. The cut Laplacian $L$ has diagonal $c_i$ and off-diagonal entries $-e_{ij}$. Define $M=11\mathop{\mathrm{diag}}(s)-L$. By [`componentQuotient_map_eq` and `complementary_gram_entry`](../../lean/Conway99/ComponentArithmetic.lean),
 ```math
  M=Z^T(A-3I)Z,\qquad
  7Z^T(I-P)Z=-M+\tfrac{2}{11}ss^T.

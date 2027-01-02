@@ -6,7 +6,7 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 
 Try to show that some distinct $x,y$ satisfy
 $$
-\dim\{ X\in\mathcal P:L_xX=0,\ L_yX\in \operatorname{im} L_x \}\le 8+k.
+\dim\{ X\in\mathcal P:L_xX=0,\ L_yX\in \mathop{\mathrm{im}} L_x \}\le 8+k.
 $$
 This would give $m\le349$, enough to compare with the separate [350 target](spectral_relations.md). That lower bound is still open. The proposal uses the smaller eigenspace and the symmetry of the projected matrices to combine two readings in a space of dimension 43.
 
@@ -29,9 +29,9 @@ $$
 Thus the two vertex coordinates are independent on $F$.
 
 1. For a fixed rational $a$ the output $v=L_xX+aL_yX$ lies in $F$ with $v_x=a v_y$. Its rank is at most 43. If $\dim\ker(L_x+2L_y)\le8+k$ for one edge, then $p\le51+k$. Injectivity would give $m\le341-k$.
-2. Let $h$ be the dimension in the question above. Restrict $L_y$ to $\ker L_x$ and pass to the quotient by $\operatorname{im} L_x$. Rank and nullity give
+2. Let $h$ be the dimension in the question above. Restrict $L_y$ to $\ker L_x$ and pass to the quotient by $\mathop{\mathrm{im}} L_x$. Rank and nullity give
    $$
-   p=h+\dim(\operatorname{im}L_x+L_y\ker L_x).
+   p=h+\dim(\mathop{\mathrm{im}}L_x+L_y\ker L_x).
    $$
    The sum lies in $F\cap e_x^\perp$, since $(L_yX)_x=(L_xX)_y$. This proves the claimed implication. There is no need to choose a coefficient $a$ in this test.
 3. Put $\mathcal P_0=\{X\in\mathcal P:Y_{xy}=0\}$ and $W=\{v\in F:v_x=v_y=0\}$. This costs at most one dimension of $\mathcal P$. Both columns on $\mathcal P_0$ land in the same 42-dimensional space $W$.
@@ -93,7 +93,7 @@ These local identities are starting constraints. There is no estimate on $d_0$ o
 
 [`period_pencil.py`](../../experiments/period_pencil.py) uses the G6, G7 and G8 formulas of [Djematene](https://github.com/amazing-source/strongly-regular-graphs-research/blob/main/papers/srg243_eight/srg243_eight.tex) via [`sister_graphs.py`](../../experiments/sister_graphs.py). Take vertex 0 and its first neighbor in the existing ordering. At these parameters replace $3I-A$ by $4I-A$. The negative eigenspace has dimension 110, so the capacity of one weighted reading is 109.
 
-All entries below agreed over the two prime fields of orders $1000003$ and $65539$. The column marked first is the rank of $\operatorname{im}L_x+L_y\ker L_x$. The last column is $\dim\{X\in\mathcal P:AX=4X\}$.
+All entries below agreed over the two prime fields of orders $1000003$ and $65539$. The column marked first is the rank of $\mathop{\mathrm{im}}L_x+L_y\ker L_x$. The last column is $\dim\{X\in\mathcal P:AX=4X\}$.
 
 | Graph | Edge | $p$ | $L_x$ | First | $L_x+2L_y$ | $h_1,h_2,h_3,h_4,h_5$ | $c$ | All columns unseen |
 | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |

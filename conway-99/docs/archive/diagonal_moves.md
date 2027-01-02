@@ -23,8 +23,8 @@ The [diagonal and second moment](../../lean/Conway99/DoubleMove.lean) satisfy
 $$
  (Zd)_{xy}=-2,\quad
  \|Zd\|^2=4(Z^2d)_{xy}\le456,\quad
- \operatorname{tr}Z=-4158,\quad
- \operatorname{tr}Z^2\le237006.
+ \mathop{\mathrm{tr}}Z=-4158,\quad
+ \mathop{\mathrm{tr}}Z^2\le237006.
 $$
 For $X$ in the square space we have $AX+XA+X=0$, $XJ=0$ and hence $AXA=-12X$.
 
@@ -38,16 +38,16 @@ $$
 For $W=AX-XA$ we have $\ell W=-18\ell X$ and $JWJ=0$. Expanding the norm of $99W-WJ-JW$ gives $99\|W\|^2\ge2\|\ell W\|^2$. The [commutator estimate](../../lean/Conway99/SkewLoad.lean) now gives
 $$
  \langle X,ZX\rangle=8\|X\|^2+2\|\ell X\|^2-\tfrac12\|W\|^2
- \le-\tfrac{769}{22}\|X\|^2,\qquad \operatorname{tr}(DZ)\le-1538 .
+ \le-\tfrac{769}{22}\|X\|^2,\qquad \mathop{\mathrm{tr}}(DZ)\le-1538 .
 $$
 No invariance of the 44-dimensional space under $Z$ is needed.
 
 ## Rank comparison
 
-The [adjusted operator](../../lean/Conway99/DoubleRank.lean) $R=Z+12P+42D$ kills the square space and factors through $P$. It has trace 22638 and second moment $\operatorname{tr}R^2\le429366$. On its range, $(R-19I)^2$ is positive semidefinite. Thus
+The [adjusted operator](../../lean/Conway99/DoubleRank.lean) $R=Z+12P+42D$ kills the square space and factors through $P$. It has trace 22638 and second moment $\mathop{\mathrm{tr}}R^2\le429366$. On its range, $(R-19I)^2$ is positive semidefinite. Thus
 $$
- 430878\le38\operatorname{tr}R-\operatorname{tr}R^2
- \le361\operatorname{rank}R,\qquad m+\operatorname{rank}R\le2079 .
+ 430878\le38\mathop{\mathrm{tr}}R-\mathop{\mathrm{tr}}R^2
+ \le361\mathop{\mathrm{rank}}R,\qquad m+\mathop{\mathrm{rank}}R\le2079 .
 $$
 
 [Theorems `double_rank`, `double_upper`, `double_bounds` and `double_threshold`](../../lean/Conway99/DoubleRank.lean) give rank at least 1194, $287\le m\le885$ and $56\le\dim P_c\le654$ for every triangle ordering $c$. They also show that $m\le308$ would imply $b\le98$ and $m\le314$ would imply $b-\kappa\le99$. Neither hypothesis has been established.

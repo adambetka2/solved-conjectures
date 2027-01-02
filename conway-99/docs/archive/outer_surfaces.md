@@ -97,11 +97,11 @@ uv run --no-project --with python-flint --with numpy --with scipy python -B oute
 
 For **every** $G$ satisfying `G.IsSRGWith 99 14 1 2` and **every** triangle $T$, [`outer_surface_bound`](../../lean/Conway99/OuterSurfaces.lean) gives
 $$
- \boxed{\dim_{\mathbb Q}\operatorname{outerCycles}(G,T)\le100}.
+ \boxed{\dim_{\mathbb Q}\mathop{\mathrm{outerCycles}}(G,T)\le100}.
 $$
 [`OuterFaces.lean`](../../lean/Conway99/OuterFaces.lean) fixes `OuterSurfaceBound`. A face is a subset of the outer vertices of size three or four, with exactly two neighbors at each vertex inside the subset. Each vertex set is counted once. The kernel uses unsigned incidence and imposes no total-square equation. This proves the estimate 100 above. The refinement using $P_T$ is still on paper.
 
-[`OuterPeriods.lean`](../../lean/Conway99/OuterPeriods.lean) uses $d_T=\dim_{\mathbb Q}\operatorname{missedPeriods}(G,T)$, defined using **all** closed outer surfaces. This satisfies $d_T\le\gamma(T)$ and the two dimensions differ by at most one by restriction to the kernel of one linear functional. On paper $d_T$ corresponds to $a=0$ in the definition of $\gamma(T)$. The value of a matrix $X$ on face $f$ in the formalization is $\tfrac14\sum_{i,j\in f}X_{ij}$. For periods this is zero on triangles and the common entry on the two diagonals of a square, by `surface_triangle_value` and `surface_square_value`.
+[`OuterPeriods.lean`](../../lean/Conway99/OuterPeriods.lean) uses $d_T=\dim_{\mathbb Q}\mathop{\mathrm{missedPeriods}}(G,T)$, defined using **all** closed outer surfaces. This satisfies $d_T\le\gamma(T)$ and the two dimensions differ by at most one by restriction to the kernel of one linear functional. On paper $d_T$ corresponds to $a=0$ in the definition of $\gamma(T)$. The value of a matrix $X$ on face $f$ in the formalization is $\tfrac14\sum_{i,j\in f}X_{ij}$. For periods this is zero on triangles and the common entry on the two diagonals of a square, by `surface_triangle_value` and `surface_square_value`.
 
 |Theorem|Conclusion|
 |---|---|

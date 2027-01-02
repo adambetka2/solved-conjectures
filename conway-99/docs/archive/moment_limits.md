@@ -10,7 +10,7 @@ Keep the [locked statement](../../lean/Conway99/MathlibStatement.lean) and the [
 
 Let $\mathcal S$ be the symmetric matrices supported on nonadjacent pairs with equal entries on the two diagonals of every square, of dimension 2079. Let $\mathcal K$ be the symmetric matrices commuting with $A$ and with zero row sums, of dimension 2475. The [centered dual space](balanced_periods.md) is $\mathcal S\cap\mathcal K$. It contains the edge shifts, of dimension $364-k$, and the periods, of dimension $p$, with $m+k=298+p$.
 
-A trace bound takes a polynomial $f\ge0$ on $[0,1]$ with $f(1)=1$ and uses $\dim(\mathcal S\cap\mathcal K)\le\operatorname{tr}f(\Pi_{\mathcal S}\Pi_{\mathcal K}\Pi_{\mathcal S})$. With $d$ moments known, $f$ has degree $d$. Two versions were measured.
+A trace bound takes a polynomial $f\ge0$ on $[0,1]$ with $f(1)=1$ and uses $\dim(\mathcal S\cap\mathcal K)\le\mathop{\mathrm{tr}}f(\Pi_{\mathcal S}\Pi_{\mathcal K}\Pi_{\mathcal S})$. With $d$ moments known, $f$ has degree $d$. Two versions were measured.
 
 * **Plain.** The pair $\mathcal S,\mathcal K$ as above.
 * **Edges exact.** Replace $\mathcal K$ by its subspace of matrices that already vanish on the diagonal and on edges.
@@ -33,7 +33,7 @@ Two conclusions:
 
 ## The step that fails
 
-Let $\sigma$ exchange the diagonals of each square and let $V$ move one or both ends of a pair along an edge. The third moment contains $\operatorname{tr}(\sigma V)^3$, the number of closed rings of three squares in which consecutive squares are joined at both ends of a diagonal. The fourth moment contains the same count for four squares. The rules of the graph determine the number of rings of two squares up to a term that comes almost entirely from prisms and cubes. They are not known to determine it for three.
+Let $\sigma$ exchange the diagonals of each square and let $V$ move one or both ends of a pair along an edge. The third moment contains $\mathop{\mathrm{tr}}(\sigma V)^3$, the number of closed rings of three squares in which consecutive squares are joined at both ends of a diagonal. The fourth moment contains the same count for four squares. The rules of the graph determine the number of rings of two squares up to a term that comes almost entirely from prisms and cubes. They are not known to determine it for three.
 
 * In the seven graphs the third moment is not a combination of the numbers of prisms, cubes and grids. The best fit leaves about 5 percent of its variation.
 * The ring count enters the bounds for $\mathcal S$ and for the opposite sign space in the same direction, so combining the two does not cancel it.
@@ -57,7 +57,7 @@ The request was a ceiling at least 50 below 723, that is $m\le673$. **It was not
 
 * **Five zero columns.** By [`pairCut_tip_test`](../../lean/Conway99/PairCutTips.lean) $m\le567+d$, where $d$ is the dimension of the reduced solutions vanishing on a square and the third vertex at one side. So $d\le106$ would give 673. Since $d\ge m-567$ always, this is at least as strong as the target. In G1 and G3 to G8 the rank read from columns was compared with the full dimension. Two sets of five columns were taken in each graph, with random sets of up to seven columns. In G3 to G8 five columns read everything, so $d=0$. In G1 they read 954 of 1760 and $d=806$. In no case was the rank small for another reason. So $d$ behaves as the total minus what five columns can hold, and bounding it is the original problem.
 
-The tests modulo 2 were reached again on this day by another way. They are not new. The inequality $2m+\operatorname{rank}\le1968$ is `square_rank` in [ParityRank](../../lean/Conway99/ParityRank.lean), and the question for one closed neighborhood is treated in [binary turns](../boundary_turns.md).
+The tests modulo 2 were reached again on this day by another way. They are not new. The inequality $2m+\mathop{\mathrm{rank}}\le1968$ is `square_rank` in [ParityRank](../../lean/Conway99/ParityRank.lean), and the question for one closed neighborhood is treated in [binary turns](../boundary_turns.md).
 
 
 ## Reproduction

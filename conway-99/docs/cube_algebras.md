@@ -30,7 +30,7 @@ used to assert equality of their reductions.
 $G=S_q^n\rtimes S_n$. Independently permute the alphabet in each
 coordinate, and permute the coordinates. On $\Omega^2$ take
 $$
- \mathcal C=\operatorname{End}_G(\mathbb C^{\Omega^2}).
+ \mathcal C=\mathop{\mathrm{End}}\nolimits_G(\mathbb C^{\Omega^2}).
 $$
 It has a zero-one basis, the indicators of orbits on four words.
 Indeed a commuting matrix is constant on each orbit. Transposition
@@ -79,10 +79,10 @@ $P_-=(C^2-2C)/8$. These formulas include both orientations of a pair.
 ## Equality with the pair centralizer
 
 **Bridge theorem.** For the Hamming scheme
-$\mathcal A=\operatorname{span}_{\mathbb C}\{A_0,\ldots,A_n\}$,
+$\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{A_0,\ldots,A_n\}$,
 $$
  \boxed{\widehat{\mathcal A}^{(2)}
- =\operatorname{End}_{S_q^n\rtimes S_n}(\mathbb C^{\Omega^2}).}
+ =\mathop{\mathrm{End}}\nolimits_{S_q^n\rtimes S_n}(\mathbb C^{\Omega^2}).}
 $$
 This proves that the algebra used in step 1 is exactly the cellular
 2-extension of the scheme recovered in steps 2 and 3. For background
@@ -491,7 +491,7 @@ The [bilinear forms graph](https://arxiv.org/abs/1511.09435) joins
 matrices whose difference has rank one. On the labels use
 
 $$
- d([X],[Y])=\min_{\pi\in S_5}\operatorname{rank}(X-Y\pi).
+ d([X],[Y])=\min_{\pi\in S_5}\mathop{\mathrm{rank}}(X-Y\pi).
 $$
 
 Here $\pi$ permutes the five columns. This metric is an extra structure
@@ -635,7 +635,7 @@ of block indicators and $C$ the adjacency matrix on the outer vertices.
 Then over both $\mathbb F_3$ and $\mathbb Q$,
 
 $$
- \operatorname{rank}[\,H\ \ CH\,]=13.
+ \mathop{\mathrm{rank}}[\,H\ \ CH\,]=13.
 $$
 
 Equivalently, if a function on the outer vertices is constant on
@@ -672,10 +672,10 @@ $$
 This Gram matrix has kernel precisely the constants. Moreover
 $R\mathbf1=0$ modulo three since $C$ has row sum 12. Thus $R$ has
 rank six and its image is nondegenerate. On the other hand
-$\operatorname{im}H\cap\ker D$ consists of constants because
+$\mathop{\mathrm{im}}H\cap\ker D$ consists of constants because
 $F^tF$ has rank six and $F\mathbf1=0$ modulo three. The constant
-vector is orthogonal to $\operatorname{im}R$ by $R^t\mathbf1=0$.
-Nondegeneracy excludes it from $\operatorname{im}R$.
+vector is orthogonal to $\mathop{\mathrm{im}}R$ by $R^t\mathbf1=0$.
+Nondegeneracy excludes it from $\mathop{\mathrm{im}}R$.
 Therefore the images of $R$ and $H$ intersect trivially.
 
 This gives rank $7+6$ modulo three and hence at least 13 over the
@@ -824,7 +824,7 @@ form a basis over $\mathbb F_3$, since their pairwise dot products
 are zero and their squared lengths are $|H|$, a unit. The same
 decomposition works over $\mathbb Q$. In component $p$ write
 $$
- X_{xy}=\chi_p(x) f(x+y),\qquad S=\operatorname{supp}p,\quad k=|S|.
+ X_{xy}=\chi_p(x) f(x+y),\qquad S=\mathop{\mathrm{supp}}p,\quad k=|S|.
 $$
 Every difference $x+y$ gives an independent character expansion in
 $x$. Translating both ends by $s_i$ for a difference $s_i+s_j$

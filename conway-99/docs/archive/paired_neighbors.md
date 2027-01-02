@@ -20,7 +20,7 @@ Write $P,N$ for the adjacency matrices of the positive and negative edges. If $r
 
 In an arbitrary finite simple graph of odd order and constant degree two, with adjacency $P$, there is a symmetric rational $Y$ with
 $$
- PY=\operatorname{diag}(t),\qquad \sum_i t_i>0 .
+ PY=\mathop{\mathrm{diag}}(t),\qquad \sum_i t_i>0 .
 $$
 One way to see the assertion is to invert on any odd cycle and use zero on its complement. For the Lean proof, [`twin_perms`](../../lean/Conway99/TwinCycles.lean) uses Hall's theorem to express the two neighbors at $i$ as $f(i)$ and $g(i)$ for permutations $f,g$. These permutations carry nullvectors of $P$ to nullvectors by composition. Indeed the neighbors of $i$ are also $f^{-1}(i)$ and $g^{-1}(i)$, so for $Pv=0$ one has
 $$
@@ -38,10 +38,10 @@ For every $x$ choose the partner $z$ above. By [`twin_product`](../../lean/Conwa
 $$
  t_x e_x^\top-t_z e_z^\top .
 $$
-Thus $\operatorname{tr}(XY)>0$ but $\operatorname{tr}(XYA)=0$. Symmetry of $A,X,Y$ gives
+Thus $\mathop{\mathrm{tr}}(XY)>0$ but $\mathop{\mathrm{tr}}(XYA)=0$. Symmetry of $A,X,Y$ gives
 $$
- 0=\operatorname{tr}((AX+XA+X)Y)
-  =2\operatorname{tr}(XYA)+\operatorname{tr}(XY).
+ 0=\mathop{\mathrm{tr}}((AX+XA+X)Y)
+  =2\mathop{\mathrm{tr}}(XYA)+\mathop{\mathrm{tr}}(XY).
 $$
 This is the contradiction in [`twin_obstruction`](../../lean/Conway99/TwinTrace.lean). It does not need $Y$ to be positive semidefinite.
 

@@ -101,7 +101,7 @@ $$
  Y(X)=P_F X P_F,\qquad
  n_+=\dim\mathcal B-595 .
 $$
-Here $n_+\ge0$. There are 2079 signs and at most $\binom{55}2-1=1484$ independent equations, because $\langle X,P_E\rangle=0$ on $D$. Every $X\in\mathcal B$ is centered. Indeed $\operatorname{diag}(AXA)=-2X\mathbf1$ by summing the opposite diagonals at each vertex. Taking the diagonal of $49P_E X P_E$ then gives $(19I+2A)X\mathbf1=0$, whose coefficient is invertible. Therefore
+Here $n_+\ge0$. There are 2079 signs and at most $\binom{55}2-1=1484$ independent equations, because $\langle X,P_E\rangle=0$ on $D$. Every $X\in\mathcal B$ is centered. Indeed $\mathop{\mathrm{diag}}(AXA)=-2X\mathbf1$ by summing the opposite diagonals at each vertex. Taking the diagonal of $49P_E X P_E$ then gives $(19I+2A)X\mathbf1=0$, whose coefficient is invertible. Therefore
 $$
  LX=-7Y(X),\qquad Y(X)\in\mathcal F_0
    =\{Y=Y^t:AY=-4Y,\ Y_{ij}=0\text{ on the diagonal and edges}\}.
@@ -126,12 +126,12 @@ $$
  \dim\mathcal B(T)\ge595+n_+-213-90=292+n_+,\qquad
  \dim M_T=\dim\mathcal B(T)-\nu_T .
 $$
-In the triangle proof every upper estimate for $\lambda_T$ used the rank cap 213 on $M$. The proof in fact gives $213-\operatorname{codim}_R R_T\le52$ for the selected triangle. Hence $\operatorname{codim}_M M_T\ge161$ there. Adding proves the bound. $\square$
+In the triangle proof every upper estimate for $\lambda_T$ used the rank cap 213 on $M$. The proof in fact gives $213-\mathop{\mathrm{codim}}\nolimits_R R_T\le52$ for the selected triangle. Hence $\mathop{\mathrm{codim}}\nolimits_M M_T\ge161$ there. Adding proves the bound. $\square$
 
 The precise balance at the selected $T$ uses the nonnegative numbers
 $$
  a_T=\dim\mathcal B(T)-292-n_+,\qquad
- b_T=213-\operatorname{codim}_M M_T\le52 .
+ b_T=213-\mathop{\mathrm{codim}}\nolimits_M M_T\le52 .
 $$
 Then
 $$
@@ -166,7 +166,7 @@ There is also a mixed block test independent of the value of $m$. For the select
 $$
  \dim(\mathcal B(T)/R_T)\ge292+n_+-(231-161)=222+n_+ .
 $$
-Choose any real complement and apply the [real lemma](triangle_columns.md#when-the-witness-can-be-real) to $B^t:F_T\to E_T$ for $B=P_F X P_E$. If the map from the complement to these blocks has a kernel, a nonzero kernel element already works. Otherwise use $k=10$, $d_i=28,32,33,\ldots,40$. The index is $h=203$. Row 28 modulo two picks out $b_9$ and the last nine rows are triangular on $b_0,\dots,b_8$ in the notation of the lemma. This forces a nonrotation $X\in\mathcal B(T)$ with $\operatorname{rank} B\le31$, even with $18+n_+$ further homogeneous linear equations on $X$. It may have $Y\ne0$. Proving this last block vanishes is a separate issue from finding the small mixed rank.
+Choose any real complement and apply the [real lemma](triangle_columns.md#when-the-witness-can-be-real) to $B^t:F_T\to E_T$ for $B=P_F X P_E$. If the map from the complement to these blocks has a kernel, a nonzero kernel element already works. Otherwise use $k=10$, $d_i=28,32,33,\ldots,40$. The index is $h=203$. Row 28 modulo two picks out $b_9$ and the last nine rows are triangular on $b_0,\dots,b_8$ in the notation of the lemma. This forces a nonrotation $X\in\mathcal B(T)$ with $\mathop{\mathrm{rank}} B\le31$, even with $18+n_+$ further homogeneous linear equations on $X$. It may have $Y\ne0$. Proving this last block vanishes is a separate issue from finding the small mixed rank.
 
 ### Independent positive forms from grids
 
@@ -178,7 +178,7 @@ This is a statement about $\mathcal B$ before the negative block is imposed. Tha
 
 For a grid $D_0$ let $v$ be its indicator, $\phi=v-\mathbf1/11$. By [grid closure](../archive/grid_tests.md), $Av=3v+\mathbf1$, and $v_i v_j$ is equal on opposite diagonals. Use the pure positive form
 $$
- Z_{D_0}=\phi\phi^t-\frac{49}{25}P_E\operatorname{diag}(v) P_E .
+ Z_{D_0}=\phi\phi^t-\frac{49}{25}P_E\mathop{\mathrm{diag}}(v) P_E .
 $$
 On a nonedge $ij$ with opposite $u w$ its entry is
 $$

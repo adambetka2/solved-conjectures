@@ -14,7 +14,7 @@ still lists the case as open. Either a witness or an exclusion of all
 such graphs would decide the entry.
 
 For each hypothetical graph write $S=I+2A-J$ and
-$W=\operatorname{im}(S\bmod 7)\subset\mathbb F_7^{99}$. The
+$W=\mathop{\mathrm{im}}(S\bmod 7)\subset\mathbb F_7^{99}$. The
 [rank bound](../lean/Conway99/ResidueLattice.lean) is 42.
 Test whether integral lifts of the words in $W$ and the centered part of
 $W^\perp$ force a larger rank or preclude the prescribed sign columns.
@@ -36,7 +36,7 @@ $$
   \quad\Longleftrightarrow\quad D=\varnothing\ \text{or}\ D=V\setminus\{i\}.
 $$
 For two such graphs on the same vertex set, `seidel_range_ker_iff`
-gives $\operatorname{im} S_H\subseteq\ker S_G$ exactly when $H=G$.
+gives $\mathop{\mathrm{im}} S_H\subseteq\ker S_G$ exactly when $H=G$.
 A contradiction would follow from a forced proper nonempty zero sum at
 even one vertex. This remains open.
 

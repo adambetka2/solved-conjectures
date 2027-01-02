@@ -48,9 +48,11 @@ For any point $i$ varying within some block of positive weight at the minimum, a
 
 For every finite nonempty union-closed family $F$ of $m$ finite sets, and $W\subseteq V=\bigcup F$, write $`D_A(W)=\{B\in F:B\cap W=A\cap W\}`$. Define
 
-$$L(W)=\sum_{A\in F}\log|D_A(W)|,\qquad
+$$
+L(W)=\sum_{A\in F}\log|D_A(W)|,\qquad
 M(W)=\sum_{A,B\in F}\log|D_A(W)\vee D_B(W)|,\qquad
-\Phi(W)=M(W)-m L(W).$$
+\Phi(W)=M(W)-m L(W).
+$$
 
 Select an inclusion-maximal minimizer of $\Phi$ over subsets of $V$. If $F$ violates the conjecture, the intended obstruction is a nonempty proper $W$ such that for every $W\subsetneq S\subseteq V$,
 
@@ -78,9 +80,11 @@ This would give an obstruction for an arbitrary row cover as in the quadratic fo
 
 The proposed equivalence uses arbitrary finite lists, with repetition, of nonempty finite union-closed families of finite sets $A_i$ on a common ground. Put $t=|I|$ and $p_i(x)=d_{A_i}(x)/|A_i|$. The new target is equivalence of the locked conjecture with the following assertion.
 
-$$\left(\forall x,\quad 2\sum_{i\in I}p_i(x)\le t\right)
+$$
+\left(\forall x,\quad 2\sum_{i\in I}p_i(x)\le t\right)
 \quad\Longrightarrow\quad
-t\sum_{i\in I}\log |A_i|\le \sum_{i,j\in I}\log |A_i\vee A_j|.$$
+t\sum_{i\in I}\log |A_i|\le \sum_{i,j\in I}\log |A_i\vee A_j|.
+$$
 
 The right side includes the diagonal. No common ambient family of prescribed size, row representation or ordering of the $A_i$ is assumed. The reverse implication uses the two fibres of a hypothetical counterexample, each repeated according to its cardinality. The forward implication would be a transfer from an arbitrary list satisfying the frequency hypothesis and violating the displayed inequality to an actual finite union-closed counterexample.
 

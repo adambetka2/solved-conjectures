@@ -10,7 +10,7 @@ Let $R$ be the polynomial ring in map and connection jets, $D_i$ the horizontal 
 
 Take any prime $P$, any prime $Q\subseteq P$ minimal over $I$, and a characteristic zero field point $p:R\to K$ with kernel $Q$. A valuation ring $V\subseteq K$ is centered over $P$ if it contains $p(R)$ and its maximal ideal contracts to $P$. The two kinds of data use commuting derivations $T_i$ of $K$.
 
-1. If $Q$ is not horizontally stable, take $K=\operatorname{Frac}(p(R))$. Take a normalized basis of the space spanned by $(p(D_i f))_i$ for $f\in Q$. Place each basis vector in the row of its pivot in a matrix $N$, with other rows zero and pivot columns equal to the corresponding unit vectors. All entries must lie in $V$. Require
+1. If $Q$ is not horizontally stable, take $K=\mathop{\mathrm{Frac}}(p(R))$. Take a normalized basis of the space spanned by $(p(D_i f))_i$ for $f\in Q$. Place each basis vector in the row of its pivot in a matrix $N$, with other rows zero and pivot columns equal to the corresponding unit vectors. All entries must lie in $V$. Require
    $$
    T_i(p(f))=\sum_j (\delta_{ij}-N_{ji})p(D_j f).
    $$

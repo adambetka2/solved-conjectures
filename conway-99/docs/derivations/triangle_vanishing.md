@@ -27,7 +27,7 @@ On its kernel the column $Y_a=X e_a$ for each label $a$ vanishes on $N[x]$, as d
 
 Once $Y_a=0$, the column at its mate vanishes on all pairs containing either label, by the zero principal block on $N[a]$ and adjacency. On the sixty remaining sites there are twelve independent sums. Hence the cost for two mates is at most $59+48=107$. This argument works after any earlier vanishings, proving
 $$
- \operatorname{codim}_{M_T}Z_S\le55+107s.
+ \mathop{\mathrm{codim}}\nolimits_{M_T}Z_S\le55+107s.
  \tag{6}
 $$
 
@@ -65,7 +65,7 @@ edges. On $7+d$ vertices the adjacency quotient gives average degree at most $3+
 
 Put $b(t)=\min(t,3)$ for $t<8$ and $b(t)=4$ otherwise. We proved
 $$
- \operatorname{codim}_{R_T}(R_T\cap Z_S)
+ \mathop{\mathrm{codim}}\nolimits_{R_T}(R_T\cap Z_S)
  \ \ge\ \left\lceil\frac{3(N_0-t)}4\right\rceil+b(t).
 $$
 For $s=1$ the right side is at least twelve. If $t\ge8$ the two terms are at least eight and four. For $3\le t\le7$ they are at least ten and three, while $t<3$ already gives fourteen from the first term. For $s=2$ the sum is at least fifteen, using $N_0-t\ge16$ for $t\ge3$, and $N_0\ge20$ otherwise.
@@ -127,7 +127,7 @@ Let $r_S$ be the combined rank, counting each stage on the kernel of its predece
 $$
  \dim Z_S=1558-r_S,\qquad
  m=2040-r_S-\delta_S,\qquad
- \delta_S=482-\operatorname{codim}_M Z_S\ge0.
+ \delta_S=482-\mathop{\mathrm{codim}}\nolimits_M Z_S\ge0.
 $$
 The inequality uses $83+78+3\cdot107=482$ for reading the central column, the skew block on the thirteen-dimensional centered label space and three mate pairs. Thus
 $$

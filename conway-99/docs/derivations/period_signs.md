@@ -6,7 +6,7 @@ Paper calculations from 30 December 2026. Equation labels refer to the full sequ
 
 ## A signed form on the periods
 
-All spaces are rational. Real orthogonal diagonalization can be used to calculate inertia since scalar extension preserves rank. Matrices carry the inner product $\langle X,Y\rangle=\operatorname{tr}(X^tY)$. Write $L X=AX+XA+X$ and let $P$ be orthogonal projection onto $D$. A matrix is *centered* if its row sums vanish. A *close* matrix has support on the diagonal and edges. A *far* matrix vanishes there. The adjacency relation gives
+All spaces are rational. Real orthogonal diagonalization can be used to calculate inertia since scalar extension preserves rank. Matrices carry the inner product $\langle X,Y\rangle=\mathop{\mathrm{tr}}(X^tY)$. Write $L X=AX+XA+X$ and let $P$ be orthogonal projection onto $D$. A matrix is *centered* if its row sums vanish. A *close* matrix has support on the diagonal and edges. A *far* matrix vanishes there. The adjacency relation gives
 $$
 A^2=12I-A+2J,\quad
 \mathbb Q^{99}=\langle\mathbf1\rangle\oplus E\oplus F,
@@ -87,7 +87,7 @@ $$
  \Phi:\mathcal H\longrightarrow U,\qquad
  \Phi(X,Y)=P(X+Y),\qquad \Phi=(\Phi_+,\Phi_-).
 $$
-This is the map induced by $P$ on the signed quotient $\mathcal V/\operatorname{rad}\mathcal V$. In fact $(X,Y)$ represents $X+\psi(Y)$, and $PLZ=0$ for every close $Z$. Its kernel identifies isometrically for the signed form with the periods. This follows by taking the centered far commuting matrices with equal square entries and dividing by the thin shifts, or equivalently taking the orthogonal complement to those shifts inside that space, as in [BalancedPeriods](../../lean/Conway99/BalancedPeriods.lean).
+This is the map induced by $P$ on the signed quotient $\mathcal V/\mathop{\mathrm{rad}}\mathcal V$. In fact $(X,Y)$ represents $X+\psi(Y)$, and $PLZ=0$ for every close $Z$. Its kernel identifies isometrically for the signed form with the periods. This follows by taking the centered far commuting matrices with equal square entries and dividing by the thin shifts, or equivalently taking the orthogonal complement to those shifts inside that space, as in [BalancedPeriods](../../lean/Conway99/BalancedPeriods.lean).
 
 **Proposition.** Write $C_\pm=\Phi_\pm\Phi_\pm^*$ with the adjoints for the given positive metrics. Then
 $$
@@ -95,10 +95,10 @@ $$
 $$
 In particular, if the period form has inertia $(p_+,p_-,p_0)$, then
 $$
- \operatorname{In}(T|_U)
+ \mathop{\mathrm{In}}(T|_U)
  = (792+k-p_+-p_0,\ 527+k-p_--p_0,\ b).
 $$
-For $r=\operatorname{rank}(C_++C_-)$ the exact two-sided test is
+For $r=\mathop{\mathrm{rank}}(C_++C_-)$ the exact two-sided test is
 $$
  \boxed{m=1617+k-r,\qquad 450\le m\le550\iff1067+k\le r\le1167+k.}
 $$
@@ -111,7 +111,7 @@ Hence $LH$ has class $7\Sigma\Phi^* H$. Project by $P$ to get the first identity
 
 The image of $\Sigma\Phi^*$ is the signed orthogonal complement to $\ker\Phi$ in $\mathcal H$. Removing the definite parts of $\ker\Phi$ consumes $p_+,p_-$ dimensions of the two signs. Its radical then consumes one of each sign per dimension. To see the latter, pair an isotropic basis $u_i$ with dual vectors $v_i$ in the remaining nondegenerate space. Subtract $\tfrac12\sum_j[v_i,v_j]u_j$ from each $v_i$ to make the dual space isotropic. The resulting planes have one sign each and their intersection with $(\ker\Phi)^\perp$ consists of the $u_i$. Pulling the form back to $U$ preserves the positive and negative indices and gives the asserted inertia. Finally
 $$
- r=\operatorname{rank}\Phi=1319+2k-p=1617+k-m
+ r=\mathop{\mathrm{rank}}\Phi=1319+2k-p=1617+k-m
 $$
 by $p=\dim\ker\Phi$ and $m=298+p-k$. $\square$
 
@@ -119,7 +119,7 @@ by $p=\dim\ker\Phi$ and $m=298+p-k$. $\square$
 
 On the entire 2079-dimensional sign space, $T$ has 98 additional positive directions (the two vertex eigenvalues $11/2,9$) and $595-s$ additional zero directions by the [contact partition](../../lean/Conway99/BalancedContact.lean). In the hypothetical case $p=k=0$ this gives
 $$
- \operatorname{In}(T)=(890,527,662).
+ \mathop{\mathrm{In}}(T)=(890,527,662).
 $$
 This differs from the earlier informal count in [spectral relations](../archive/spectral_relations.md). One can decide which count to use without constructing $\mathcal G$.
 
@@ -134,7 +134,7 @@ $$
 $$
 In fact $\langle Z,LZ\rangle=\|a\|^2+4a^t(r-a)+2\|\lambda\|^2$. Compression removes the constant-constant block and the two transposed constant-to-centered blocks, of eigenvalues $29$ and $15+\theta$ for $L$.
 
-The only margin relation is $2\mathbf1^t\lambda=\mathbf1^t(r-a)$. Eliminating the mean of $\lambda$ adds $(3/14)\|(r-a)_{14}\|^2$. The form is negative definite on the 99 dimensions $r=\lambda-\operatorname{mean}(\lambda)\mathbf1=0$ and positive definite on the $99+230$ dimensions $a=2r/3$. Its radical before taking the image has dimension $364$, precisely the thin weights. The image loses $k$ of those dimensions. Subtracting $329+(364-k)$ from 1485 and $99+(364-k)$ from 990 recovers both indices of $\mathcal V$ above.
+The only margin relation is $2\mathbf1^t\lambda=\mathbf1^t(r-a)$. Eliminating the mean of $\lambda$ adds $(3/14)\|(r-a)_{14}\|^2$. The form is negative definite on the 99 dimensions $r=\lambda-\mathop{\mathrm{mean}}(\lambda)\mathbf1=0$ and positive definite on the $99+230$ dimensions $a=2r/3$. Its radical before taking the image has dimension $364$, precisely the thin weights. The image loses $k$ of those dimensions. Subtracting $329+(364-k)$ from 1485 and $99+(364-k)$ from 990 recovers both indices of $\mathcal V$ above.
 
 ## What grids can supply
 

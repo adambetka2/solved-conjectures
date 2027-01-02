@@ -12,7 +12,7 @@ $$
  = (e_i+e_j)^t B(e_i+e_j)
    +(Pe_i\circ Pe_j)^t B(Qe_i\circ Qe_j).
 $$
-The initial statement to verify is $\dim\ker\mathcal N=m$, or equivalently $\operatorname{rank}\mathcal N+m=2376$. The plan is to identify the kernel by an invertible linear change inside the extended square space, using the [edge commutator](../pair_cuts.md#why-the-difference-is-231). The two targets require $\operatorname{rank}\mathcal N\le1926$ and $\operatorname{rank}\mathcal N\ge1826$ respectively. A rank of at least 1927 would put $m$ below 450.
+The initial statement to verify is $\dim\ker\mathcal N=m$, or equivalently $\mathop{\mathrm{rank}}\mathcal N+m=2376$. The plan is to identify the kernel by an invertible linear change inside the extended square space, using the [edge commutator](../pair_cuts.md#why-the-difference-is-231). The two targets require $\mathop{\mathrm{rank}}\mathcal N\le1926$ and $\mathop{\mathrm{rank}}\mathcal N\ge1826$ respectively. A rank of at least 1927 would put $m$ below 450.
 
 ## The change of coordinates
 
@@ -62,14 +62,14 @@ $$
  \ker(\mathcal P_4|_{\mathrm{mixed}})=
  \ker(\mathcal P_{-4}|_{\mathrm{mixed}})=\mathrm{squareSpace}(G).
 $$
-This formulation would permit studying the coordinatewise products of two spaces of symmetric matrices. For $B=fg^t$ the output factors into the entrywise product of $G_t\operatorname{diag}(f)G_t$ and $H_t\operatorname{diag}(g)H_t$.
+This formulation would permit studying the coordinatewise products of two spaces of symmetric matrices. For $B=fg^t$ the output factors into the entrywise product of $G_t\mathop{\mathrm{diag}}(f)G_t$ and $H_t\mathop{\mathrm{diag}}(g)H_t$.
 
 ## Where the dimension changes
 
 For the two eigenspaces $E,F$ at $3,-4$, respectively, let $\mathcal S_t$ be the span, for all $f\in E,\ g\in F$, of
 $$
- (G_t\operatorname{diag}(f)G_t)\circ
- (H_t\operatorname{diag}(g)H_t).
+ (G_t\mathop{\mathrm{diag}}(f)G_t)\circ
+ (H_t\mathop{\mathrm{diag}}(g)H_t).
 $$
 All spaces and parameters are rational. The dimension is exactly
 $$
@@ -128,7 +128,7 @@ The space at $t=\pm4$ has zero intersection with the original square space. On t
 
 ### Recovering the diagonal
 
-Write $d=\operatorname{diag}(B)$. Then
+Write $d=\mathop{\mathrm{diag}}(B)$. Then
 $$
  G_tH_t=49I+(8-99t^2/49)J,\qquad G_t B H_t=-49 B.
 $$
@@ -165,22 +165,22 @@ The build `lake build +Conway99.NortonRank` succeeded. The additional 35 lemmas 
 
 The following is a dimension calculation on paper. Its purpose is to test the use of the full family of product images. The preceding rank formula alone does not determine the rank of their sum.
 
-Write $\mathcal P_t=C_0+tC_1+t^2C_2$ on the mixed space $U$ of dimension 2376. For $X\in U$ let $d$ be its diagonal, $b$ its edge part, $D=\operatorname{diag}(d)$ and let $T$ extend the sum on each triangle to its three edges, with all other entries zero. Directly from the vector $w_{ij}$ above,
+Write $\mathcal P_t=C_0+tC_1+t^2C_2$ on the mixed space $U$ of dimension 2376. For $X\in U$ let $d$ be its diagonal, $b$ its edge part, $D=\mathop{\mathrm{diag}}(d)$ and let $T$ extend the sum on each triangle to its three edges, with all other entries zero. Directly from the vector $w_{ij}$ above,
 $$
  C_2X=X+\tfrac12(d\mathbf 1^t+\mathbf 1 d^t),\qquad C_1X=4L(b+D/2).
 $$
-Indeed, the linear coefficient is $-2d_i$ on the diagonal, $4T_{ij}+2(d_i+d_j)$ on edges and four times the side sum on opposite diagonals. The row sums of $b$ are $-d/2$ by the diagonal of $L(X)=0$. Thus $C_1X$ is centered and orthogonal to the mixed space by self-adjointness of $L$. In particular $\operatorname{im} C_1$ and $\operatorname{im} C_2$ are orthogonal. Centered compression recovers $X$ from $C_2X$. The sum of the edge weights of $X$ is zero, since its diagonal sums to zero. Hence $c=\operatorname{rank} C_1\le 692-k$ by factoring through those weights and removing the edge kernel.
+Indeed, the linear coefficient is $-2d_i$ on the diagonal, $4T_{ij}+2(d_i+d_j)$ on edges and four times the side sum on opposite diagonals. The row sums of $b$ are $-d/2$ by the diagonal of $L(X)=0$. Thus $C_1X$ is centered and orthogonal to the mixed space by self-adjointness of $L$. In particular $\mathop{\mathrm{im}} C_1$ and $\mathop{\mathrm{im}} C_2$ are orthogonal. Centered compression recovers $X$ from $C_2X$. The sum of the edge weights of $X$ is zero, since its diagonal sums to zero. Hence $c=\mathop{\mathrm{rank}} C_1\le 692-k$ by factoring through those weights and removing the edge kernel.
 
 Let $D^+$ consist of mixed, zero-diagonal matrices with zero triangle sums and **equal** far entries on each square. Edges may be nonzero. Put $a=\dim D^+$. Then
 $$
- \dim(\operatorname{im} C_0\cap\operatorname{im} C_2)=m+a .
+ \dim(\mathop{\mathrm{im}} C_0\cap\mathop{\mathrm{im}} C_2)=m+a .
 $$
 
 To see this, suppose $C_0X=C_2Y$. The diagonal gives $d_Y=-195d_X/4$ and the row sums give $99d_Y=(196A-343I)d_X$. Neither eigenvalue $3,-4$ admits these two equations on a nonzero component. Thus $X,Y$ have zero diagonal. The edge part of $Y$ is $-4b+8T$, with triangle sums $20T$. On far pairs $Y$ is $16$ times the exchange of the two diagonals of $X$. For a far matrix, exchanging the diagonals preserves the edge part of $L$, because at each edge the matching on the remaining twelve neighbors interchanges the two sums. Now $L(Y)$ on edges is $(20-16)T$. This forces $T=0$.
 
 The mixed matrix $X^+=(16X+Y)/32$ belongs to $D^+$, with edge part $3b/8$. The other summand $X^-=X-X^+$ has opposite far entries and edge part $5b/8$. Conversely, given $X^+\in D^+$, its edge part has zero vertex and triangle sums. The [edge section](edge_rank.md) supplies $X^-$ mixed with opposite far entries and edge part $5/3$ times that of $X^+$. Then $X=X^++X^-$ and $Y=16(X^+-X^-)$ satisfy the equation. For each fixed $X^+$ the freedom in $X^-$ is exactly the square space. Use the injectivity of $C_0$ to conclude.
 
-Let $u$ be the dimension of $\operatorname{im} C_1\cap(\operatorname{im} C_0+\operatorname{im} C_2)$ and let $d_*$ be the codimension of the sum of all three images among symmetric matrices. The latter sum is also the sum of all $\operatorname{im}\mathcal P_t$, by interpolation. Therefore
+Let $u$ be the dimension of $\mathop{\mathrm{im}} C_1\cap(\mathop{\mathrm{im}} C_0+\mathop{\mathrm{im}} C_2)$ and let $d_*$ be the codimension of the sum of all three images among symmetric matrices. The latter sum is also the sum of all $\mathop{\mathrm{im}}\mathcal P_t$, by interpolation. Therefore
 $$
  m = c-198+d_*-a-u .
 $$
@@ -190,7 +190,7 @@ For instance, $d_*\le56+k+a+u$ suffices for $m\le550$. Estimating $d_*$ without 
 
 [The diagnostic](https://github.com/adambetka2/solved-conjectures/blob/fcdbcdca1660c17cc9eb6f1bb534a7588c537b8b/conjectures/partial/conway-99-graph/experiments/norton_products.py) uses the seven published [examples](observation_budget.md) for which the translation group in the implementation has order at least 27. It works over prime fields containing a nontrivial cube root of unity. Each character block uses one representative of every orbit on unordered pairs including the diagonal. The three arrays are the coefficients of the product map in bases of the two eigenspaces. The linear coefficient factors through restriction to the diagonal and edges. The program checks the rank of the selected columns against the full linear coefficient. For these parameters the dimension of the mixed space is 14520 and the symmetric target has dimension 29646.
 
-| Graph | $m$ | $c$ | $d_*$ | $2\cdot14520-m-\operatorname{rank}[C_0,C_2]$ | $u$ |
+| Graph | $m$ | $c$ | $d_*$ | $2\cdot14520-m-\mathop{\mathrm{rank}}[C_0,C_2]$ | $u$ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | G7 | 1250 | 2672 | 25 | 305 | 536 |
 | G6 | 1304 | 2672 | 78 | 376 | 464 |

@@ -16,8 +16,8 @@ There are two choices of $i$, and their two partners are distinct and nonadjacen
 
 By [class_identity and column_class_bounds](../../lean/Conway99/ColumnClasses.lean),
 $$
- \dim Q_x=m-231-\operatorname{rank}(\mathrm{col}_x|_M)
-                    +\operatorname{rank}(\mathrm{col}_x|_R),\qquad
+ \dim Q_x=m-231-\mathop{\mathrm{rank}}(\mathrm{col}_x|_M)
+                    +\mathop{\mathrm{rank}}(\mathrm{col}_x|_R),\qquad
  \dim Q_x\ge37,\qquad m\le251+\dim Q_x.
 $$
 The [column_witness](../../lean/Conway99/ColumnClasses.lean) lies outside $R$ and vanishes on the whole principal block on the closed neighborhood of $x$. For two nonadjacent neighbors of $x$, the opposite diagonal contains $x$. The representative need not have zero curl. The [column_generation_test](../../lean/Conway99/ColumnClasses.lean) assumes $M_x\subseteq R$ for some vertex of each graph. This assumption remains open. Even $\dim Q_x\le29$ would imply $m\le280$.

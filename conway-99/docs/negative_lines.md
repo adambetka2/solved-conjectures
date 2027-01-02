@@ -120,11 +120,11 @@ At $d\ge8$ on the exterior, [frame_obstruction](../lean/Conway99/OuterLoss.lean)
 
 The following argument for $q\le4$ at $d=6$ has not been formalized. Suppose $d=6$ and $q=5$. The bound in dimension five gives $\dim T_p\le3$ at every active point. The line construction and interpolation therefore still work. At each branch the forms with $p$ in their radical now have dimension two. The projection produces a pencil of quadrics in a five-dimensional vector space. The argument giving the two colors and the degree bound no longer applies.
 
-One can still force $n\ge10$ without a degree bound. Let $D_j$ take a collection of homogeneous forms of degree $j$ on the individual lines to the $e$ differences of their values at fixed representatives of the branches. Interpolation gives $\dim\ker D_1=6$. Indeed all compatible readings are in $H(S)$ and every element of $H(S)$ is obtained by restricting a single linear form. Choose a linear form nonzero at every branch, possible over $\mathbb Q$. Multiplication by its restrictions shows $\operatorname{rank}D_2\ge\operatorname{rank}D_1$. The kernel of restriction of global quadrics to the lines is precisely $\mathcal B$, since the lines contain every active point and every independent adjacent pair spans a line. Therefore
+One can still force $n\ge10$ without a degree bound. Let $D_j$ take a collection of homogeneous forms of degree $j$ on the individual lines to the $e$ differences of their values at fixed representatives of the branches. Interpolation gives $\dim\ker D_1=6$. Indeed all compatible readings are in $H(S)$ and every element of $H(S)$ is obtained by restricting a single linear form. Choose a linear form nonzero at every branch, possible over $\mathbb Q$. Multiplication by its restrictions shows $\mathop{\mathrm{rank}}D_2\ge\mathop{\mathrm{rank}}D_1$. The kernel of restriction of global quadrics to the lines is precisely $\mathcal B$, since the lines contain every active point and every independent adjacent pair spans a line. Therefore
 $$
  16=21-5\le\dim\ker D_2\le3n-(2n-6)=n+6.
 $$
-At $n=10$ the ranks agree. Multiplying by two linear forms nonzero at the branches with pairwise distinct ratios there shows that $\operatorname{im}D_1$ is invariant under a diagonal operator with distinct eigenvalues. Such a pair exists since the branch points are distinct and only finitely many proper hyperplanes must be avoided when choosing the second form. Each coordinate occurs in the image. Polynomial interpolation in the diagonal operator isolates every coordinate, so $D_1$ is onto and $e=14$.
+At $n=10$ the ranks agree. Multiplying by two linear forms nonzero at the branches with pairwise distinct ratios there shows that $\mathop{\mathrm{im}}D_1$ is invariant under a diagonal operator with distinct eigenvalues. Such a pair exists since the branch points are distinct and only finitely many proper hyperplanes must be avoided when choosing the second form. Each coordinate occurs in the image. Polynomial interpolation in the diagonal operator isolates every coordinate, so $D_1$ is onto and $e=14$.
 
 ### How many lines can meet one line?
 
@@ -224,14 +224,14 @@ $$
  0\le\sum_{ij}C_{ij}\big(P_{ij}+(a_i+a_j)/4\big)^2
  \le E-\tfrac{21}8 M+\tfrac1{96}d^2.
 $$
-With $w_i$ row $i$ of $A+\tfrac12 I$, let $B_i=P\operatorname{diag}(w_i-te_i)P$ for $t=13/12$. Apply the [frame identity](outer_test.md#why-the-eighth-dimension-costs-less), subtracting at least $\tfrac{10}9\cdot6 M$ for the fringe. We get
+With $w_i$ row $i$ of $A+\tfrac12 I$, let $B_i=P\mathop{\mathrm{diag}}(w_i-te_i)P$ for $t=13/12$. Apply the [frame identity](outer_test.md#why-the-eighth-dimension-costs-less), subtracting at least $\tfrac{10}9\cdot6 M$ for the fringe. We get
 $$
- \sum_{i\in O}\operatorname{tr} B_i=\tfrac{89}{12}d,\qquad
- \sum_{i\in O}\operatorname{tr}(B_i^2)
+ \sum_{i\in O}\mathop{\mathrm{tr}} B_i=\tfrac{89}{12}d,\qquad
+ \sum_{i\in O}\mathop{\mathrm{tr}}(B_i^2)
  \le 2d+\big(\tfrac{49}4-\tfrac{20}3-t+t^2\big)M-2tE
  \le 2d+\tfrac{13}{576}d^2-\tfrac1{72}M.
 $$
-Cauchy's inequality and $\operatorname{rank} B_i\le\rho_i$ prove the estimate for $d>0$, with $d=0$ immediate.
+Cauchy's inequality and $\mathop{\mathrm{rank}} B_i\le\rho_i$ prove the estimate for $d>0$, with $d=0$ immediate.
 
 Suppose $q=12$ and at most one exterior evaluation is zero. Every active tangent has dimension at most four by deletion and the dimension-seven bound. Call an active site high if its tangent has dimension four. Its neighborhood restriction rank is at most four. At an inactive exterior site the eight neighboring evaluations sum to zero, so the restriction rank is at most seven. The rank sum is at least 202, forcing at least $202-3\cdot60-4=18$ high sites.
 

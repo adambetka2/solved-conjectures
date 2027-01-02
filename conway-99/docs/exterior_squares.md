@@ -57,7 +57,7 @@ For the same set of squares the [exterior test](boundary_turns.md#counting-the-t
 
 The local system consists of the equations $(LX)_{ij}=0$ at the 2628 nonedges meeting $W$. An exterior square occurs only in the equations at $UO$ nonedges, through a term $X_{ko}$ with $k\in N(u)\cap O$. It occurs in exactly 24 of them, one for each corner and each of the six neighbors of that corner in $U$. Write the system as $[\Phi_\ell\mid\Phi_e]$ with $\ell$ the $1908-3j-\kappa$ squares meeting $W$ and $e$ the exterior squares. Projecting the kernel onto the $\ell$ coordinates gives
 $$
- \dim\ker[\Phi_\ell\mid\Phi_e]\le\dim\ker\Phi_e+\operatorname{rank}\Phi_e+\dim\ker\Phi_\ell .
+ \dim\ker[\Phi_\ell\mid\Phi_e]\le\dim\ker\Phi_e+\mathop{\mathrm{rank}}\Phi_e+\dim\ker\Phi_\ell .
 $$
 Since the square space is in this kernel,
 $$
@@ -69,11 +69,11 @@ So $m\le550$ would follow from $h_{\rm loc}\le379-3j-\kappa$ at one triangle, an
 
 ## Why the local rank carries the periods
 
-For $X$ in the kernel of the bare 39-column system, $Y=LX$ is symmetric and vanishes on the rows of $W$. It lies in the image of $L$, so it has no block between $E$ and $F$. Its commutator with $A$ therefore has only blocks against the constants, so $[A,Y]=\mathbf1w^t-w\mathbf1^t$. The row of $[A,Y]$ at a vertex of $T$ vanishes since its closed neighborhood lies in $W$, so $w$ is constant and $[A,Y]=0$. Then $Y\mathbf1$ is a multiple of $\mathbf1$ vanishing on $T$, so $Y=Y_E+Y_F$ with images in $E^o$ and $F^o$, the eigenvectors vanishing on $W$. Conversely $L$ maps $\operatorname{Sym}(E^o)\oplus\operatorname{Sym}(F^o)$ into matrices supported on $O\times O$. Hence the kernel of the bare system is exactly
+For $X$ in the kernel of the bare 39-column system, $Y=LX$ is symmetric and vanishes on the rows of $W$. It lies in the image of $L$, so it has no block between $E$ and $F$. Its commutator with $A$ therefore has only blocks against the constants, so $[A,Y]=\mathbf1w^t-w\mathbf1^t$. The row of $[A,Y]$ at a vertex of $T$ vanishes since its closed neighborhood lies in $W$, so $w$ is constant and $[A,Y]=0$. Then $Y\mathbf1$ is a multiple of $\mathbf1$ vanishing on $T$, so $Y=Y_E+Y_F$ with images in $E^o$ and $F^o$, the eigenvectors vanishing on $W$. Conversely $L$ maps $\mathop{\mathrm{Sym}}(E^o)\oplus\mathop{\mathrm{Sym}}(F^o)$ into matrices supported on $O\times O$. Hence the kernel of the bare system is exactly
 $$
- D\cap\big(\ker L\oplus\operatorname{Sym}(E^o)\oplus\operatorname{Sym}(F^o)\big),
+ D\cap\big(\ker L\oplus\mathop{\mathrm{Sym}}(E^o)\oplus\mathop{\mathrm{Sym}}(F^o)\big),
 $$
-and the 153 checks of (O2) remove the $\operatorname{Sym}(E^o)$ summand. By the paper bound (O3) and [`period_rank`](../lean/Conway99/BalancedPeriods.lean),
+and the 153 checks of (O2) remove the $\mathop{\mathrm{Sym}}(E^o)$ summand. By the paper bound (O3) and [`period_rank`](../lean/Conway99/BalancedPeriods.lean),
 $$
  298+p-k\le h\le313+p-k ,
 $$

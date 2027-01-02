@@ -260,9 +260,11 @@ $$\prod_{Y\in D} w(Y) C_w(Y)\le 1.$$
 
 With unit weights, write $C_1$ for $C_w$. [Frankl.Counterexample.moebius](../lean/Frankl/MoebiusGap.lean) applies to $D$ consisting of the complements in $\bigcup F$ of the rows of a counterexample $F$. Together with [Frankl.moebius_product](../lean/Frankl/Cancellation.lean), [Frankl.meet_product](../lean/Frankl/MoebiusGap.lean) and [Frankl.principal_product](../lean/Frankl/MoebiusGap.lean), it gives
 
-$$\prod_{Y\in D}\left(\sum_{Z\subseteq Y,\ Z\in D}|\mu(Z,Y)|\right)^2
+$$
+\prod_{Y\in D}\left(\sum_{Z\subseteq Y,\ Z\in D}|\mu(Z,Y)|\right)^2
  \le \prod_{Y\in D}m C_1(Y)\le m^m
- < m^{m+1}\le\prod_{Y\in D} k_Y^2.$$
+ < m^{m+1}\le\prod_{Y\in D} k_Y^2.
+$$
 
 The same inequalities hold if $m>1$ and every point used in $D$ occurs in strictly more than half of $D$. In particular, some $Y$ satisfies both $m C_1(Y)< k_Y^2$ and $\sum_Z|\mu(Z,Y)|< k_Y$. Thus some interval with distinct endpoints has zero integer Möbius value. See [Frankl.MoebiusGap.defect and Frankl.MoebiusGap.cancellation](../lean/Frankl/Cancellation.lean). The second inequality at this $Y$ requires the number of zeros below $Y$ to exceed the sum of $|\mu(Z,Y)|-1$ over the nonzero terms below $Y$.
 
@@ -474,9 +476,11 @@ The formal version uses weighted absences, with zero weights contributing zero e
 
 [Frankl.conjecture_iff_pair](../lean/Frankl/PairTransfer.lean) equates the locked conjecture with [Frankl.PairCriterion](../lean/Frankl/PairCriterion.lean). Let $A_i$ be a list of $t$ nonempty finite union-closed families of finite sets on any common ground. Entries may repeat. Set $p_i(x)=d_{A_i}(x)/|A_i|$. Then the assertion to prove is
 
-$$\left(\forall x,\quad 2\sum_i p_i(x)\le t\right)
+$$
+\left(\forall x,\quad 2\sum_i p_i(x)\le t\right)
 \quad\Longrightarrow\quad
-\sum_{i,j}\log |A_i\vee A_j|\ \ge\ t\sum_i\log |A_i|.$$
+\sum_{i,j}\log |A_i\vee A_j|\ \ge\ t\sum_i\log |A_i|.
+$$
 
 All ordered pairs, including the diagonal, occur. The empty list gives equality. Equivalently, on drawing two independent uniform entries from a nonempty list, taking their union product cannot lower the expected logarithm of the family size under the frequency hypothesis. The preceding Boolean trace theorem proves this for one class of lists.
 
@@ -535,8 +539,10 @@ Suppose $F$ is union-closed. Replacing the partner family $G$ by $C$ allows **ev
 
 [Frankl.Whole.failure_iff](../lean/Frankl/WholeLayer.lean) says that this containment code fails exactly when there is a layer $U$ of $F$ such that
 
-$$2|U|>|F|+2|U\vee G|,\qquad
- 2|S|\le |F|+2|S\vee C|\quad(S\subsetneq U).$$
+$$
+2|U|>|F|+2|U\vee G|,\qquad
+ 2|S|\le |F|+2|S\vee C|\quad(S\subsetneq U).
+$$
 
 Take a smallest violating set for the containment neighborhoods. [Raising](../lean/Frankl/Raising.lean) preserves its size and places it inside its upward closure, so the containing neighborhood can only shrink. Thus we get a layer, and minimality holds against **all** its proper subsets.
 

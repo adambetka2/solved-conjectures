@@ -4,7 +4,7 @@ For [Conway’s Problem 2](https://oeis.org/A248380/a248380.pdf), assume a graph
 
 ## Statement
 
-Let $A$ be the adjacency matrix of an $\operatorname{srg}(99,14,1,2)$ and $E=\ker(A-3I)$ over $\mathbb Q$. Order the vertices of each triangle $L$ arbitrarily as $x,y,z$. As in [plane transfer](plane_transfer.md) write
+Let $A$ be the adjacency matrix of an $\mathop{\mathrm{srg}}(99,14,1,2)$ and $E=\ker(A-3I)$ over $\mathbb Q$. Order the vertices of each triangle $L$ arbitrarily as $x,y,z$. As in [plane transfer](plane_transfer.md) write
 ```math
   B_L=[e_x-e_z,\ e_y-e_z],\qquad
   J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
@@ -17,7 +17,7 @@ A pair $(L,t)$ is a *crossing* if $`t_M\in\{1,-1\}`$ for every triangle $M\ne L$
 
 [crossing_span](../../lean/Conway99/CrossingSpan.lean) proves, for every such graph, every ordering of the vertices of each triangle and every $Q$,
 ```math
-  \operatorname{span}_{\mathbb Q}\{\,Qv:\ C(t)v=0\text{ for some crossing }(L,t)\,\}=E .
+  \mathop{\mathrm{span}}\nolimits_{\mathbb Q}\{\,Qv:\ C(t)v=0\text{ for some crossing }(L,t)\,\}=E .
 ```
 [crossing_functional](../../lean/Conway99/CrossingSpan.lean) is the dual form. A linear functional on $E$ that vanishes on the kernel at every crossing is zero. [frame_exists](../../lean/Conway99/CrossingSpan.lean) supplies a matrix $Q$ for every graph.
 
@@ -49,7 +49,7 @@ If $\rho<0$ then $g>\tfrac12$. Replace the coefficient of $L$ by $t_L=1-1/g$, wh
 
 ## The sum over all signs
 
-There are positive rational numbers $q_s$ with $q_s^2\det C_\varnothing=\det C_s$. They are products of the $|\rho|$ met when the elements of $s$ are added one at a time. They play the role of $|\operatorname{Pf}C_s|$ up to a common factor, and no Pfaffian has to be defined. Positivity gives $`q_{s\cup\{L\}}=|\rho|\,q_s`$.
+There are positive rational numbers $q_s$ with $q_s^2\det C_\varnothing=\det C_s$. They are products of the $|\rho|$ met when the elements of $s$ are added one at a time. They play the role of $|\mathop{\mathrm{Pf}}C_s|$ up to a common factor, and no Pfaffian has to be defined. Positivity gives $`q_{s\cup\{L\}}=|\rho|\,q_s`$.
 
 For every vector $x$ and every $s$, with $t_L$ the signs belonging to $s$,
 ```math

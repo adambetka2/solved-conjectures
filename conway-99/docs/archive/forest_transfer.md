@@ -18,10 +18,10 @@ Fix one set $s$ of negative triangles for the entire basis. Index $U$ and the 45
 ```
 [`transfer_membership`, `transfer_rank_identity` and `component_nullity`](../../lean/Conway99/ForestTransfer.lean) give
 ```math
- \operatorname{im} C=\operatorname{im}Y
-   =\{v\in F:Z^\top v\in\operatorname{im} T_s\},\qquad
- \operatorname{rank}Y=\operatorname{rank}T_s,\qquad
- 10\le\dim\ker T_s=54-\operatorname{rank} C\le42.
+ \mathop{\mathrm{im}} C=\mathop{\mathrm{im}}Y
+   =\{v\in F:Z^\top v\in\mathop{\mathrm{im}} T_s\},\qquad
+ \mathop{\mathrm{rank}}Y=\mathop{\mathrm{rank}}T_s,\qquad
+ 10\le\dim\ker T_s=54-\mathop{\mathrm{rank}} C\le42.
 ```
 Thus changing any or all signs in $U$ preserves the entire output space, by `crossing_invariance`.
 

@@ -66,7 +66,7 @@ $$
 $$
 In particular $\|G_i\|^2=d_i+1/4$, so each $d_i$ is a nonnegative
 integer. The integer $b$ is even by summing degrees on $C$, and
-$7\mid\operatorname{tr}F$ by the spectrum of $A$.
+$7\mid\mathop{\mathrm{tr}}F$ by the spectrum of $A$.
 The rows of $F$ modulo $\mathbb Z^{12}$ give nonzero labels $v_i$
 in $(\mathbb Q/\mathbb Z)^{12}$. Their sum is zero, and every row
 of $D$ selects labels summing to zero. Thus no $a_j$ is one.
@@ -151,7 +151,7 @@ the signed indicator of class $U_i$ with these relative signs.
 Let $H$ project orthogonally onto the plane of combinations
 $\sum t_i u_i$ with $\sum t_i=0$. Then
 $$
- \operatorname{tr}(H D^tD)\le(7/12)\Delta .
+ \mathop{\mathrm{tr}}(H D^tD)\le(7/12)\Delta .
  \tag{5}
 $$
 To verify this, for one row take the three signed sums $w_i$ on
@@ -176,9 +176,9 @@ $$
  \le144-12\|H\mathbf1\|^2+\beta^2\|H\mathbf1\|^2+V_d\le162 .
 $$
 Now (1) and (5), together with
-$\operatorname{tr}((I-H)G^2)\ge\|(I-H)g\|^2/12$, give
+$\mathop{\mathrm{tr}}((I-H)G^2)\ge\|(I-H)g\|^2/12$, give
 $$
- b+3=\operatorname{tr}G^2
+ b+3=\mathop{\mathrm{tr}}G^2
  \ge49/2-(7/12)\Delta+(b+6)^2/162 .
 $$
 Inserting the second bound on $\Delta$ after (4) yields
@@ -417,7 +417,7 @@ since a nonempty one is a cancelling pair. At a double position
 the left side of $DF=2J-(C+I)D$ is $-1$ and the right side is one.
 
 For $q=8$ the two active rows select exactly the two sign sets,
-so all $d_i=1$. Let $u=\operatorname{sgn}x$ be their difference
+so all $d_i=1$. Let $u=\mathop{\mathrm{sgn}}x$ be their difference
 as a column vector. Then $u^t Fx=-16$. In each double row the
 eight unit entries of $F$ must have magnitude $1/4$, its other
 three off-diagonal entries magnitude $1/2$, and $G_{ii}=0$.
@@ -600,7 +600,7 @@ $r\ge21/4$. Thus $r=6$, and the two relations give $n_3=0$
 and $n_1=0$. In detail, substituting
 $2n_2=12+n_1-9n_3$ gives $9n_1+15n_3\le12$ and $n_1$ even
 once $n_3=0$. Every $p_i$ is now even with $p_i^2\le2$, so
-$\operatorname{tr}F=-3$, a contradiction.
+$\mathop{\mathrm{tr}}F=-3$, a contradiction.
 
 ## Recovery and uniqueness
 

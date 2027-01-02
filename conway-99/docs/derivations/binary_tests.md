@@ -14,7 +14,7 @@ $$
 $$
 The choices of orientation in the Lean definition `turning` repeat rows or give zero, so the ranks agree. The matrix $\beta$ is alternating. Indeed its entry on two squares counts modulo two the ways to choose a diagonal in each, sharing one endpoint, with the other endpoints adjacent. In particular it is symmetric. The formal bound gives
 $$
- 2m+\operatorname{rank}\beta\le1968,\qquad
+ 2m+\mathop{\mathrm{rank}}\beta\le1968,\qquad
  \dim\ker\beta\ge 2m+111. \tag{B1}
 $$
 This kernel is larger in scope than the reductions of rational pairs in (W1). A binary vector below need not lift to such a pair.
@@ -33,7 +33,7 @@ Conversely every such cut is in the kernel. At a square on a matched pair $a,\ba
 
 Let $E_x$ now denote the 1071 exterior **squares** and $\beta_{*,E_x}$ the submatrix retaining all rows and only these columns. By (B1) and the 71 rows just found,
 $$
- 2m+\operatorname{rank}\beta_{*,E_x}\le1897,\qquad
+ 2m+\mathop{\mathrm{rank}}\beta_{*,E_x}\le1897,\qquad
  \dim\ker\beta_{*,E_x}\ge 2m-826 . \tag{B2}
 $$
 Thus rank at least 796 at **one** root would give $m\le550$. Conversely $m\ge551$ forces at least 276 independent vectors supported entirely on exterior squares at **every** root. Even $m\ge450$ would force at least 74. These are counts of binary vectors independent over $\mathbb F_2$.
@@ -45,7 +45,7 @@ Take **any** square $Q$ and designate **any** one of its sides $e$. Call the thi
 At such a root let $P'$ be the four corners and the three other tips, all sites. Set $S=N[x]\cup P'$, of size 22, and let $E(S)$ be the set of squares missing $S$. We have
 $$
  |E(S)|\ge795,\qquad
- \boxed{\quad 2m+\operatorname{rank}\beta_{*,E(S)}\le1896.\quad} \tag{B3}
+ \boxed{\quad 2m+\mathop{\mathrm{rank}}\beta_{*,E(S)}\le1896.\quad} \tag{B3}
 $$
 In particular, if $m\ge551$ there is a **nonzero** binary $Z$ in $\ker\beta$ supported on any chosen 795 squares of $E(S)$. In matrix terms all columns on the 22 vertices vanish, and $\beta Z=0$ is imposed on **all** squares. Rank 795 on one such restriction would suffice to prove the upper target.
 

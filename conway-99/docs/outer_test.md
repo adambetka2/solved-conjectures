@@ -4,7 +4,7 @@
 
 ## Equations and choices
 
-Let $D$ be the space of signed square assignments, $Y=LX=AX+XA+X$ and $m=\dim(D\cap\ker L)$. Fix a triangle $T$. Its 36 neighbors form the fringe $U$. Put $O=V\setminus(T\cup U)$ and $f=\dim\operatorname{fringeConstants}(G,T)$, the dimension of centered functions constant on each fringe component. This is $c-1$ in the paper. Lean uses $f$ throughout.
+Let $D$ be the space of signed square assignments, $Y=LX=AX+XA+X$ and $m=\dim(D\cap\ker L)$. Fix a triangle $T$. Its 36 neighbors form the fringe $U$. Put $O=V\setminus(T\cup U)$ and $f=\dim\mathop{\mathrm{fringeConstants}}(G,T)$, the dimension of centered functions constant on each fringe component. This is $c-1$ in the paper. Lean uses $f$ throughout.
 
 1. Set the 39 columns of $Y$ on $T\cup U$ to zero.
 2. Select 18 vertices $E\subseteq O$ whose evaluations separate the $3$-eigenvectors supported on $O$. Set $((A+4I)Y)_{ij}=0$ for distinct $i,j\in E$. The block is symmetric with zero diagonal after step 1. `outer_pair_kernel` verifies that one equation per unordered pair suffices.
@@ -16,7 +16,7 @@ Let $D$ be the space of signed square assignments, $Y=LX=AX+XA+X$ and $m=\dim(D\
 
 For $S\subseteq O$ let $R(S)$ consist of symmetric matrices vanishing on the diagonal and edges whose columns are $-4$-eigenvectors supported on $S$. With $S=O\setminus F$, `outer_test_exact` and `outer_test_excess` give
 $$
- \operatorname{outerTest}(G,T,E,F)=D\cap L^{-1}R(S),\qquad
+ \mathop{\mathrm{outerTest}}(G,T,E,F)=D\cap L^{-1}R(S),\qquad
  h=m+\dim(L(D)\cap R(S)).
 $$
 Thus changing the separating set $E$ cannot change the kernel. A matrix in $R(S)$ contributes to the error only if it has a signed square lift.
@@ -50,7 +50,7 @@ $$
 $$
 The identity uses $(A+\frac12\mathrm{Id})^2=\frac{49}4\mathrm{Id}+2J$ and $P^2=P$. At inactive vertices at most ten neighbors are active. Their evaluation vectors sum to zero. Cauchy's inequality on the other nine positions gives $W_i\ge\frac{10}9\sum_{j\sim i}a_j^2$.
 
-Suppose every active restriction has rank at most three. Set $t=7/4-(8-k_i)/7$ and $B=P\operatorname{diag}(w_i-te_i)P$. Then $\operatorname{tr}(B^2)\ge\frac35\operatorname{tr}(B)-\frac{27}{100}$ by completing the square on a space of dimension at most three. Use $16a_i^2\le k_i\sum_{j\sim i}P_{ji}^2$ from $AP=-4P$. The [scalar inequality](../lean/Conway99/OuterFrame.lean) `frame_scalar` and [local estimates](../lean/Conway99/OuterEnergy.lean) give
+Suppose every active restriction has rank at most three. Set $t=7/4-(8-k_i)/7$ and $B=P\mathop{\mathrm{diag}}(w_i-te_i)P$. Then $\mathop{\mathrm{tr}}(B^2)\ge\frac35\mathop{\mathrm{tr}}(B)-\frac{27}{100}$ by completing the square on a space of dimension at most three. Use $16a_i^2\le k_i\sum_{j\sim i}P_{ji}^2$ from $AP=-4P$. The [scalar inequality](../lean/Conway99/OuterFrame.lean) `frame_scalar` and [local estimates](../lean/Conway99/OuterEnergy.lean) give
 $$
  \frac{49}4a_i^2+\frac{161}{40}a_i
  <W_i+\frac35\left(k_i a_i-\sum_{j\sim i}a_j\right)
@@ -205,7 +205,7 @@ Define two local numbers at each $z$.
 * $\alpha_z$ is the dimension of the space of $t\in\mathbb Q^{H_z}$ such that
 $$
  \sum_{p\in H_z} t_p\big((GC_O)_p-2G_z\big)
-       \in\operatorname{span}\{G_w:w\in L_z\cup H_z\}.
+       \in\mathop{\mathrm{span}}\{G_w:w\in L_z\cup H_z\}.
 $$
   This uses $|L_z|+2|H_z|\le19+d_z\le22$ columns. In particular $\alpha_z$ measures only the possible $t$, with no charge for a nonunique expression on the right.
 * $\beta_z$ is the nullity of the columns $G_w$ for $w\in L_z$ together with $G_p+G_q$ for each exterior triangle $zpq$. This uses at most $16-2d_z$ columns.
@@ -242,7 +242,7 @@ When both images vanish, the triangle sums vanish, so $K\in\mathcal K$. Extendin
 
 The implication still needed for (5) can itself be stated using the fringe columns. On the nonedges $wz$ with exactly one common neighbor $i$ in $U$ set $Z_1(Y)_{wz}=Y_{ip}$ for the other common neighbor $p$. Set all remaining entries of $Z_1$ to zero. Then, **before** assuming (5), the equations force
 $$
- (YC_O-D_UY-GZ_1(Y))_z\in\operatorname{span}\{G_w:w\in L_z\}. \tag{8}
+ (YC_O-D_UY-GZ_1(Y))_z\in\mathop{\mathrm{span}}\{G_w:w\in L_z\}. \tag{8}
 $$
 Indeed $Z-Z_1(Y)$ uses only exterior squares. The columns of $Y$ have zero sum in each wing and vanish on the six contacts, $YG^t$ is symmetric, and the two entries of $Y$ on opposite diagonals of each two-fringe, two-outer square agree whenever both diagonals cross between the two sets. These are necessary equations involving only $Y$. Showing that they force (5), possibly using consistency between the exterior square entries omitted in (8), would address the term $a$. Merely satisfying (8) does not give a construction of $B$.
 
@@ -298,7 +298,7 @@ Now $AK+KA+K=2[J,B]=0$. Thus the image of $K$ is invariant under $A$ and support
 Here is a paper reduction without pinning a fringe column. Write $J=J_R(\varnothing)$ and let $a_0$ be the dimension of the image of
 $$
  J\longrightarrow\bigoplus_{z\in O}\left(\mathbb Q^U/
-    \operatorname{span}\{G_p:p\in H_z\}\right),\qquad B\longmapsto ([B_{U,z}])_{z\in O}.
+    \mathop{\mathrm{span}}\{G_p:p\in H_z\}\right),\qquad B\longmapsto ([B_{U,z}])_{z\in O}.
 $$
 Thus $a_0$ counts independent failures of (5) jointly over all columns. It is also the dimension obtained by taking the same column quotients on the exact rectangular image $\mathcal Y_*(\varnothing)$ in (10). The relaxation $\mathcal Y(\varnothing)$ gives an upper bound.
 
@@ -363,7 +363,7 @@ The fraction increases with $n$, and $s=0$ for $n=0$. This last estimate concern
 The direct target is that for every graph in the question there is a qualifying choice $T,E,F$ with
 $$
  \forall B\in J_R(\varnothing),\ \forall z\in O,\qquad
- B_{U,z}\in\operatorname{span}_{\mathbb Q}\{G_p:p\in H_z\}.
+ B_{U,z}\in\mathop{\mathrm{span}}\nolimits_{\mathbb Q}\{G_p:p\in H_z\}.
 $$
 This is exactly $a_0=0$. It allows nonzero columns. The known exterior shifts $B=LK$ satisfy it since $B_{UO}=GK$. Equation (11) would then give $m\le h\le590-3j$ for the chosen test. To get $550$ from the first inequality of (11) it would suffice in addition to have $s\le2+3j$ at that same triangle.
 

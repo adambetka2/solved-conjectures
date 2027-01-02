@@ -17,9 +17,9 @@ For any finite commuting family of rational derivations take the Taylor series a
 
 The spaces restrict onto each other under degree cutoffs. For $0\in E$ they are proper. At every cutoff the dimension of the projected space equals that of the corresponding projection of $A_E$. For constant coefficients one has
 ```math
-\operatorname{row}(\bar\varphi M)\ \subsetneq\
-\pi_0 B_E=S(\operatorname{row}(\varphi M)),\qquad
-\dim_l \pi_0 B_E-\operatorname{rank}(\bar\varphi M)=k-k_0 .
+\mathop{\mathrm{row}}(\bar\varphi M)\ \subsetneq\
+\pi_0 B_E=S(\mathop{\mathrm{row}}(\varphi M)),\qquad
+\dim_l \pi_0 B_E-\mathop{\mathrm{rank}}(\bar\varphi M)=k-k_0 .
 ```
 Thus the independent new rows occur at degree zero compared with direct specialization. The rank equals the generic rank. This last distinction prevents repeatedly counting the same gain.
 

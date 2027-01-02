@@ -79,10 +79,12 @@ In each case the right inverse is an explicit differential operator built from e
 ### Differential inverses in all dimensions
 
 It suffices to treat $a\le s$ by item 4. Set the first $a$ potentials equal to linear functions with gradients $U_i$. Use the finite-dimensional pencil argument and the adjoint calculus from [the Euclidean metric operator](../gromov-77-microflexibility/). The stress $E$ has one component for each unordered pair of indices. In matrix notation the adjoint outputs, up to fixed scalar factors, are
-\[
-U_i^T E U_i,\qquad \operatorname{div}(w_i E U_i),\qquad
-\operatorname{div}(E\nabla z_{a+j}).
-\]
+
+$$
+U_i^T E U_i,\qquad \mathop{\mathrm{div}}(w_i E U_i),\qquad
+\mathop{\mathrm{div}}(E\nabla z_{a+j}).
+$$
+
 We take all their partial derivatives with each derivative index below $k=(s+1)n+1$. The stress uses the box of size $k+1$. The output dimension $(2a+b)k^n$ exceeds the input dimension $s(k+1)^n$.
 
 **Choice of gradients.** Fix a coordinate $l$. Choose the $U_i$ so that every $n$ are independent and, for each subset $J$ with $|J|< n$ and $a+|J|\le s$, the $a$ squares $U_i^2$ and the $|J|$ forms $e_l\otimes U_i+U_i\otimes e_l$ for $i\in J$ are independent. For one $J$ take distinct coordinate vectors away from $l$ on $J$, then complete by squares outside the span. Finitely many nonzero polynomial minors can be made nonzero simultaneously. (`general_position`)

@@ -8,7 +8,7 @@ Let $f:\mathbb R^n\to\mathbb R^n$ and $h_j:\mathbb R^n\to\mathbb R$ for $1\le j\
 
 $$
 L_0\varphi=\tfrac12\Delta\varphi-f\cdot\nabla\varphi
--(\operatorname{div}f)\varphi-\tfrac12\left(\sum_{j=1}^m h_j^2\right)\varphi .
+-(\mathop{\mathrm{div}}f)\varphi-\tfrac12\left(\sum_{j=1}^m h_j^2\right)\varphi .
 $$
 
 Let $E$ be the smallest real Lie subalgebra containing $L_0$ and all $M_{h_j}$, with bracket $[A,B]=AB-BA$. If $\dim_{\mathbb R}E<\infty$, then for **every** smooth real $g$ with $M_g\in E$ there are $a\in\mathbb R^n$ and $b\in\mathbb R$ such that

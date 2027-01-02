@@ -47,11 +47,13 @@ Write $x = (x', x'') \in \mathbb{R}^r \times \mathbb{R}^{n-r}$, $\xi = (\xi', \x
 Since $q \in U_0$ and $L_0 \in E$, the operators
 $$X := [L_0, M_q], \qquad Y := [L_0, X], \qquad Z := [Y, X] - 2Y$$
 all belong to $E$. Setting $a_k := \sum_{i=1}^r x_i \omega_{ki} = \sum_{i=1}^r x_i (\partial_i f_k - \partial_k f_i)$ ($1 \le k \le n$) and $y_0 := R\eta + \frac{1}{2}\sum_{k=1}^n \partial_k a_k$, exact expansion gives:
-$$\begin{aligned}
+$$
+\begin{aligned}
 X &= \sum_{i=1}^r x_i D_i + \frac{r}{2}, \\
 Y &= \sum_{i=1}^r D_i^2 + \sum_{k=1}^n a_k D_k + y_0, \\
 Z &= \sum_{k=1}^r (a_k - R a_k) D_k - \sum_{k=r+1}^n (R a_k + 2 a_k) D_k + z_0,
-\end{aligned}$$
+\end{aligned}
+$$
 where
 $$z_0 = \sum_{k=1}^n a_k^2 + \sum_{i=1}^r \partial_i a_i - (R + 2) y_0.$$
 

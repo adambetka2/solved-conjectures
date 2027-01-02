@@ -105,7 +105,7 @@ Fix any vertex $x$, with labels $N$ and sites $O$. Call a square exterior if it 
 $$
  \boxed{\dim M^{\rm loc}\le200,\qquad \dim C^{\rm loc}\le231.} \tag{N1}
 $$
-In particular $\Delta$ on $\operatorname{Sym}^2 E\oplus\operatorname{Sym}^2 F$ has rank at least **808 on the 1008 local squares**. This follows by duality. A dependence among those rows is a signed matrix supported there with both pure blocks zero. It is centered by [the one-sided calculation](restricted_periods.md#a-test-for-the-lower-bound-at-the-same-triangle), so it belongs to $M^{\rm loc}$.
+In particular $\Delta$ on $\mathop{\mathrm{Sym}}\nolimits^2 E\oplus\mathop{\mathrm{Sym}}\nolimits^2 F$ has rank at least **808 on the 1008 local squares**. This follows by duality. A dependence among those rows is a signed matrix supported there with both pure blocks zero. It is centered by [the one-sided calculation](restricted_periods.md#a-test-for-the-lower-bound-at-the-same-triangle), so it belongs to $M^{\rm loc}$.
 
 The proof uses the same norm comparison for the two signs. In the mixed case we can leave the part of $RY$ between the two mate eigenspaces free. For both spaces we can leave the entries on opposite strips free. Forced equality in the comparison removes these unknowns.
 
@@ -174,14 +174,14 @@ If $m\ge551$, the restrictions of $M$ and $C_0$ to exterior squares must consequ
 
 The two estimates on local solutions did not use any adjacency equation in the $O,O$ block. This lets us restrict the **test forms** as well as the **squares**.
 
-Let $\mathcal B_\partial$ be the pure forms in $\operatorname{Sym}^2 E\oplus\operatorname{Sym}^2 F$ whose restriction to $H\times H$ vanishes. It has dimension
+Let $\mathcal B_\partial$ be the pure forms in $\mathop{\mathrm{Sym}}\nolimits^2 E\oplus\mathop{\mathrm{Sym}}\nolimits^2 F$ whose restriction to $H\times H$ vanishes. It has dimension
 $$
  \binom{55}2+\binom{45}2-\binom{41}2-\binom{31}2=1190 .
 $$
 Let $\mathcal M_\partial$ be the mixed forms whose restriction to $H\times H$ vanishes, of dimension $2376-1200=1176$. No entry conditions are imposed on these two spaces. Write $\Delta_{\rm loc},\Sigma_{\rm loc}$ for the differences and the sums respectively on the local squares. Then
 $$
- \boxed{\operatorname{rank}\Delta_{\rm loc}(\mathcal B_\partial)\ge808,\qquad
-        \operatorname{rank}\Sigma_{\rm loc}(\mathcal M_\partial)\ge776.} \tag{N3}
+ \boxed{\mathop{\mathrm{rank}}\Delta_{\rm loc}(\mathcal B_\partial)\ge808,\qquad
+        \mathop{\mathrm{rank}}\Sigma_{\rm loc}(\mathcal M_\partial)\ge776.} \tag{N3}
 $$
 
 For the first assertion take a signed far matrix $X$ on the local squares in the annihilator of the indicated image. Put $P_1=I-J/99$. Then $L(P_1XP_1)$ is supported on $O\times O$. Indeed its mixed block is zero and the two pure blocks of $P_1XP_1$ are supported on $H\times H$, on which $L$ preserves support. Thus $LX$ differs from a matrix on $O\times O$ by $\mathbf1d^t+d\mathbf1^t$. But $LX$ vanishes on the diagonal and edges by the square signs. The diagonal on $N[x]$ forces $d$ to vanish there, and every site has a parent in $N$, so $d=0$. Now $LX=L(P_1XP_1)$ is centered, whence $(A+15I)X\mathbf1=0$ gives centering of $X$. All equations in the preceding proof at the root and labels therefore hold. The cost is again at most 200.

@@ -88,7 +88,7 @@ $$
 This is `outer_gram_bound`. The consequences `fringe_rank_interval` and `fringe_beyond_rotations` hold for every triangle and every graph with the prescribed parameters:
 $$
  244\le r\le m\le r+45,\qquad
- r\ge13+\operatorname{rank}(\text{reading } U\text{ on triangle rotations}).
+ r\ge13+\mathop{\mathrm{rank}}(\text{reading } U\text{ on triangle rotations}).
 $$
 The theorem `fringe_rank_targets` gives $301\le m\le400$ if $301\le r\le355$ at one triangle. The unconditional bound on $m$ alone is unchanged.
 

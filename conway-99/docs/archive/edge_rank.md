@@ -12,7 +12,7 @@ The previous bound was [865](joint_trace.md). With the lower bound of [the edge 
 
 Let $A$ be the adjacency matrix and $L(X)=AX+XA+X$. Let $P$ be the orthogonal projection, for the entrywise inner product, of all rational matrices onto the symmetric matrices that vanish on the diagonal and on edges and take opposite values on the two diagonals of every square. Put $Z(X)=P(A(PX)A)$ as in [the two-endpoint calculation](diagonal_moves.md). Traces are over the space of all rational $99\times99$ matrices. That calculation dropped two nonnegative terms at each ordered pair of opposite corners. One counts the tips over the two sides of the square that are not joined. The other is the same count with the square and its image exchanged, so both have the same total. A square with $\varepsilon$ prisms on it has $2-\varepsilon$ unjoined pairs of tips. Summing over the 8316 ordered nonedges gives
 $$
-\operatorname{tr}Z^2\le232848+3p\le235404
+\mathop{\mathrm{tr}}Z^2\le232848+3p\le235404
 $$
 where $p\le852$ is the number of prisms. This is `prism_moment_bound`. The [joint rank test](joint_trace.md) with $(f,g,l,z)=(3,1,120,57)$ gives 861.
 
@@ -28,7 +28,7 @@ On thin weights $\langle B,ACA\rangle=\langle B,(H-1)C\rangle$, where $H$ sums o
 
 For a self-adjoint $K$, any $S$ and $t\ge0$, the operator $K(1+tSS^*)$ is self-adjoint for the positive form $\langle X,(1+tSS^*)Y\rangle$ and its range lies in the range of $K$. The theorem [`weighted_rank`](../../lean/Conway99/EntryTrace.lean) is
 $$
-2z\big(\operatorname{tr}K+t\operatorname{tr}S^*KS\big)-\big(\operatorname{tr}K^2+2t\|KS\|^2+t^2\operatorname{tr}(S^*KS)^2\big)\le z^2\operatorname{rank}K .
+2z\big(\mathop{\mathrm{tr}}K+t\mathop{\mathrm{tr}}S^*KS\big)-\big(\mathop{\mathrm{tr}}K^2+2t\|KS\|^2+t^2\mathop{\mathrm{tr}}(S^*KS)^2\big)\le z^2\mathop{\mathrm{rank}}K .
 $$
 
 ## The three traces
@@ -37,13 +37,13 @@ The [projection onto thin weights](../../lean/Conway99/ThinProjection.lean) is $
 
 * For a square with impulse $d$, the entries of $AdA$ on edges have squares summing to at most 104. At most eight triangles carry two entries of opposite sign, and none carries two of the same sign. Hence [$\|Q(AdA)\|^2\le80$](../../lean/Conway99/ImpulseTrim.lean), which gives $\|KS\|^2\le41580f^2$.
 * Removing triangle averages from the twelve opposite edges gives [$\|QH\|^2\le5544$](../../lean/Conway99/OppositeTrace.lean).
-* For opposite edges $xy$ and $ab$ with third vertices $z$ and $c$, the matching entry of the vertex correction is at most $1/198$, with equality when $zc$ is an edge. There are $1386\cdot12$ ordered pairs, so $\operatorname{tr}(\Theta H)\ge-84$.
+* For opposite edges $xy$ and $ab$ with third vertices $z$ and $c$, the matching entry of the vertex correction is at most $1/198$, with equality when $zc$ is an edge. There are $1386\cdot12$ ordered pairs, so $\mathop{\mathrm{tr}}(\Theta H)\ge-84$.
 
-With $h=\operatorname{tr}(\Theta H)$ these give $\operatorname{tr}S^*KS=f(4004+h)$ and $\operatorname{tr}(S^*KS)^2\le f^2(49588+22h)$. Taking $(f,g,l,t,z)=(2,1,81,\tfrac{17}{20},42)$ forces $2079-m\ge1289$.
+With $h=\mathop{\mathrm{tr}}(\Theta H)$ these give $\mathop{\mathrm{tr}}S^*KS=f(4004+h)$ and $\mathop{\mathrm{tr}}(S^*KS)^2\le f^2(49588+22h)$. Taking $(f,g,l,t,z)=(2,1,81,\tfrac{17}{20},42)$ forces $2079-m\ge1289$.
 
 ## Vertex stars
 
-For a vector $f$ with $Af=-4f$ let $S_f=Q\,e(f)$, the trimmed edge weight of $f$, and let $B_f$ be its [potential](../../lean/Conway99/VertexAction.lean) in the image of $P$. The commutator of $A$ with the slope of $f$ is $B_f-\tfrac32S_f-18\operatorname{diag}f$, and this expresses $AB_fA$ through $AS_fA$. The [identities](../../lean/Conway99/StarPart.lean) are
+For a vector $f$ with $Af=-4f$ let $S_f=Q\,e(f)$, the trimmed edge weight of $f$, and let $B_f$ be its [potential](../../lean/Conway99/VertexAction.lean) in the image of $P$. The commutator of $A$ with the slope of $f$ is $B_f-\tfrac32S_f-18\mathop{\mathrm{diag}}f$, and this expresses $AB_fA$ through $AS_fA$. The [identities](../../lean/Conway99/StarPart.lean) are
 $$
 \langle S_f,AB_fA\rangle=954|f|^2+\tfrac32\langle S_f,HS_f\rangle,\qquad
 \langle B_f,AB_fA\rangle=-19629|f|^2+\tfrac94\langle S_f,HS_f\rangle .
@@ -62,9 +62,9 @@ If the third vertices on $uy$ and $xv$ are joined, neither $c$ nor $\rho c$ has 
 
 ## Cubes on a square
 
-The term of $\operatorname{tr}Z^2$ counting cubes admitted ten candidates on each square. Two of them, the neighbors of $x$ on the third vertices of $uy$ and $vy$, never close a cube. Two cases reduce this gain. If the third vertices of $uy$ and $xv$ are joined, the neighbor in question is not among the ten candidates, and similarly with $u$ and $v$ exchanged. The two neighbors can also be the same vertex, and that is again a coincidence of a walk. Summing gives
+The term of $\mathop{\mathrm{tr}}Z^2$ counting cubes admitted ten candidates on each square. Two of them, the neighbors of $x$ on the third vertices of $uy$ and $vy$, never close a cube. Two cases reduce this gain. If the third vertices of $uy$ and $xv$ are joined, the neighbor in question is not among the ten candidates, and similarly with $u$ and $v$ exchanged. The two neighbors can also be the same vertex, and that is again a coincidence of a walk. Summing gives
 $$
-\operatorname{tr}Z^2\le\tfrac{925155}4+\tfrac{33}8p
+\mathop{\mathrm{tr}}Z^2\le\tfrac{925155}4+\tfrac{33}8p
 $$
 by [`square_blocked` and `square_moment`](../../lean/Conway99/CubeLoss.lean). With $(f,g,l,t,z)=(5,2,206,\tfrac{19}{20},\tfrac{511}5)$ the bound is 750.
 
@@ -76,7 +76,7 @@ $$
 $$
 by `negative_opposite` and `positive_opposite`. Two consequences follow. The trace on thin weights is an identity,
 $$
-\operatorname{tr}(\Theta O)=-28-\tfrac4{99}p ,
+\mathop{\mathrm{tr}}(\Theta O)=-28-\tfrac4{99}p ,
 $$
 in place of the earlier lower bound $-84$ (`opposite_trace`). Testing the star part against the matrix $\tfrac{26}{45}F-\tfrac5{11}E$ gives
 $$

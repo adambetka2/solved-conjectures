@@ -226,7 +226,7 @@ The following additional test uses just the prescribed columns.
 Take 76 sign columns as above and normalize them. Form $D$ of
 size $76$ by $23$ as above. Require
 $$
- \#\{j:e_j^t\in\operatorname{row}_{\mathbb Z}(D)\}\ \ge11.
+ \#\{j:e_j^t\in\mathop{\mathrm{row}}\nolimits_{\mathbb Z}(D)\}\ \ge11.
  \tag{6}
 $$
 Here membership means an integer linear combination of rows.

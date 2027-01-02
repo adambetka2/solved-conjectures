@@ -17,14 +17,14 @@ This is a partial result. Put $r=q-s_n$. The outstanding range is $3(r+3)\le n$,
 
 ## The correction map
 
-Write $R$ for the polynomial ring in map and connection jets, $D_i$ for the horizontal derivations, $A=R[\xi_1,\ldots,\xi_n]$ and $V=A^{s_n}$. The [multiplier ideal](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) $I$ consists of scalars taking every value row into the module of prolonged formal adjoint equations. Write $L\subseteq V$ for the leading relations and $\mathfrak a=\operatorname{Ann}_A(V/L)$.
+Write $R$ for the polynomial ring in map and connection jets, $D_i$ for the horizontal derivations, $A=R[\xi_1,\ldots,\xi_n]$ and $V=A^{s_n}$. The [multiplier ideal](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) $I$ consists of scalars taking every value row into the module of prolonged formal adjoint equations. Write $L\subseteq V$ for the leading relations and $\mathfrak a=\mathop{\mathrm{Ann}}\nolimits_A(V/L)$.
 
 For an adjacent pair $(u,v)$ of degrees $(k+1,k)$, the two entries are the highest two homogeneous layers of an [equation](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) of order at most $k+1$. The formal definition `Graded.Pair` allows sums of such pairs degree by degree. If two choices have the same $u$, their lower entries differ by an element of $L$.
 
 Let $P$ be a prime of $R$ failing [`Tests`](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean). This means there are no $n+1$ equations in $P$ with triangular Jacobian and nonzero diagonal modulo $P$ in positive-order map jets. Let $C_P$ consist of elements whose every iterated horizontal derivative lies in $P$, including the derivative of order zero. Saturation at $P$ allows multiplication by a scalar in $R\setminus P$. The $R$-linear [`obstructionMap`](../lean/Gromov/CurvedNonlinear/Remaining/CorrectionMap.lean) is
 
 $$
-L\cap PV \longrightarrow V/\operatorname{sat}_P(L+C_P V),\qquad u\longmapsto[v].
+L\cap PV \longrightarrow V/\mathop{\mathrm{sat}}\nolimits_P(L+C_P V),\qquad u\longmapsto[v].
 $$
 
 For $n>0,\ q>s_n$, `map_criterion` gives $I\subseteq P$ if and only if this map is nonzero. Its specialization at $P_0$ is `flatMap`.
@@ -48,7 +48,7 @@ The threshold may depend on $P$ and the pair may depend on $k$. The separate con
 3. [`vertical_support`](../lean/Gromov/CurvedNonlinear/Remaining/DefectSupport.lean) localizes the failure of exactness. Suppose $f$ kills every lower class of a Taylor combination with zero upper entry. Multiplying the lower entries by $f$ and adjoining the leading relations vertically gives an exact first-order deformation for the bracket $`f\{-,-\}`$. At a minimal prime avoiding $f$ the factor cancels. The Noetherian Gabber argument and [`supported_zero`](../lean/Gromov/CurvedNonlinear/Remaining/TaylorSupport.lean) force every $\xi_i$ into that prime. Thus at a nonzero characteristic direction some lower class survives localization.
 4. [Finite pivot elimination](../lean/Gromov/CurvedNonlinear/Remaining/PivotReduction.lean) removes upper coefficients outside $P$ one at a time. Taking [homogeneous components](../lean/Gromov/CurvedNonlinear/Remaining/PolynomialLoss.lean) gives an original polynomial pair with visible correction.
 5. For $\xi_i\notin J$, prolongation sends $(u,v)$ to $(\xi_i u,\xi_i v+D_i u)$. If visibility is lost, the derivative term survives and its subsequent multiples have nonzero integer factors. [`one_exception`](../lean/Gromov/CurvedNonlinear/Remaining/CorrectionOrders.lean) allows at most one missing degree above a visible degree for fixed $P,J$.
-6. Over $\operatorname{Frac}(R/P)$ the symbol polynomial ring is Noetherian. Finitely many primes suffice because every direction contains one of them. At a fixed sufficiently high degree combine the pairs using rational scalars. Each prime forbids at most one scalar at a time. This gives simultaneous visibility even if there are infinitely many directions.
+6. Over $\mathop{\mathrm{Frac}}(R/P)$ the symbol polynomial ring is Noetherian. Finitely many primes suffice because every direction contains one of them. At a fixed sufficiently high degree combine the pairs using rational scalars. Each prime forbids at most one scalar at a time. This gives simultaneous visibility even if there are infinitely many directions.
 
 ## The moving prime
 

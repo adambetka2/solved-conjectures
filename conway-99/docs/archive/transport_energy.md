@@ -6,7 +6,7 @@ The target is [Conway, Problem 2](https://oeis.org/A248380/a248380.pdf). The [lo
 
 ## Which inverse and which sign
 
-[42](../../../conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) suggests computing the adjoint of the linearized map and testing its kernel. For a neighborhood of a real symmetric adjacency matrix $A$ in its orthogonal orbit, the derivative of the measurement with weight $P$ sends a skew matrix $X$ to $\operatorname{tr}([A,P]X)$ for symmetric $P$. The discrete calculation below tests the obstruction for integral weights. [3.A](../../../conjectures/solved/gromov-3a-controlled-curvature/PROOF.md) suggests looking for a nonzero sign transported consistently along paths and comparing it with a reversal.
+[42](../../../conjectures/solved/gromov-42-infinitesimal-inversion/PROOF.md) suggests computing the adjoint of the linearized map and testing its kernel. For a neighborhood of a real symmetric adjacency matrix $A$ in its orthogonal orbit, the derivative of the measurement with weight $P$ sends a skew matrix $X$ to $\mathop{\mathrm{tr}}([A,P]X)$ for symmetric $P$. The discrete calculation below tests the obstruction for integral weights. [3.A](../../../conjectures/solved/gromov-3a-controlled-curvature/PROOF.md) suggests looking for a nonzero sign transported consistently along paths and comparing it with a reversal.
 
 There is a specific limitation to combining the two results. [Gromov.Controlled.inversion_without_subfreedom](../../../conjectures/solved/gromov-3a-controlled-curvature/lean/ControlledCurvature/Inversion.lean) exhibits generic inversion together with failure of the free-layer condition on the same manifold. Inversion alone gives no such sign. Nor does an arbitrary orthogonal orbit variation preserve a Boolean graph. The proofs below use the SRG identities. Neither smooth theorem supplies an additional hypothesis.
 
@@ -24,7 +24,7 @@ Indeed $K$ vanishes on edges and on the diagonal. On a circuit put $p=P_{xu}-P_{
 
 ## Nonconstant vertex counts
 
-For an unsigned selection write $d_i=\sum_jP_{ij}$. Each $d_i$ is even. Also $3\mid\sum_i d_i$ by counting triangles. [TriangleTrace](../../lean/Conway99/TriangleTrace.lean) uses $\operatorname{tr} P^3=\sum_i d_i$ and reduces modulo three. On an edge $xu$ compare the selections on $xv$ and $uy$ along its 12 squares. The sums on the two lists are $d_x-2P_{xu}$ and $d_u-2P_{xu}$. Hence
+For an unsigned selection write $d_i=\sum_jP_{ij}$. Each $d_i$ is even. Also $3\mid\sum_i d_i$ by counting triangles. [TriangleTrace](../../lean/Conway99/TriangleTrace.lean) uses $\mathop{\mathrm{tr}} P^3=\sum_i d_i$ and reduces modulo three. On an edge $xu$ compare the selections on $xv$ and $uy$ along its 12 squares. The sums on the two lists are $d_x-2P_{xu}$ and $d_u-2P_{xu}$. Hence
 ```math
  \sum_{xu} A_{xu}|d_x-d_u|\le L(P).
 ```
@@ -42,7 +42,7 @@ But $K\mathbf1=2(A-14I)f$ and $A^2=12I-A+2J$. Thus [pair_current](../../lean/Con
 
 When the row and column sums of $P$ coincide and are constant, [ChangeLaw](../../lean/Conway99/ChangeLaw.lean) gives $AK+KA=-K$. The selection makes $K$ skew. For a cyclic orientation every row and column sum is seven and $P+P^t=A$, so $K$ is symmetric.
 
-In the selection case, $K=0$ forces $d$ divisible by seven. Indeed $E=A+3J-3I$ satisfies $E^2=7(3I-A+137J)$. If $P$ commutes with $A$ and $J$, then $EP$ has square zero modulo seven, while $\operatorname{tr}(EP)=396d$. Since $d$ is even and $0\le d\le14$, only the empty and full selections are possible. See [load_seven](../../lean/Conway99/UniformTrace.lean). In the orientation case, $K=0$ would make every square parallel by the sum of squares. This contradicts [square_defects](../../lean/Conway99/ParallelSquares.lean) with no exceptions. See also [signed transport](signed_transport.md) and [the earlier obstruction](https://github.com/harrisonpedrero/conway-99-graph/blob/main/proofs/04_orientations_and_partitions.md).
+In the selection case, $K=0$ forces $d$ divisible by seven. Indeed $E=A+3J-3I$ satisfies $E^2=7(3I-A+137J)$. If $P$ commutes with $A$ and $J$, then $EP$ has square zero modulo seven, while $\mathop{\mathrm{tr}}(EP)=396d$. Since $d$ is even and $0\le d\le14$, only the empty and full selections are possible. See [load_seven](../../lean/Conway99/UniformTrace.lean). In the orientation case, $K=0$ would make every square parallel by the sum of squares. This contradicts [square_defects](../../lean/Conway99/ParallelSquares.lean) with no exceptions. See also [signed transport](signed_transport.md) and [the earlier obstruction](https://github.com/harrisonpedrero/conway-99-graph/blob/main/proofs/04_orientations_and_partitions.md).
 
 The following integral estimate finishes both cases.
 

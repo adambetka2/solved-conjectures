@@ -44,7 +44,7 @@ Summing over all choices of five neighbors gives [`frame_sum`](../lean/Conway99/
 
 Two edges are opposite if they are opposite sides of a square. Let $h$ be the adjacency matrix of this relation on the 693 edges. Its fourth moment counts pairs of two-step walks with common ends. For an edge $xb$ and an edge joining the corners $ik$ and $jl$, the number of such walks is the number $r$ above. The lemma therefore limits the average of $r(r-1)$. Pairs of labels that are adjacent, and corners sharing a label, are counted separately in [CornerSums](../lean/Conway99/CornerSums.lean) and [SharedLabels](../lean/Conway99/SharedLabels.lean). The result is [`coincidence_fold`](../lean/Conway99/StepCoincidences.lean). In terms of edges,
 $$
-\operatorname{tr}h^4\le500\cdot693+\tfrac{14}3\operatorname{tr}h^3+\tfrac53\operatorname{tr}\tau h^3,
+\mathop{\mathrm{tr}}h^4\le500\cdot693+\tfrac{14}3\mathop{\mathrm{tr}}h^3+\tfrac53\mathop{\mathrm{tr}}\tau h^3,
 $$
 where $\tau$ joins edges of one triangle. The constant was 576 in [the edge gap](archive/edge_gap.md) and 552 on paper. The two correction terms are nonnegative, so 500 alone is not a bound.
 
@@ -58,7 +58,7 @@ It follows by expanding $\sum(w_a+w_b+\tfrac{11}6w_d)^2\ge0$ over consecutive ed
 
 ## The two tests
 
-Write $\mu$ and $\theta$ for $\operatorname{tr}h^3/693$ and $\operatorname{tr}\tau h^3/693$. They count prisms and bent returns and satisfy $\mu+\theta\le12$. Rounded to three decimals the two tests are
+Write $\mu$ and $\theta$ for $\mathop{\mathrm{tr}}h^3/693$ and $\mathop{\mathrm{tr}}\tau h^3/693$. They count prisms and bent returns and satisfy $\mu+\theta\le12$. Rounded to three decimals the two tests are
 
 | Theorem | Bound on $k$ | Strong when |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ At $m=290$, [`lower_endpoint`](../lean/Conway99/BentReturns.lean) also forces $k
 The table allows for the one period that can be lost when $g\equiv3\pmod4$.
 
 * **Large $\theta$** is the obstacle for these two tests. With $\mu=\theta=0$ the first test already gives about $8.03$, and other parameters give less. A better use of the three-edge relations at large $\theta$ would help most.
-* **Three steps.** A test with $h^3$ needs an upper bound on $\operatorname{tr}h^6$. Equivalently, take the two ends of a two-step walk on edges and count the four-step walks between them. Call the average $Z$. The missing statement is $Z\le250$ or less for every graph. The Cauchy inequality gives only about 500. A floating-point forecast without prisms or bent returns puts the bound on $k$ near $7.5$ at $Z=250$ and near $4.8$ at $Z=150$, before the terms with $\tau$ are used. It is not a theorem.
+* **Three steps.** A test with $h^3$ needs an upper bound on $\mathop{\mathrm{tr}}h^6$. Equivalently, take the two ends of a two-step walk on edges and count the four-step walks between them. Call the average $Z$. The missing statement is $Z\le250$ or less for every graph. The Cauchy inequality gives only about 500. A floating-point forecast without prisms or bent returns puts the bound on $k$ near $7.5$ at $Z=250$ and near $4.8$ at $Z=150$, before the terms with $\tau$ are used. It is not a theorem.
 * **Why the lemma does not give this.** Two edges that are opposite in two cubes have four common opposite edges. Together these six edges cover 12 vertices and span 22 edges, against a limit of 24. A third edge opposite to the same four would make 31 edges on 14 vertices, against a limit of 30, so it is excluded. Larger families in which the four common edges vary pass this count. On paper, a family of 19 edges that are pairwise opposite in two cubes is not excluded, and $Z$ near 320 remains possible. The next step is a rule that forbids such families.
 * **Cubes.** Most coincidences come from edges that are opposite in two cubes at once. [`cube_limit`](../lean/Conway99/DoubleCubes.lean) allows two cubes at a pair of opposite corners in the generic case. A smaller number of cubes would lower the constant 500 and also the upper bound for $m$.
 

@@ -27,7 +27,7 @@ In the rook graph and in G1 every two triangles at a vertex span a grid, and $p+
 
 Let $\mathcal S$ be the 2079-dimensional space of symmetric matrices supported on nonadjacent pairs and equal on the two diagonals of every square, and $\Pi$ its orthogonal projection. Let $C\subset\mathcal S$ be the matrices commuting with $A$ and $C_0$ those with zero row sums. Then $\dim C_0=m+66$ by [`dual_square_identity`](../../lean/Conway99/BalancedMargins.lean) and [`centered_dual_rank`](../../lean/Conway99/BalancedPeriods.lean). For any self-adjoint operator $R\neq0$ on $\mathcal S$ that vanishes on $C_0$,
 $$
-m\le2013-\frac{(\operatorname{tr}R)^2}{\operatorname{tr}R^2}.
+m\le2013-\frac{(\mathop{\mathrm{tr}}R)^2}{\mathop{\mathrm{tr}}R^2}.
 $$
 Use
 $$
@@ -41,9 +41,9 @@ All traces involve at most two factors $\Pi$. Those known exactly are, for prism
 
 | Quantity at 99 vertices | Value |
 | --- | --- |
-| $\operatorname{tr}U$ | $20790$ |
-| $\operatorname{tr}U^2$ | $2079\cdot214$ plus a small multiple of $P$ and $3K$ |
-| $\operatorname{tr}\,\mathrm{row}_{14},\ \mathrm{row}_3,\ \mathrm{row}_{-4}$ | $84,\ 1566,\ 429$ |
+| $\mathop{\mathrm{tr}}U$ | $20790$ |
+| $\mathop{\mathrm{tr}}U^2$ | $2079\cdot214$ plus a small multiple of $P$ and $3K$ |
+| $\mathop{\mathrm{tr}}\,\mathrm{row}_{14},\ \mathrm{row}_3,\ \mathrm{row}_{-4}$ | $84,\ 1566,\ 429$ |
 | eigenvalues of the rows | $84,\ 29,\ 9.75$ |
 
 At 243 vertices the corresponding formulas agree with the measured pairings of $U$ with the rows to within 0.5 percent in G1, G5 and G7. The terms with $\Theta$ and $\Theta'$ were calibrated on those graphs.

@@ -4,7 +4,7 @@ The target stays [Gromov 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content
 
 **Partial result.** The rank loss in [the symbol projection argument](symbol_projection.md) can be computed from the additional span of horizontal derivatives of normal determinants for a suitable family of genuine adjoint equations. It is zero or grows by at least one per degree. The second branch remains open. The bound on a single Taylor axis controls a different space.
 
-All theorem names below are in `Gromov.CurvedNonlinear.Characteristic.Flow` unless qualified. Let $s=n(n+1)/2$, $n>0$, $q>s$. Let $R$ be the polynomial ring in map and connection jets, $A=R[\zeta]$ the symbol ring, $L\subset A^s$ the [leading adjoint relations](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) and $\mathfrak a=\operatorname{Ann}(A^s/L)$. The [multiplier ideal](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) $I\subset R$ consists of scalars clearing all value rows in the prolonged adjoint equations. Fix $p:R\to K$ into a characteristic-zero field. Assume $P=\ker p$ fails [Tests](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean), so it has no triangular list of $n+1$ equations with nonzero diagonal partial derivatives modulo $P$ in positive-order map jets.
+All theorem names below are in `Gromov.CurvedNonlinear.Characteristic.Flow` unless qualified. Let $s=n(n+1)/2$, $n>0$, $q>s$. Let $R$ be the polynomial ring in map and connection jets, $A=R[\zeta]$ the symbol ring, $L\subset A^s$ the [leading adjoint relations](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) and $\mathfrak a=\mathop{\mathrm{Ann}}(A^s/L)$. The [multiplier ideal](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) $I\subset R$ consists of scalars clearing all value rows in the prolonged adjoint equations. Fix $p:R\to K$ into a characteristic-zero field. Assume $P=\ker p$ fails [Tests](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean), so it has no triangular list of $n+1$ equations with nonzero diagonal partial derivatives modulo $P$ in positive-order map jets.
 
 ## A finite set of derivatives
 
@@ -26,7 +26,7 @@ A separating prime would contradict escape. An ultrafilter argument makes the ch
 
 Fix a finite set $T$ of monomial exponents. For an $A$-submodule $M\subseteq A^s$ take the $K$-span
 ```math
- W(M)=\operatorname{span}_K\{\zeta^t p([u]_D):t\in T,\ u\in M\},
+ W(M)=\mathop{\mathrm{span}}\nolimits_K\{\zeta^t p([u]_D):t\in T,\ u\in M\},
 ```
 where $p$ acts coefficientwise. Put $U_D=W(L)$ and let $V_i=W(B_i^+A^s)$ where $B_i^+$ uses only probes with $k_a>0$. Write $\mathcal B$ for the set of pairs $(s',t+m)$ of a symmetric slot and a monomial exponent with $t\in T$, $|m|=D$. Each pair is counted once.
 

@@ -8,7 +8,7 @@ Paper calculations from 30 December 2026. Equation labels refer to the full sequ
 
 Here is a second way to use the incidence equations. Instead of asking how many columns determine one solution, take a **linear family** of solutions and compare neighboring members. Put $M=\mathrm{squareSpace}(G)$, write $E,F$ for the vertex eigenspaces of $A$ at $3,-4$, and use $u_i=P_E e_i$, $v_i=P_F e_i$ for the projected vertices. Take
 $$
- X\in\operatorname{Hom}(E,M),\qquad
+ X\in\mathop{\mathrm{Hom}}(E,M),\qquad
  X^i=X(u_i),\qquad B_i=P_F X^i .
 $$
 A solution is mixed since $AX+XA+X=0$, so $B_i=P_F X^i P_E$ and $X^i=B_i+B_i^t$. These conditions follow by restricting the equation to each pair of eigenspaces. The family has $54m$ degrees of freedom. In particular $B_i$ depends linearly on $u_i$.
@@ -102,7 +102,7 @@ $$
 $$
 where $\circ$ denotes coordinatewise multiplication. Thus $y$ vanishes on the support of $f$. Across an edge from this support to its complement the values of $y$ are equal, so $y$ vanishes on its neighbors too.
 
-Put $T=V(G)\setminus N[\operatorname{supp}f]$. If $A_{TT}$ had a vector with quotient above three, its absolute value would also have quotient above three, contradicting the preceding two-set argument with $|f|$ on the first set. The lemma gives $X=0$. Taking $X^i=f_iX$ proves the exclusion. $\square$
+Put $T=V(G)\setminus N[\mathop{\mathrm{supp}}f]$. If $A_{TT}$ had a vector with quotient above three, its absolute value would also have quotient above three, contradicting the preceding two-set argument with $|f|$ on the first set. The lemma gives $X=0$. Taking $X^i=f_iX$ proves the exclusion. $\square$
 
 ## Projected columns at a vertex
 

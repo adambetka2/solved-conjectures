@@ -1,6 +1,6 @@
 # Local dimension for an SU(2) plaquette
 
-Write $t(u)=\tfrac12\operatorname{Re}\operatorname{tr}u$ and use Haar probability on SU(2). Let $W$ be the span of $D$ continuous real orthonormal functions, invariant under left translation. Suppose a normalized state $f(u,x)$ belongs to $W$ in the link $u$. The other variables $x$ may determine both the coefficients of $f$ and the three remaining links of a plaquette.
+Write $t(u)=\tfrac12\mathop{\mathrm{Re}}\mathop{\mathrm{tr}}u$ and use Haar probability on SU(2). Let $W$ be the span of $D$ continuous real orthonormal functions, invariant under left translation. Suppose a normalized state $f(u,x)$ belongs to $W$ in the link $u$. The other variables $x$ may determine both the coefficients of $f$ and the three remaining links of a plaquette.
 
 **Theorem.** Let $\delta$ be the mean of $1-t(AuB^{-1}C^{-1})$ against $f^2$. If the fibre mass and deficit are integrable, then for every integer $m\ge0$
 ```math

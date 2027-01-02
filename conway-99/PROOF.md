@@ -86,7 +86,7 @@ The priorities below reflect which missing results would change the bounds. Each
 
 ### 2. Bound binary dependencies at one triangle
 
-The [binary identity](lean/Conway99/BoundaryTurnBalance.lean) is $2m+2\delta+\operatorname{rank}_{\mathbb F_2}T=1968$. Here $T$ measures the turning equations on squares and $\delta=m_2-m\ge0$ is the excess dimension in characteristic two. High binary rank gives a rational upper bound. A rational lower bound from this formula also needs control of $\delta$.
+The [binary identity](lean/Conway99/BoundaryTurnBalance.lean) is $2m+2\delta+\mathop{\mathrm{rank}}\nolimits_{\mathbb F_2}T=1968$. Here $T$ measures the turning equations on squares and $\delta=m_2-m\ge0$ is the excess dimension in characteristic two. High binary rank gives a rational upper bound. A rational lower bound from this formula also needs control of $\delta$.
 
 Fix a triangle. Its 36 exterior neighbors and the remaining 60 vertices determine the [active squares](docs/boundary_turns.md#a-graph-at-a-triangle). Let $K$ consist of binary dependencies supported there, with **all** turning equations imposed. Let $P$ consist of perimeters from edge weights supported on edges meeting the triangle or its 36 neighbors, with zero perimeter on inactive squares.
 
@@ -158,13 +158,13 @@ These gaps are open. Only the specified scalar methods above have the stated imp
 
 ### Trace estimates still needed
 
-For the [weighted sum of projected square, triangle and tip operators](docs/mixed_test.md#higher-traces) $F$, put $\Delta=(2573/4900000)\operatorname{tr}(F^3)-\operatorname{tr}(F^2)$ and $T=\operatorname{tr}(F^4)$. [`tip_fourth_pos`, `residual_endpoint` and `residual_target`](lean/Conway99/MarkResidual.lean) give $T>0$, require $\Delta^2/T<191/200$ at $m=716$ and give $m\le550$ if $\Delta^2/T\ge166$. No such uniform lower bound on the ratio has been proved.
+For the [weighted sum of projected square, triangle and tip operators](docs/mixed_test.md#higher-traces) $F$, put $\Delta=(2573/4900000)\mathop{\mathrm{tr}}(F^3)-\mathop{\mathrm{tr}}(F^2)$ and $T=\mathop{\mathrm{tr}}(F^4)$. [`tip_fourth_pos`, `residual_endpoint` and `residual_target`](lean/Conway99/MarkResidual.lean) give $T>0$, require $\Delta^2/T<191/200$ at $m=716$ and give $m\le550$ if $\Delta^2/T\ge166$. No such uniform lower bound on the ratio has been proved.
 
 [`mark_endpoint`](lean/Conway99/MarkResidual.lean) gives a test on a single matrix. Write $H$ for the [zero-diagonal mixed subspace perpendicular to mixed extended squares](docs/mixed_test.md#tests-on-subspaces). If $m=716$ then every nonzero $X\in H$ satisfies $\|X-(2573/4900000)FX\|^2<(191/200)\|X\|^2$. A violating matrix in every hypothetical graph would give 715. [`mark_subspace`](lean/Conway99/MarkResidual.lean) gives a dimension bound from the same error on a subspace.
 
 For a thin matrix $B$, the [Schur calculation](docs/derivations/higher_moments.md) controls the combined energy of the two nonedge projections of $ABA$. A bound on their sum does not bound the opposed part sharply without a lower bound on the equal-diagonal part. Another loss comes from discarding the off-diagonal block. For an orthogonal projector $P$ and a self-adjoint operator $K$,
 $$
-\|PK(I-P)\|_F^2=\operatorname{tr}(PK^2)-\operatorname{tr}((PKP)^2).
+\|PK(I-P)\|_F^2=\mathop{\mathrm{tr}}(PK^2)-\mathop{\mathrm{tr}}((PKP)^2).
 $$
 Both off-diagonal blocks contribute twice this quantity in total.
 
@@ -243,7 +243,7 @@ For squares, [`period_stable_iff` and `period_rank_test`](lean/Conway99/SquareRe
 
 The following [face identities](docs/face_complex.md#the-integral-face-complex) apply to every finite simple graph with parameters $(n,d,1,2)$. Over a commutative ring $R$, a face matrix is symmetric with zero diagonal, equal entries on opposite square diagonals and equal entries on the three sides of each triangle. Write $(\nabla f)_{ij}=f_j-f_i$, $\nabla_F f$ for this matrix with edge entries set to zero, and $r(Y)$ for the row sums.
 
-For any $Y$, [`face_shift_iff`](lean/Conway99/FaceGradient.lean) gives $[A,Y]=\nabla f$ exactly when $[A,Y-AD-DA]=-\nabla_Ff$, where $D=\operatorname{diag}(f)$. Adding the vertex weights on each triangle and square gives a face matrix $Y_f$ by [`face_lift_entries`](lean/Conway99/FaceComplex.lean). Then $[A,Y_f]=\nabla_F((dI+A)f)$ by [`face_lift_commute`](lean/Conway99/FaceGradient.lean).
+For any $Y$, [`face_shift_iff`](lean/Conway99/FaceGradient.lean) gives $[A,Y]=\nabla f$ exactly when $[A,Y-AD-DA]=-\nabla_Ff$, where $D=\mathop{\mathrm{diag}}(f)$. Adding the vertex weights on each triangle and square gives a face matrix $Y_f$ by [`face_lift_entries`](lean/Conway99/FaceComplex.lean). Then $[A,Y_f]=\nabla_F((dI+A)f)$ by [`face_lift_commute`](lean/Conway99/FaceGradient.lean).
 
 For any symmetric $Y$ with $AY-YA=\nabla_F g$, [`face_obstruction`](lean/Conway99/FaceGradient.lean) gives $\nabla((A+(d-1)I)g)=2\nabla r(Y)$. If $b\in R$ satisfies $b((d-1)^2+1)=2$, [`face_gradient_iff`](lean/Conway99/FaceComplex.lean) gives the converse in the following form.
 
@@ -255,7 +255,7 @@ $$
 
 At $d=14$ the coefficient condition is $170b=2$. Over $\mathbb F_2$, [`face_binary`](lean/Conway99/FaceComplex.lean) reduces the right side to $\nabla((dI+A)g)=\nabla g$.
 
-For any symmetric $W$, [`face_perimeter_closed`](lean/Conway99/FaceGradient.lean) gives $AY-YA=\nabla_F(2r(W))$ for $Y=AW+WA+W-2\operatorname{diag}(r(W))$. When $W$ vanishes off the edges, [`face_complex`](lean/Conway99/FaceComplex.lean) also gives the face conditions on $Y$.
+For any symmetric $W$, [`face_perimeter_closed`](lean/Conway99/FaceGradient.lean) gives $AY-YA=\nabla_F(2r(W))$ for $Y=AW+WA+W-2\mathop{\mathrm{diag}}(r(W))$. When $W$ vanishes off the edges, [`face_complex`](lean/Conway99/FaceComplex.lean) also gives the face conditions on $Y$.
 
 For $(99,14,1,2)$ restrict to binary face matrices that vanish on edges and commute with $A$. [`face_balance_section`, `face_row_range` and `face_row_rank`](lean/Conway99/FaceBalance.lean) give a section of the row sum map onto $\{f:Af=0,\ \sum_i f_i=0\}$, a space of dimension 44. The subspace with zero row sums has dimension $m_2+67$ by [`face_centered_rank`](lean/Conway99/FaceBalance.lean), where $m_2$ is the binary dimension of the signed square equations.
 
@@ -308,17 +308,17 @@ $$
 
 $$
 \begin{aligned}
-\operatorname{tr}(R^2)&=374220+12P,\\
-\operatorname{tr}(S^2)&=15276492-72P,\\
-\operatorname{tr}(S^2)+6\operatorname{tr}(R^2)&=17521812 .
+\mathop{\mathrm{tr}}(R^2)&=374220+12P,\\
+\mathop{\mathrm{tr}}(S^2)&=15276492-72P,\\
+\mathop{\mathrm{tr}}(S^2)+6\mathop{\mathrm{tr}}(R^2)&=17521812 .
 \end{aligned}
 $$
 
 Let $H$ record the incidence of triangles with vertices over $\mathbb Q$. For $Z=MH$, [`vertex_trace` and `vertex_adjacency`](lean/Conway99/VertexMoment.lean) give
 
 $$
-\operatorname{tr}(Z^\top Z)=20\cdot2079,\qquad
-\operatorname{tr}(AZ^\top Z)=64\cdot2079+6P.
+\mathop{\mathrm{tr}}(Z^\top Z)=20\cdot2079,\qquad
+\mathop{\mathrm{tr}}(AZ^\top Z)=64\cdot2079+6P.
 $$
 
 ### Ternary labels
@@ -331,21 +331,21 @@ $$
 
 The coefficient is one at $(99,14,1,2)$ and zero at $(243,22,1,2)$ by [`ternary_gradient` and `ternary_commuting`](lean/Conway99/TernaryTransport.lean).
 
-For $(99,14,1,2)$ let $f:V\to\mathbb F_3$, $D_f=\operatorname{diag}(f)$ and $X_f=(f_i+f_j)_{ij}-AD_fA+AD_f+D_fA$. For arbitrary labels, [`ternary_square_kernel` and `ternary_square_injective`](lean/Conway99/TernarySquares.lean) give $X_f=X_g$ exactly when $f-g$ is constant.
+For $(99,14,1,2)$ let $f:V\to\mathbb F_3$, $D_f=\mathop{\mathrm{diag}}(f)$ and $X_f=(f_i+f_j)_{ij}-AD_fA+AD_f+D_fA$. For arbitrary labels, [`ternary_square_kernel` and `ternary_square_injective`](lean/Conway99/TernarySquares.lean) give $X_f=X_g$ exactly when $f-g$ is constant.
 
 If $f$ sums to zero on every triangle, [`ternary_square_entries`, `ternary_square_value` and `ternary_square_equation`](lean/Conway99/TernarySquares.lean) give a symmetric matrix vanishing on the diagonal and edges, with $(X_f)_{ij}=f_i+f_j-f_u-f_v=-(X_f)_{uv}$ around each square $iujv$ and $AX_f+X_fA+X_f=0$. Thus the [vertex labels satisfying the triangle equations](docs/face_complex.md#a-map-from-the-line-equations-to-the-square-equations), modulo constants, inject into the signed square solutions over $\mathbb F_3$.
 
-For these labels, [`ternary_square_radical` and `ternary_square_image`](lean/Conway99/TernarySquares.lean) give $\operatorname{tr}(X_fY)=0$ for every ternary matrix $Y$ vanishing on edges and satisfying $AY+YA+Y=0$. Let $B$ be the [incidence matrix of triangles against vertices](lean/Conway99/TernaryRank.lean) and $r$ the dimension of the image of $\ker B$ under $f\mapsto X_f$. With $J$ the all-ones matrix, [`ternary_square_rank`](lean/Conway99/TernarySquares.lean) gives
+For these labels, [`ternary_square_radical` and `ternary_square_image`](lean/Conway99/TernarySquares.lean) give $\mathop{\mathrm{tr}}(X_fY)=0$ for every ternary matrix $Y$ vanishing on edges and satisfying $AY+YA+Y=0$. Let $B$ be the [incidence matrix of triangles against vertices](lean/Conway99/TernaryRank.lean) and $r$ the dimension of the image of $\ker B$ under $f\mapsto X_f$. With $J$ the all-ones matrix, [`ternary_square_rank`](lean/Conway99/TernarySquares.lean) gives
 
 $$
 r+1=\dim\ker B,\qquad
-r+\operatorname{rank} B=98,\qquad
-2r+\operatorname{rank}(J-BAB^\top)=44.
+r+\mathop{\mathrm{rank}} B=98,\qquad
+2r+\mathop{\mathrm{rank}}(J-BAB^\top)=44.
 $$
 
 For $f\in\ker B$, [`ternary_square_split` and `ternary_square_gradient`](lean/Conway99/TernarySquares.lean) relate the signed matrix to the face lift $Y_f$. One has $X_f=Y_f+(A+I)D_f(A+I)=-(AY_f+Y_fA)$ and $[A,X_f]=\nabla_F f$. Thus [`ternary_square_recovery`](lean/Conway99/TernarySquares.lean) recovers $f_j-f_i$ on each nonedge $ij$. With $\Pi=J-A$ on vertices, [`ternary_square_projector`](lean/Conway99/TernarySquares.lean) gives $X_f=2\Pi D_f\Pi-\Pi D_f-D_f\Pi$ and $[\Pi,X_f]=[D_f,\Pi]$.
 
-For arbitrary $f$, let $b=Bf$, $\ell=B^\top b$ and $\mathcal K(X)=AX+XA+X$. Then [`ternary_point_load` and `ternary_diagonal_decomposition`](lean/Conway99/TernaryMomentBridge.lean) give $\ell=(I+A)f$ and $X_f^0=X_f+B^\top\operatorname{diag}(b)B$. Reducing the [ordered pair matrices](#prism-moments) modulo three, [`ternary_complement_bridge` and `ternary_moment_bridge`](lean/Conway99/TernaryMomentBridge.lean) give
+For arbitrary $f$, let $b=Bf$, $\ell=B^\top b$ and $\mathcal K(X)=AX+XA+X$. Then [`ternary_point_load` and `ternary_diagonal_decomposition`](lean/Conway99/TernaryMomentBridge.lean) give $\ell=(I+A)f$ and $X_f^0=X_f+B^\top\mathop{\mathrm{diag}}(b)B$. Reducing the [ordered pair matrices](#prism-moments) modulo three, [`ternary_complement_bridge` and `ternary_moment_bridge`](lean/Conway99/TernaryMomentBridge.lean) give
 
 $$
 \mathcal K(X_f^0)_{ij}=-(Wb)_{(i,j)}=
@@ -362,7 +362,7 @@ X_f^0\mathbf 1=\Pi f-f,\qquad WBf=0\iff\mathcal K(X_f^0)=0,\qquad
 \mathcal K(X_f^0)=0\implies\Pi f=f.
 $$
 
-In particular, [`ternary_complement_rank`](lean/Conway99/TernaryMomentBridge.lean) gives $\operatorname{rank}_{\mathbb F_3}(WB)\ge54$.
+In particular, [`ternary_complement_rank`](lean/Conway99/TernaryMomentBridge.lean) gives $\mathop{\mathrm{rank}}\nolimits_{\mathbb F_3}(WB)\ge54$.
 
 For every ternary matrix $X$ with $\mathcal K(X)=0$, [`ternary_mixed_inverse`](lean/Conway99/TernaryMomentBridge.lean) gives $[A,[A,X]]=X$. For every $f$ and every ternary matrix $X$, [`ternary_recovery`](lean/Conway99/TernaryMomentBridge.lean) gives
 

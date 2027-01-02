@@ -7,7 +7,7 @@
 For a finite simple strongly regular graph with parameters $(v,d,1,2)$ work over $\mathbb Q$. Let $M$ be the symmetric matrices $Y$ supported on distinct nonedges with opposite signs on square diagonals and $AY+YA+Y=0$. Let $R$ be the span of triangle rotations, and put $m=\dim M$. For any triangle $T$ set
 
 $$
-Q_T=\operatorname{image}\bigl(\{Y\in M:Y e_x=0\text{ for all }x\in T\}\longrightarrow M/R\bigr),
+Q_T=\mathop{\mathrm{image}}\bigl(\{Y\in M:Y e_x=0\text{ for all }x\in T\}\longrightarrow M/R\bigr),
 \qquad c_T=\dim(M/R)-\dim Q_T.
 $$
 

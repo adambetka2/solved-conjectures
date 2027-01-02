@@ -416,7 +416,7 @@ $$
 in the basis $e_i-e_{43}$. The determinant of $G$ is 43.
 
 Work over the rationals with denominators prime to three, so $G$ is
-unimodular. Write $T=U\operatorname{diag}(3^{s_i})V$ with $U,V$
+unimodular. Write $T=U\mathop{\mathrm{diag}}(3^{s_i})V$ with $U,V$
 unimodular there and the 42 integer exponents in increasing order.
 This is Smith form after clearing denominators. Since
 $G^{-1}T^tG=6T^{-1}$, the exponents satisfy

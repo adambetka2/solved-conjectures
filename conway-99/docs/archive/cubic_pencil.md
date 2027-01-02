@@ -29,7 +29,7 @@ $$
 $$
 The entry of $H_t$ is $b_{ij}^t U_t X U_t b_{ij}$.
 
-The coefficient of degree six at $ii$ forces $X_{ii}=0$. The coefficient of degree four on edges then forces $X_{ij}=0$. At a nonedge the coefficient of degree two forces $X_{uv}=-X_{ij}$. The linear coefficient there forces $(AX+XA)_{uv}=X_{ij}$, since $\operatorname{diag}(AX)=0$. Thus $LX=0$ on nonedges. It also vanishes on edges by the opposed square signs and on the diagonal by far support.
+The coefficient of degree six at $ii$ forces $X_{ii}=0$. The coefficient of degree four on edges then forces $X_{ij}=0$. At a nonedge the coefficient of degree two forces $X_{uv}=-X_{ij}$. The linear coefficient there forces $(AX+XA)_{uv}=X_{ij}$, since $\mathop{\mathrm{diag}}(AX)=0$. Thus $LX=0$ on nonedges. It also vanishes on edges by the opposed square signs and on the diagonal by far support.
 
 Conversely, a solution is centered and $U_t X U_t=p_t X$. The three formulas for $b$ give the claimed eigenvalue, since $(AXA)_{ii}=-12X_{ii}=0$ at a repeated pair. In particular no independent contribution to this eigenspace can arise just from diagonal or edge variables.
 
@@ -42,7 +42,7 @@ $$
 $$
 At $t=1/2$ the kernel is the direct sum of the mixed square space and the centered commuting equal-sign space, hence has dimension $2m+66$ by [the channel calculation](square_channels.md).
 
-Indeed $Y=U_t X U_t$ has zero diagonal for any input in this kernel. On the diagonal $H_t(X)$ equals $(t^2+t-1)^2\operatorname{diag}(AXA)$ since $U_t(A+t^2 I)=(12+t^3)I+(t^2+t-1)A+2J$. The prefactor is nonzero over the rationals. On a triangle with vertices $i,j,k$, one then gets $t Y_{ij}+Y_{ik}+Y_{jk}=0$ and its cyclic variants. As $t\ne1,-2,0$ this gives $Y=0$ on edges, so $Y=-p_t\sigma X$.
+Indeed $Y=U_t X U_t$ has zero diagonal for any input in this kernel. On the diagonal $H_t(X)$ equals $(t^2+t-1)^2\mathop{\mathrm{diag}}(AXA)$ since $U_t(A+t^2 I)=(12+t^3)I+(t^2+t-1)A+2J$. The prefactor is nonzero over the rationals. On a triangle with vertices $i,j,k$, one then gets $t Y_{ij}+Y_{ik}+Y_{jk}=0$ and its cyclic variants. As $t\ne1,-2,0$ this gives $Y=0$ on edges, so $Y=-p_t\sigma X$.
 
 Write $Z=PX$ and $C=X-Z$. The identity
 $$
@@ -73,7 +73,7 @@ $$
 X_{ij} &=Y_{pq}+(y_p+y_q)/2 &&(i,p,j,q\text{ a square}).
 \end{aligned}
 $$
-Sum the eigenvalue equation at a vertex. For $D_i=\operatorname{diag}(M e_i)$,
+Sum the eigenvalue equation at a vertex. For $D_i=\mathop{\mathrm{diag}}(M e_i)$,
 $$
  \sum_j b_{ij} b_{ij}^t=D_i M^2 D_i
  =49(2D_i-e_ie_i^t)+8M e_ie_i^t M.

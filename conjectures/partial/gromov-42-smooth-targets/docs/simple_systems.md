@@ -9,7 +9,7 @@ The initial approach was to maximize the prolonged adjoint equations subject to 
 **Partial result.** For any prime $P$ of the universal jet ring $R$, let $I$ be the ideal of scalars clearing all value rows of the [adjoint equations](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean). Write $T_p$ for horizontal Taylor expansion at a field point $p$ and $I_p$ for the multiplier ideal computed **after** expanding the equations. Then
 ```math
  I\subseteq P\quad\Longleftrightarrow\quad
- \exists p\colon R\longrightarrow K,\quad K=\operatorname{Frac}(p(R)),\quad
+ \exists p\colon R\longrightarrow K,\quad K=\mathop{\mathrm{Frac}}(p(R)),\quad
  \ker p\subseteq P,\quad I_p\ne(1).
 ```
 Here $K$ has characteristic zero. In fact every fraction-field point at a minimal prime over $I$ has proper $I_p$. These statements are `reflection_criterion` and `minimal_reflection` in [TaylorReflection](../lean/Gromov/CurvedNonlinear/Tools/TaylorReflection.lean). The namespace throughout is `Gromov.CurvedNonlinear.Characteristic.Simple`.

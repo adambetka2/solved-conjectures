@@ -40,7 +40,7 @@ Define $f_\infty=1$, and $f_{(x,y)}=1$ for $y=0,1,2,3$ and $-1$
 otherwise. Its sum on the plane is seven. Every nonhorizontal line
 has sum one. The horizontal direction has positive sign, so
 $C_0 f=7f$. The symmetric conference matrix
-$C=\operatorname{diag}(f) C_0\operatorname{diag}(f)$ has row sums seven.
+$C=\mathop{\mathrm{diag}}(f) C_0\mathop{\mathrm{diag}}(f)$ has row sums seven.
 
 Take a second set of 49 rows numbered $1,\ldots,49$. Set
 $v=(0,-1,-1,-1,1,\ldots,1)^t$ on them. The 51 columns are
@@ -95,10 +95,10 @@ lines. The obstruction uses only the 49 common rows of the five.
 The columns are mutually orthogonal and isotropic modulo seven.
 Every word in their span has tail $a\mathbf1+bv$. Unless $a=b=0$,
 this tail can have weight as small as four. In that case the first
-50 entries belong to $\operatorname{im} C+b\mathbf1$.
+50 entries belong to $\mathop{\mathrm{im}} C+b\mathbf1$.
 
 Write the coefficients of the first 50 columns as
-$\operatorname{diag}(f)h$, so $a=f^th$. After switching the first
+$\mathop{\mathrm{diag}}(f)h$, so $a=f^th$. After switching the first
 50 coordinates back by $f$, the head of the word is $C_0h+bf$.
 Put $s=\sum_{p\ne\infty}h_p$. At infinity the entry is $s+b$.
 On the plane the word is a polynomial function
@@ -174,7 +174,7 @@ $$
  B=\begin{pmatrix} C & -\mathbf1\\ -\mathbf1^t & 0\end{pmatrix}.
 $$
 Here $C\mathbf1=0$ and $\mathbf1^t\mathbf1=50=1$ in the field.
-Thus $B$ has rank $\operatorname{rank} C+2\le27$, since $C^2=0$.
+Thus $B$ has rank $\mathop{\mathrm{rank}} C+2\le27$, since $C^2=0$.
 Every remaining row $(q_i\mathbf1^t,-q_iv_i)$ equals the row
 combination of $B$ with coefficient vector
 $(q_i v_i\mathbf1,-q_i)$. Thus the full rectangular matrix has the

@@ -10,9 +10,9 @@ Paper calculations from 30 December 2026. Equation labels refer to the full sequ
 $$
  \boxed{m\le283+\dim Q_T,\qquad \dim Q_T\ge6.}
 $$
-The second inequality uses the [existing lower bound](../../lean/Conway99/EdgeNine.lean). If $m\ge551$, for this triangle **every** complement of $R_T$ in $M_T$ contains a nonzero **real** matrix with $\operatorname{rank} B\le29$, by the [parity calculation](#when-the-witness-can-be-real) below. Over $\mathbb C$ one can impose three further polynomial equations through zero since $52+(51-29)(41-29)+3=319$. The triangle may be chosen before the complement.
+The second inequality uses the [existing lower bound](../../lean/Conway99/EdgeNine.lean). If $m\ge551$, for this triangle **every** complement of $R_T$ in $M_T$ contains a nonzero **real** matrix with $\mathop{\mathrm{rank}} B\le29$, by the [parity calculation](#when-the-witness-can-be-real) below. Over $\mathbb C$ one can impose three further polynomial equations through zero since $52+(51-29)(41-29)+3=319$. The triangle may be chosen before the complement.
 
-We prove the stronger bound $\widehat\lambda_T=213-\operatorname{codim}_R R_T\le52$, hence $\operatorname{codim}_R R_T\ge161$. Since $\lambda_T\le\widehat\lambda_T$, this gives the assertion and also the [lower-bound test](restricted_periods.md#a-test-for-the-lower-bound-at-the-same-triangle).
+We prove the stronger bound $\widehat\lambda_T=213-\mathop{\mathrm{codim}}\nolimits_R R_T\le52$, hence $\mathop{\mathrm{codim}}\nolimits_R R_T\ge161$. Since $\lambda_T\le\widehat\lambda_T$, this gives the assertion and also the [lower-bound test](restricted_periods.md#a-test-for-the-lower-bound-at-the-same-triangle).
 
 The proof starts with the [triangle column count](../archive/triangle_columns.md) and the [pairing cycles](../archive/column_cycles.md). It uses the cycle sums at all three vertices, the behavior of grids and a restriction on linear dependencies between signed cycles. No prior upper bound on the number of grids is needed.
 
@@ -159,7 +159,7 @@ $$
 $$
 Summing over $j$ forces $h_k=0$, then all $v_j=0$. The inner entries have no contribution from another grid with $h_0=0$. This gives 24 more independent readings. All rotations used so far miss $x$, so we can also use the $r_x$ cycle sums there. Consequently
 $$
- \operatorname{rank}(R\to\text{columns on }T)
+ \mathop{\mathrm{rank}}(R\to\text{columns on }T)
  \ge222-\sum_{w\in T}c_w+r_x,\qquad
  \widehat\lambda_T\le\sum_{w\in T}c_w-9-r_x .
 $$

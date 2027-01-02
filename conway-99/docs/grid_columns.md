@@ -4,7 +4,7 @@ The [76-column criterion](column_weights.md#an-equivalent-construction-on-76-col
 requires both
 $$
  B^2+B+DD^t=12I+2J,\qquad
- e_{j_1},\ldots,e_{j_{11}}\in\operatorname{row}_{\mathbb Z}D
+ e_{j_1},\ldots,e_{j_{11}}\in\mathop{\mathrm{row}}\nolimits_{\mathbb Z}D
 $$
 for symmetric hollow binary $B$ of order 76 and binary $76\times23$
 matrix $D$, with $[B\ D]$ of row sum 14 and all indices distinct.
@@ -204,7 +204,7 @@ to the chosen signing there.
 
 **At most four indices are preserved.** First, $T$ has diagonal
 $-1$ and $H^t\mathbf1=0$. If all indices were preserved, then
-$T^2+T=12I$, forcing $\operatorname{tr} T=27-7m$ for some integer
+$T^2+T=12I$, forcing $\mathop{\mathrm{tr}} T=27-7m$ for some integer
 $m$. This cannot equal $-9$.
 
 Let $W$ be the nonempty set of unpreserved indices and $G$ its

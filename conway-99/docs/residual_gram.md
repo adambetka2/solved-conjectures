@@ -34,7 +34,7 @@ diagonal all-ones blocks to the wing equation, and centering removes
 the remaining constant term on the wing means. Each component has
 equal numbers in all wings by the cross matchings. Thus the
 3-eigenspace in $V$ has dimension $c-1$. Since $B$ has no eigenvalue
-below $-3$, we get $r=\operatorname{rank}R=34-c$. In particular
+below $-3$, we get $r=\mathop{\mathrm{rank}}R=34-c$. In particular
 $r\le33$. Write $H=V\cap\ker(3I-B)^\perp$.
 
 There is a test before choosing any contacts. The characteristic
@@ -43,7 +43,7 @@ $$
  (t-8)(t-3)^{18}(t+4)^{7+c}
  \det((t+1)I+B|_H).
 $$
-Indeed $Z$ identifies $\operatorname{im} R$ with $H$ and carries
+Indeed $Z$ identifies $\mathop{\mathrm{im}} R$ with $H$ and carries
 $D$ to $B$ there. On the centered kernel of $R$, $C^2+C=12I$.
 The trace of $B$ on $H$ is $-3c$ after removing the wing means
 and component contrasts. The trace and dimension of $C$ now give
@@ -56,7 +56,7 @@ In exterior vertex order, retain successive independent columns
 $RD^j e_i$ starting at $j=0$ for each $i$. Stop at the first
 dependence for that vertex. The retained span after each vertex is
 $D$-invariant since $R$ commutes with $D$ and the next power lies in
-the span. The final columns span $\operatorname{im}R$ because every
+the span. The final columns span $\mathop{\mathrm{im}}R$ because every
 $Re_i$ is included or dependent. Let $P$ contain the corresponding
 $D^j e_i$. Supply the two contacts in each wing only for vertices
 $i$ whose zeroth power was retained.
@@ -84,7 +84,7 @@ whole image. This condition is not established for a Conway graph.
 
 In the irreducible case there is at most one incidence matrix even
 before the six contacts are given. For two completions the maps
-$Z,Z'$ from $\operatorname{im} R$ onto $H$ have identical Gram
+$Z,Z'$ from $\mathop{\mathrm{im}} R$ onto $H$ have identical Gram
 matrix. Hence $Z'Z^{-1}$ on these restricted spaces is a rational
 orthogonal operator on $H$ commuting with $B$. It is a polynomial
 in $B|_H$ since the image of one cyclic vector determines it.
@@ -97,7 +97,7 @@ matrices. This uniqueness argument supplies no existence assertion.
 
 There is a direct construction over a number field in this case.
 Let $f$ be the common characteristic polynomial of $D$ on
-$\operatorname{im}R$ and $B$ on $H$. Work over $K=\mathbb Q[t]/(f)$.
+$\mathop{\mathrm{im}}R$ and $B$ on $H$. Work over $K=\mathbb Q[t]/(f)$.
 Form any rational intertwining isomorphism $U$ by mapping successive
 powers of $D$ on a nonzero cyclic vector to the corresponding powers
 of $B$ on a nonzero vector in $H$. The relation at the last power

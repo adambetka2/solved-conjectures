@@ -129,7 +129,7 @@ that it completely characterizes graphs satisfying the other Conway
 identities.
 
 For a noncomplete strongly regular graph with adjacency matrix $A$, let
-$\mathcal A=\operatorname{span}_{\mathbb C}\{I,A,J-I-A\}$. On unordered
+$\mathcal A=\mathop{\mathrm{span}}\nolimits_{\mathbb C}\{I,A,J-I-A\}$. On unordered
 nonedges define a symmetric zero-one matrix $T$ by
 $$
  T_{\{i,j\},\{u,v\}}=A_{iu}A_{iv}A_{ju}A_{jv}.
@@ -208,7 +208,7 @@ $$
  T_\pm=\frac{v(v-1-d)}4\,(\alpha^2+\gamma^2\pm2\beta^2).
 $$
 Then $\dim W_r\ge L$ and $\dim(W_r\cap S_\pm)\le\lfloor T_\pm\rfloor$.
-Indeed the $vd/2$ edge conditions on symmetric forms on $\operatorname{im}E$
+Indeed the $vd/2$ edge conditions on symmetric forms on $\mathop{\mathrm{im}}E$
 also force zero diagonal by $rX_{ii}=(AX)_{ii}$. For the upper bound,
 put $F_{ij}=(e_i e_j^t+e_j e_i^t)/\sqrt2$. Take one unit vector
 $(F_{ij}\pm F_{uv})/\sqrt2$ per square with diagonals $ij,uv$.
@@ -334,7 +334,7 @@ $$
 Put $V=\mathbb F_3^q$ and identify $\bigwedge^2 V$ with skew matrices.
 Symmetry of the pair array and a sign change on exchanging rectangle
 diagonals mean skew symmetry in each coordinate separately. Thus
-$\operatorname{im}P_-=\bigwedge^2 V\otimes\bigwedge^2 V$.
+$\mathop{\mathrm{im}}P_-=\bigwedge^2 V\otimes\bigwedge^2 V$.
 With $C(U)=JU-UJ$ on $q$ by $q$ matrices,
 $$
  D=C\otimes I+I\otimes C,\qquad C^3=q^2 C,\qquad D^3=q^2D .
@@ -391,7 +391,7 @@ $5-2|p|$. Write $v_{ij}=\chi_{\{i,j\}}$ and $B_{ij}=v_{ij}v_{ij}^t$.
 Over the rationals let
 $$
  Y=B_{12}+B_{34}-B_{13}-B_{24},\qquad
- Z=\operatorname{diag}(\chi_{\{1,2,3,4\}})Y .
+ Z=\mathop{\mathrm{diag}}(\chi_{\{1,2,3,4\}})Y .
 $$
 The function giving $Y_{xy}$ depends on $x+y$ and vanishes at zero
 and every single step. It is nonzero at $s_1+s_2$, and supported only
@@ -478,7 +478,7 @@ $$
  \Delta=c^2+4(d-2)
 $$
 over this field. If $c\ne1$, the commutator formula above gives
-$D^2X\in\operatorname{span}(N_r)$, since $z=(2d+1)r$.
+$D^2X\in\mathop{\mathrm{span}}(N_r)$, since $z=(2d+1)r$.
 When $r=0$ this contradicts $RX=X$. Otherwise $N_r$ has nonzero
 diagonal, so comparing diagonals forces $d=c$. Therefore $d=0$ or $2$
 in the field and $\lambda=2-d$. The parameter identity
@@ -735,7 +735,7 @@ $$
  NN^t=10I+J,\qquad B=4I+J-N^tN
 $$
 give degree 48 and restricted eigenvalues $4,-6$ with multiplicities
-$54,44$. This is an existing $\operatorname{srg}(99,48,22,24)$, the
+$54,44$. This is an existing $\mathop{\mathrm{srg}}(99,48,22,24)$, the
 complement of the Steiner block graph recorded in
 [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html).
 Set
@@ -761,8 +761,8 @@ $$
 $$
 Thus the two kernels of the sum and difference equations are preserved
 under this rescaling. The two off-diagonal level sets of $Y$ are exactly
-those of $B$. In particular $\operatorname{span}\{I,J,Y\}$ is the same
-algebra as $\operatorname{span}\{I,J,B\}$, so their cellular 2-extensions
+those of $B$. In particular $\mathop{\mathrm{span}}\{I,J,Y\}$ is the same
+algebra as $\mathop{\mathrm{span}}\{I,J,B\}$, so their cellular 2-extensions
 coincide. The rescaling does not supply the Conway square relation.
 
 Indeed, for two intersecting blocks their union has size nine. The 24
@@ -807,8 +807,8 @@ from $u-w=7/g$ and $w=(u-w)\rho-3$ yields
 $$
 \begin{array}{c|c|c}
  B & u & w\\ \hline
- \operatorname{srg}(99,14,1,2) & 1&0\\
- \operatorname{srg}(99,48,22,24) & 1/2&-1/5
+ \mathop{\mathrm{srg}}(99,14,1,2) & 1&0\\
+ \mathop{\mathrm{srg}}(99,48,22,24) & 1/2&-1/5
 \end{array}
 $$
 A single off-diagonal value cannot give both restricted eigenvalues.
@@ -937,7 +937,7 @@ matrix $\left(\begin{smallmatrix}0&\sqrt{99}\\\sqrt{99}&2\end{smallmatrix}\right
 with the same two eigenvalues. Hence
 $$
  G_B=9I+S(B),\qquad G_B^2=20G_B,\qquad
- \operatorname{rank}_{\mathbb R}G_B=45 .
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb R}G_B=45 .
 $$
 It is a positive semidefinite Gram matrix with diagonal 9 and all other
 entries $\pm1$. Modulo 5 its square vanishes.

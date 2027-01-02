@@ -36,7 +36,7 @@ B_{ij}=\int F_i(x)F_j(x)\,d\mu(x).
 ```
 Write $Z_K(j)$ for the integral of the product of $K$ around a periodic chain of length $j$. For any $q>0$ with $qK\le A\le K$ pointwise, [trace_bounds](../../lean/MassGap/QuantumRigidity/GramTrace.lean#L100) gives, for every integer $j>0$,
 ```math
-q^j Z_K(j)\le M(j)=\operatorname{tr}(B^j)=Z_A(j)\le Z_K(j).
+q^j Z_K(j)\le M(j)=\mathop{\mathrm{tr}}(B^j)=Z_A(j)\le Z_K(j).
 ```
 The equality follows by integrating consecutive feature products. The inequalities follow by multiplying the pointwise bounds around the chain. Operator norm convergence on its own would give no such control of the sum over excited states.
 

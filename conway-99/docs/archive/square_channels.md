@@ -19,15 +19,15 @@ $$
 
 ## Trace test of arbitrary order
 
-Take a finite list $a_0,\dots,a_{k-1}$ of rational coefficients and put $t_0=4158$, $t_r=\operatorname{tr}F^r$ for $r>0$. Define
+Take a finite list $a_0,\dots,a_{k-1}$ of rational coefficients and put $t_0=4158$, $t_r=\mathop{\mathrm{tr}}F^r$ for $r>0$. Define
 $$
  Q(a)=4158\sum_i a_i^2 +2\sum_{i<j} a_i a_j t_{j-i}.
 $$
 Equivalently, start with the empty list, $Q=0$ and $B=0$. Adjoining $c$ at the front gives
 $$
- Q'=4158c^2+2c\operatorname{tr}(F B)+Q,\qquad B'=cP+FB.
+ Q'=4158c^2+2c\mathop{\mathrm{tr}}(F B)+Q,\qquad B'=cP+FB.
 $$
-Since $PF=F$, $\|B'\|_{\mathrm{HS}}^2=4158c^2+2c\operatorname{tr}(FB)+\|FB\|_{\mathrm{HS}}^2$. The contraction inequality proves inductively
+Since $PF=F$, $\|B'\|_{\mathrm{HS}}^2=4158c^2+2c\mathop{\mathrm{tr}}(FB)+\|FB\|_{\mathrm{HS}}^2$. The contraction inequality proves inductively
 $$
  (2m+66)\Big(\sum_i a_i\Big)^2\ \le\ \|B\|_{\mathrm{HS}}^2\ \le\ Q(a).
 $$
@@ -45,7 +45,7 @@ $$
 $$
 The order of the endpoints is significant. For example, writing a square as $i,p,j,q$, the $(ij,pq)$ entry of $S$ is $1/2$. Grouping the indices as $(ip,jq)$ therefore gives one half the adjacency of parallel moves with the second ordered edge reversed.
 
-By cyclicity, $t_{n+2}=\operatorname{tr}(U C_n)$. Self-adjointness of $U$ gives
+By cyclicity, $t_{n+2}=\mathop{\mathrm{tr}}(U C_n)$. Self-adjointness of $U$ gives
 $$
  t_{n+2}=\sum_{u\sim i}\sum_{j,v} U(E_{ij})_{uv}C_n(E_{ij})_{uv}.
 $$
@@ -99,4 +99,4 @@ uv run --no-project --with python-flint --with numpy --with scipy python -B squa
 
 ## Verification
 
-`lake build +Conway99.ChannelDarts` compiled [ChannelMaps](../../lean/Conway99/ChannelMaps.lean), [ChannelSpace](../../lean/Conway99/ChannelSpace.lean), [ChannelTest](../../lean/Conway99/ChannelTest.lean), [ChannelEdges](../../lean/Conway99/ChannelEdges.lean) and [ChannelDarts](../../lean/Conway99/ChannelDarts.lean). The 70 declarations checked by `#print axioms` used only `propext`, `Classical.choice` and `Quot.sound`. A joint `leanexport` replay passed `leanchecker-paranoid --from-export`. A fresh reader checked the nine principal statements against the definitions and source without seeing the proofs. In the trace expansion the coefficient is initially $\operatorname{tr}(F^r P)$, equal to $\operatorname{tr}(F^r)$ by cyclicity and $PF=F$ when $r>0$. The theorem `channel_upper` requires a list with $Q(a)<868(\sum_i a_i)^2$. No such list is established for 99 vertices.
+`lake build +Conway99.ChannelDarts` compiled [ChannelMaps](../../lean/Conway99/ChannelMaps.lean), [ChannelSpace](../../lean/Conway99/ChannelSpace.lean), [ChannelTest](../../lean/Conway99/ChannelTest.lean), [ChannelEdges](../../lean/Conway99/ChannelEdges.lean) and [ChannelDarts](../../lean/Conway99/ChannelDarts.lean). The 70 declarations checked by `#print axioms` used only `propext`, `Classical.choice` and `Quot.sound`. A joint `leanexport` replay passed `leanchecker-paranoid --from-export`. A fresh reader checked the nine principal statements against the definitions and source without seeing the proofs. In the trace expansion the coefficient is initially $\mathop{\mathrm{tr}}(F^r P)$, equal to $\mathop{\mathrm{tr}}(F^r)$ by cyclicity and $PF=F$ when $r>0$. The theorem `channel_upper` requires a list with $Q(a)<868(\sum_i a_i)^2$. No such list is established for 99 vertices.

@@ -25,13 +25,13 @@ The target of 300 includes the statement $g\le14$. The [prism inequalities](../.
 
 ## Second moment
 
-The upper bound $\operatorname{tr}Z^2\le232848+3P$ is `prism_moment_bound` in [ExactMoment](../../lean/Conway99/ExactMoment.lean). The exact formula below, including the cube term, is on paper only. For the operator $Z$ of [diagonal moves](diagonal_moves.md) and a square $q=xuyv$ with impulse $d$,
+The upper bound $\mathop{\mathrm{tr}}Z^2\le232848+3P$ is `prism_moment_bound` in [ExactMoment](../../lean/Conway99/ExactMoment.lean). The exact formula below, including the cube term, is on paper only. For the operator $Z$ of [diagonal moves](diagonal_moves.md) and a square $q=xuyv$ with impulse $d$,
 $$
  \tfrac14\|Zd\|^2=108+\tfrac12(\varepsilon_q+c_q-h_q).
 $$
 Here $\varepsilon_q$ and $c_q$ count the prisms and cubes having $q$ as a face. The term $h_q$ counts pairs of disjoint triangles joined by exactly two edges whose unmatched vertices are opposite corners of $q$. Summing with $N_2=4158-3P$ from part 21 of [PROOF.md](../../PROOF.md) gives
 $$
- \operatorname{tr}Z^2=222453+3(P+K),
+ \mathop{\mathrm{tr}}Z^2=222453+3(P+K),
 $$
 where $K$ is the number of cubes. The estimate of [DoubleRank](../../lean/Conway99/DoubleRank.lean) becomes
 $$

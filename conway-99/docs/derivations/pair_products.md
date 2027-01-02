@@ -12,13 +12,13 @@ $$
  (X(I+2A))_{xy}=0\quad(x\sim y).
 $$
 
-**Theorem on paper.** Every nonzero $X\in M_*$ has $\operatorname{rank} B\ge3$ for $B=P_F X P_E$. This is a minimum-rank constraint in a space intrinsically of dimension $m-231$. The result for $M$ alone would not give it.
+**Theorem on paper.** Every nonzero $X\in M_*$ has $\mathop{\mathrm{rank}} B\ge3$ for $B=P_F X P_E$. This is a minimum-rank constraint in a space intrinsically of dimension $m-231$. The result for $M$ alone would not give it.
 
 **Proof.** Since $X(I+2A)=7(B-B^t)$, $B$ is symmetric on every edge. If $B$ has rank one, $B=f e^t$ and $f_x e_x=0$ everywhere. On an edge $B_{xy}=B_{yx}$ therefore implies that both entries vanish. This puts $X$ in $M$, ruling out rank one. Suppose henceforth that the rank is two. If the edge entries of $X$ all vanish, the [classification](minimum_rank.md#classification-at-rank-two) gives a rotation. For a single rotation $X=[A,K_T]$, the entries of $XA$ on the edges of $T$ are $-12(K_T)_{xy}$ by $A^2=12I-A+2J$. Thus no nonzero multiple is in $M_*$.
 
 ### The two directions in a row
 
-Use the matrices $Z_x$ and $D_*$ from the classification. Put $J_*=\operatorname{diag}(1,-1)$, so $D_*=(-I+7J_*)/2$. Write $Z_x=t_x a_x b_x^t$ on the support. Edge symmetry of $B$ says
+Use the matrices $Z_x$ and $D_*$ from the classification. Put $J_*=\mathop{\mathrm{diag}}(1,-1)$, so $D_*=(-I+7J_*)/2$. Write $Z_x=t_x a_x b_x^t$ on the support. Edge symmetry of $B$ says
 $$
  \big((a_x)_2(a_y)_1+(a_y)_2(a_x)_1\big)\det(b_x,b_y)=0\qquad(x\sim y).
 $$
@@ -110,7 +110,7 @@ $$
 Thus $Y_{xy}=[Z_x,Z_y]$ and $\det Z_x=0$. This is possible by quotienting the vertex space by the radical of $Y$. Every nondegenerate symmetric form of dimension four over $\mathbb C$ is equivalent to this form by diagonalization and rescaling. Since $A$ preserves that radical it induces a self-adjoint operator $D$ with
 $$
  D Z_x=\sum_{y\sim x}Z_y,\qquad
- \operatorname{spec}(D)\subseteq\{14,3,-4\}.
+ \mathop{\mathrm{spec}}(D)\subseteq\{14,3,-4\}.
 $$
 The operator is diagonalizable as its annihilating polynomial has distinct roots. At every occupied point $[D Z_x,Z_x]=0$ by the edge zeros.
 

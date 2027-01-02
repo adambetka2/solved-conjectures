@@ -26,12 +26,12 @@ $$
 $$
 Indeed on $K$ this is expansion. On the other two spaces $YR=0$ follows by commuting $A$ with $A^2+A-12I-2J$, which has only the block $R$. Symmetry gives the claim.
 
-The trace of $B$ on $V$ is $-3$ because its action on the wing means is the three by three all-ones matrix. Removing the $c-1$ component contrasts leaves trace $-3c$. Hence $C$ on $K^\perp$ has trace $8-(34-c)+3c$. Since $C$ has zero trace, $\operatorname{tr}H=7r$. Binarity and the prescribed degrees give $R_{ii}=8+6-12=0$. Thus $\operatorname{tr}H^2=49r$.
+The trace of $B$ on $V$ is $-3$ because its action on the wing means is the three by three all-ones matrix. Removing the $c-1$ component contrasts leaves trace $-3c$. Hence $C$ on $K^\perp$ has trace $8-(34-c)+3c$. Since $C$ has zero trace, $\mathop{\mathrm{tr}}H=7r$. Binarity and the prescribed degrees give $R_{ii}=8+6-12=0$. Thus $\mathop{\mathrm{tr}}H^2=49r$.
 
 **Exact test.** Every such partial completion satisfies
 $$
- \operatorname{rank}H\ge r,\qquad
- \operatorname{rank}H\le r\ \Longleftrightarrow\ R=0
+ \mathop{\mathrm{rank}}H\ge r,\qquad
+ \mathop{\mathrm{rank}}H\le r\ \Longleftrightarrow\ R=0
  \ \Longleftrightarrow\ 0\preceq H\preceq 7I .
 $$
 Cauchy applied to the nonzero eigenvalues gives the lower bound. Equality forces all of them to equal seven. The spectral interval makes $7H-H^2$ positive semidefinite with trace zero. Conversely $R=0$ gives both conditions. This also explains why using the full adjacency quadratic to derive the rank upper bound cannot independently exclude a completion.

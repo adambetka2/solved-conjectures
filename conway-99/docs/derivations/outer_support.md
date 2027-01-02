@@ -11,7 +11,7 @@ There is a second, exact calculation at a triangle. It separates the loss in pre
 Let $T$ be any triangle, $U=\bigcup_{a\in T}U_a$, $W=T\cup U$, $O=V(G)\setminus W$. Put $c$ equal to the number of connected components on $U$ and $j=p_T$ equal to the number of prism mates. Write
 $$
  J_T=\{X\in M:X_{WW}=0\},\qquad
- d_T=540-\operatorname{rank}(X\mapsto X_{WW}\text{ on } M).
+ d_T=540-\mathop{\mathrm{rank}}(X\mapsto X_{WW}\text{ on } M).
 $$
 Here $J_T$ denotes a space, independently of any grid indicator used elsewhere.
 
@@ -69,7 +69,7 @@ Use only skew $Z$ supported on **nonedges inside $O$**, with $Z\mathbf1=0$, and 
 
 Then
 $$
- \boxed{e_T=1290+\binom c2-\operatorname{rank}\mathcal L_T .}
+ \boxed{e_T=1290+\binom c2-\mathop{\mathrm{rank}}\mathcal L_T .}
 $$
 
 **Proof.** Split the skew matrix of the lemma as $K=Z+B$, where $B$ is its part on edges of $O$. The zero diagonal of $X$ forces $B\mathbf1=0$, hence $Z\mathbf1=0$. On a triangle with cyclic edge weights $b_1,b_2,b_3$, the edge entries of $[A,B]$ are $b_3-b_2,b_1-b_3,b_2-b_1$. With all three weights available, the image is the sum-zero plane and one constant is free. With just one available, the corresponding output vanishes and the other two outputs are opposite. With none available all three entries must vanish. These are precisely conditions 2 to 4, since the $W$ block already vanishes. The edge weights cancel in the square equation.
@@ -89,7 +89,7 @@ $$
 The rank comparison still required for the proposed interval is
 $$
  1312-j+\binom c2
- \le \operatorname{rank}\mathcal L_T+d_T
+ \le \mathop{\mathrm{rank}}\mathcal L_T+d_T
  \le1412-j+\binom c2 .
 $$
 This does not assume connected wings or discard the $(c-1)(7+c)$ possible correction terms. It leaves two issues, the independence of the outside equations modulo the explicit kernel and the extension of prescribed neighborhood blocks.
@@ -211,7 +211,7 @@ For $M^o$ one may stop as soon as $r-2$ rows vanish, since then the mixed block 
 
 There is a stronger estimate from the *supports* of the columns. For every $i\in O$ let $D_i,H_i,L_i$ be as above. Write $B=A_{UO}$. For $S\subset L_i$ let
 $$
- K(S)=\{v\in\mathbb R^O:\operatorname{supp}v\subseteq S,\ Bv=0\}.
+ K(S)=\{v\in\mathbb R^O:\mathop{\mathrm{supp}}v\subseteq S,\ Bv=0\}.
 $$
 Every column $v=X e_i$ restricted to $O$ is in $K(L_i)$ for either space. Indeed $AX$ vanishes on the rows in $U$ by the original equation and the zero rows of $X$. Each point $p\in S$ has six contacts $D_p$ in $U$, disjoint from $D_i$, since both common neighbors of $i,p$ are in $O$. Its two neighbors in $H_i$ form a pair $e_p$. The pairs $e_p$ are distinct. A second point with the same pair would give its endpoints a third common neighbor besides $i,p$.
 

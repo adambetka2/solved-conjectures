@@ -52,11 +52,11 @@ $$
 2005(m-716)+\tfrac{14}{375}D<K-36856,
 \qquad m=716\ \Longrightarrow\ P\le451,\quad K>36856,\quad D+75P<47272.
 $$
-Thus any failed endpoint condition gives $m\le715$. The stronger hypotheses $K\le28800$ and $K\le16000$ give $m\le711$ and $m\le705$, respectively. At 716, `endpoint_trace` also gives $\operatorname{tr}(\mathrm{thinGap})\ge35620/9$ and `returnMass` at most 10824 via the [thin moment identities](../lean/Conway99/ThinMoments.lean).
+Thus any failed endpoint condition gives $m\le715$. The stronger hypotheses $K\le28800$ and $K\le16000$ give $m\le711$ and $m\le705$, respectively. At 716, `endpoint_trace` also gives $\mathop{\mathrm{tr}}(\mathrm{thinGap})\ge35620/9$ and `returnMass` at most 10824 via the [thin moment identities](../lean/Conway99/ThinMoments.lean).
 
 ## Higher traces
 
-For each ordered circuit, ordered triangle and vertex take $n_i=$ `mixedLift` of the mark, with weights $1/32$, $(309/2000)/6$ and $29/1000$ respectively. Define $F(X)=\sum_i c_i\langle n_i,X\rangle n_i$, $z=2573/4900000$, $\Delta=z\operatorname{tr}(F^3)-\operatorname{tr}(F^2)$ and $T=\operatorname{tr}(F^4)$. Expanding the squared remainder in the [polynomial rank inequality](../lean/Conway99/CubicResidual.lean) gives [`frame_fit` and `mixed_gram_residual`](../lean/Conway99/MixedTest.lean). This adds $2r\Delta-r^2 T$ to the left side of the rank test for every rational $r$. [`tip_fourth_pos` and `residual_ceiling`](../lean/Conway99/MarkResidual.lean) give $T>0$ and, at $r=\Delta/T$,
+For each ordered circuit, ordered triangle and vertex take $n_i=$ `mixedLift` of the mark, with weights $1/32$, $(309/2000)/6$ and $29/1000$ respectively. Define $F(X)=\sum_i c_i\langle n_i,X\rangle n_i$, $z=2573/4900000$, $\Delta=z\mathop{\mathrm{tr}}(F^3)-\mathop{\mathrm{tr}}(F^2)$ and $T=\mathop{\mathrm{tr}}(F^4)$. Expanding the squared remainder in the [polynomial rank inequality](../lean/Conway99/CubicResidual.lean) gives [`frame_fit` and `mixed_gram_residual`](../lean/Conway99/MixedTest.lean). This adds $2r\Delta-r^2 T$ to the left side of the rank test for every rational $r$. [`tip_fourth_pos` and `residual_ceiling`](../lean/Conway99/MarkResidual.lean) give $T>0$ and, at $r=\Delta/T$,
 $$
 m+\frac{\Delta^2}{T}+\frac{D}{52500}+\frac{P}{570}<716+\frac{191}{200}.
 $$

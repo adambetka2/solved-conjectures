@@ -90,7 +90,7 @@ These are witnesses for inequalities. The definition omits graph realizability a
 
 ## A rank to control
 
-The [grid witnesses](../lean/Conway99/BalancedWitnesses.lean) act on the symmetric matrices perpendicular to `signs G ⊔ mixed G`. Let $r$ be the rank of these measurements. Inside their common kernel in that space, let $q$ count the dimensions perpendicular to the basic tests. Orthogonality uses $\operatorname{tr}(XY)$ over $\mathbb Q$. These are [`gridRank` and the dimension of `gridRemainder`](../lean/Conway99/PrismRemainder.lean). [`grid_decomposition`](../lean/Conway99/PrismRemainder.lean) is a dimension identity.
+The [grid witnesses](../lean/Conway99/BalancedWitnesses.lean) act on the symmetric matrices perpendicular to `signs G ⊔ mixed G`. Let $r$ be the rank of these measurements. Inside their common kernel in that space, let $q$ count the dimensions perpendicular to the basic tests. Orthogonality uses $\mathop{\mathrm{tr}}(XY)$ over $\mathbb Q$. These are [`gridRank` and the dimension of `gridRemainder`](../lean/Conway99/PrismRemainder.lean). [`grid_decomposition`](../lean/Conway99/PrismRemainder.lean) is a dimension identity.
 
 $$
 m+k=298+p=298+q+r,\qquad r\le g\le r+1 .

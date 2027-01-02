@@ -6,7 +6,7 @@ Research note, 28 December 2026. Unchecked candidate deductions for [Conway's qu
 
 Let A be the adjacency matrix of a hypothetical srg(99,14,1,2). Then
 ```math
- A^2=12I-A+2J,\qquad \operatorname{spec} A=(14^1,3^{54},(-4)^{44}).
+ A^2=12I-A+2J,\qquad \mathop{\mathrm{spec}} A=(14^1,3^{54},(-4)^{44}).
 ```
 See [SrgSpectral.lean](../lean/Conway99/SrgSpectral.lean). Each edge lies in one triangle. Each vertex sees seven triangles, giving 231 triangles in all. Each edge ab lies in twelve squares. For each of the twelve neighbours d of a outside the triangle, b and d have exactly one common neighbour besides a. This construction bijects the twelve external neighbours at a and b. Every square is induced.
 
@@ -18,7 +18,7 @@ Give each triangle L a real weight z(L). Write B(z) for the symmetric zero-diago
 ```
 This is an adjoint equation. For a real skew matrix X, differentiate the triangle measurements of the orbit $e^{tX}Ae^{-tX}$, using measurement $\langle B(e_L),\cdot\rangle_F$. The derivative F satisfies
 ```math
- \langle z,F X\rangle=\operatorname{tr}([A,B(z)]X),\qquad F^*=-D.
+ \langle z,F X\rangle=\mathop{\mathrm{tr}}([A,B(z)]X),\qquad F^*=-D.
 ```
 These are ambient orbit variations. They need not preserve row sums or Boolean entries.
 
@@ -31,7 +31,7 @@ The commutator vanishes on the diagonal and on edges. For a square abcd with suc
 
 If T has a component, put z equal to its indicator. Then B commutes with A, hence has constant row sum 2k since the 14-eigenspace is simple. On the 3-eigenspace the trace of B is
 ```math
- \operatorname{tr}((A+4I-18J/99)B)/7=(198k-36k)/7=162k/7.
+ \mathop{\mathrm{tr}}((A+4I-18J/99)B)/7=(198k-36k)/7=162k/7.
 ```
 This is an integer because the invariant eigenspace is rational and its integral lattice is preserved. Thus 7 divides k, so a nonempty component uses all seven triangles at every vertex. T is connected. The rank of F is 230. For a mean-zero requested change y the minimum norm solution is
 ```math

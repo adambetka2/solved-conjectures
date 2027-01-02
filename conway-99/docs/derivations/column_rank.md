@@ -10,7 +10,7 @@ Write $M$ for the square space and $R$ for the independent [triangle rotations](
 $$
  M_S=\{X\in M:X e_i=0\text{ for }i\in S\},\quad
  R_S=R\cap M_S,\quad
- \lambda_S=\operatorname{codim}_M M_S-\operatorname{codim}_R R_S.
+ \lambda_S=\mathop{\mathrm{codim}}\nolimits_M M_S-\mathop{\mathrm{codim}}\nolimits_R R_S.
 $$
 This $\lambda_S$ is the number of independent conditions on the class modulo rotations. We require that **some representative** has the prescribed zero columns.
 
@@ -22,7 +22,7 @@ For any linear complement $U$ of $R_S$ in $M_S$, if $m>231+\lambda_S+C+t$, some 
 
 **Proof.** Each zero column entails both $B P_E e_i=0$ and $B^t P_F e_i=0$, since the two summands belong to disjoint eigenspaces. Thus $B$ lies in a rectangle of size $(44-s')\times(54-s')$. The rank locus there has codimension $C$. Apply the [determinantal dimension inequality](../../lean/Conway99/RankSection.lean) to $U$ of dimension $m-231-\lambda_S$, extending the polynomials by a linear retraction to $U$. The intersection through zero has dimension at least $m-231-\lambda_S-C-t>0$. No nonzero point of $U$ lies in $R$. $\square$
 
-**Corollary.** If $m\ge551$, for **each** vertex $i$ there is $X\notin R$ with $X e_i=0$ and $\operatorname{rank} B\le30$. One may require the representative to lie in any chosen complement as above. For each adjacent pair $i,j$ the same conclusion holds with **both** columns zero and nine extra polynomial equations.
+**Corollary.** If $m\ge551$, for **each** vertex $i$ there is $X\notin R$ with $X e_i=0$ and $\mathop{\mathrm{rank}} B\le30$. One may require the representative to lie in any chosen complement as above. For each adjacent pair $i,j$ the same conclusion holds with **both** columns zero and nine extra polynomial equations.
 
 **Proof.** The projections are independent even on a triangle, by the principal matrices of $(4I+A-2J/11)/7$ and $(3I-A+J/9)/7$. For one column the [cycle argument](../archive/column_cycles.md) gives $\lambda_{\{i\}}\le83-63=20$. Briefly, there are 84 sites and their sum is zero. At each site the two common neighbors with $i$ give two links to other sites by completing a triangle with that neighbor. The links form a simple 2-regular graph with no triangles, since a link has its unique triangle vertex outside the sites. Rotating these triangles gives the edge differences on this graph, with rank at least $84-84/4=63$.
 
