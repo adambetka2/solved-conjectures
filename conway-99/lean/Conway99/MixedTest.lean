@@ -1,5 +1,6 @@
 module
 
+public import Conway99.CubicResidual
 public import Conway99.MixedForm
 public import Conway99.NeighborModeSpace
 public import Conway99.ZeroDiagonal
@@ -525,20 +526,75 @@ lemma mixed_entry_sum {ι : Type*} (s : Finset ι) (f : ι → Matrix V V ℚ) (
     entryPair (∑ i ∈ s, f i) Y = ∑ i ∈ s, entryPair (f i) Y :=
   map_sum (AddMonoidHom.mk' (fun X => entryPair X Y) fun X W => entry_add X W Y) f s
 
-theorem mixed_gram {ι : Type*} [Fintype ι] (n : ι → Matrix V V ℚ) (c : ι → ℚ)
-    {S : Submodule ℚ (Matrix V V ℚ)} (s : ∀ i, n i ∈ S) (z : ℚ) :
+noncomputable def traceDelta (K : Module.End ℚ (Matrix V V ℚ)) (z : ℚ) : ℚ :=
+  z * LinearMap.trace ℚ _ (K ∘ₗ K ∘ₗ K) - LinearMap.trace ℚ _ (K ∘ₗ K)
+
+noncomputable def traceFourth (K : Module.End ℚ (Matrix V V ℚ)) : ℚ :=
+  LinearMap.trace ℚ _ (K ∘ₗ K ∘ₗ K ∘ₗ K)
+
+noncomputable def traceGain (K : Module.End ℚ (Matrix V V ℚ)) (z r : ℚ) : ℚ :=
+  2 * r * traceDelta K z - r^2 * traceFourth K
+
+noncomputable def frameRemainder (S : Submodule ℚ (Matrix V V ℚ)) (K : Module.End ℚ (Matrix V V ℚ))
+    (z r : ℚ) : Module.End ℚ (Matrix V V ℚ) :=
+  (exists_orth_proj S).choose - z • K + r • (K ∘ₗ K)
+
+noncomputable def frameCredit (S : Submodule ℚ (Matrix V V ℚ)) (K : Module.End ℚ (Matrix V V ℚ))
+    (z r : ℚ) : ℚ :=
+  traceGain K z r + entryNorm (frameRemainder S K z r)
+
+abbrev markSpace (G : _root_.SimpleGraph V) [DecidableRel G.Adj] :=
+  zeroMixed G ⊓ mixedSide (extendedSquares G ⊓ mixed G)
+
+lemma frame_credit_zero (S : Submodule ℚ (Matrix V V ℚ)) (K : Module.End ℚ (Matrix V V ℚ))
+    (z : ℚ) : 0 ≤ frameCredit S K z 0 := by
+  simpa [frameCredit,traceGain] using entryNorm_nonneg (frameRemainder S K z 0)
+
+theorem frame_fit {S : Submodule ℚ (Matrix V V ℚ)} {K : Module.End ℚ (Matrix V V ℚ)}
+    (d : dualMap K = K) (l : LinearMap.range K ≤ S) (z r : ℚ) :
+    2 * z * LinearMap.trace ℚ _ K - z^2 * LinearMap.trace ℚ _ (K ∘ₗ K) +
+      frameCredit S K z r = Module.finrank ℚ S := by
+  let P := (exists_orth_proj S).choose
+  have p : LinearMap.IsProj S P := (exists_orth_proj S).choose_spec.1
+  have a : dualMap P = P := (exists_orth_proj S).choose_spec.2
+  have pp : P ∘ₗ P = P := LinearMap.ext fun X => p.map_id _ (p.map_mem X)
+  have pk : P ∘ₗ K = K := LinearMap.ext fun X => p.map_id _ (l ⟨X,rfl⟩)
+  have kp : K ∘ₗ P = K := by
+    have e := congrArg dualMap pk
+    rwa [dual_comp,a,d] at e
+  have pkk : P ∘ₗ K ∘ₗ K = K ∘ₗ K := by rw [← LinearMap.comp_assoc,pk]
+  unfold frameCredit traceGain traceDelta traceFourth
+  rw [frameRemainder,norm_trace]
+  change _ + (_ + LinearMap.trace ℚ _ (dualMap (P - z • K + r • (K ∘ₗ K)) ∘ₗ
+    (P - z • K + r • (K ∘ₗ K)))) = _
+  simp only [dual_add,dual_sub,dual_smul,dual_comp,d,a,LinearMap.add_comp,LinearMap.comp_add,
+    LinearMap.sub_comp,LinearMap.comp_sub,LinearMap.smul_comp,LinearMap.comp_smul,
+    LinearMap.comp_assoc,pp,pk,kp,pkk,map_add,map_sub,map_smul,smul_eq_mul,p.trace]
+  ring
+
+def mixedFrame {ι : Type*} [Fintype ι] (n : ι → Matrix V V ℚ) (c : ι → ℚ) :
+    Module.End ℚ (Matrix V V ℚ) :=
+  ∑ i, c i • mixedBeam (n i)
+
+lemma mixed_frame_dual {ι : Type*} [Fintype ι] (n : ι → Matrix V V ℚ) (c : ι → ℚ) :
+    dualMap (mixedFrame n c) = mixedFrame n c := by
+  refine dual_unique fun X Y => ?_
+  simp only [mixedFrame,LinearMap.sum_apply,LinearMap.smul_apply,mixed_beam_apply]
+  rw [mixed_entry_sum,entry_comm X,mixed_entry_sum]
+  refine sum_congr rfl fun i _ => ?_
+  rw [entry_smul,entry_smul,entry_smul,entry_smul]
+  ring
+
+theorem mixed_gram_residual {ι : Type*} [Fintype ι] (n : ι → Matrix V V ℚ) (c : ι → ℚ)
+    {S : Submodule ℚ (Matrix V V ℚ)} (s : ∀ i, n i ∈ S) (z r : ℚ) :
     2 * z * (∑ i, c i * entryPair (n i) (n i)) -
-      z^2 * (∑ i, ∑ j, c i * c j * entryPair (n i) (n j) ^ 2) ≤ Module.finrank ℚ S := by
+      z^2 * (∑ i, ∑ j, c i * c j * entryPair (n i) (n j) ^ 2) +
+      frameCredit S (mixedFrame n c) z r ≤ Module.finrank ℚ S := by
   let K : Module.End ℚ (Matrix V V ℚ) := ∑ i, c i • mixedBeam (n i)
   have k (X : Matrix V V ℚ) : K X = ∑ i, c i • entryPair (n i) X • n i := by
     simp only [K,LinearMap.sum_apply,LinearMap.smul_apply,mixed_beam_apply]
-  have d : dualMap K = K := by
-    refine dual_unique fun X Y => ?_
-    rw [k,k,mixed_entry_sum,entry_comm X,mixed_entry_sum]
-    refine sum_congr rfl fun i _ => ?_
-    rw [entry_smul,entry_smul,entry_smul,entry_smul]
-    ring
-  have r : LinearMap.range K ≤ S := by
+  have d : dualMap K = K := mixed_frame_dual n c
+  have ran : LinearMap.range K ≤ S := by
     rintro _ ⟨X,rfl⟩
     rw [k]
     exact Submodule.sum_mem _ fun i _ => S.smul_mem _ (S.smul_mem _ (s i))
@@ -555,32 +611,25 @@ theorem mixed_gram {ι : Type*} [Fintype ι] (n : ι → Matrix V V ℚ) (c : ι
       refine sum_congr rfl fun i _ => ?_
       rw [mixed_beam_apply,mixed_beam_apply,entry_smul_right (c j),mul_smul,mul_smul]
     simp only [e,map_sum,map_smul,mixed_beam_pair,smul_eq_mul]
-  have f : (Module.finrank ℚ (LinearMap.range K) : ℚ) ≤ Module.finrank ℚ S := by
-    exact_mod_cast Submodule.finrank_mono r
   rw [← t,← u]
-  refine le_trans ?_ f
-  by_cases e : z = 0
-  · subst z
-    have g : (0 : ℚ) ≤ Module.finrank ℚ (LinearMap.range K) := Nat.cast_nonneg _
-    linarith only [g]
-  have w := mul_le_mul_of_nonneg_left (weighted_rank K 0 d le_rfl z⁻¹) (sq_nonneg z)
-  have a : z * z⁻¹ = 1 := mul_inv_cancel₀ e
-  have b : z^2 * (z⁻¹^2 * (Module.finrank ℚ (LinearMap.range K) : ℚ)) =
-      Module.finrank ℚ (LinearMap.range K) := by
-    rw [← mul_assoc,← mul_pow,a,one_pow,one_mul]
-  rw [b] at w
-  refine le_of_eq_of_le ?_ w
-  linear_combination -(2 * z * LinearMap.trace ℚ _ K) * a
+  exact (frame_fit d ran z r).le
 
-theorem mixed_family (h : G.IsSRGWith 99 14 1 2) {ι : Type*} [Fintype ι] (X : ι → Matrix V V ℚ)
-    (c : ι → ℚ) (p : ∀ i, X i ∈ mixedClass G) (q : ∀ i, X i ∈ mixedSide (E₀)) (y : ℚ) :
+theorem mixed_gram {ι : Type*} [Fintype ι] (n : ι → Matrix V V ℚ) (c : ι → ℚ)
+    {S : Submodule ℚ (Matrix V V ℚ)} (s : ∀ i, n i ∈ S) (z : ℚ) :
+    2 * z * (∑ i, c i * entryPair (n i) (n i)) -
+      z^2 * (∑ i, ∑ j, c i * c j * entryPair (n i) (n j) ^ 2) ≤ Module.finrank ℚ S := by
+  exact (le_add_of_nonneg_right (frame_credit_zero _ _ _)).trans (mixed_gram_residual n c s z 0)
+
+theorem mixed_family_residual (h : G.IsSRGWith 99 14 1 2) {ι : Type*} [Fintype ι] (X : ι → Matrix V V ℚ)
+    (c : ι → ℚ) (p : ∀ i, X i ∈ mixedClass G) (q : ∀ i, X i ∈ mixedSide (E₀)) (y r : ℚ) :
     2 * y * (∑ i, c i * mixedForm G (X i) (X i)) -
-      y^2 * (∑ i, ∑ j, c i * c j * mixedForm G (X i) (X j) ^ 2) ≤
+      y^2 * (∑ i, ∑ j, c i * c j * mixedForm G (X i) (X j) ^ 2) +
+      frameCredit (markSpace G) (mixedFrame (fun i => mixedLift G (X i)) c) (y/49) r ≤
         1914 - Module.finrank ℚ (squareSpace G) := by
-  have t := mixed_gram (fun i => mixedLift G (X i)) c (S := zeroMixed G ⊓ mixedSide (E₀))
+  have t := mixed_gram_residual (fun i => mixedLift G (X i)) c (S := zeroMixed G ⊓ mixedSide (E₀))
     (fun i => ⟨mixed_lift_zero h (p i),fun W m => by
       rw [mixed_lift_pair h _ (mixed_zero_iff.mpr ⟨m.2,(neighborMode_extended h m).2.1⟩),q i W m,
-        mul_zero]⟩) (y / 49)
+        mul_zero]⟩) (y / 49) r
   have r : (Module.finrank ℚ ↥(zeroMixed G ⊓ mixedSide (E₀)) : ℚ) +
       Module.finrank ℚ (squareSpace G) ≤ 1914 := by exact_mod_cast mixed_side_rank h
   have a : ∑ i, c i * entryPair (mixedLift G (X i)) (mixedLift G (X i)) =
@@ -596,6 +645,13 @@ theorem mixed_family (h : G.IsSRGWith 99 14 1 2) {ι : Type*} [Fintype ι] (X : 
   rw [a,b] at t
   linarith only [t,r]
 
+theorem mixed_family (h : G.IsSRGWith 99 14 1 2) {ι : Type*} [Fintype ι] (X : ι → Matrix V V ℚ)
+    (c : ι → ℚ) (p : ∀ i, X i ∈ mixedClass G) (q : ∀ i, X i ∈ mixedSide (E₀)) (y : ℚ) :
+    2 * y * (∑ i, c i * mixedForm G (X i) (X i)) -
+      y^2 * (∑ i, ∑ j, c i * c j * mixedForm G (X i) (X j) ^ 2) ≤
+        1914 - Module.finrank ℚ (squareSpace G) := by
+  exact (le_add_of_nonneg_right (frame_credit_zero _ _ _)).trans (mixed_family_residual h X c p q y 0)
+
 abbrev MixedFace (G : _root_.SimpleGraph V) :=
   {q : V × V × V // G.Adj q.1 q.2.1 ∧ G.Adj q.1 q.2.2 ∧ G.Adj q.2.1 q.2.2}
 
@@ -608,7 +664,16 @@ lemma mixed_face_sum (F : V → V → V → ℚ) :
   rw [t,← sum_filter]
   exact Finset.sum_subtype _ (by simp) fun q : V × V × V => F q.1 q.2.1 q.2.2
 
-theorem mixed_test (h : G.IsSRGWith 99 14 1 2) {a b : ℚ} (p : 0 ≤ a) (q : 0 ≤ b) (y : ℚ) :
+noncomputable def markFrame (G : _root_.SimpleGraph V) [DecidableRel G.Adj] (a b : ℚ) :
+    Module.End ℚ (Matrix V V ℚ) :=
+  let S (w : Walk G) : Matrix V V ℚ := squareMark w.1.1 w.1.2.1 w.1.2.2.1 w.1.2.2.2
+  let F (t : MixedFace G) : Matrix V V ℚ := faceMark t.1.1 t.1.2.1 t.1.2.2
+  let X : Walk G ⊕ (MixedFace G ⊕ V) → Matrix V V ℚ := Sum.elim S (Sum.elim F (tipMark G))
+  let c : Walk G ⊕ (MixedFace G ⊕ V) → ℚ :=
+    Sum.elim (fun _ => 1/32) (Sum.elim (fun _ => a/6) fun _ => b)
+  mixedFrame (fun i => mixedLift G (X i)) c
+
+theorem mixed_residual (h : G.IsSRGWith 99 14 1 2) (a b y r : ℚ) :
     2 * y * (aroundSum G (fun x u z v =>
             mixedForm G (squareMark x u z v) (squareMark x u z v)) / 32 +
         a/6 * triangleSum G (fun i j z => mixedForm G (faceMark i j z) (faceMark i j z)) +
@@ -622,7 +687,8 @@ theorem mixed_test (h : G.IsSRGWith 99 14 1 2) {a b : ℚ} (p : 0 ≤ a) (q : 0 
         (a/6)^2 * triangleSum G (fun i j k => triangleSum G (fun r s t =>
             mixedForm G (faceMark i j k) (faceMark r s t) ^ 2)) +
         a*b/3 * triangleSum G (fun i j k => ∑ t, mixedForm G (faceMark i j k) (tipMark G t) ^ 2) +
-        b^2 * ∑ s, ∑ t, mixedForm G (tipMark G s) (tipMark G t) ^ 2) ≤
+        b^2 * ∑ s, ∑ t, mixedForm G (tipMark G s) (tipMark G t) ^ 2) +
+    frameCredit (markSpace G) (markFrame G a b) (y/49) r ≤
       1914 - Module.finrank ℚ (squareSpace G) := by
   let S (w : Walk G) : Matrix V V ℚ := squareMark w.1.1 w.1.2.1 w.1.2.2.1 w.1.2.2.2
   let F (t : MixedFace G) : Matrix V V ℚ := faceMark t.1.1 t.1.2.1 t.1.2.2
@@ -631,7 +697,7 @@ theorem mixed_test (h : G.IsSRGWith 99 14 1 2) {a b : ℚ} (p : 0 ≤ a) (q : 0 
     Sum.elim (fun _ => 1/32) (Sum.elim (fun _ => a/6) fun _ => b)
   have s1 (w : Walk G) : S w ∈ mixedClass G := mixed_square_class h w.2
   have s2 (t : MixedFace G) : F t ∈ mixedClass G := mixed_face_class h t.2.1 t.2.2.1 t.2.2.2
-  have k := mixed_family h X c
+  have k := mixed_family_residual h X c
     (by
       rintro (w|t|x)
       · exact s1 w
@@ -641,7 +707,7 @@ theorem mixed_test (h : G.IsSRGWith 99 14 1 2) {a b : ℚ} (p : 0 ≤ a) (q : 0 
       rintro (w|t|x)
       · exact mixed_square_side h w.2
       · exact mixed_face_side h t.2.1 t.2.2.1 t.2.2.2
-      · exact mixed_tip_side h x) y
+      · exact mixed_tip_side h x) y r
   simp only [Fintype.sum_sum_type,X,c,Sum.elim_inl,Sum.elim_inr,sum_add_distrib,← mul_sum] at k
   have e1 : ∑ t : MixedFace G, ∑ w : Walk G, mixedForm G (F t) (S w) ^ 2 =
       ∑ w : Walk G, ∑ t : MixedFace G, mixedForm G (S w) (F t) ^ 2 := by
@@ -661,7 +727,25 @@ theorem mixed_test (h : G.IsSRGWith 99 14 1 2) {a b : ℚ} (p : 0 ≤ a) (q : 0 
   rw [e1,e2,e3] at k
   simp only [around_walks,mixed_face_sum]
   refine le_of_eq_of_le ?_ k
-  simp only [S,F]
+  simp only [S,F,markFrame]
   ring
+
+theorem mixed_test (h : G.IsSRGWith 99 14 1 2) {a b : ℚ} (_p : 0 ≤ a) (_q : 0 ≤ b) (y : ℚ) :
+    2 * y * (aroundSum G (fun x u z v =>
+            mixedForm G (squareMark x u z v) (squareMark x u z v)) / 32 +
+        a/6 * triangleSum G (fun i j z => mixedForm G (faceMark i j z) (faceMark i j z)) +
+        b * ∑ x, mixedForm G (tipMark G x) (tipMark G x)) -
+      y^2 * (aroundSum G (fun x u z v => aroundSum G (fun c d e f =>
+            mixedForm G (squareMark x u z v) (squareMark c d e f) ^ 2)) / 1024 +
+        a/96 * aroundSum G (fun x u z v => triangleSum G (fun i j k =>
+            mixedForm G (squareMark x u z v) (faceMark i j k) ^ 2)) +
+        b/16 * aroundSum G (fun x u z v => ∑ t,
+            mixedForm G (squareMark x u z v) (tipMark G t) ^ 2) +
+        (a/6)^2 * triangleSum G (fun i j k => triangleSum G (fun r s t =>
+            mixedForm G (faceMark i j k) (faceMark r s t) ^ 2)) +
+        a*b/3 * triangleSum G (fun i j k => ∑ t, mixedForm G (faceMark i j k) (tipMark G t) ^ 2) +
+        b^2 * ∑ s, ∑ t, mixedForm G (tipMark G s) (tipMark G t) ^ 2) ≤
+      1914 - Module.finrank ℚ (squareSpace G) := by
+  exact (le_add_of_nonneg_right (frame_credit_zero _ _ _)).trans (mixed_residual h a b y 0)
 
 end Conway99.Correspondence

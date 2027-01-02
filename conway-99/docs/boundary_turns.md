@@ -83,7 +83,7 @@ In particular $\eta_H\le309$ somewhere implies $m\le550$. A value at most 107 wo
 
 ## Fixed examples on 243 vertices
 
-These are binary computations outside Lean on the [eight comparison graphs](archive/observation_budget.md#test-on-eight-graphs), with no inference about existence at 99. Start with vertex 0 and its 22 neighbors. From then on add a vertex with fewest neighbors already present, breaking ties by vertex index. This differs from starting the selection proof at the empty set. Measure the rank by adding successive columns of $T$, which is symmetric. Two square diagonals contribute to their respective turning equation exactly when they share an endpoint and their other endpoints are adjacent. The relation is symmetric even when several contributions cancel.
+These are binary computations outside Lean on the [eight comparison graphs](archive/observation_budget.md#test-on-eight-graphs-with-243-vertices), with no inference about existence at 99. Start with vertex 0 and its 22 neighbors. From then on add a vertex with fewest neighbors already present, breaking ties by vertex index. This differs from starting the selection proof at the empty set. Measure the rank by adding successive columns of $T$, which is symmetric. Two square diagonals contribute to their respective turning equation exactly when they share an endpoint and their other endpoints are adjacent. The relation is symmetric even when several contributions cancel.
 
 For every graph the initial 4400 squares give rank 3949. Incident edge perimeters span 450 dimensions and $V((I+A)e_0)$ accounts for one further dimension, independently verified by applying the turning matrix to this vector. After one more vertex the 4563 squares give rank 4093, with 469 dimensions of perimeters and the same additional vector. The table gives $\eta_H$ as a function of $|H|$, including the vertex vector.
 
@@ -224,6 +224,44 @@ $$
 The [vertex vector](#vertex-vectors) of the closed neighborhood shows $e\ge1$. In seven of the eight graphs on 243 vertices $e=1$ at each of three further random vertices, after vertex 0 in [the table above](#fixed-examples-on-243-vertices). In the graph on 243 vertices of degree 14 from the previous section $e=22$, and in the product of seven triangles $e=834$. So the bound again needs that any two vertices are within two steps.
 
 **The next statement to prove.** For some vertex of every graph on 99 vertices, $e\le297$. The expected value is 1. At a vertex every other vertex is a pair of nonadjacent neighbors, so the unknowns are 14 functions on pairs, one for each neighbor. No argument for this is known here.
+
+### The criterion in Lean, 1 January 2027
+
+Write $H=N[x]$ and let $e_x$ be the dimension of [`boundaryTurnClasses`](../lean/Conway99/BoundaryTurnCuts.lean) at $H$. [`root_classes` and `root_ceiling`](../lean/Conway99/RootClasses.lean) give, for every vertex $x$,
+$$
+ 2m+2\delta\le1134+e_x,\qquad e_x\le98\Longrightarrow m\le616 .
+$$
+The proof counts $2079-1071=1008$ dimensions of squares meeting $H$ and at most $13\cdot15-21=174$ dimensions of perimeters. **No bound on $e_x$ is proved, so the ceiling stays at 716.**
+
+**Two steps between any two vertices are not enough.** The Gewirtz graph $(56,10,0,2)$ and the Clebsch graph $(16,5,0,2)$ have diameter two and two common neighbors for every nonadjacent pair. They have no triangles. At every vertex $e_x=136$ and $e_x=15$ respectively, and there $T^2=0$ over $\mathbb F_2$. In the graphs on 243 vertices $e_x=1$ at every vertex tested. So a proof of $e_x\le98$ cannot rest on diameter two and the rule for squares alone. It has to use the triangles or the parameters 99 and 14.
+
+The following attempts at $m\le616$ stop at the stated step. The numbers are computations outside Lean on graphs with 243 vertices. In this table $K$ is the compression to opposite signs of the projection onto $\operatorname{Sym}^2E\oplus\operatorname{Sym}^2F$.
+
+| Attempt | Where it stops |
+| --- | --- |
+| Words in $L$ and the diagonal exchange in which no two double moves are adjacent | In G1 and G5, adding the words tried with up to five factors $L$ lowers the two-moment value by about 5 percent, or 3 percent once the edge directions are removed. Adding $K^2$ alone lowers it by more than 25 percent. That gain uses $\operatorname{tr}K^3$ and $\operatorname{tr}K^4$, hence closed rings of three and four squares. No upper bound for those rings is known. |
+| Two-moment tests using eigenvectors that vanish at a vertex, a triangle or a closed neighborhood | In G5 they add nothing to the global test. |
+| Exact elimination of the squares meeting $N[x]$, then two moments on the rest | In G5 the value falls from 5202 to 4130 of 13365 and only the 11 rotations at $x$ survive locally. A proof needs upper and lower trace estimates for the Schur complement. The estimate [N1](derivations/root_compression.md#the-1008-squares-near-a-root) gives at most 200 local solutions but no margin for the inverse. |
+| Removing the 364 thin vectors $S(B)$ before the two-moment test, as if they were perpendicular to the square space $M$ | **They are not.** The readings $(AX)_{xy}$ on edges have rank 1760, 1502, 1250 on $M$ in G1, G5, G7, where perpendicularity would need 891, the number of triangles. The value near 522 at 99 vertices that this would give is invalid. |
+| The smallest-eigenvalue inequality at a vertex. The compression of the projection onto $M$ to the 84 squares at a vertex has eigenvalues at most 1, so its energy is at least the sum of the smallest local eigenvalues. Compare the [local eigenvalue count for Betti numbers](https://arxiv.org/abs/1802.00548), Theorem 2.5 | At 99 vertices it gives $m\le1287/(4w)$, where $w$ is the share of $M$ carried by the 13 label sums at each vertex. So $w\ge0.523$ would give $m\le616$. No lower bound on $w$ is known. It is about 0.34, 0.42, 0.47 in G1, G5, G7. |
+| Splitting off the edge readings. They have zero row sums, so $m\le595+\dim\{X\in M:(AX)_{xy}=0\text{ on edges}\}$ | The last space must have dimension at most 21. It has dimension 880 in G1, 34 in G5 and 0 in G7, so the rule for squares alone cannot force it. Every column of such an $X$ has label sums zero at its vertex, which is the setting of [N1](derivations/root_compression.md#the-1008-squares-near-a-root). |
+| The same split for periods, which is the stronger form. [`quiet_square_bound`](../lean/Conway99/QuietPeriods.lean) gives $m+k\le528+q$ | $q\le88$ would give $m\le616$. [In the eight graphs](archive/period_split.md#evidence) $q$ lies between 5 and 704. Two moments cannot give 88: the best value found there is 2068 of 13365 in G7, where $q=6$. |
+| Two moments for periods with the edge identity $(AXA+AX)_{xy}=0$ removed exactly, [forecast near 560](archive/period_split.md#attempts) | Let $U$ send an edge weight to the equal-sign part of its mixed projection. With one constant weight the gain is $0.034N$ in G1 and $0.023N$ in G5 for $N$ squares, from true traces. The identity $U^*Q_HB=-U^*UB$ for the pure projection $Q_H$ bounds the energy of $U$ without new counts, but the crude form of that bound gives no gain. The missing count is the number of pairs of squares joined to each other at both ends of a diagonal and both joined to one edge, ten vertices in all. |
+| Two moments on mixed matrices that vanish on the diagonal and edges | In G5 the value falls from 4877 to 4749 of 13365. In G1 it rises from 4944 to 4966. |
+| The [cleaning lemma](https://arxiv.org/abs/0810.1983) for codes, applied to edge perimeters and $T$ | It returns the count of block triangular ranks already used above. |
+| The bound $\dim\ker T\le(2079+\rho)/2$, where $\rho$ is the rank of the coordinate form on $\ker T$. It gives $m\le616$ if $\rho\le607$ | It is an equality in the two triangle-free graphs. In G1, G5 and G7 the rank $\rho$ is 3421, 3247 and 2915 on dimensions 5797, 3693 and 3021, so the form is far from zero and the bound is weak. |
+
+**Sources on 1 January 2027.** Searches of arXiv, Zenodo, HAL, DataCite, GitHub, ProofAtlas, formal-conjectures, math-solutions and the openai/math listing gave no bound on $e_x$, no upper bound for closed rings of three squares and no resolution of the problem. [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) still has a question mark. The [fourth traces](https://github.com/YesterdaysLemon/conway-99-research/blob/85e705cc6c2a14d123120c93a847e30aaab1789e/agents/2026-07-29-wave205-nonedge-fourth-trace-proof-a.md) in an earlier project concern ternary projectors and a different count. OpenAlex and Semantic Scholar refused requests, conjectures.io was down, and Preprints.org, ResearchGate and Figshare were not searched.
+
+Both theorems use only `propext`, `Classical.choice` and `Quot.sound`, and their export passed `leanchecker-paranoid`. They were built on a copy of commit `cc652aab` with this one file added. A separate reader translated the two statements back from the definitions and found that they match. That reader saw a few proof lines by accident.
+
+The [program](../experiments/local_kernels.py) reproduces the triangle-free kernels and the elimination in G5. The scripts for the other rows were not kept.
+
+```sh
+lake build +Conway99.RootClasses
+cd conway-99/experiments
+uv run --no-project --with numpy --with scipy python -B local_kernels.py 5
+```
 
 ### The equations at one vertex
 

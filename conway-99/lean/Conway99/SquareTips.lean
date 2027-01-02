@@ -188,8 +188,15 @@ lemma apex_form (h : G.IsSRGWith 99 14 1 2) (w : circuit G x u y v) (t : V) :
   have q := apex_pair h w.rot t
   linear_combination 8 * p + 8 * q
 
+def apexGap (G : _root_.SimpleGraph V) [DecidableRel G.Adj] (x u y v t : V) : ℚ :=
+  if (G.Adj t x ∨ G.Adj t y) ∨ (G.Adj t u ∨ G.Adj t v) then 0
+  else (tripleWalk G x y t - tripleWalk G u v t) ^ 2
+
+def diagonalGap (G : _root_.SimpleGraph V) [DecidableRel G.Adj] : ℚ :=
+  aroundSum G fun x u y v => ∑ t, apexGap G x u y v t
+
 lemma apex_bound (h : G.IsSRGWith 99 14 1 2) (w : circuit G x u y v) (t : V) :
-    mixedForm G (squareMark x u y v) (tipMark G t) ^ 2 ≤
+    mixedForm G (squareMark x u y v) (tipMark G t) ^ 2 + 16 * apexGap G x u y v t ≤
       64/9 - 64/3 * (tripleWalk G x y t + tripleWalk G u v t) +
         32 * (tripleWalk G x y t ^ 2 + tripleWalk G u v t ^ 2) -
         13/3 * (A t x + A t y + (A t u + A t v)) +
@@ -202,7 +209,7 @@ lemma apex_bound (h : G.IsSRGWith 99 14 1 2) (w : circuit G x u y v) (t : V) :
   have nyx : ¬ G.Adj y x := fun e => nxy e.symm
   have nuv := w.rot.missing h
   have nvu : ¬ G.Adj v u := fun e => nuv e.symm
-  rw [apex_form h w]
+  rw [apex_form h w,apexGap]
   by_cases c1 : t = x
   · subst c1
     rw [triple_corner h w,triple_away h w]
@@ -249,7 +256,8 @@ lemma apex_bound (h : G.IsSRGWith 99 14 1 2) (w : circuit G x u y v) (t : V) :
     · have n : ¬ G.Adj t u := fun f => both2 ⟨f,e⟩
       simp [e,n]
   by_cases s : G.Adj t x ∨ G.Adj t y
-  · by_cases r : G.Adj t u ∨ G.Adj t v
+  · rw [ite_eq_left (Or.inl s)]
+    by_cases r : G.Adj t u ∨ G.Adj t v
     · rw [z1 s,z2 r,o1 s,o2 r]
       norm_num
     · have nu : ¬ G.Adj t u := fun e => r (Or.inl e)
@@ -270,12 +278,13 @@ lemma apex_bound (h : G.IsSRGWith 99 14 1 2) (w : circuit G x u y v) (t : V) :
         · rw [← triple_swap]
           exact single_range h w.rot c2 c1 ny e
         · exact single_range h w.rot.rot.rot c1 c2 nx e
-      rw [z2 r,o2 r]
+      rw [ite_eq_left (Or.inr r),z2 r,o2 r]
       rcases q with q|q <;> rw [q] <;> norm_num
     · have nu : ¬ G.Adj t u := fun e => r (Or.inl e)
       have nv : ¬ G.Adj t v := fun e => r (Or.inr e)
       rw [show A t u = 0 by simp [nu],show A t v = 0 by simp [nv]]
-      nlinarith only [sq_nonneg (tripleWalk G x y t - tripleWalk G u v t)]
+      rw [ite_eq_right (not_or.mpr ⟨s,r⟩)]
+      exact le_of_eq (by ring)
 
 lemma apex_total (h : G.IsSRGWith 99 14 1 2) (x y : V) :
     (∑ t, tripleWalk G x y t) = 13 * A x y - 12 * (if x = y then 1 else 0) + 26 := by
@@ -303,10 +312,11 @@ lemma apex_total (h : G.IsSRGWith 99 14 1 2) (x y : V) :
   ring
 
 lemma apex_row (h : G.IsSRGWith 99 14 1 2) (w : circuit G x u y v) :
-    (∑ t, mixedForm G (squareMark x u y v) (tipMark G t) ^ 2) ≤
+    (∑ t, mixedForm G (squareMark x u y v) (tipMark G t) ^ 2) + 16 * (∑ t, apexGap G x u y v t) ≤
       -760 * 1 + (32 * ((∑ t, tripleWalk G x y t ^ 2) + ∑ t, tripleWalk G u v t ^ 2) +
         -8 * ((∑ t, A t x * tripleWalk G u v t) + (∑ t, A t u * tripleWalk G y x t) +
           (∑ t, A t y * tripleWalk G v u t) + ∑ t, A t v * tripleWalk G x y t)) := by
+  rw [mul_sum,← sum_add_distrib]
   refine (sum_le_sum fun t _ => apex_bound h w t).trans (le_of_eq ?_)
   have ⟨xy,uv,xu,uy,yv,vx⟩ := w
   have cross : (∑ t, (A t x + A t y) * (A t u + A t v)) = 4 := by
@@ -689,12 +699,14 @@ lemma apex_single (h : G.IsSRGWith 99 14 1 2) : 83160 - 12 * ((prismPairs G).car
   rw [around_add,around_scale 4 fun _ _ _ _ => 1,around_count h] at low
   linarith only [low,apex_strips h]
 
-theorem square_tips (h : G.IsSRGWith 99 14 1 2) :
-    aroundSum G (fun x u y v => ∑ t, mixedForm G (squareMark x u y v) (tipMark G t) ^ 2) ≤
+theorem square_tips_gap (h : G.IsSRGWith 99 14 1 2) :
+    aroundSum G (fun x u y v => ∑ t, mixedForm G (squareMark x u y v) (tipMark G t) ^ 2) +
+      16 * diagonalGap G ≤
       18760896 + 384 * ((prismPairs G).card : ℚ) - 128 * ∑ w : Walk G, met w := by
   let S (x _ y _ : V) : ℚ := ∑ t, tripleWalk G x y t ^ 2
   let H (x u _ v : V) : ℚ := ∑ t, A t x * tripleWalk G u v t
   have a := around_mono (G := G) fun x u y v w => apex_row h w
+  rw [around_add,around_scale 16 fun x u y v => ∑ t, apexGap G x u y v t] at a
   have s0 : aroundSum G S ≤ 532224 - 2 * ∑ w : Walk G, met w := apex_square h
   have h0 : 83160 - 12 * ((prismPairs G).card : ℚ) ≤ aroundSum G H := apex_single h
   have s1 := around_rot (G := G) S
@@ -709,6 +721,22 @@ theorem square_tips (h : G.IsSRGWith 99 14 1 2) :
     around_add,around_add,around_add,around_add,s1,h3,h2,h1] at a
   change _ ≤ -760 * 16632 + (32 * (aroundSum G S + aroundSum G S) + -8 * (aroundSum G H +
     aroundSum G H + aroundSum G H + aroundSum G H)) at a
+  unfold diagonalGap
   linarith only [a,s0,h0]
+
+lemma diagonal_gap_nonneg (G : _root_.SimpleGraph V) [DecidableRel G.Adj] :
+    0 ≤ diagonalGap G := by
+  unfold diagonalGap
+  rw [around_walks]
+  refine sum_nonneg fun w _ => sum_nonneg fun t _ => ?_
+  unfold apexGap
+  split
+  · exact le_rfl
+  · exact sq_nonneg _
+
+theorem square_tips (h : G.IsSRGWith 99 14 1 2) :
+    aroundSum G (fun x u y v => ∑ t, mixedForm G (squareMark x u y v) (tipMark G t) ^ 2) ≤
+      18760896 + 384 * ((prismPairs G).card : ℚ) - 128 * ∑ w : Walk G, met w := by
+  linarith only [square_tips_gap h,diagonal_gap_nonneg G]
 
 end Conway99.Correspondence

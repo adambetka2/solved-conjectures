@@ -10,7 +10,7 @@ Keep the [locked statement](../lean/Conway99/MathlibStatement.lean), including g
 | `square_lower_eight` | none | $m\ge290$ |
 | `grid_square_eight` | at least 30 induced $3\times3$ grids | $m\ge320$ |
 
-All assume `G.IsSRGWith 99 14 1 2`. The interval is now $290\le m\le723$. For graphs with at most 29 grids $m\ge320$ is still open.
+All assume `G.IsSRGWith 99 14 1 2`. The [current interval](../PROOF.md#current-bounds) is $290\le m\le716$. The [conditions at 290](#conditions-at-290) give $m\ge320$ for some graphs with 29 grids. The general case at 29 grids remains open.
 
 **Method.** The new part is a statement about vertex sets and a count of small configurations. It uses no traces. The last step puts that count into the trace inequality behind $k\le9$, together with one further quadratic inequality. So the final theorem does depend on the [older moment work](../lean/Conway99/EdgeNine.lean).
 
@@ -67,6 +67,24 @@ Write $\mu$ and $\theta$ for $\operatorname{tr}h^3/693$ and $\operatorname{tr}\t
 
 No pair $\mu,\theta\ge0$ with $\mu+\theta\le12$ allows $k\ge9$ in both. The largest value both allow is about $8.992$.
 
+## Conditions at 290
+
+Write $P$ for the number of prisms and $C$ for the [ordered coincidences](../lean/Conway99/CoincidenceDensity.lean), the sum of `met` over all ordered circuits. Put $S=5544-4P-C\ge0$. [`bend_coincidences`](../lean/Conway99/BentReturns.lean) identifies the wedge pairs of bent returns with the ordered circuits having a coincidence on the specified side. With [`return_mass_prisms`](../lean/Conway99/ThinMoments.lean) this gives
+$$
+B=\mathrm{bendMass}=4C,\qquad R=\mathrm{returnMass}=24P,\qquad 3B+2R\le66528.
+$$
+In the units of the table, $\theta=B/2772$ and $\mu=R/2772$, so $\theta\le8-\tfrac23\mu$.
+
+Let $n(a,b)$ count non-returning two-step [parallel walks](../lean/Conway99/DartSquares.lean) from dart $a$ to dart $b$. Write $W=\sum_{a,b} n(a,b)n(a,\bar b)$ for [`mobiusMass`](../lean/Conway99/ThinMoments.lean), where $\bar b$ reverses the second dart. Combining [`weighted_bent_test`](../lean/Conway99/EdgeEight.lean) with the two bounds [`coincidence_fold`](../lean/Conway99/StepCoincidences.lean) and [`fold_fourth_mobius`](../lean/Conway99/ThinMoments.lean) gives [`eight_obstruction`](../lean/Conway99/BentReturns.lean). If $k\ge8$, then all three inequalities hold.
+$$
+P\le594,\qquad C+\tfrac{13}5P>1707,\qquad W>113554+34P+12S.
+$$
+At $m=290$, [`lower_endpoint`](../lean/Conway99/BentReturns.lean) also forces $k=8$, $p=0$ and zero grids. The [joint count](prism_profile.md#the-shared-counts) improves 594 to **571** here. [`prism_edge`](../lean/Conway99/PrismProfile.lean) gives $9P\le5144+19g$ when $k\ge8$ and $P\le824$ when $k\ge7$.
+
+* [`bent_seven`](../lean/Conway99/BentReturns.lean) gives $k\le7$ and $m\ge291$ if any of the three inequalities fails. With at least 29 grids it also gives $m\ge320$.
+* [`bent_six`](../lean/Conway99/BentReturns.lean) gives $k\le6$ and $m\ge292$ if $W\le41597+16P+8S$.
+* The previous sufficient thresholds for $W$ were [76230 and 4158](../lean/Conway99/ThinMoments.lean). A universal estimate on $W$ remains open. See the [local obstruction](derivations/spectral_defect.md#2-local-möbius-ladder-obstruction-in-the-fourth-moment) and the [scalar witness](mixed_test.md#what-stops-the-method).
+
 ## What remains
 
 | Grids | Bound on $k$ that would give $m\ge320$ |
@@ -118,10 +136,10 @@ No bound on $k$ settles fewer than 22 grids. There $m\ge320$ needs $p\ge22+k$, s
 ## Verification
 
 ```sh
-lake build +Conway99.EdgeEight
+lake build +Conway99.JointBarrier
 ```
 
-The build has no warnings. The statements in the table and `set_edges`, `petersen_weights`, `frame_sum`, `vertex_tally`, `coincidence_energy`, `coincidence_fold`, `bent_form`, `first_test` and `second_test` use only `propext`, `Classical.choice` and `Quot.sound`. Their joint export passed `leanchecker-paranoid --from-export`.
+The [endpoint checks](../PROOF.md#verification) cover the updated tests. In the earlier `EdgeEight` verification, the statements in the table and `set_edges`, `petersen_weights`, `frame_sum`, `vertex_tally`, `coincidence_energy`, `coincidence_fold`, `bent_form`, `first_test` and `second_test` use only `propext`, `Classical.choice` and `Quot.sound`. Their joint export passed `leanchecker-paranoid --from-export`.
 
 The patch inequality and the parameters of the two tests were first found with small floating-point programs, including one that ran through the subsets of the 15 edges of the Petersen graph. None of this enters the proof, which is deductive throughout.
 

@@ -232,9 +232,20 @@ lemma fold_words (h : G.IsSRGWith 99 14 1 2) :
     rw [fold_add,fold_smul,fold_cube h,fold_cube_turned h]
     ring
 
-lemma step_fold (h : G.IsSRGWith 99 14 1 2) :
-    foldTrace E (stepTest (-51) (-327) 35 P (turnSum h) * (W * stepTest (-51) (-327) 35 P (turnSum h))) ≤
-      13632701544 + 83589/2 * returnMass G + 111915/2 * bendMass h := by
+def stepBound (b g d R B U : ℚ) : ℚ :=
+  (19200 - 80 * b) * U + ((960 * b - b^2 - 80 * g)/2 - 28000 + 23 * d^2) * R +
+    (2 * d * (480 - b) - d^2/2) * B +
+    16632 * (960 * g - 2 * b * g + 12 * b^2) + 16632 * g^2 + 798336 * d^2
+
+def crossBound (b g d R B : ℚ) : ℚ :=
+  33264 * (480 - b) + (12 * b - g - 920) * R + 12 * d * B
+
+def bentBound (b g d p R B U : ℚ) : ℚ :=
+  stepBound b g d R B U + 2 * p * crossBound b g d R B + p^2 * (399168 + 12 * R)
+
+lemma weighted_step_fold (h : G.IsSRGWith 99 14 1 2) (b g d : ℚ) (hd : 0 ≤ d) :
+    foldTrace E (stepTest b g d P (turnSum h) * (W * stepTest b g d P (turnSum h))) ≤
+      stepBound b g d (returnMass G) (bendMass h) (foldTrace E (P * (P * (P * P)))) := by
   have p := parallel_nonneg (G := G)
   have r := turn_nonneg h
   obtain ⟨w1,w2,w3,w4,w5,w6⟩ := fold_words h
@@ -248,18 +259,20 @@ lemma step_fold (h : G.IsSRGWith 99 14 1 2) :
   simp only [stepCross,fold_add,fold_smul]
   rw [w1,w2,w3,w4,w5,w6,fold_square h,fold_cube h,fold_cube_turned h,fold_square_turned h,
     fold_turned h,fold_turned_square h,fold_parallel h,fold_one h]
-  linarith [coincidence_fold h,fold_fifth h]
+  unfold stepBound
+  linear_combination 1600 * fold_fifth h + 80 * d * x1 + 80 * d * x2 +
+    d^2 * x3 + d^2 * x4 + d^2 * x5
 
-lemma mixed_fold (h : G.IsSRGWith 99 14 1 2) :
-    foldTrace E (N * (W * stepTest (-51) (-327) 35 P (turnSum h))) ≤
-      17663184 - 1205 * returnMass G + 420 * bendMass h := by
+lemma weighted_mixed_fold (h : G.IsSRGWith 99 14 1 2) (b g d : ℚ) (hd : 0 ≤ d) :
+    foldTrace E (N * (W * stepTest b g d P (turnSum h))) ≤
+      crossBound b g d (returnMass G) (bendMass h) := by
   have p := parallel_nonneg (G := G)
   have r := turn_nonneg h
   have n := bent_nonneg h
-  have e : N * (W * stepTest (-51) (-327) 35 P (turnSum h)) =
-      (-40 : ℚ) • (N * (P * (P * P))) + (531 : ℚ) • (N * (P * P)) - (285 : ℚ) • (N * P) -
-        (3924 : ℚ) • N + (420 : ℚ) • (N * (turnSum h * P) + N * (P * turnSum h)) -
-          (35 : ℚ) • (N * (P * (turnSum h * P)) + N * (P * (P * turnSum h))) := by
+  have e : N * (W * stepTest b g d P (turnSum h)) =
+      (-40 : ℚ) • (N * (P * (P * P))) + (480 - b) • (N * (P * P)) + (12 * b - g) • (N * P) +
+        (12 * g) • N + (12 * d) • (N * (turnSum h * P) + N * (P * turnSum h)) -
+          d • (N * (P * (turnSum h * P)) + N * (P * (P * turnSum h))) := by
     simp only [stepTest,Matrix.sub_mul,Matrix.mul_add,Matrix.mul_sub,Matrix.smul_mul,Matrix.mul_smul,
       Matrix.one_mul,Matrix.mul_one]
     module
@@ -270,7 +283,22 @@ lemma mixed_fold (h : G.IsSRGWith 99 14 1 2) :
   rw [e]
   simp only [fold_add,fold_sub,fold_smul]
   rw [t,fold_bent_square h,fold_bent_parallel h,fold_bent h]
-  linarith [fold_bent_cube h,fold_bent_turn h]
+  unfold crossBound
+  linear_combination 40 * fold_bent_cube h + 24 * d * fold_bent_turn h + d * i + d * j
+
+lemma step_fold (h : G.IsSRGWith 99 14 1 2) :
+    foldTrace E (stepTest (-51) (-327) 35 P (turnSum h) * (W * stepTest (-51) (-327) 35 P (turnSum h))) ≤
+      13632701544 + 83589/2 * returnMass G + 111915/2 * bendMass h := by
+  have t := weighted_step_fold h (-51) (-327) 35 (by norm_num)
+  unfold stepBound at t
+  linarith only [t,coincidence_fold h]
+
+lemma mixed_fold (h : G.IsSRGWith 99 14 1 2) :
+    foldTrace E (N * (W * stepTest (-51) (-327) 35 P (turnSum h))) ≤
+      17663184 - 1205 * returnMass G + 420 * bendMass h := by
+  have t := weighted_mixed_fold h (-51) (-327) 35 (by norm_num)
+  unfold crossBound at t
+  linarith only [t]
 
 lemma bent_fold (h : G.IsSRGWith 99 14 1 2) :
     foldTrace E (N * (W * N)) ≤ 399168 + 12 * returnMass G := by
@@ -280,27 +308,34 @@ lemma bent_fold (h : G.IsSRGWith 99 14 1 2) :
   rw [e,fold_sub,fold_smul]
   linarith [fold_bent_twice h]
 
-theorem first_test (h : G.IsSRGWith 99 14 1 2) :
-    46 * (20080/3)^2 * (Module.finrank ℚ (edgeKernel G) : ℚ) ≤
-      16549022952 - 102155/2 * returnMass G + 199275/2 * bendMass h := by
-  let T := stepTest (-51) (-327) 35 P (turnSum h)
-  have t := bent_multiplicity h (-51) (-327) 35 52 (by norm_num) (by norm_num)
+theorem weighted_bent_test (h : G.IsSRGWith 99 14 1 2) (b g d p : ℚ) (hd : 0 ≤ d) (hp : 0 ≤ p)
+    (hl : 0 ≤ 4840 - 11 * b + g + 22 * d + 49/3 * p) :
+    46 * (4840 - 11 * b + g + 22 * d + 49/3 * p)^2 * (Module.finrank ℚ (edgeKernel G) : ℚ) ≤
+      bentBound b g d p (returnMass G) (bendMass h) (foldTrace E (P * (P * (P * P)))) := by
+  let T := stepTest b g d P (turnSum h)
+  have t := bent_multiplicity h b g d p hp hl
   have tt : Tᵀ = T := step_transpose parallel_transpose (turn_transpose h)
-  have e : (T + (52 : ℚ) • N) * (W * (T + (52 : ℚ) • N)) = T * (W * T) +
-      (52 : ℚ) • (N * (W * T)) + (52 : ℚ) • (T * (W * N)) + (2704 : ℚ) • (N * (W * N)) := by
+  have e : (T + p • N) * (W * (T + p • N)) = T * (W * T) +
+      p • (N * (W * T)) + p • (T * (W * N)) + p^2 • (N * (W * N)) := by
     simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul]
     module
   have s : foldTrace E (T * (W * N)) = foldTrace E (N * (W * T)) := by
     rw [← fold_transpose,transpose_mul,transpose_mul,gap_transpose,bent_transpose,tt,Matrix.mul_assoc]
-  change _ ≤ foldTrace E ((T + (52 : ℚ) • N) * (W * (T + (52 : ℚ) • N))) at t
+  change _ ≤ foldTrace E ((T + p • N) * (W * (T + p • N))) at t
   rw [e,fold_add,fold_add,fold_add,fold_smul,fold_smul,fold_smul,s] at t
-  have u := step_fold h
-  have v := mixed_fold h
-  have w := bent_fold h
-  norm_num at t
+  have u := weighted_step_fold h b g d hd
+  have v := weighted_mixed_fold h b g d hd
   change foldTrace E (T * (W * T)) ≤ _ at u
   change foldTrace E (N * (W * T)) ≤ _ at v
-  linarith
+  unfold bentBound
+  linear_combination t + u + 2 * p * v + p^2 * bent_fold h
+
+theorem first_test (h : G.IsSRGWith 99 14 1 2) :
+    46 * (20080/3)^2 * (Module.finrank ℚ (edgeKernel G) : ℚ) ≤
+      16549022952 - 102155/2 * returnMass G + 199275/2 * bendMass h := by
+  have t := weighted_bent_test h (-51) (-327) 35 52 (by norm_num) (by norm_num) (by norm_num)
+  unfold bentBound stepBound crossBound at t
+  linarith only [t,coincidence_fold h]
 
 noncomputable def stepCost (h : G.IsSRGWith 99 14 1 2) (a : G.Dart) : ℚ :=
   524 * rowFold E (P * (P * P)) a + 91904 * rowFold E (P * (turnSum h * (P * turnSum h))) a +
