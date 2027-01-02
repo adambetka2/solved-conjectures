@@ -1,6 +1,7 @@
 module
 
 public import Digitization.Capacity.RegisterGrowth
+public import Digitization.Capacity.ReplicaTrace
 public import Digitization.Capacity.TraceTests
 public import Digitization.MultiLinkForm
 public import Digitization.GaugeGround

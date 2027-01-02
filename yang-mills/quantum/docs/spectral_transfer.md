@@ -61,7 +61,7 @@ Run these commands from the repository root to build the library and replay the 
 
 ```sh
 lake build Digitization
-./scripts/run.sh "Digitization.Capacity.RegisterGrowth Digitization.Capacity.TraceTests" yang-mills/quantum/lean/Digitization/Capacity none
+sh scripts/verify.sh coherent-capacity
 ```
 
 ## Quantitative transfer of physical thermal error

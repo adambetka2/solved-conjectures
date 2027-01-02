@@ -1,3 +1,4 @@
+import Digitization.Capacity.ReplicaTrace
 import Digitization.Capacity.RegisterGrowth
 import Digitization.Capacity.TraceTests
 
@@ -9,6 +10,8 @@ example : SpectralRegister := spectral_register
 example : CoherentTail := coherent_tail
 example : ThresholdLimit := threshold_limit
 example : RegisterGrowth := register_growth
+example : ReplicaInversion := replica_inversion
+example : ReplicaTransfer := replica_transfer
 example : SmallErrorGrowth := small_error_growth
 example : RegisterProtocol := register_protocol
 example : EnsembleTests := ensemble_tests
@@ -27,6 +30,8 @@ example : TraceCriterion := trace_criterion
 #print axioms Digitization.Capacity.threshold_limit
 #print axioms Digitization.Capacity.above_threshold
 #print axioms Digitization.Capacity.register_growth
+#print axioms Digitization.Capacity.replica_inversion
+#print axioms Digitization.Capacity.replica_transfer
 #print axioms Digitization.Capacity.small_error_growth
 #print axioms Digitization.Capacity.register_protocol
 #print axioms Digitization.Capacity.ensemble_tests
