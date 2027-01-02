@@ -65,6 +65,7 @@ public import MixedDecomposition.Formal
 public import MixedDecomposition.SurfaceObstruction
 public import WeightedPullbacks.Sufficiency
 public import WeightedPullbacks.MetricThreshold
+public import ConformalDecomposition
 public import JetDimension.Sufficiency
 public import JetDimension.SecondOrder
 public import JetDimension.QuotientThreshold

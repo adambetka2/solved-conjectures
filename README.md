@@ -36,6 +36,7 @@ Solutions to open problems, extensions and corpus proofs formalized in Lean. Rea
 | [**SU(2)** · Plaquette cutoff dimension](yang-mills/proofs/electric-packets/PROOF.md) | ✅ | [**SU(N)** · Multi-link energy](yang-mills/quantum/docs/weak_coupling_digitization.md#energy-on-a-set-of-links) and [charged matter](yang-mills/quantum/docs/weak_coupling_digitization.md#charged-matter) | ✅ |
 | [**SU(2)** · Vacuum cost of spatial blocking](yang-mills/proofs/vacuum-blocking/PROOF.md) | ✅ | [**SU(N)** · Weak-coupling digitization bounds](yang-mills/quantum/docs/weak_coupling_digitization.md#electric-concentration-and-propagation) | ✅ |
 | [**SU(4)** · Local rigidity and conditional band bounds](yang-mills/lean/MassGap/QuantumRigidity/SU4LocalRigidity.lean) | ✅ | [**SU(N)** · Almost commuting matrices and boundary packing](yang-mills/quantum/docs/weak_coupling_digitization.md#matrix-geometry) | ✅ |
+| [**Gromov 75** · Local conformal decompositions and weighted pullbacks](conjectures/partial/gromov-75-conformally-flat/PROOF.md) | ✅ | | |
 
 ## Conway’s 99-graph
 
