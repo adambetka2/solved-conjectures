@@ -26,7 +26,7 @@ Omit $(0,0)$. The [bijection proof](../lean/FiniteGLR/FocalRatio.lean) uses $(Z+
 
 Take $b(t)=\cosh(t/2)$ and $u=b(t)e^{i\theta/2}v(t,\theta)$ with a real smooth cutoff $v$ equal to one outside the central square of half-width $1/2$ and zero near the origin. The [point capacity estimate](../lean/FiniteGLR/PointCapacity.lean) makes $\int|\nabla v|^2$ arbitrarily small, uniformly for $T\ge1$. It averages successively smaller bumps whose gradients have disjoint support. The [two-dimensional rescaling](../lean/FiniteGLR/BoxIntegral.lean) preserves each individual Dirichlet integral.
 
-[Integration in $t$](../lean/FiniteGLR/HalfWave.lean) uses $b''=b/4$ and $4bb'=\sinh t$ to give
+[Integration in $`t`$](../lean/FiniteGLR/HalfWave.lean) uses $b''=b/4$ and $4bb'=\sinh t$ to give
 ```math
  4\int (|u_t|^2+|u_\theta|^2)
  = 4\pi\sinh T +4\int b^2|\nabla v|^2 .
@@ -36,7 +36,7 @@ The last summand can be made less than $\pi$. The [boundary estimate](../lean/Fi
  \frac1{\cosh T-\cos\theta}\ \ge\
  \frac1{\cosh T}+\frac{\cos\theta}{\cosh^2T}.
 ```
-Thus the magnitude of the negative boundary term is at least $4\pi\sinh T+4\pi\tanh T\ge4\pi\sinh T+2\pi$. On the support of $v$ one has $D\ge c(\cosh t+1)$ for some $c>0$. Hence the volume mass is $O(d^2)$ uniformly in $T$, by [integration of $1/(\cosh t+1)$](../lean/FiniteGLR/TrialSupport.lean). Taking $d$ small makes the potential contribution less than $\pi$. Finally $r\le d/2$ implies $\cosh T\ge2$ and $T\ge1$.
+Thus the magnitude of the negative boundary term is at least $4\pi\sinh T+4\pi\tanh T\ge4\pi\sinh T+2\pi$. On the support of $v$ one has $D\ge c(\cosh t+1)$ for some $c>0$. Hence the volume mass is $O(d^2)$ uniformly in $T$, by [integration of $`1/(\cosh t+1)`$](../lean/FiniteGLR/TrialSupport.lean). Taking $d$ small makes the potential contribution less than $\pi$. Finally $r\le d/2$ implies $\cosh T\ge2$ and $T\ge1$.
 
 ## Periodic comparison
 

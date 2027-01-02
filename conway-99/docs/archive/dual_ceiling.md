@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. For every graph with Mathlib parameters $99,14,1,2$ let $m$ be the dimension of the [square space](square_correspondence.md), $k$ that of the edge kernel and $p$ that of the [period space](balanced_periods.md). The goal was to use [columns of periods](period_split.md#columns-determine-periods) to reach $m\le381$.
 
-**That goal was not reached, and no new bound on $m$ is proved in this note.** It records why reading columns cannot give an upper bound on $p$ without further input, and a trace test on the dual space whose forecast is lower than the ceiling of 741 [known at the time](edge_rank.md). The bound has since been lowered to [723](ring_patterns.md) by the test on the square space itself. All numbers below are computed outside Lean.
+**That goal was not reached, and no new bound on $`m`$ is proved in this note.** It records why reading columns cannot give an upper bound on $p$ without further input, and a trace test on the dual space whose forecast is lower than the ceiling of 741 [known at the time](edge_rank.md). The bound has since been lowered to [723](ring_patterns.md) by the test on the square space itself. All numbers below are computed outside Lean.
 
 ## Reading periods
 

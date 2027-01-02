@@ -120,7 +120,7 @@ At an empty row all fourteen neighbours must have size two.
 At a nonempty row nine of the twelve neighbours in $C$ have size
 two, so three are empty. Two empty rows have two common neighbours
 in $C$ by the prescribed Gram equation. Thus the seventy triples
-on the fifteen empty positions form a $2$-$(15,3,2)$ design,
+on the fifteen empty positions form a $2$-$`(15,3,2)`$ design,
 allowing repeated blocks.
 
 ## Completion by a sign vector
@@ -268,7 +268,7 @@ criterion is exact.
 
 In the nonintegral connected case the colouring test can be made
 more explicit. **In the even degree case completion is equivalent
-to $R$ being the incidence graph adjacency matrix of a projective
+to $`R`$ being the incidence graph adjacency matrix of a projective
 plane of order two.**
 
 Indeed $R$ has row sums three and is nonnegative, since each

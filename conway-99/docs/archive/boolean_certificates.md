@@ -38,8 +38,8 @@ The statements are in [BooleanCertificates](../../lean/Conway99/BooleanCertifica
 * **`certificate_reaches` adds nothing beyond `certificate_iff`.** It is that equivalence combined with `thin_upper`. It proves no lower bound on $m$, and it says nothing about bounds $c\le790$. A version for every $c$ would need the dimension of the square space written as polynomial equations, which is not done.
 * **There is no ceiling.** Unlike the trace lineage below, the method is not stuck at any value below the truth.
 * **It does not show that a short certificate exists.** Completeness uses certificates of level about $9801$. Every complete proof system has a theorem like `certificate_reaches`, an exhaustive search included. So the theorem shows that the method has no built-in ceiling. It does not show that the method is practical.
-* **The real question is the least level.** Write $d_0$ for the smallest level of a certificate. The problem is decided at level $d_0$, and the cost of a level-$d$ test grows like the number of monomials of degree $d$ in 9801 variables. Symmetry of the system under relabelling the vertices reduces this, since a certificate can be averaged to a symmetric one. The [level tests](#level-tests) give $d_0>10$.
-* **Running it.** A level-$d$ test is a linear system over $\mathbb Q$. Adam approved running such tests on 30 December 2026. The results are in the next section.
+* **The real question is the least level.** Write $d_0$ for the smallest level of a certificate. The problem is decided at level $d_0$, and the cost of a level-$`d`$ test grows like the number of monomials of degree $d$ in 9801 variables. Symmetry of the system under relabelling the vertices reduces this, since a certificate can be averaged to a symmetric one. The [level tests](#level-tests) give $d_0>10$.
+* **Running it.** A level-$`d`$ test is a linear system over $\mathbb Q$. Adam approved running such tests on 30 December 2026. The results are in the next section.
 
 The completeness of certificates of this kind for 0/1 systems is a standard fact of proof complexity. No source for it was fetched, so none is cited, and no priority is claimed for the argument.
 
@@ -55,7 +55,7 @@ for all vertices $i\ne j$ and all edge sets $E$ on $0,\dots,98$ with at most $d-
 
 *Checks.* For $(9,4,1,2)$ the true counts of the $3\times3$ grid satisfy all $291$ equations of level $6$ (command `control`). For $(99,14,1,3)$, where $k(k-\lambda-1)\ne\mu(v-k-1)$, a certificate appears at level $2$.
 
-*Results for $(99,14,1,2)$.*
+*Results for $`(99,14,1,2)`$.*
 
 | Level | Graphs | Equations | Certificate | Free counts |
 | ---: | ---: | ---: | --- | ---: |

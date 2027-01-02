@@ -8,7 +8,7 @@ Proof sketch. See the [theorem statements and Lean sources](../PROOF.md).
    ```
    Shifting the contour vertically into the lower half-plane ($\zeta \mapsto \zeta - i c$ with $c > 0$) gives exponential decay $\partial_Z^k \tau(T, X + iY) \to 0$ as $X \to +\infty$ along every horizontal line $Y \in \mathbb{R}$.
 
-2. **Wronskian monotonicity and zero-freeness in $\overline{\mathbb{C}}_+$ ([`WronskianZeroFree.lean`](../lean/PearceyString/WronskianZeroFree.lean)).** For any entire solution $f$ of $4 f''' + 2 T f' - i z f = 0$ with real $T$, define the real-valued quadratic Wronskian form
+2. **Wronskian monotonicity and zero-freeness in $`\overline{\mathbb{C}}_+`$ ([`WronskianZeroFree.lean`](../lean/PearceyString/WronskianZeroFree.lean)).** For any entire solution $f$ of $4 f''' + 2 T f' - i z f = 0$ with real $T$, define the real-valued quadratic Wronskian form
    ```math
    W_f(z) := 2 |f'(z)|^2 - 4\,\mathop{\mathrm{Re}}\!\left(f''(z)\overline{f(z)}\right) - T |f(z)|^2.
    ```
@@ -17,7 +17,7 @@ Proof sketch. See the [theorem statements and Lean sources](../PROOF.md).
    - If $Y = 0$ and $f(X) = 0$, then $0 = W_f(X) = 2|f'(X)|^2$ forces $f'(X) = 0$ as well, hence $f''(X) \neq 0$ (otherwise uniqueness for the third-order linear ODE forces $f \equiv 0$). Differentiating $y \mapsto W_f(X + iy)$ at $y = 0$ gives $\partial_y W_f(X) = 0$ and $\partial_y^2 W_f(X) = 8|f''(X)|^2 > 0$, making $W_f(X + iy) > 0$ for small $y > 0$ and contradicting $W_f \le 0$ on $\overline{\mathbb{C}}_+$.
    This proves the general theorem `ne_zero_of_im_nonneg`, yielding $\tau(T, Z) \neq 0$ on all of $`\{Z \in \mathbb{C} : \mathop{\mathrm{Im}} Z \ge 0\}`$.
 
-3. **Uniform steepest descent on $\overline{\mathbb{C}}_+$ ([`PearceyAsymptotics.lean`](../lean/PearceyString/PearceyAsymptotics.lean)).** Define the logarithmic derivative
+3. **Uniform steepest descent on $`\overline{\mathbb{C}}_+`$ ([`PearceyAsymptotics.lean`](../lean/PearceyString/PearceyAsymptotics.lean)).** Define the logarithmic derivative
    ```math
    \Lambda(T, Z) := 2 i\,\frac{\partial_Z \tau(T, Z)}{\tau(T, Z)} = U(T, Z) + i V(T, Z) \quad (Z \in \mathbb{R}).
    ```

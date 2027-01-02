@@ -16,7 +16,7 @@ Iterating $\mathrm{ad}_{L_0}$ $M$ times on any $P \in E$ of order $\le d$ with $
 ```
 (`iter_adZakai_symbol_zero`).
 
-- Scalar polynomiality ($d = 0$): Along each line $t \mapsto g(t x)$, vanishing of the $M$-th derivative forces $g$ to coincide with its degree-$(M-1)$ Taylor polynomial at $0$ (`exists_mvPoly_of_iter_dirDeriv_eq_zero`).
+- Scalar polynomiality ($d = 0$): Along each line $t \mapsto g(t x)$, vanishing of the $M$-th derivative forces $g$ to coincide with its degree-$`(M-1)`$ Taylor polynomial at $0$ (`exists_mvPoly_of_iter_dirDeriv_eq_zero`).
 - Ocone's theorem: Direct calculation gives $[[L_0, M_a], M_b] = M_{\nabla a \cdot \nabla b}$ (`double_bracket_zakai_mulOp`). If $g \in U_0$ has polynomial degree $D \ge 3$, evaluating along a ray where the top homogeneous part $g_D(x_0) \neq 0$ and applying Cauchy–Schwarz to $(x_0 \cdot \nabla g(t x_0))^2 \le |x_0|^2 |\nabla g(t x_0)|^2$ shows $\deg(|\nabla g|^2) \ge 2D - 2 > D$; iterating contradicts $\deg \le K$. Hence every $g \in U_0$ has degree $\le 2$ (`ocone_degree_le_two`, `ocone_quadratic`).
 - Killing vector polynomiality ($d = 1$): If $c_1, \dots, c_n \in C^\infty(\mathbb{R}^n)$ satisfy $(\xi \cdot \nabla_x)^M(\sum_k c_k(x)\xi_k) = 0$ for all $x, \xi$, then setting $\xi = e_k + b v$ and extracting the $b^{M+1}$ and $b^M$ coefficients yields (for $B = v \cdot c$ and $A = c_k$):
   ```math
@@ -42,7 +42,7 @@ Define the bilinear operation on $U_0$:
 ```math
 a \star b := \frac{1}{2} \nabla a \cdot \nabla b = \frac{1}{2}[[L_0, M_a], M_b] \in U_0.
 ```
-1. Set $u_1 = h_{j_0} \star h_{j_0} = \frac{1}{2}\sum_i (\mu_i x_i + b_i)^2 \in U_0$, and recursively $u_{k+1} = u_1 \star u_k \in U_0$. The quadratic part of $u_k$ is $\frac{1}{2}\sum_i \mu_i^{2k} x_i^2$ (note $u_k$ has diagonal Hessian $\mathrm{diag}(\mu_i^{2k})$). By Vandermonde interpolation on the distinct nonzero values of $`\{\mu_i^2\}`$, a real linear combination $q_0 \in U_0$ has quadratic part $\frac{1}{2}\sum_{|\mu_i|=\lambda} x_i^2$ and no quadratic terms for $|\mu_i| < \lambda$.
+1. Set $u_1 = h_{j_0} \star h_{j_0} = \frac{1}{2}\sum_i (\mu_i x_i + b_i)^2 \in U_0$, and recursively $u_{k+1} = u_1 \star u_k \in U_0$. The quadratic part of $u_k$ is $\frac{1}{2}\sum_i \mu_i^{2k} x_i^2$ (note $u_k$ has diagonal Hessian $`\mathrm{diag}(\mu_i^{2k})`$). By Vandermonde interpolation on the distinct nonzero values of $`\{\mu_i^2\}`$, a real linear combination $q_0 \in U_0$ has quadratic part $\frac{1}{2}\sum_{|\mu_i|=\lambda} x_i^2$ and no quadratic terms for $|\mu_i| < \lambda$.
 2. Replacing $q_0$ by $q_1 := q_0 \star q_0 \in U_0$, then translating the coordinates $`\{i : |\mu_i| = \lambda\}`$ to eliminate the linear terms of $q_1$ (leaving $q_1(x) = \frac{1}{2}\sum_{|\mu_i|=\lambda} x_i^2 + \text{const}$), and taking $q_A := q_1 \star q_1 \in U_0$, we obtain
    ```math
    q_A(x) = \frac{1}{2}\sum_{|\mu_i|=\lambda} x_i^2 \in U_0.
@@ -106,7 +106,7 @@ For any polynomial $F(x', \xi', x'', \xi'')$ on $\mathbb{R}^n \times \mathbb{R}^
 ```
 Thus a monomial of $x'$-degree $A$ and $\xi'$-degree $B$ is an eigenvector of $\mathrm{ad}_{H_0}$ with eigenvalue (weight) $w = A - B \in \mathbb{Z}$. Since $`H_0 \in \mathcal{S}_1(E)`$, $`\mathrm{ad}_{H_0}`$ preserves $`\mathcal{S}_d(E)`$ for every $d \ge 1$, so by Lagrange interpolation in $`\mathrm{ad}_{H_0}`$, every $H_0$-weight component $F_w$ of a polynomial $F \in \mathcal{S}_d(E)$ also belongs to $\mathcal{S}_d(E)$.
 
-Lemma 4.1 (Bihomogeneous Positive-Weight Poisson Growth). *Let $r \ge 1$ and let $F(x', \xi')$ be a nonzero polynomial on $\mathbb{R}^r \times \mathbb{R}^r$ that is homogeneous of degree $A$ in $x'$ and degree $B$ in $\xi'$, with weight $w := A - B > 0$, satisfying $x' \cdot \nabla_{\xi'} F \equiv 0$. Then the $(x', \xi')$-Poisson double bracket $`\{\{E_-, F\}, F\}_{x',\xi'}`$ is not identically zero.*
+Lemma 4.1 (Bihomogeneous Positive-Weight Poisson Growth). *Let $`r \ge 1`$ and let $`F(x', \xi')`$ be a nonzero polynomial on $`\mathbb{R}^r \times \mathbb{R}^r`$ that is homogeneous of degree $`A`$ in $`x'`$ and degree $`B`$ in $`\xi'`$, with weight $`w := A - B > 0`$, satisfying $`x' \cdot \nabla_{\xi'} F \equiv 0`$. Then the $`(x', \xi')`$-Poisson double bracket $`\{\{E_-, F\}, F\}_{x',\xi'}`$ is not identically zero.*
 
 *Proof.* Since $F \not\equiv 0$ and is bihomogeneous, $F^2$ attains a strictly positive maximum $M^2 > 0$ ($M := F(x'_0, \xi'_0) \neq 0$) on the compact set $S^{r-1} \times S^{r-1}$ at some point $(x'_0, \xi'_0)$.
 - Case $B = 0$: Then $F = F(x')$ is independent of $\xi'$ and $A = w \ge 1$. Direct computation gives $`\{\{E_-, F\}, F\}_{x',\xi'} = |\nabla_{x'} F|^2`$. By Euler's identity $`x'_0 \cdot \nabla_{x'} F(x'_0) = A M`$, Cauchy–Schwarz yields $`|\nabla_{x'} F(x'_0)|^2 \ge A^2 M^2 = w^2 M^2 > 0`$.
@@ -141,7 +141,7 @@ Lemma 4.1 (Bihomogeneous Positive-Weight Poisson Growth). *Let $r \ge 1$ and let
   ```
   $\square$
 
-Proposition 4.2 (No Polynomial Symbol of Weight $w \ge 2$ in $`\ker \mathrm{ad}_{E_+}`$). *Let $D \ge 1$ and let $`F \in \mathcal{S}_D(E)`$ be a polynomial in $(x, \xi)$ of pure $H_0$-weight $w \ge 2$ such that $`\{E_+, F\} = 0`$. Then $F \equiv 0$.*
+Proposition 4.2 (No Polynomial Symbol of Weight $w \ge 2$ in $`\ker \mathrm{ad}_{E_+}`$). *Let $`D \ge 1`$ and let $`F \in \mathcal{S}_D(E)`$ be a polynomial in $`(x, \xi)`$ of pure $`H_0`$-weight $`w \ge 2`$ such that $`\{E_+, F\} = 0`$. Then $`F \equiv 0`$.*
 
 *Proof.* Suppose $F \not\equiv 0$. Decompose $F = \sum_{T \ge T_{\min}} F^{(T)}$ by total $(x', \xi')$-degree $T = A + B$, with $F_{\min} := F^{(T_{\min})} \not\equiv 0$. Because $F$ has fixed weight $w = A - B$, $F_{\min}$ has fixed bidegree $(A_{\min}, B_{\min}) = ((T_{\min}+w)/2, (T_{\min}-w)/2)$ in $(x', \xi')$. Fixing $`(x''_0, \xi''_0)`$ where $`F_{\min}(\cdot, \cdot, x''_0, \xi''_0) \not\equiv 0`$, the constraint $`\{E_+, F\} = -x'\cdot\nabla_{\xi'} F = 0`$ is homogeneous in $(x', \xi')$, so $`x'\cdot\nabla_{\xi'} F_{\min} \equiv 0`$.
 
@@ -155,12 +155,12 @@ Consider $`F_{\mathrm{new}} := \{\{E_-, F\}, F\} \in \mathcal{S}_{2D}(E)`$ (sinc
 Hence $`F_{\mathrm{new}} \in \mathcal{S}_{2D}(E)`$ is a nonzero polynomial of pure weight $2w - 2 \ge 2$ in $`\ker \mathrm{ad}_{E_+}`$. Iterating $s$ times produces a nonzero element of $\mathcal{S}_{2^s D}(E)$ for every $s \ge 1$, contradicting $`\mathcal{S}_d(E) = \{0\}`$ for $d > K$. $\square$
 
 Corollary 4.3 (Structure of $a_k$). Apply Proposition 4.2 to every weight component of $`Z_0 \in \mathcal{S}_1(E) \cap \ker\mathrm{ad}_{E_+}`$. Every polynomial coefficient of $Z_0$ has $x'$-degree $\le 2$ (for $k \le r$, weight $A - 1 \le 1 \implies A \le 2$; for $k > r$, weight $A - 0 \le 1 \implies A \le 1$). Therefore:
-- For $k > r$: $(R + 2) a_k$ is a polynomial of $x'$-degree $\le 1$ (and vanishes at $x' = 0$ since $a_k(0, x'') = 0$). Since $R + 2$ acts invertibly on smooth functions vanishing at $x' = 0$ (integrating $\frac{d}{dt}(t^2 a_k(t x', x'')) = t ((R+2)a_k)(t x', x'')$), we obtain
+- For $k > r$: $(R + 2) a_k$ is a polynomial of $x'$-degree $\le 1$ (and vanishes at $x' = 0$ since $a_k(0, x'') = 0$). Since $R + 2$ acts invertibly on smooth functions vanishing at $x' = 0$ (integrating $`\frac{d}{dt}(t^2 a_k(t x', x'')) = t ((R+2)a_k)(t x', x'')`$), we obtain
   ```math
   a_k(x', x'') = a_k^{(1)}(x', x'') \qquad (k > r),
   ```
   homogeneous of degree $1$ in $x'$ and polynomial in $(x', x'')$.
-- For $k \le r$: $(1 - R) a_k$ is a polynomial of $x'$-degree $\le 2$, and since $a_k(0, x'') = 0$, its $x'$-degree-$0$ and degree-$1$ parts both vanish (since $(1 - R)$ annihilates $x'$-degree $1$!). Wait: $(1 - R)$ annihilates $x'$-degree $1$, so $(1 - R) a_k = -a_k^{(2)}$, where $a_k^{(2)}$ is a polynomial in $(x', x'')$, homogeneous of degree $2$ in $x'$. Integrating $\frac{d}{dt}(t^{-1}(a_k(t x', x'') - a_k^{(2)}(t x', x''))) = 0$ gives
+- For $k \le r$: $(1 - R) a_k$ is a polynomial of $x'$-degree $\le 2$, and since $a_k(0, x'') = 0$, its $x'$-degree-$`0`$ and degree-$`1`$ parts both vanish (since $(1 - R)$ annihilates $x'$-degree $1$!). Wait: $(1 - R)$ annihilates $x'$-degree $1$, so $(1 - R) a_k = -a_k^{(2)}$, where $a_k^{(2)}$ is a polynomial in $(x', x'')$, homogeneous of degree $2$ in $x'$. Integrating $\frac{d}{dt}(t^{-1}(a_k(t x', x'') - a_k^{(2)}(t x', x''))) = 0$ gives
   ```math
   a_k(x', x'') = a_k^{(1)}(x', x'') + a_k^{(2)}(x', x'') \qquad (k \le r),
   ```
@@ -171,7 +171,7 @@ Corollary 4.3 (Structure of $a_k$). Apply Proposition 4.2 to every weight compon
 
 ### Step 5: Even Tangent Vector Field Zero Theorem
 
-Theorem 5.1. *Let $r \ge 1$ and let $p : \mathbb{R}^r \to \mathbb{R}^r$ be smooth, homogeneous of degree $2$ ($p(t x) = t^2 p(x)$), and tangent to spheres ($x \cdot p(x) = 0$ for all $x \in \mathbb{R}^r$). Then there exists $e_0 \in S^{r-1}$ ($|e_0| = 1$) such that $p(e_0) = 0$.*
+Theorem 5.1. *Let $`r \ge 1`$ and let $`p : \mathbb{R}^r \to \mathbb{R}^r`$ be smooth, homogeneous of degree $`2`$ ($`p(t x) = t^2 p(x)`$), and tangent to spheres ($`x \cdot p(x) = 0`$ for all $`x \in \mathbb{R}^r`$). Then there exists $`e_0 \in S^{r-1}`$ ($`|e_0| = 1`$) such that $`p(e_0) = 0`$.*
 
 *Proof.*
 - If $r = 1$, $x_1 p_1(x_1) = 0 \implies p(1) = 0$.
@@ -179,7 +179,7 @@ Theorem 5.1. *Let $r \ge 1$ and let $p : \mathbb{R}^r \to \mathbb{R}^r$ be smoot
   ```math
   v(x) := \frac{|x|}{|p(x)|} p(x) \qquad (x \in \mathbb{R}^r \setminus \{0\}).
   ```
-  Then $v$ is $C^\infty$ on $`\mathbb{R}^r \setminus \{0\}`$, $|v(x)| = |x|$, $x \cdot v(x) = 0$, and crucially $v$ is even: $v(-x) = v(x)$ (since $p(-x) = (-1)^2 p(x) = p(x)$).
+  Then $v$ is $C^\infty$ on $`\mathbb{R}^r \setminus \{0\}`$, $|v(x)| = |x|$, $x \cdot v(x) = 0$, and crucially $v$ is even: $v(-x) = v(x)$ (since $`p(-x) = (-1)^2 p(x) = p(x)`$).
 - Define the smooth homotopy $g_t(x) := \cos t \cdot x + \sin t \cdot v(x)$ on $`\mathbb{R}^r \setminus \{0\}`$ for $t \in [0, \pi/2]$. Because $x \perp v(x)$ and $|v(x)| = |x|$, we have $|g_t(x)| = |x|$ for all $t, x$, with $g_0 = \mathrm{id}$ and $g_{\pi/2} = v$.
 - Let $`S := \{ y \in \mathbb{R}^r : 5/4 < |y|^2 < 7/4 \}`$ (an open spherical shell of positive Lebesgue measure). By equal-dimension Sard's theorem (`MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`), the set of critical values of $v$ has Lebesgue measure zero, so there exists a regular value $y_0 \in S$ of $v$.
 - Because $|v(x)| = |x|$, the preimage $`F := v^{-1}(\{y_0\})`$ lies inside the compact sphere $`\{|x| = |y_0|\} \subset \mathbb{R}^r \setminus \{0\}`$. Since every $x \in F$ is a regular point of $v$, the inverse function theorem (`HasStrictFDerivAt.toOpenPartialHomeomorph`) shows $F$ is discrete, hence finite, and gives pairwise disjoint open neighborhoods $`U_x \subset \mathbb{R}^r \setminus \{0\}`$ ($x \in F$) on which $`v|_{U_x}`$ is a diffeomorphism with constant Jacobian sign $`s_x := \mathrm{sgn}\det Dv(x) \in \{\pm 1\}`$. By compactness of the annulus $`\{1 \le |x|^2 \le 2\} \setminus \bigcup_{x \in F} U_x`$, there exists $\delta > 0$ such that $B_\delta(y_0) \subset S$ and $v^{-1}(B_\delta(y_0)) = \bigsqcup_{x \in F} V_x$ with $V_x := U_x \cap v^{-1}(B_\delta(y_0))$ mapped diffeomorphically onto $B_\delta(y_0)$.
@@ -229,7 +229,7 @@ Because $(R - 1)R(R + 2)$ acts on homogeneous degree $4$ by $3 \cdot 4 \cdot 6 =
 ```
 where the right-hand side has $x'$-degree $\le 2$ (smooth in $x''$).
 
-Let $\psi := \eta - \frac{1}{18}\sum_{k=1}^r (a_k^{(2)})^2 - \frac{1}{6}\sum_{k=1}^r a_k^{(1)} a_k^{(2)}$, and let $\rho(x', x'') := \psi(x', x'') - T_2(\psi)(x', x'')$ where $T_2(\psi)$ is the degree-$\le 2$ Taylor polynomial of $\psi$ in $x'$ at $x' = 0$. Since $(R - 1)R(R + 2)$ kills $x'$-degree $0$ and $1$ and maps $x'$-degree $2$ into $x'$-degree $2$, we have $(R - 1)R(R + 2)\rho = Q_{\le 2}(x', x'')$; comparing Taylor expansions at $x' = 0$ (since $\rho = O(|x'|^3)$) gives $Q_{\le 2} \equiv 0$, so $(R - 1)R(R + 2)\rho \equiv 0$. Along any ray $u(t) := \rho(t x', x'')$ ($u(t) = O(t^3)$):
+Let $\psi := \eta - \frac{1}{18}\sum_{k=1}^r (a_k^{(2)})^2 - \frac{1}{6}\sum_{k=1}^r a_k^{(1)} a_k^{(2)}$, and let $\rho(x', x'') := \psi(x', x'') - T_2(\psi)(x', x'')$ where $T_2(\psi)$ is the degree-$`\le 2`$ Taylor polynomial of $\psi$ in $x'$ at $x' = 0$. Since $(R - 1)R(R + 2)$ kills $x'$-degree $0$ and $1$ and maps $x'$-degree $2$ into $x'$-degree $2$, we have $(R - 1)R(R + 2)\rho = Q_{\le 2}(x', x'')$; comparing Taylor expansions at $x' = 0$ (since $`\rho = O(|x'|^3)`$) gives $Q_{\le 2} \equiv 0$, so $(R - 1)R(R + 2)\rho \equiv 0$. Along any ray $u(t) := \rho(t x', x'')$ ($`u(t) = O(t^3)`$):
 1. $(t\frac{d}{dt} - 1)(t\frac{d}{dt})(t\frac{d}{dt} + 2) u = 0 \implies t\frac{d}{dt}(t\frac{d}{dt} + 2)u = c_1 t$, which vanishes at $t = 0$ to order $O(t^3)$, forcing $c_1 = 0$;
 2. $t\frac{d}{dt}(t\frac{d}{dt} + 2)u = 0 \implies (t\frac{d}{dt} + 2)u = c_2 = 0$;
 3. $\frac{d}{dt}(t^2 u) = 0 \implies t^2 u(t) = c_3 = 0 \implies u \equiv 0$.
@@ -266,6 +266,6 @@ Since $\lambda > 0$ and $c_0 > 0$, the right-hand side is strictly negative for 
 1. AIM Problem 885, *Must observations be affine in every finite-dimensional Euclidean estimation algebra?*, [MColbrook/AIM](https://github.com/MColbrook/AIM/blob/main/problems/885-must-observations-be-affine-in-every-finite-dimensional-euclidean-estimation-algebra.md).
 2. X. Jiao, J. Kang, and J. Shi, *Finite-dimensional filter with non-maximal rank*, Communications in Information and Systems 25(4) (2025), 757–785, DOI `10.4310/CIS.260128101407` (Conjecture 4.1).
 3. X. Jiao and S. S.-T. Yau, *Weak Form Mitter Conjecture on Nonmaximal Rank Estimation Algebra: State Dimension 4 and Rank 3*, Journal of Systems Science and Complexity 38(1) (2025), 27–78, [PDF](https://jag.math.tsinghua.edu.cn/Publications/Control/466.pdf), DOI `10.1007/s11424-025-4138-z`.
-4. J. Chen and S. S.-T. Yau, *Finite-Dimensional Filters with Nonlinear Drift VII: Mitter Conjecture and Structure of $\eta$*, SIAM J. Control Optim. (1997), DOI `10.1137/S0363012994272836`.
+4. J. Chen and S. S.-T. Yau, *Finite-Dimensional Filters with Nonlinear Drift VII: Mitter Conjecture and Structure of $`\eta`$*, SIAM J. Control Optim. (1997), DOI `10.1137/S0363012994272836`.
 5. J. Kang, A. Salmon, and S. S.-T. Yau, *Nonexistence of finite-dimensional estimation algebras on closed smooth manifolds*, [arXiv:2410.08689](https://arxiv.org/html/2410.08689v1) (2024).
 6. D. Ocone, *Topics in Nonlinear Filtering Theory*, Ph.D. Thesis, MIT (1980).

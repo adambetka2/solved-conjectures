@@ -588,7 +588,7 @@ vectors are precisely $e_a-e_b$ with $a\ne b$. For each line its six
 missing vectors correspond to the six ordered pairs on that line.
 The six excess vectors on the same line have weights three or four.
 
-**No affine automorphism of the ternary space carries $S$ onto $B$.**
+**No affine automorphism of the ternary space carries $`S`$ onto $`B`$.**
 The ball has no nonzero translation period. Such a period would belong
 to the ball, and adding a weight-two vector on disjoint coordinates
 would leave the ball. Since two central reflections compose to a

@@ -35,7 +35,7 @@ Suppose that block vanishes. Then $Z=0$. The restrictions to $U$ of vectors in $
 ```math
  F_1=N^t B+B^t N
 ```
-for some $W$-by-$U$ matrix $B$. To see this, split the $U$-coordinates as a right inverse of $N$ and $\ker N$. In these coordinates $N=(I,0)$ and one takes half of the first diagonal block of the form and all of the upper right block.
+for some $W$-by-$`U`$ matrix $B$. To see this, split the $U$-coordinates as a right inverse of $N$ and $\ker N$. In these coordinates $N=(I,0)$ and one takes half of the first diagonal block of the form and all of the upper right block.
 
 Choose one private neighbor $i_a$ for each $a\in W$. The submatrix $`(F_1)_{i_a i_b}`$ is zero since no two distinct chosen vertices have a common neighbor in $W$. Hence the matrix of columns $`(B_{*,i_a})_a`$ is skew. Subtract this skew matrix times $N$ from $B$, preserving $F_1$. Now
 ```math
@@ -110,7 +110,7 @@ Consequently $X$ vanishes on the principal block outside $T$. Apply the shorteni
 
 One can remove the private-neighbor hypothesis completely if one keeps the obstruction to lifting a weight on nonedges. This gives a way to use the compression even on large sets.
 
-For any vertex set $W$, put $w=|W|$ and $S=V(G)\setminus W$. Say that a pair meets $W$ when at least one endpoint belongs to it. Use a skew matrix $C$ supported on **nonedges meeting $W$**, with no loops. Define
+For any vertex set $W$, put $w=|W|$ and $S=V(G)\setminus W$. Say that a pair meets $W$ when at least one endpoint belongs to it. Use a skew matrix $C$ supported on **nonedges meeting $`W`$**, with no loops. Define
 ```math
  r=C\mathbf1,\qquad d=(12I-A)r/72,\qquad Z=AC-CA .
 ```

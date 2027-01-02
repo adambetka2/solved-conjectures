@@ -20,7 +20,7 @@ X_{ii}=\sum_{a,b\sim i}X_{ab}=\sum_{a\sim i}X_{aa},
 ```
 because the terms with $a\ne b$ cancel in pairs. The diagonal is therefore a vector fixed by $A$. Those vectors form the image of $A$, since $A^2=A$ modulo 2, and the image has dimension 54. The matrices with zero diagonal form $Q$.
 
-The matrix $A$ itself lies in $Q$, so $q\ge1$. This route cannot give less than 649, even if everything about $Q$ were known. To go further one needs the [version with a subspace $T$](block_tests.md#the-inequality) of the other eigenspace.
+The matrix $A$ itself lies in $Q$, so $q\ge1$. This route cannot give less than 649, even if everything about $Q$ were known. To go further one needs the [version with a subspace $`T`$](block_tests.md#the-inequality) of the other eigenspace.
 
 ## Verified statements
 

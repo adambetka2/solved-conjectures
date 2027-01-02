@@ -65,7 +65,7 @@ Indeed, the orthogonal projection $Q$ onto the image of the weight space satisfi
 
 ### Orthogonality
 
-The [mixed projection](../../lean/Conway99/MixedDimension.lean) sends $X$ to $E X F+(E X F)^t$, where $E$ and $F$ are the spectral projections at $3$ and $-4$. Its range is $R$. Taking traces gives $\dim R=54\cdot44=2376$, $\dim S=4950$ and $\dim Z=792$. The [projection onto $D$](../../lean/Conway99/DiagonalSigns.lean) uses one quarter of $X_{xy}+X_{yx}-X_{uv}-X_{vu}$ at a nonedge $xy$ with common neighbors $u,v$. Its trace is $99\cdot84/4=2079$.
+The [mixed projection](../../lean/Conway99/MixedDimension.lean) sends $X$ to $E X F+(E X F)^t$, where $E$ and $F$ are the spectral projections at $3$ and $-4$. Its range is $R$. Taking traces gives $\dim R=54\cdot44=2376$, $\dim S=4950$ and $\dim Z=792$. The [projection onto $`D`$](../../lean/Conway99/DiagonalSigns.lean) uses one quarter of $X_{xy}+X_{yx}-X_{uv}-X_{vu}$ at a nonedge $xy$ with common neighbors $u,v$. Its trace is $99\cdot84/4=2079$.
 
 For $Y\in D$, $L(Y)$ vanishes on the diagonal and the edges. At an edge $xy$, the external neighbors match across the twelve squares, so the two sums cancel. Also $\mathop{\mathrm{tr}}(YJ)=0$, by pairing $Y$ with $L(A)=24I-A+4J$. Thus $D+R$ is orthogonal to $L(Z)+\mathbb Q J$ for the trace pairing. To see the extra dimension from $J$, suppose $L(X)=J$ for $X\in Z$. Write $a=\mathop{\mathrm{tr}}(X)$, $b=\mathop{\mathrm{tr}}(XA)$, $d=\mathop{\mathrm{tr}}(XJ)=a+b$. Testing against $I,A,J$ gives
 ```math
@@ -235,7 +235,7 @@ For every finite simple graph with the locked parameters, still over $\mathbb Q$
  \mathop{\mathrm{tr}}O^3\le108108,\qquad
  505\le \mathop{\mathrm{rank}} U,\qquad b\le881+\kappa .
 ```
-Together with [the bound $k\le12$](../../lean/Conway99/BalancedSurplus.lean) this gives
+Together with [the bound $`k\le12`$](../../lean/Conway99/BalancedSurplus.lean) this gives
 ```math
  43\le b\le893,\qquad 286\le m\le1124 .
 ```

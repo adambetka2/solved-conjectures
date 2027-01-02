@@ -27,7 +27,7 @@ The structure used below is standard.
 | | | $(UO,OO)$ | $900-9j-4\kappa$ |
 | | | $(OO,OO)$, exterior | $171+3j+\kappa$ |
 
-In particular **exactly $171+3j+\kappa$ squares are exterior**, and the other $1908-3j-\kappa$ squares meet $W$.
+In particular **exactly $`171+3j+\kappa`$ squares are exterior**, and the other $1908-3j-\kappa$ squares meet $W$.
 
 *Proof.* The nonedge counts follow from the structure above: $3\cdot24$, $3\cdot60$, $3(66-6)$, $3\cdot144-36$, $36\cdot60-360$ and $\binom{60}2-240$.
 

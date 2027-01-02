@@ -16,7 +16,7 @@ Both stay close to the inclusion since $|T_s-F|=|G|$. Write $A,B$ for the scalar
 ```
 Here the tangential parts of the two Hessians agree in their respective frames, as follows by differentiating the metric identity. See [NormalShift](../lean/Gromov/EqualMetrics/NormalShift.lean), `Pair.row`.
 
-Put $P_a=(A-B)(\cdot,a)$ and $Q_a=(A+B)(\cdot,a)$. The paired Gauss identity gives $P_a\wedge Q_b+Q_a\wedge P_b=0$. The [$C^2$ calculation](../lean/Gromov/EqualMetrics/MetricGauss.lean) uses symmetry of a second derivative at one point after subtracting the base values from one pair of first derivatives. This requires only continuity of the second derivatives of the immersions.
+Put $P_a=(A-B)(\cdot,a)$ and $Q_a=(A+B)(\cdot,a)$. The paired Gauss identity gives $P_a\wedge Q_b+Q_a\wedge P_b=0$. The [$`C^2`$ calculation](../lean/Gromov/EqualMetrics/MetricGauss.lean) uses symmetry of a second derivative at one point after subtracting the base values from one pair of first derivatives. This requires only continuity of the second derivatives of the immersions.
 
 No three rows $P_a,P_b,Q_c$ can be independent. Otherwise choose $u,v,w$ on which they give the three coordinate covectors. The mixed identity for $a,b$ gives $Q_a(w)=Q_b(w)=0$ and $Q_a(u)+Q_b(v)=0$. Applying it to $a,c$ and $b,c$ gives $1+Q_a(u)P_c(w)=1+Q_b(v)P_c(w)=0$, a contradiction. See [MixedRank](../lean/Gromov/EqualMetrics/MixedRank.lean), `three_rows`.
 
@@ -93,11 +93,11 @@ Theorem 1 also gives approximation on $[0,1]^n$ under the stronger assumption $q
 
 ### Theorems 2 to 4
 
-**Step 5. $q=n$.** If $(f_1,f_2)$ is an immersion and $`f_1^*e=f_2^*e`$, then $`f_1^*e`$ is positive definite, so $f_1$ and $f_2$ are local diffeomorphisms and $f_2\circ f_1^{-1}$ is locally a Euclidean isometry, hence affine. Connectedness makes the affine map global. Pairs far from congruent cannot be approximated. $\qquad\blacksquare$ (`local_euclid_isometry_affine`, `equal_metric_immersion_obstruction_at_n`)
+**Step 5. $`q=n`$.** If $(f_1,f_2)$ is an immersion and $`f_1^*e=f_2^*e`$, then $`f_1^*e`$ is positive definite, so $f_1$ and $f_2$ are local diffeomorphisms and $f_2\circ f_1^{-1}$ is locally a Euclidean isometry, hence affine. Connectedness makes the affine map global. Pairs far from congruent cannot be approximated. $\qquad\blacksquare$ (`local_euclid_isometry_affine`, `equal_metric_immersion_obstruction_at_n`)
 
 **Step 6. Dimension one.** Take smooth steps $B_\sigma$ from $0$ to $1$, one for each sign pattern $`\sigma\in\{\pm1\}^m`$, whose derivatives have disjoint supports. On each short interval the $a$-th function moves by $\sigma_a$ times a common amount through the step $B_\sigma$, with the patterns chosen to follow the targets. At each point at most one step moves, so all derivatives have the same absolute value. $\qquad\blacksquare$ (`exists_disjoint_step_pair`, `gromov78_dim1_non_immersion`, `exists_disjoint_steps`, `gromov78_dim1_tuples_circle`, `gromov78_dim1_tuples_non_immersion`)
 
-**Step 7. Below $s_n$.** This is the generic pseudo-Euclidean Cartan rigidity of the [Lorentzian lifting result](../../gromov-lorentzian-lifting), in the Euclidean signature. $\qquad\blacksquare$ (`cartan76_pseudo_euclidean`, `compact_rigidity_test_below_sn`)
+**Step 7. Below $`s_n`$.** This is the generic pseudo-Euclidean Cartan rigidity of the [Lorentzian lifting result](../../gromov-lorentzian-lifting), in the Euclidean signature. $\qquad\blacksquare$ (`cartan76_pseudo_euclidean`, `compact_rigidity_test_below_sn`)
 
 ### Theorem 5
 

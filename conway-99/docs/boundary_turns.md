@@ -185,7 +185,7 @@ For the comparison table, the eight values of $\dim K/P$ are $486,104,1,1,0,0,0,
 
 ## Local rules do not bound the quotient
 
-**The bound on $\dim K/P$ does not follow from one triangle on every edge and two common neighbors for every pair at distance two.** Take degree 14 and drop the condition that any two vertices are within two steps. The same definitions of active squares, $K$ and $P$ apply. In the product of seven triangles $\dim K/P=1794$, far above the thresholds $301$ and $99$.
+**The bound on $`\dim K/P`$ does not follow from one triangle on every edge and two common neighbors for every pair at distance two.** Take degree 14 and drop the condition that any two vertices are within two steps. The same definitions of active squares, $K$ and $P$ apply. In the product of seven triangles $\dim K/P=1794$, far above the thresholds $301$ and $99$.
 
 *Why.* On paper the turning operator is zero there. Let $x,y$ be a diagonal of a square and let $y'$ be a neighbor of $y$ at distance two from $x$. In a product of triangles $y'$ must be the third vertex of the triangle on a side of the square at $y$. The square on $x,y'$ then meets the first square in a side, and the diagonals at the two ends of that side contribute once each. They cancel, so every binary weight on squares is a dependency.
 
@@ -231,7 +231,7 @@ Write $H=N[x]$ and let $e_x$ be the dimension of [`boundaryTurnClasses`](../lean
 ```math
  2m+2\delta\le1134+e_x,\qquad e_x\le98\Longrightarrow m\le616 .
 ```
-The proof counts $2079-1071=1008$ dimensions of squares meeting $H$ and at most $13\cdot15-21=174$ dimensions of perimeters. **No bound on $e_x$ is proved, so the ceiling stays at 716.**
+The proof counts $2079-1071=1008$ dimensions of squares meeting $H$ and at most $13\cdot15-21=174$ dimensions of perimeters. **No bound on $`e_x`$ is proved, so the ceiling stays at 716.**
 
 **Two steps between any two vertices are not enough.** The Gewirtz graph $(56,10,0,2)$ and the Clebsch graph $(16,5,0,2)$ have diameter two and two common neighbors for every nonadjacent pair. They have no triangles. At every vertex $e_x=136$ and $e_x=15$ respectively, and there $T^2=0$ over $\mathbb F_2$. In the graphs on 243 vertices $e_x=1$ at every vertex tested. So a proof of $e_x\le98$ cannot rest on diameter two and the rule for squares alone. It has to use the triangles or the parameters 99 and 14.
 
@@ -275,7 +275,7 @@ A dependency is an edge perimeter when every $f^a$ vanishes. For $p=ab$ and $q=c
 ```
 and each of the 1071 squares outside the neighborhood says that this sum is the same on its two diagonals.
 
-* **The function at $x$ separates.** It does not occur in these equations, because no vertex of such a square is adjacent to $x$. The equations through $x$ bound it by rank 71. The whole difficulty lies in the 14 functions $u^a$ with $a\in N(x)$.
+* **The function at $`x`$ separates.** It does not occur in these equations, because no vertex of such a square is adjacent to $x$. The equations through $x$ bound it by rank 71. The whole difficulty lies in the 14 functions $u^a$ with $a\in N(x)$.
 * **Neighbors cannot be removed one at a time.** The proofs for a vertex, an edge and a triangle isolate one value of one function. Here one may set functions to zero at the cost of their dimension. The functions at $x$ and at two triangles through $x$ cost $71+2\cdot109=289$, and the budget is 297. So at most four of the 14 neighbors can be removed. An outside square whose vertices use eight distinct neighbors still contains at least four unknown functions. No value is isolated except on a few special squares.
 
 A proof of $e\le297$ therefore needs an argument that treats all neighbors together. The identity $D^2=D$ is the obvious candidate. It holds before restricting to squares, and no use of it that bounds $e$ was found. **This step is open.**

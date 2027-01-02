@@ -25,9 +25,9 @@ Q_v(u)=2\langle dA\,V,D^2A(W,V)\rangle-2\langle dC\,V,D^2C(W,V)\rangle .
 ```
 Differentiating the orthogonality of Step 1 in the direction $V$, and using $`dA\,W=dC\,W=0`$, gives $`\langle dA\,V,D^2A(V,W)\rangle-\langle dC\,V,D^2C(V,W)\rangle=0`$. Second derivatives are symmetric because $A$ and $C$ are $C^2$, so $Q_v(u)=0$ for every $v\ne0$, and $u=0$ by separation. (`gram`, `diff`, `Rule.vertical`)
 
-**Step 3. The bound on $q_-$.** If $dC(0,u)=0$, nullity in Step 1 gives $|dA(0,u)|^2=0$, so $u=0$ by Step 2. Hence $u\mapsto dC(0,u)$ is injective and $s\le q_-$.
+**Step 3. The bound on $`q_-`$.** If $dC(0,u)=0$, nullity in Step 1 gives $|dA(0,u)|^2=0$, so $u=0$ by Step 2. Hence $u\mapsto dC(0,u)$ is injective and $s\le q_-$.
 
-**Step 4. The bound on $q_+$.** If $dA(w,u)=0$ with $w\ne0$, the identity gives $Q_w(g)=-|dC(w,u)|^2\le0$, against positivity. If $w=0$, Step 3 gives $u=0$. Hence $dA$ is injective on $E\times G$ and $n+s\le q_+$. $\qquad\blacksquare$ (`obstruction`)
+**Step 4. The bound on $`q_+`$.** If $dA(w,u)=0$ with $w\ne0$, the identity gives $Q_w(g)=-|dC(w,u)|^2\le0$, against positivity. If $w=0$, Step 3 gives $u=0$. Hence $dA$ is injective on $E\times G$ and $n+s\le q_+$. $\qquad\blacksquare$ (`obstruction`)
 
 **Step 5. The quadratic rule.** Write $q(x)$ for the vector of quadratic monomials $x_i^2/2$ and $x_ix_j$, $i< j$, and put
 ```math

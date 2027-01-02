@@ -27,7 +27,7 @@ The relations
 ```math
 \tau^2=2+\tau,\quad Nh=AN-N\tau,\quad NN^t=14+A,\quad N\tau N^t=14+3A
 ```
-reduce the right side to traces of words. Put $\mu=\mathop{\mathrm{tr}}h^3$ and $\theta=\mathop{\mathrm{tr}}\tau h^3$. These are one quarter of the [prism return and bend masses](triangle_energy.md). Also $\mathop{\mathrm{tr}}\tau h\tau h=2\mu$, and $\mathop{\mathrm{tr}}h$, $\mathop{\mathrm{tr}}\tau h$, $\mathop{\mathrm{tr}}\tau h^2$ vanish. The [words in $h,\tau$](../../lean/Conway99/EdgeWords.lean) and the [star terms](../../lean/Conway99/EdgeStars.lean) add up to
+reduce the right side to traces of words. Put $\mu=\mathop{\mathrm{tr}}h^3$ and $\theta=\mathop{\mathrm{tr}}\tau h^3$. These are one quarter of the [prism return and bend masses](triangle_energy.md). Also $\mathop{\mathrm{tr}}\tau h\tau h=2\mu$, and $\mathop{\mathrm{tr}}h$, $\mathop{\mathrm{tr}}\tau h$, $\mathop{\mathrm{tr}}\tau h^2$ vanish. The [words in $`h,\tau`$](../../lean/Conway99/EdgeWords.lean) and the [star terms](../../lean/Conway99/EdgeStars.lean) add up to
 ```math
 \begin{aligned}
 \mathop{\mathrm{tr}}\big(B^t(12-h)B\big)={}&3840\mathop{\mathrm{tr}}h^4-256\mathop{\mathrm{tr}}h^5-1152\mathop{\mathrm{tr}}\tau h^4-896\mathop{\mathrm{tr}}h^2\tau h\tau\\

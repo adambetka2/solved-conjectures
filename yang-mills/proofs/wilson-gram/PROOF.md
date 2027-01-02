@@ -1,6 +1,6 @@
 # Gram bounds for the SU(2) Wilson transfer
 
-On a periodic spatial lattice of sides $a,b,c$, let $n=3abc$ and let $T$ be the [Wilson transfer](../../lean/MassGap/VolumeGap/TransferOperator.lean) with coupling $\beta\ge0$ and top eigenvalue $\lambda_0$. Write $P_d$ for orthogonal projection onto the degree-$d$ frame below.
+On a periodic spatial lattice of sides $a,b,c$, let $n=3abc$ and let $T$ be the [Wilson transfer](../../lean/MassGap/VolumeGap/TransferOperator.lean) with coupling $\beta\ge0$ and top eigenvalue $\lambda_0$. Write $P_d$ for orthogonal projection onto the degree-$`d`$ frame below.
 
 **Theorem.** For $d+1\ge4e\beta$ and every finite real sum $f$ of eigenvectors with eigenvalues at least $\lambda_0 e^{-B}$,
 ```math

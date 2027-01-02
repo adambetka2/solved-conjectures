@@ -602,7 +602,7 @@ six points outside $A$, using $\infty$ and the unused axis at each
 factor. Each finite axis occurs in four finite pairs in different
 factors, so it is unused exactly once.
 
-Recall the [one-factorization property of $K_6$](https://linear.pugetsound.edu/eagts/section-19.html).
+Recall the [one-factorization property of $`K_6`$](https://linear.pugetsound.edu/eagts/section-19.html).
 Each factor occurs in two factorizations and any two distinct
 factorizations share exactly one factor. For a short proof, two
 edge-disjoint perfect matchings form a six-cycle. The complement
@@ -1000,7 +1000,7 @@ We use two properties of this representation.
 The diagonal of (1) gives $F_{ii}=1-[x_i=y_i]$. Both sign vectors
 are balanced, so $t$ is zero, two or four.
 
-**If $t=0$**, then $x=y$ and $N=I+D_x$, where $D_x$ swaps the
+**If $`t=0`$**, then $x=y$ and $N=I+D_x$, where $D_x$ swaps the
 two positions in each sign class. If the incidence at $A$ were
 $K$, then $S$ would reverse $x$ and have support disjoint from
 $D_x$. Equation (1) forces $F=S$ and $T=D_x$. This is impossible.
@@ -1008,14 +1008,14 @@ An $H$ at $B$ gives a four-cycle, while a $K$ reverses $y=x$.
 The same reasoning applies to either end of every edge, so there
 are no marks.
 
-**If $t=4$**, then $F=I$, $y=-x$ and $S+T=N$. Both permutations
+**If $`t=4`$**, then $F=I$, $y=-x$ and $S+T=N$. Both permutations
 interchange the two sign classes of $x$. In particular $x^tV=0$
 and $Wy=0$. A marked cell has an $H$ incidence on one of its
 two $L$ edges. At that incidence the null direction would have
 to be both the shared coordinate sign and the product of the
 two signs. These functions are orthogonal. Again there are no marks.
 
-**If $t=2$**, label the four positions $i,j,k,l$ by the respective
+**If $`t=2`$**, label the four positions $i,j,k,l$ by the respective
 values $(+,-),(-,+),(+,+),(-,-)$ of $(x,y)$. Balance forces each
 once. Then $F$ fixes $i,j$ and interchanges $k,l$. The row supports
 of $F+N-I$ in order are
@@ -1622,7 +1622,7 @@ For a rational plane passing these local tests one has
 ```
 Indeed at two $\pi_M$ is integral, so the lattice splits there and
 the entire 2-part belongs to $L_N$. At the other primes in $S$ except
-seven, $\pi_N$ is integral. **The missing condition is $q=1$.**
+seven, $\pi_N$ is integral. **The missing condition is $`q=1`$.**
 If it holds, $\pi_N$ is integral at every prime outside $S$, hence
 so is $P-\pi_N$. The two integral projections then recover the graph.
 Conversely a graph has $q=1$ by the determinant identities. Equivalently

@@ -2,7 +2,7 @@
 
 ## Target on 30 December 2026
 
-Keep the [locked statement](../../lean/Conway99/MathlibStatement.lean) and the [square space](square_correspondence.md) of dimension $m$ over $\mathbb Q$ for every graph with parameters $99,14,1,2$. The bounds of [the edge test](edge_rank.md) come from traces, and going much lower that way needs counts that are not controlled. Here the signs are removed by working modulo 2. The two inequalities of the next section are proved in Lean. **The description of surfaces below is partly on paper or numerical, and no lower bound for $r$ is known here.** The exact formula for $\dim M_2$ and the treatment of spheres in Lean are in [surface_cohomology.md](surface_cohomology.md).
+Keep the [locked statement](../../lean/Conway99/MathlibStatement.lean) and the [square space](square_correspondence.md) of dimension $m$ over $\mathbb Q$ for every graph with parameters $99,14,1,2$. The bounds of [the edge test](edge_rank.md) come from traces, and going much lower that way needs counts that are not controlled. Here the signs are removed by working modulo 2. The two inequalities of the next section are proved in Lean. **The description of surfaces below is partly on paper or numerical, and no lower bound for $`r`$ is known here.** The exact formula for $\dim M_2$ and the treatment of spheres in Lean are in [surface_cohomology.md](surface_cohomology.md).
 
 ## Reduction
 

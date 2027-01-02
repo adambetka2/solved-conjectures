@@ -285,7 +285,7 @@ $r(a)=r(a-Va/2)=0$. The difference of these two values is
 $3\mu|Va|^2/8$, so $Va=0$. At $t=-1$ we may take $y=a\pm u$ for
 any unit eigenvector $u$ in the image of $V$. Then
 $r(a+u)+r(a-u)-2r(a)=\mu$, a contradiction.
-[Consequently $[X,P]=0$](../lean/WeakMitter/LinearRadical.lean).
+[Consequently $`[X,P]=0`$](../lean/WeakMitter/LinearRadical.lean).
 
 Let $I$ be the solvable radical of $E$. We show $X\in I$ by proving
 that $X$ is in the kernel of the Killing form $\kappa$. Repeated
@@ -345,7 +345,7 @@ $(1+\tfrac58at^2(1-at^2)^2)/(1-at^2)^4\ge(1-at^2)^{-4}$.
 For $0\le a\le1$ one has [the bound](../lean/WeakMitter/RayBound.lean)
 $4a F(a)\le7/8$. Consequently
 $M\le 4K\sup_{Y\ge0}|b(y,0)|/R+7M/8$, impossible as $R$ increases.
-This proves $G=0$ and thus [the invariance of $W$](../lean/WeakMitter/Transverse.lean#L136).
+This proves $G=0$ and thus [the invariance of $`W`$](../lean/WeakMitter/Transverse.lean#L136).
 
 ## Generation
 
@@ -364,7 +364,7 @@ $[Z,L]\in\mathcal B$ form a Lie subalgebra containing $L$ and the
 observations. By [generation](../lean/WeakMitter/Generation.lean) it is
 all of $E$. In particular $H=[L,e]\in\mathcal B$. Since $e\in J$,
 this gives $2e=[H,e]\in I$. But the same relation puts $e$ in
-[every derived ideal of $I$](../lean/WeakMitter/Radical.lean), contradicting
+[every derived ideal of $`I`$](../lean/WeakMitter/Radical.lean), contradicting
 solvability and $e\ne0$.
 
 This [rules out](../lean/WeakMitter/Reduction.lean#L82) a nonlinear

@@ -20,7 +20,7 @@ For a self-adjoint positive semidefinite $K$ and any subspace $U$ on which $K$ i
 ```math
 \mathop{\mathrm{rank}}K=\dim U+\mathop{\mathrm{rank}}S.
 ```
-The theorems `schur_quad_bound`, `schur_cubic_bound` and `schur_quartic_bound` combine exact deflation with the degree-$2,3,4$ moment bounds on $S$.
+The theorems `schur_quad_bound`, `schur_cubic_bound` and `schur_quartic_bound` combine exact deflation with the degree-$`2,3,4`$ moment bounds on $S$.
 
 ## Normalized square operator and centered identities
 

@@ -17,7 +17,7 @@ Write $A(t)=t+\mathbf 1_{t\equiv2\pmod4}$. For any such graph, [`prism_profile`]
 | 715 | 819 |
 | 716 | 451 |
 
-For graphs the last two rows improve to **810 at $m=715$ and 450 at $m=716$** by [`upper_prisms` and `endpoint_prisms`](../lean/Conway99/EndpointRigidity.lean). Equivalently, $P\ge451$ implies $m\le715$ and $P\ge811$ implies $m\le714$. These [additional graph constraints](endpoint_rigidity.md) lie outside the [scalar system](#exact-scope-of-the-converse) whose projection is tabulated here.
+For graphs the last two rows improve to **810 at $`m=715`$ and 450 at $`m=716`$** by [`upper_prisms` and `endpoint_prisms`](../lean/Conway99/EndpointRigidity.lean). Equivalently, $P\ge451$ implies $m\le715$ and $P\ge811$ implies $m\le714$. These [additional graph constraints](endpoint_rigidity.md) lie outside the [scalar system](#exact-scope-of-the-converse) whose projection is tabulated here.
 
 For instance $B(340)=837$, $B(341)=840$ and $B(342)=B(343)=846$. The inequality beats 839 when $m\le340$ or $m\ge715$. The middle includes the entire proposed target $450\le m\le550$.
 

@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. For every graph with Mathlib parameters $99,14,1,2$ lower the ceiling on the dimension $m$ of the [square space](square_correspondence.md) from 723 to 550 without global traces or moments.
 
-**It was not reached. The proved interval is still $289\le m\le723$.** This note gives a method whose measured strength on the known graphs is enough for 550. The estimate it needs at 99 vertices is not proved.
+**It was not reached. The proved interval is still $`289\le m\le723`$.** This note gives a method whose measured strength on the known graphs is enough for 550. The estimate it needs at 99 vertices is not proved.
 
 ## The method
 

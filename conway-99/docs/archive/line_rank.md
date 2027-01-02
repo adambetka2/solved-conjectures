@@ -34,7 +34,7 @@ We have $B\mathbf1=0$ and $B^tB=I+A$ since a vertex is on seven triangles and an
 ```
 See [IncidencePlane](../../lean/Conway99/IncidencePlane.lean).
 
-Put $N=BEB^t$. Then $NB=BE(I-E+J)=0$ and $B^tN=0$. Now $M=N+J$ and $MB$ is a matrix of ones. Therefore $\mathop{\mathrm{im}} M=\mathop{\mathrm{im}} N + \langle\mathbf1\rangle$. This sum is direct since $B^t\mathbf1=\mathbf1$. This proves the identity. The lower bound follows from the [bound on the dimension of $K$](ternary_rank.md).
+Put $N=BEB^t$. Then $NB=BE(I-E+J)=0$ and $B^tN=0$. Now $M=N+J$ and $MB$ is a matrix of ones. Therefore $\mathop{\mathrm{im}} M=\mathop{\mathrm{im}} N + \langle\mathbf1\rangle$. This sum is direct since $B^t\mathbf1=\mathbf1$. This proves the identity. The lower bound follows from the [bound on the dimension of $`K`$](ternary_rank.md).
 
 Since the constants belong to $K$, the identity leaves the even ranks from 26 through 44. It gives no contradiction in that interval.
 

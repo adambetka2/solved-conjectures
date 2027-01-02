@@ -48,7 +48,7 @@ For charge zero, the rounding inequality and its sign reversal force coordinates
 
 For charge two the case $m=24$ would have 23 positive sites and one negative site $x$. It sees eight positives. Take a zero neighbor $y$. It sees five positives. Each positive sees as many positives as negatives. If any positive neighbor of $y$ saw $x$, it would also see another positive, which in turn must see $x$. The edge from $x$ to the first positive would have two common neighbors. Thus every positive at $y$ is isolated among positives. The external neighborhoods of $x$ and $y$ outside their triangle have a perfect matching across them. Eight plus five exceeds twelve, forcing a matched positive pair. This is the [matching argument](../../lean/Conway99/ZeroNeighbors.lean). With exactly two negative sites joined by an edge, no positive neighbor of its third point could see either endpoint. The third point cannot itself be positive, since it would need a positive neighbor that sees a negative. If it is zero, the same matching argument applies.
 
-For the general inequality put $U=N(x)\cap P$ and $R=P\setminus U$. Let $u=|U|=8+d$ and $q=|Q|=6-d$. Each vertex of $R$ sees two points of $U\cup Q$. The [count of ordered pairs in $Q$](../../lean/Conway99/NeighborPairs.lean), removing the common center $x$, gives
+For the general inequality put $U=N(x)\cap P$ and $R=P\setminus U$. Let $u=|U|=8+d$ and $q=|Q|=6-d$. Each vertex of $R$ sees two points of $U\cup Q$. The [count of ordered pairs in $`Q`$](../../lean/Conway99/NeighborPairs.lean), removing the common center $x$, gives
 ```math
 2|R|+e(Q,Q)\le q(q-1)+2(e(U,P)-e(U,U)).
 ```

@@ -49,7 +49,7 @@ $$
 \begin{pmatrix}2&a\\a&2\end{pmatrix}.
 $$
 
-It is positive semidefinite exactly in the tree band. Put $\theta_\lambda=\mathop{\mathrm{arcosh}}(\max(1,|a|/2))$. The larger nonbacktracking root modulus is $\beta_\lambda=q^{-1/2}e^{\theta_\lambda}$. The Davis project bounds the squared Frobenius norm of the length-$r$ nonbacktracking kernel minus its fibre average by $C_d(r+1)^2\sum_{\rm new}\beta_\lambda^{2r}$, counting multiplicities.
+It is positive semidefinite exactly in the tree band. Put $\theta_\lambda=\mathop{\mathrm{arcosh}}(\max(1,|a|/2))$. The larger nonbacktracking root modulus is $\beta_\lambda=q^{-1/2}e^{\theta_\lambda}$. The Davis project bounds the squared Frobenius norm of the length-$`r`$ nonbacktracking kernel minus its fibre average by $C_d(r+1)^2\sum_{\rm new}\beta_\lambda^{2r}$, counting multiplicities.
 
 This directly controls the entropy test. For one start write $p=p_{x,r}, w=w_{x,r}$ and $U$ for the upstairs uniform law. For $s>0$ split the logarithm at $w+sU$. Jensen and cancellation of $p-w$ in each fibre give
 

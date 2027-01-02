@@ -14,12 +14,12 @@ Let $\mathrm{TargetM}(n, m) = \bigoplus_{j=1}^m \mathrm{Sym}^{2j}(\mathbb{R}^n)^
 
 For a smooth map $f \colon \mathbb{R}^n \to \mathbb{R}^q$:
 
-1. **Fixed-coordinate $m$-th order metric operator $\Psi_m$**: for each $`j \in \{1, \dots, m\}`$ and symmetric $2j$-index $`t \in \mathrm{Sym}^{2j}(\{1, \dots, n\})`$,
+1. **Fixed-coordinate $`m`$-th order metric operator $`\Psi_m`$**: for each $`j \in \{1, \dots, m\}`$ and symmetric $2j$-index $`t \in \mathrm{Sym}^{2j}(\{1, \dots, n\})`$,
    ```math
    \Psi_m(f)(x)_{(j, t)} = \frac{1}{(2j)!} \sum_{\sigma \in S_{2j}} \left\langle \partial_{t_{\sigma(1)} \cdots t_{\sigma(j)}} f(x),\; \partial_{t_{\sigma(j+1)} \cdots t_{\sigma(2j)}} f(x) \right\rangle.
    ```
    Its linearization $D\Psi_m(f)[u]$ (`linPsiM`) is the corresponding bilinear symmetrized sum.
-2. **Osculating freeness and intrinsic orthogonal-quotient operator $\Omega_m$**: for $k \ge 0$, let $`\mathrm{Osc}_k f(x) = \mathrm{span}\{\partial^\alpha f(x) : 1 \le |\alpha| \le k\} \subseteq \mathbb{R}^q`$, and let $P_k(x) \colon \mathbb{R}^q \to \mathrm{Osc}_k f(x)$ be the orthogonal projection (with $P_0 = 0$). A map $f$ is **$k$-free** at $x$ (`OsculatingFree k f x`) if the partial derivative vectors $`\{\partial^\alpha f(x) : 1 \le |\alpha| \le k\}`$ are linearly independent over $\mathbb{R}$. Set
+2. **Osculating freeness and intrinsic orthogonal-quotient operator $`\Omega_m`$**: for $k \ge 0$, let $`\mathrm{Osc}_k f(x) = \mathrm{span}\{\partial^\alpha f(x) : 1 \le |\alpha| \le k\} \subseteq \mathbb{R}^q`$, and let $P_k(x) \colon \mathbb{R}^q \to \mathrm{Osc}_k f(x)$ be the orthogonal projection (with $P_0 = 0$). A map $f$ is **$`k`$-free** at $x$ (`OsculatingFree k f x`) if the partial derivative vectors $`\{\partial^\alpha f(x) : 1 \le |\alpha| \le k\}`$ are linearly independent over $\mathbb{R}$. Set
    ```math
    \Omega_m(f)(x)_{(j, t)} = \frac{1}{(2j)!} \sum_{\sigma \in S_{2j}} \left\langle (I - P_{j-1}(x))\partial_{t_{\sigma(1)} \cdots t_{\sigma(j)}} f(x),\; (I - P_{j-1}(x))\partial_{t_{\sigma(j+1)} \cdots t_{\sigma(2j)}} f(x) \right\rangle.
    ```
@@ -29,25 +29,25 @@ An operator $\Phi \colon C^\infty(\mathbb{R}^n, \mathbb{R}^q) \to C^\infty(\math
 
 ## Lean statements
 
-1. **Exact quadraticity of $\Psi_m$** — [`HigherMetrics.psiM_exact_quadratic`](lean/HigherMetrics/Quadratic.lean#L134) (`TargetPsiMQuadratic`).
+1. **Exact quadraticity of $`\Psi_m`$** — [`HigherMetrics.psiM_exact_quadratic`](lean/HigherMetrics/Quadratic.lean#L134) (`TargetPsiMQuadratic`).
    For all $n, q, m \in \mathbb{N}$ and all smooth $f, u \colon \mathbb{R}^n \to \mathbb{R}^q$,
    ```math
    \Psi_m(f + u) = \Psi_m(f) + D\Psi_m(f)[u] + \Psi_m(u).
    ```
 
-2. **Sharp lower bound for $D\Psi_m$** — [`HigherMetrics.psiM_no_right_inverse_le_threshold`](lean/HigherMetrics/LowerBound.lean#L193) (`TargetPsiMLowerBound`).
+2. **Sharp lower bound for $`D\Psi_m`$** — [`HigherMetrics.psiM_no_right_inverse_le_threshold`](lean/HigherMetrics/LowerBound.lean#L193) (`TargetPsiMLowerBound`).
    For all $n \ge 1$, $m \ge 1$, $q \le Q(n, m)$, every nonempty open chart $O \subseteq \mathbb{R}^n$ with basepoint $p \in O$, and every smooth map $X \colon O \to \mathbb{R}^q$, the linearization $D\Psi_m(X)$ has no linear differential right inverse $R$ with smooth coefficients on $O$.
 
-3. **Sharp lower bound for $D\Omega_m$** — [`HigherMetrics.omegaM_no_right_inverse_le_threshold`](lean/HigherMetrics/QuotientTransfer.lean#L201) (`TargetOmegaMLowerBound`).
+3. **Sharp lower bound for $`D\Omega_m`$** — [`HigherMetrics.omegaM_no_right_inverse_le_threshold`](lean/HigherMetrics/QuotientTransfer.lean#L201) (`TargetOmegaMLowerBound`).
    For all $n \ge 1$, $m \ge 1$, $q \le Q(n, m)$, every nonempty open chart $O \subseteq \mathbb{R}^n$ with basepoint $p \in O$, and every smooth map $X \colon O \to \mathbb{R}^q$ that is $(m - 1)$-free at every point of $O$, the Gateaux linearization $D\Omega_m(X)$ has no linear differential right inverse $R$ with smooth coefficients on $O$. In particular, for $m = 2$ this resolves the $\Omega_2$ right-inverse lower bound noted as open in [gromov-higher-order-pde](../gromov-higher-order-pde/PROOF.md).
 
-4. **All-points openness and universal differential right inverse for $\Psi_m$** — [`HigherMetrics.psiM_all_points_openness`](lean/HigherMetrics/AllPoints.lean#L301) (`TargetPsiMAllPointsOpen`).
+4. **All-points openness and universal differential right inverse for $`\Psi_m`$** — [`HigherMetrics.psiM_all_points_openness`](lean/HigherMetrics/AllPoints.lean#L301) (`TargetPsiMAllPointsOpen`).
    For all $n \ge 1$, $m \ge 1$, and $q > Q(n, m)$, there exist a finite jet order $d$, a single smooth differential right inverse $M$ (`DiffRule`) on an open jet domain $M.\mathrm{domain}$, and a strong-generic set $\mathcal{U} \subset C^\infty(\mathbb{R}^n, \mathbb{R}^q)$ such that every $X \in \mathcal{U}$ is $m$-free at every point of $\mathbb{R}^n$, satisfies $j^d X(x) \in M.\mathrm{domain}$ for all $x \in \mathbb{R}^n$, obeys $D\Psi_m(X)[M(j^d X, j^d h)] = h$ for every smooth $h \colon \mathbb{R}^n \to \mathrm{TargetM}(n, m)$, and has $\Psi_m$ uniformly compactly open at $X$ for all compact $K \subset \mathop{\mathrm{int}} L \subset \mathbb{R}^n$.
 
-5. **All-points openness for intrinsic quotient forms $\Omega_m$** — [`HigherMetrics.omegaM_all_points_openness`](lean/HigherMetrics/QuotientTransfer.lean#L899) (`TargetOmegaMAllPointsOpen`).
+5. **All-points openness for intrinsic quotient forms $`\Omega_m`$** — [`HigherMetrics.omegaM_all_points_openness`](lean/HigherMetrics/QuotientTransfer.lean#L899) (`TargetOmegaMAllPointsOpen`).
    For all $n \ge 1$, $m \ge 1$, and $q > Q(n, m)$, there exists a strong-generic set $\mathcal{U} \subset C^\infty(\mathbb{R}^n, \mathbb{R}^q)$ of everywhere $m$-free maps such that $\Omega_m$ is uniformly compactly open at every $X \in \mathcal{U}$ for all compact $K \subset \mathop{\mathrm{int}} L \subset \mathbb{R}^n$.
 
-6. **Periodic openness for $\Psi_m$ and $\Omega_m$ on the flat torus $T^n$** — [`HigherMetrics.higher_periodic_openness`](lean/HigherMetrics/Periodic.lean#L293) (`TargetPeriodicOpen`).
+6. **Periodic openness for $`\Psi_m`$ and $`\Omega_m`$ on the flat torus $`T^n`$** — [`HigherMetrics.higher_periodic_openness`](lean/HigherMetrics/Periodic.lean#L293) (`TargetPeriodicOpen`).
    For all $n \ge 1$, $m \ge 1$, and $q > Q(n, m)$, there exists a set $`\mathcal{U}_{\mathrm{per}}`$ of periodic maps $\mathbb{R}^n \to \mathbb{R}^q$, open and dense among periodic maps in the $C^\infty$ topology, such that every $`Y \in \mathcal{U}_{\mathrm{per}}`$ is everywhere $m$-free and both $\Psi_m$ and $\Omega_m$ are locally open on periodic maps and periodic target fields near $Y$: for every $k \in \mathbb{N}$ and $r > 0$ there exist $s \in \mathbb{N}$ and $\varepsilon > 0$ such that whenever $X$ and $e$ are periodic with $`\|X - Y\|_{C^s} \le \varepsilon`$ and $`\|e\|_{C^s} \le \varepsilon`$, there exists a periodic $u$ with $`\|u\|_{C^k} \le r`$ solving $\Psi_m(X + u) = \Psi_m(X) + e$ (and similarly for $\Omega_m$).
 
 ## Scope and what is not proved

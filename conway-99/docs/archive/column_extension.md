@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. For every graph with Mathlib parameters $99,14,1,2$ let $m$ be the dimension of the [square space](square_correspondence.md) $M$. Its elements are the symmetric rational matrices $X$ that vanish on the diagonal and on edges, take opposite values on the two diagonals of every square, and satisfy $AX+XA+X=0$. The request was a lower bound by a method unrelated to traces, able to reach about 500.
 
-**No unconditional improvement of $m\ge289$ is proved here.** The note gives a method whose exact capacity is known. Six columns can certify at most 468 and seven can certify 539. It also states what remains to be shown and why this is hard.
+**No unconditional improvement of $`m\ge289`$ is proved here.** The note gives a method whose exact capacity is known. Six columns can certify at most 468 and seven can certify 539. It also states what remains to be shown and why this is hard.
 
 ## The method
 

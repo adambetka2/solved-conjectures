@@ -42,7 +42,7 @@ Set $R^2=\sqrt{\kappa/(\kappa+Jk)}$. The real and imaginary parts contribute add
 
 ## Round SU(2) normalization
 
-With the three unit quaternion rotations, the [degree-$p$ packet](../electric-packets/PROOF.md) gives
+With the three unit quaternion rotations, the [degree-$`p`$ packet](../electric-packets/PROOF.md) gives
 ```math
 E_0-E_F\le \kappa\frac{3p^2}{4p+1}+Jk\frac{3}{2p+3}.
 ```

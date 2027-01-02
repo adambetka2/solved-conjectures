@@ -32,7 +32,7 @@ It remains to show that changes preserving $b$ induce every change of $r$ in $\k
 ```
 We show $t\in\mathop{\mathrm{im}} N^t$. Each $i$ has at least eight neighbors in $O$, since its neighbors in $U$ number at most $\sum_{a\in W}|N(i)\cap N(a)|=6-|S_i|$. Each shared site has an outer neighbor seeing no other shared site. Any two shared sites have a label in common and so share at most one outer neighbor, with at most five competitors. At such a neighbor each label also occurs privately. Thus it suffices to show $t$ constant on each $P_a$.
 
-Join two sites in $N(a)$ when they share an outer neighbor, giving the [graph $J_a$](triple_support.md#geometry) of minimum degree eight. The function $t$ is constant on components of $J_a[P_a]$. For $n=|P_a|$ the minimum degree there is at least $n-6$. Disconnection requires $n=10$ and two cliques of five. Every private site must then be joined in $J_a$ to all four shared sites at $a$. Its mate in the matching on $N(a)$ lies in the opposite clique since mates already have a unique common neighbor.
+Join two sites in $N(a)$ when they share an outer neighbor, giving the [graph $`J_a`$](triple_support.md#geometry) of minimum degree eight. The function $t$ is constant on components of $J_a[P_a]$. For $n=|P_a|$ the minimum degree there is at least $n-6$. Disconnection requires $n=10$ and two cliques of five. Every private site must then be joined in $J_a$ to all four shared sites at $a$. Its mate in the matching on $N(a)$ lies in the opposite clique since mates already have a unique common neighbor.
 
 Suppose the two cliques have different values. Take a shared site $j$ at $a,b$. Its ten outer neighbors pairing it to the ten private sites at $a$ exhaust all its outer neighbors, since it sees two labels and their two distinct mates. At each of the ten vertices let $i$ be the private site at $a$, and $i'$ the second supplier at $b$ besides $j$. These $i'$ are distinct since they already share $b$ with $j$. At least eight are private since the other $ab$ site cannot occur and at most two sites have labels $bc$. For these eight or more we have $t_j=t_i+t_{i'}$. Both values of $t_i$ occur. Thus $b$ also splits with distinct values, and using $ac$ shows the same for $c$.
 
@@ -321,17 +321,17 @@ In particular the bounds on $b_W$ concern the final sign check only. No independ
 
 Here are separate ways to express the two costs without an edge correction unknown. Keep the same pair $x,y$ and the two choices $c,u$ in the [original count](triple_columns.md#choosing-the-columns).
 
-**Extension at $u$.** Take centered symmetric matrices $D$ commuting with $A$ and having equal values on opposite diagonals of every square avoiding $`W=\{x,y,u\}`$. No edge or diagonal zeros are required. On the 82 available sites $z$ of the third column, write $i,j$ for the common neighbors of $u,z$ and put
+**Extension at $`u`$.** Take centered symmetric matrices $D$ commuting with $A$ and having equal values on opposite diagonals of every square avoiding $`W=\{x,y,u\}`$. No edge or diagonal zeros are required. On the 82 available sites $z$ of the third column, write $i,j$ for the common neighbors of $u,z$ and put
 ```math
  \omega_D(z)=D_{uz}-D_{ij}.
 ```
-Restrict these vectors to functionals on $B_u$ by quotienting out the three vectors $\mathbf1,1_{N(x)},1_{N(y)}$ on those sites. The dimension of their span in that quotient is **exactly $d_u$**.
+Restrict these vectors to functionals on $B_u$ by quotienting out the three vectors $\mathbf1,1_{N(x)},1_{N(y)}$ on those sites. The dimension of their span in that quotient is **exactly $`d_u`$**.
 
 Indeed $\langle D,X\rangle=0$ on $M$ by the two eigenblocks. For $X$ vanishing on columns $x,y$, the only possible contributions are twice the pairing of $\omega_D$ with column $u$. Conversely, extend any functional on $B_u$ annihilating the attainable third columns to a symmetric matrix supported on column and row $u$. On $M$ it factors through the first two columns since it annihilates their joint kernel. Subtract a representative on those two columns to annihilate all of $M$. The first two columns use no squares through the 82 available pairs, since $x,y$ are nonadjacent to $u$ and neither equals the available site.
 
 The orthogonal complement of $M$ is the sum of the orthogonal complements of the signed square space and of the mixed space. The former term has equal entries on the diagonals of every square. The latter is $L(H)$ for a symmetric $H$, by self-adjointness. Replace $H$ by $H-\mathop{\mathrm{diag}}(H\mathbf1)$. This changes $L(H)$ only on the diagonal and edges. The new $H$ is centered, so $D=L(H)$ is centered and commutes with $A$ by $[A,L(H)]=[A^2+A,H]=0$. It has precisely the desired square differences up to the factor of two from symmetric entries. This proves equality.
 
-**Uniqueness at $c$.** Use the system on $S$ with $`W=\{x,y,c\}`$. In $T_W$ take the kernel of the last sign test and read the columns of the recovered $X$ modulo $\rho R$. Let $j_c$ be the nullity of that reading on this kernel. Let $a_c$ be the dimension of all rotations vanishing at $W$ minus $e_c$. Then
+**Uniqueness at $`c`$.** Use the system on $S$ with $`W=\{x,y,c\}`$. In $T_W$ take the kernel of the last sign test and read the columns of the recovered $X$ modulo $\rho R$. Let $j_c$ be the nullity of that reading on this kernel. Let $a_c$ be the dimension of all rotations vanishing at $W$ minus $e_c$. Then
 ```math
  h_c=j_c+a_c .
 ```

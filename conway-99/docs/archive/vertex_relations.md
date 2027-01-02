@@ -61,7 +61,7 @@ The same computation for the Gewirtz graph, with parameters $56,10,0,2$ and $L(X
 | Rank | 131 to 132 | 210 to 213 | 282 to 284 | 347 to 352 | 376 to 379 | 405 | 405 |
 | Relations beyond commutators | 0 | 0 | 0 | 0 | 0 | 24 to 28 | 92 to 100 |
 
-Only the commutators occur until the total rank is reached. So random vertices give independent equations whatever the value of $m$ is, and the agreement in the first table says nothing about the total rank for 99 vertices. The formula for $g(R)$ with $\rho=27$ is a restatement of the problem and **not a sign that $m\le436$ holds**.
+Only the commutators occur until the total rank is reached. So random vertices give independent equations whatever the value of $m$ is, and the agreement in the first table says nothing about the total rank for 99 vertices. The formula for $g(R)$ with $\rho=27$ is a restatement of the problem and **not a sign that $`m\le436`$ holds**.
 
 ## Obstacle
 

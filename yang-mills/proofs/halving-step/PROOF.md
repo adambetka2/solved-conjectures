@@ -59,9 +59,9 @@ The slope bound is **not proved** at every $c>3/5$. It allows any constant $M$ a
 
 **Computed** ([code](../../experiments/halving_step.py), [simulation](../../experiments/thermal_defect.c)). None of this is a proof.
 
-- **Large β, fixed $t$.** Outside the constant modes, doubling $t$ lowers the defect at every size computed. Relative to the step from 16 to 32 the change is −22.7, −19.3, −10.6, −3.3, −1.4 and −0.3 for $t=2,3,4,6,8,12$. The constant modes were not computed.
-- **Simulation, $t=2$ to $4$.** The inequality holds for δ up to about 0.38 at β = 2.4, where it is tightest, and for larger δ elsewhere between 1.8 and 3.
-- **Simulation, $t=3$ to $6$.** For β from 2.5 to 2.8 the inequality holds for δ up to 0.29 or more, with an error of about 0.05. At β = 2.4 and below the errors are as large as the defect for $t=6$, so nothing can be said there.
+- **Large β, fixed $`t`$.** Outside the constant modes, doubling $t$ lowers the defect at every size computed. Relative to the step from 16 to 32 the change is −22.7, −19.3, −10.6, −3.3, −1.4 and −0.3 for $t=2,3,4,6,8,12$. The constant modes were not computed.
+- **Simulation, $`t=2`$ to $`4`$.** The inequality holds for δ up to about 0.38 at β = 2.4, where it is tightest, and for larger δ elsewhere between 1.8 and 3.
+- **Simulation, $`t=3`$ to $`6`$.** For β from 2.5 to 2.8 the inequality holds for δ up to 0.29 or more, with an error of about 0.05. At β = 2.4 and below the errors are as large as the defect for $t=6$, so nothing can be said there.
 - **Critical couplings.** The coupling at which the defect rises is close to the deconfinement coupling for $t$ time slices. The published values 1.880, 2.177, 2.298 and 2.426 for $t=2,3,4,6$ ([hep-lat/9407019](https://arxiv.org/pdf/hep-lat/9407019)) and 2.5115 for $t=8$ ([hep-lat/9501036](https://arxiv.org/pdf/hep-lat/9501036)) move by 0.42, 0.25 and 0.21 when $t$ doubles. So δ cannot be much larger than 0.2.
 
 **Not tested.** Steps from $t\ge4$, and small defects, which are the ones that matter for the bound $1/1000$. The simulation sees only defects larger than its errors of 2 to 6, and it takes the defect as 0 at the lowest β shown (1.8 for $t=4$, 2.1 for $t=6$).

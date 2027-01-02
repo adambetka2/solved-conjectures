@@ -157,7 +157,7 @@ isomorphism.
 
 ### An infinite family and a comparison with the same parameters
 
-Every [lattice graph $H(2,q)$](https://aeb.win.tue.nl/drg/graphs/Hamming.html)
+Every [lattice graph $`H(2,q)`$](https://aeb.win.tue.nl/drg/graphs/Hamming.html)
 with $q\ge4$ satisfies both conditions. Its vertices are the cells of
 a $q\times q$ array, adjacent in a common row or column. The opposite
 corners of a rectangle determine the other two corners uniquely.
@@ -521,7 +521,7 @@ a nonzero signed $X$. Since $K_cDZ=2[J,Z]=0$ and $c=1$ in the field,
 the preceding calculation gives (2). Finally (2) implies (1) directly.
 
 For example, the unresolved parameters
-[$(1176,50,4,2)$](https://aeb.win.tue.nl/graphs/srg/srgtab1151-1200.html)
+[$`(1176,50,4,2)`$](https://aeb.win.tue.nl/graphs/srg/srgtab1151-1200.html)
 pass (3). A diamond-free realization would also pass the Jaeger
 separation test above with eigenvalue $-6$ of multiplicity 675.
 This is conditional on existence and absence of diamonds.
@@ -641,7 +641,7 @@ For two disjoint supports the difference of their vertices has four
 nonzero coordinates before reduction modulo the code. Adjacency is
 equivalent to this difference being congruent to a signed unit vector
 on a fifth coordinate. The weight-five supports form the
-[Witt design $S(4,5,11)$](https://aeb.win.tue.nl/2WF02/Witt.pdf#page=2).
+[Witt design $`S(4,5,11)`$](https://aeb.win.tue.nl/2WF02/Witt.pdf#page=2).
 The four coordinates determine the fifth. The codeword on this support
 is unique up to sign, since one can cancel a coordinate of any two
 nonproportional words and violate minimum distance. Thus exactly two

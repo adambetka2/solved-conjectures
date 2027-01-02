@@ -8,7 +8,7 @@ m\le723 .
 ```
 With the lower bound [`square_lower_nine`](../../lean/Conway99/EdgeNine.lean), [`gap_bounds`](../../lean/Conway99/RunTotal.lean) gives $289\le m\le723$ and $58\le\dim P(c)\le492$ for the primitive space at every vertex. Since $p+298=m+k$ and $k\le9$, the [period space](balanced_periods.md) has dimension $p\le434$ by [`period_ceiling`](../../lean/Conway99/RunTotal.lean). The [previous bound](edge_rank.md) was 741.
 
-**The interval is compatible with existence.** By [the value of $m$](square_value.md) a contradiction from this dimension needs $m\le286$.
+**The interval is compatible with existence.** By [the value of $`m`$](square_value.md) a contradiction from this dimension needs $m\le286$.
 
 | Bound | Theorem | What was added |
 | ---: | --- | --- |

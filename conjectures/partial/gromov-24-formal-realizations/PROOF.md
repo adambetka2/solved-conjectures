@@ -31,7 +31,7 @@ solves $A(x)u(x)=\sigma(x)$. It depends continuously on $x$. (`coeff`, `gram`, `
 
 **Step 4. Fixed frame.** There are $S_p$ vectors whose $p$-th powers form a basis of the $p$-forms. Taking them as constant $V_i$ and the empty gluing relation gives part 1. (`frame_exists`, `trivial`)
 
-**Step 5. Spanning potentials on $M$.** By [differential Waring on manifolds](../gromov-13-differential-waring/) there are $S_p+n$ smooth functions $z_i$ such that at every point the forms $(dz_i)^p$ span all $p$-forms on the tangent space. (`Waring.spanning`)
+**Step 5. Spanning potentials on $`M`$.** By [differential Waring on manifolds](../gromov-13-differential-waring/) there are $S_p+n$ smooth functions $z_i$ such that at every point the forms $(dz_i)^p$ span all $p$-forms on the tangent space. (`Waring.spanning`)
 
 **Step 6. Continuous coefficients.** Near each point write $`g=\sum_j a_j\,db_{j1}\cdots db_{jp}`$. Extend the $b_{jk}$ smoothly from a closed neighbourhood and write each smooth monomial $db_{j1}\cdots db_{jp}$ as $\sum_i c_{ji}(dz_i)^p$ with smooth $c_{ji}$. Then $u_i=\sum_j a_jc_{ji}$ is a continuous local solution of $\sum_iu_i(dz_i)^p=g$. At each point the solutions form an affine, hence convex, set. A continuous partition of unity glues the local solutions into a global continuous $u$. No derivative of the coefficients $a_j$ is used. (`select_coeff`)
 

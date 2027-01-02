@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. Let $G$ be a graph with Mathlib parameters $99,14,1,2$ and adjacency matrix $A$, so $A^2+A=12I+2J$. The [spectral target](spectral_relations.md) is $m\ge350$ for the dimension $m$ of the square space. The task here was to state it as a problem in geometry, with tensors, and to look for new input there.
 
-**The translation is proved in Lean. It gives equivalent statements and no better bound than $m\ge289$.**
+**The translation is proved in Lean. It gives equivalent statements and no better bound than $`m\ge289`$.**
 
 ## The points
 

@@ -142,7 +142,7 @@ the vertical coordinate to one. Thus it vanishes in zero, three or
 four directions. Hence $s=0$, and the line is horizontal, say $y=t$.
 
 The leading coefficient then gives $g=b(1-(y-t)^6)$. For $r=4,5$
-the degree-$r$ part of $g-b f(y)$ is a nonzero scalar multiple of
+the degree-$`r`$ part of $g-b f(y)$ is a nonzero scalar multiple of
 ```math
  \sum_{m=0}^3 (y-mx)^r \sum_p h_p(p_y-mp_x)^{6-r},
 ```

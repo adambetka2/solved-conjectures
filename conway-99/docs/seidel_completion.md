@@ -44,7 +44,7 @@ Use the ordinary integer signs for the rest of the argument. Put
 $T=I+2A-J$ on lifting, so $A$ is hollow, symmetric and binary.
 
 The additional distance condition needed for the converse is only
-that **no two columns of $T$ differ in exactly twelve positions**.
+that **no two columns of $`T`$ differ in exactly twelve positions**.
 This follows in the forward direction from distance at least 14.
 It is a condition on the interpolated columns, with no minimization
 over linear combinations.

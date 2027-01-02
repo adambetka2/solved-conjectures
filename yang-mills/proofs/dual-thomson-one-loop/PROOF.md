@@ -32,7 +32,7 @@ Nothing here identifies $\lambda,Q,T,w_0$ with a specific lattice model, and no 
 
 **Step 2. Cubic flux.** The gradient flux $T_{abc}/(\lambda_a+\lambda_b+\lambda_c)$ and the Euler flux $T_{abc}/(3\lambda_a)$ both satisfy the cubic cancellation, and any cancelling $G$ annihilates the cubic potential: $`\sum_a\lambda_au_a\,\tfrac12\sum_{b,c}G_{abc}u_bu_c=\tfrac16\sum T_{abc}u_au_bu_c`$. Setting $c=b$ in the cancellation and using the symmetry of $G$ gives, term by term, $w_{0,a}G_{abb}/\lambda_b+2(w_{0,a}/\lambda_a)G_{bab}=(w_{0,a}/\lambda_a)(T_{abb}/\lambda_b)$. Summing proves item 2. For the Euler flux the split is $\tfrac13+\tfrac23$; for the gradient flux it is $\lambda_a/(\lambda_a+2\lambda_b)+2\lambda_b/(\lambda_a+2\lambda_b)$. Adding Step 1 shows that the total one-loop shift is minimized exactly at $M^{\rm S}$. (`grad_cubic_annihilation`, `euler_cubic_annihilation`, `cubic_annihilation_poly`, `universal_w2_invariance`, `w2_grad_eq_euler`, `w2_euler_split_ratios`, `w2_grad_split_ratios`, `dual_thomson_1loop_min_energy_shift`)
 
-**Step 3. Order $\beta^{-3/2}$.** Expanding the square and using $\gamma\ge\gamma_0\beta$ gives
+**Step 3. Order $`\beta^{-3/2}`$.** Expanding the square and using $\gamma\ge\gamma_0\beta$ gives
 ```math
 \theta\le 4+\frac{c_1}{\beta}+\frac{K}{\beta^{3/2}},\qquad K=C_2+2\sqrt{4+\max(c_1,0)+C_2}\,\sqrt{C_r/\gamma_0}+C_r/\gamma_0 .
 ```

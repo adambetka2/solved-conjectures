@@ -20,7 +20,7 @@ In particular $H_{\zeta_i}=D_i$. [uniform_axes](../lean/Gromov/CurvedNonlinear/T
 ```math
  c\zeta_j^e\in B_i+P[\zeta],\qquad B_i=(D_i^{k_a}M_a:a\in S).
 ```
-A separating prime would contradict escape. An ultrafilter argument makes the choice uniform. [uniform_degree](../lean/Gromov/CurvedNonlinear/Tools/AxisDegree.lean) projects to degree $D>b$ for a uniform $b$. For each $i,P,D$ there is a common $c\notin P$ such that each $c\zeta^m$ of degree $D$ is the degree-$D$ component of some element of $B_i$. The adjugate argument lifts this component before specialization. Other components are unrestricted.
+A separating prime would contradict escape. An ultrafilter argument makes the choice uniform. [uniform_degree](../lean/Gromov/CurvedNonlinear/Tools/AxisDegree.lean) projects to degree $D>b$ for a uniform $b$. For each $i,P,D$ there is a common $c\notin P$ such that each $c\zeta^m$ of degree $D$ is the degree-$`D`$ component of some element of $B_i$. The adjugate argument lifts this component before specialization. Other components are unrestricted.
 
 ## The multivariate rank formula
 
@@ -37,7 +37,7 @@ where $p$ acts coefficientwise. Put $U_D=W(L)$ and let $V_i=W(B_i^+A^s)$ where $
 ```
 Indeed, the order-zero terms of $B_i$ multiply every coordinate vector into $L$. Splitting off those terms in the degree projection supplies every basis vector after specialization. The definition of $C_i$ counts only directions contributed by the positive derivatives. In particular its value is independent of the axis once the degree estimate applies.
 
-[common_degree](../lean/Gromov/CurvedNonlinear/Tools/GeometricBound.lean) constructs, for every sufficiently large $D$ depending on $p$, one finite family $E$ of actual adjacent pairs, homogeneous in leading degree $D$. It spans the specialized degree-$D$ leading equations. Its Taylor rows generate locally along every nonzero line over every extension. To see the simultaneous coverage, raise each generator of degree $w$ to degree $D$ by including its multiples by $\zeta_j^{D-w}$ for all $j$. At least one of these factors is invertible along each line. The family is chosen before $i,T$.
+[common_degree](../lean/Gromov/CurvedNonlinear/Tools/GeometricBound.lean) constructs, for every sufficiently large $D$ depending on $p$, one finite family $E$ of actual adjacent pairs, homogeneous in leading degree $D$. It spans the specialized degree-$`D`$ leading equations. Its Taylor rows generate locally along every nonzero line over every extension. To see the simultaneous coverage, raise each generator of degree $w$ to degree $D$ by including its multiples by $\zeta_j^{D-w}$ for all $j$. At least one of these factors is invertible along each line. The family is chosen before $i,T$.
 
 [geometric_bound](../lean/Gromov/CurvedNonlinear/Tools/GeometricBound.lean) bounds the generic minus specialized shifted rank $\Delta_p(E,T)$ by $C_i(D,T)$. [sharp_loss](../lean/Gromov/CurvedNonlinear/Tools/SharpLoss.lean) makes the family complete over the fraction field of $R$ as well. A [nonzero multiplier](../lean/Gromov/CurvedNonlinear/Tools/ConnectionVariation.lean) fills the generic coefficient space. For this choice,
 ```math

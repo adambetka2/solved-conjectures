@@ -70,7 +70,7 @@ Identify $f$ with the set $S$ where $f=1$.
 
 *Proof of the first point.* Let $F$ be the diagonal matrix of $f$, $N_{ij}=f_i+f_j$ and $r=Af$. As a matrix $\varphi_f=AFA+N+\mathop{\mathrm{diag}}(r)$. Since $\varphi_f=\delta g$ and $A^2=A$ modulo 2, the operator $D(X)=AX+XA$ kills it. Here $D(AFA)=0$ and $D(N)_{ij}=r_i+r_j$, while $D(\mathop{\mathrm{diag}}r)$ vanishes off the edges. So $r_i=r_j$ for nonadjacent $i,j$. Two adjacent vertices have a common nonneighbour, so $r$ is constant. Then $r=Af=A^2f=Ar=14r=0$. $\square$
 
-The even sets form a space of dimension $45$, and $44$ after removing constants. The surfaces $z_{uv}$ of [surface moves](surface_moves.md) give only the conditions of the first point. **To prove $k=0$, and so $m\ge298$, it is enough to show $h^1=0$ and to find closed surfaces whose vertex parities add $44$ independent conditions.** Each prism supplies at most one. These surfaces are finite objects and no spectral estimate is involved.
+The even sets form a space of dimension $45$, and $44$ after removing constants. The surfaces $z_{uv}$ of [surface moves](surface_moves.md) give only the conditions of the first point. **To prove $`k=0`$, and so $`m\ge298`$, it is enough to show $`h^1=0`$ and to find closed surfaces whose vertex parities add $`44`$ independent conditions.** Each prism supplies at most one. These surfaces are finite objects and no spectral estimate is involved.
 
 ## Test on known graphs
 

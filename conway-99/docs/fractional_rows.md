@@ -301,7 +301,7 @@ are half integers. Otherwise its entries off $B$ are nonintegral.
 For a row of $D$ write $a$ for its size, $l$ for its number of contacts
 with $B$, $r,s$ for its sums against $u,w$, and $k=(r+2s)/5$.
 
-**Case $T=0$.** We have
+**Case $`T=0`$.** We have
 ```math
  a(a-2)\ge 3[l=1]+5k-2[\text{both positive doubles selected}] .
 ```
@@ -315,7 +315,7 @@ three by (3). Hence (1) gives
 The sum is at least three by (5), using seven positive and two negative
 units, and two doubles of each sign. This is impossible.
 
-**Case $T=2$.** Since $r+2s=5k$,
+**Case $`T=2`$.** Since $r+2s=5k$,
 ```math
  r^2+s^2\ge 5[l=1]+5k.
 ```
@@ -329,7 +329,7 @@ But $d^t x=\mathbf1^t(Gu+2Gw)-5/2$, so
 $`d^t x-\|Gu\|^2-\|Gw\|^2\le65/4-5/2=55/4`$.
 This contradicts $\sigma_B\ge23$.
 
-**Case $T=4$.** All doubles are positive. Since $Dy$ is divisible
+**Case $`T=4`$.** All doubles are positive. Since $Dy$ is divisible
 by five and is odd at each singleton contact with $B$,
 $`25\sigma_B\le\|Dy\|^2\le690`$ by (6). Thus $1\le t\le5$.
 No pair row meets $B$, and a triple cannot lie entirely inside $B$.

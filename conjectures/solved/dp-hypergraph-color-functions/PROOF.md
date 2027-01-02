@@ -55,7 +55,7 @@ Z=\sum_{k\lt L}\binom Lk(-1)^k m^{(L-k)(r-1)}+(-1)^L\mathop{\mathrm{fix}}(h_\sig
 
 **Step 5. Edge expansion.** Each private vertex is free unless its hyperedge is forbidden, which contributes a factor $m^{r-2}$ for every edge outside $A$; on an edge in $A$, the colours of all vertices are fixed by the colour at one end. The induced graph cover is $\tilde\sigma_{uv}=\sigma_{e,v}^{-1}\sigma_{e,u}$, and a graph cover lifts by putting the identity at private vertices. (`inducedExpansionCover`, `liftExpansionCover`, `edgeExpansion_exact_identity`, `hDpMin_edgeExpansion_eq`)
 
-**Step 6. Non-polynomiality for $r\ge3$.** Apply Step 5 to $G_{20}$. A subset $A$ contributes $m^{(r-2)(64-|A|)+c(A)}$ at most, where $c(A)$ is the number of components. Put
+**Step 6. Non-polynomiality for $`r\ge3`$.** Apply Step 5 to $G_{20}$. A subset $A$ contributes $m^{(r-2)(64-|A|)+c(A)}$ at most, where $c(A)$ is the number of components. Put
 ```math
 E_3=64(r-2)+20-3(r-1),\qquad E_4=64(r-2)+20-4(r-1),
 ```

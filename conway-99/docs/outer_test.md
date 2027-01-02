@@ -1,6 +1,6 @@
 # The 39-vertex test
 
-[OuterTest.lean](../lean/Conway99/OuterTest.lean) proves the nullity estimate in [O2–O3](derivations/fringe_equations.md#testing-the-equations-on-39-vertices). It applies over $\mathbb Q$ to every [graph in the question](../lean/Conway99/MathlibStatement.lean), every triangle and every qualifying choice of evaluations. [LineLoss.lean](../lean/Conway99/LineLoss.lean) strengthens this to $m\le h\le m+12$ and $289\le h\le735$ for every such test. The [numerical bounds on $m$](../PROOF.md#current-bounds) remain unchanged.
+[OuterTest.lean](../lean/Conway99/OuterTest.lean) proves the nullity estimate in [O2–O3](derivations/fringe_equations.md#testing-the-equations-on-39-vertices). It applies over $\mathbb Q$ to every [graph in the question](../lean/Conway99/MathlibStatement.lean), every triangle and every qualifying choice of evaluations. [LineLoss.lean](../lean/Conway99/LineLoss.lean) strengthens this to $m\le h\le m+12$ and $289\le h\le735$ for every such test. The [numerical bounds on $`m`$](../PROOF.md#current-bounds) remain unchanged.
 
 ## Equations and choices
 
@@ -81,7 +81,7 @@ At dimensions $5,6,7,8$ the successive upper bounds are $2,5,8,12$. Both line ar
 
 The error estimate alone gives neither premise. Even exact completion leaves the dimension of the resulting kernel to be bounded.
 
-For the other estimate in O3, let $a'$ be the rank of reading the 36 fringe columns of **$X$** on the partial kernel. At $s=f$, `outer_test_fringe` and $a'\le h\le m+12$ give $a'-12\le m\le a'+\dim M^o\le a'+45$ using [outer_gram_bound](../lean/Conway99/OuterGram.lean). Here $M^o$ consists of full solutions supported on $O\times O$. Replacing 45 by $16+3c$ requires the [sharper support estimate](derivations/outer_support.md#matrices-supported-outside-a-triangle), still on paper.
+For the other estimate in O3, let $a'$ be the rank of reading the 36 fringe columns of **$`X`$** on the partial kernel. At $s=f$, `outer_test_fringe` and $a'\le h\le m+12$ give $a'-12\le m\le a'+\dim M^o\le a'+45$ using [outer_gram_bound](../lean/Conway99/OuterGram.lean). Here $M^o$ consists of full solutions supported on $O\times O$. Replacing 45 by $16+3c$ requires the [sharper support estimate](derivations/outer_support.md#matrices-supported-outside-a-triangle), still on paper.
 
 There is a second reduction at a single vertex $x$. Write $d_x$ for the dimension of the mixed matrices in `extendedSquares` vanishing on all columns of $N[x]$. The [last pair of neighbors](../lean/Conway99/NeighborModeLast.lean) gives $m\le643+d_x$ for every $x$ by `neighborMode_exterior` and `neighborMode_exterior_iff`. Thus $h\le655+d_x$. An estimate $d_x\le79$ at one vertex would improve the ceiling for $m$ to 722. This estimate is open.
 
@@ -175,7 +175,7 @@ Indeed if $a$ scalar readings have kernel contained in $L\mathcal K$ on $J_R(S)$
 
 ### A weaker local condition for 600
 
-There is also a test requiring equality with an exterior shift **only on $U\times O$**. It uses the [paper estimate for commuting matrices](derivations/outer_support.md#matrices-supported-outside-a-triangle) $\dim C^o\le17+3c$, where $C^o$ consists of members of $C_0$ supported on $O\times O$ and $c$ is the number of fringe components.
+There is also a test requiring equality with an exterior shift **only on $`U\times O`$**. It uses the [paper estimate for commuting matrices](derivations/outer_support.md#matrices-supported-outside-a-triangle) $\dim C^o\le17+3c$, where $C^o$ consists of members of $C_0$ supported on $O\times O$ and $c$ is the number of fringe components.
 
 Fix the same $u$. Pick $o\in P_u$ adjacent to none of the three neighbors of $u$ in $U$. This is possible since the mate edge completes on $T$ and the two other edges exclude at most two of the ten choices. On $`J_R(\{u\})`$ prescribe $B_{U,o}=0$. This costs at most 24 dimensions. Six entries already vanish on edges. Another three vanish since $Be_u=0$ kills the principal block on $N[u]$ by the square rule. The sums in the three wings vanish separately since $B$ kills $T$ and commutes with $A$. Each wing has nine available entries before using its sum.
 
@@ -302,7 +302,7 @@ Here is a paper reduction without pinning a fringe column. Write $J=J_R(\varnoth
 ```
 Thus $a_0$ counts independent failures of (5) jointly over all columns. It is also the dimension obtained by taking the same column quotients on the exact rectangular image $\mathcal Y_*(\varnothing)$ in (10). The relaxation $\mathcal Y(\varnothing)$ gives an upper bound.
 
-Let $E_0$ consist of edges on triangles wholly in $O$ which themselves lie on **no square wholly in $O$**. Put
+Let $E_0$ consist of edges on triangles wholly in $O$ which themselves lie on **no square wholly in $`O`$**. Put
 ```math
  s=\dim\{\Delta\in\mathbb Q^{O\times O}:
       \Delta^t=-\Delta,\ \Delta_{pz}=0\text{ if }\{p,z\}\notin E_0,\ G\Delta G^t=0\}.
@@ -476,13 +476,13 @@ For a clean $v$ and a different entirely clean wing $C$, (16) gives
 ```
 Each nonzero $f_{vz}$ thus requires an opposite value in $P_v$ for each of the two contacts of $z$ in $C$. Those two partners are distinct, since $z$ and a partner already share $v$. With two other entirely clean wings this gives four distinct partners. Counting both signs shows that the row of $f$ at $v$ is zero or has at least four nonzero entries with one other clean wing, at least eight with two.
 
-**First recover the squares on $ik$.** Write $A,B,C$ for the wings containing $i$, containing $k$ and containing neither, respectively. All rows except possibly $i,k$ are clean. The errors in row $k$ are supported on $P_i$, by the other side of a square on $ik$. For any $`v\in B\setminus\{k\}`$, the only possible nonzero $f_{vz}$ have
+**First recover the squares on $`ik`$.** Write $A,B,C$ for the wings containing $i$, containing $k$ and containing neither, respectively. All rows except possibly $i,k$ are clean. The errors in row $k$ are supported on $P_i$, by the other side of a square on $ik$. For any $`v\in B\setminus\{k\}`$, the only possible nonzero $f_{vz}$ have
 ```math
  z\in (P_v\cap P_i)\cup(P_v\cap P_k).
 ```
 Indeed otherwise the two contacts of $z$ in $B$ are clean and the wing sum has no error there. The first intersection has at most two points and the second at most one. Since $C$ is entirely clean the four-entry minimum forces $f_{vz}=0$ for all such $v$. Now the $B$ wing sum in (16) gives $g_{kz}=0$ everywhere. As $e$ and $f$ have disjoint support, all errors on $ik$ vanish.
 
-**Recover the squares with just $i$ in the fringe.** Now both $B$ and $C$ are entirely clean. Write $r_z=e_{iz}$. Whenever $r_z\ne0$, both common neighbors of $i,z$ are in $O$. In particular $z$ lies outside $P_i$ and the three $P_u$ for $u\in N(i)\cap U$. Each of these four sets has ten elements. The set for the mate of $i$ misses $P_i$, the other two meet $P_i$ in at most one each, and any pair among the three meets in at most one since the corresponding vertices share $i$. Their union therefore has size at least $40-5=35$. At most 25 values $r_z$ can be nonzero.
+**Recover the squares with just $`i`$ in the fringe.** Now both $B$ and $C$ are entirely clean. Write $r_z=e_{iz}$. Whenever $r_z\ne0$, both common neighbors of $i,z$ are in $O$. In particular $z$ lies outside $P_i$ and the three $P_u$ for $u\in N(i)\cap U$. Each of these four sets has ten elements. The set for the mate of $i$ misses $P_i$, the other two meet $P_i$ in at most one each, and any pair among the three meets in at most one since the corresponding vertices share $i$. Their union therefore has size at least $40-5=35$. At most 25 values $r_z$ can be nonzero.
 
 Draw one edge between the two contacts of $z$ in $A$ for each nonzero $r_z$. This graph is simple because the contacts already share their wing vertex in $T$. Neither endpoint is $i$. At both endpoints $v$ we have $f_{vz}=r_z/2$, by equality of the two corrections and (16). Consequently each vertex incident to an edge has at least eight nonzero entries of $f$. At most one of them lies in $P_i$. At every remaining nonzero entry the same two-contact argument gives $r_z=2f_{vz}\ne0$. Thus every nonisolated vertex has degree at least seven. A nonempty simple graph with this property needs at least eight nonisolated vertices and 28 edges, contradicting the bound 25. This proves the assertion. $\square$
 
@@ -528,7 +528,7 @@ For $x\in\mathbb Q^U$ put $l_p=\sum_{i\in D_p}x_i$. Impose the three zero wing s
 
 Extend $x$ by zero off $U$. Then $Ax$ vanishes off $U$, and on $U$ we have $12x=(D_U^2+D_U)x$ with $D_U=A_{UU}$. Each value is the average over the three neighbors and nine two-step walks in the fringe. A maximum in each component propagates to all its neighbors, so $x$ is constant there. All component sums vanish, including the last by the wing sums. Thus $x=0$, proving independence of the indicated combinations. The mixed values in (5) cost at most $123-6j$.
 
-**How many exterior values can remain once $Y$ is fixed?** At $z\in O$ the balances against $A_1$ prescribe the sums of exterior square values through $z$ grouped by the two contacts of the opposite vertex in $A_1$. All other terms are already known from $Y$. We show that these sums recover at least 85 of the $q$ exterior values from the others.
+**How many exterior values can remain once $`Y`$ is fixed?** At $z\in O$ the balances against $A_1$ prescribe the sums of exterior square values through $z$ grouped by the two contacts of the opposite vertex in $A_1$. All other terms are already known from $Y$. We show that these sums recover at least 85 of the $q$ exterior values from the others.
 
 Order $O$ and assign each exterior square to its earliest vertex. At $z$ subtract the values already read. The $m_z$ squares assigned here give $m_z$ distinct edges on $A_1$, using the two contacts of the opposite vertex. The resulting graph is simple, and $m_z\le |L_z|\le15$ by the [single column count](derivations/outer_support.md#a-restriction-on-the-support-of-a-single-column). From the vertex sums of any such graph with $m$ edges one can eliminate at least
 ```math

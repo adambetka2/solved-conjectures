@@ -97,7 +97,7 @@ At $m=290$, [`lower_endpoint`](../lean/Conway99/BentReturns.lean) also forces $k
 
 The table allows for the one period that can be lost when $g\equiv3\pmod4$.
 
-* **Large $\theta$** is the obstacle for these two tests. With $\mu=\theta=0$ the first test already gives about $8.03$, and other parameters give less. A better use of the three-edge relations at large $\theta$ would help most.
+* **Large $`\theta`$** is the obstacle for these two tests. With $\mu=\theta=0$ the first test already gives about $8.03$, and other parameters give less. A better use of the three-edge relations at large $\theta$ would help most.
 * **Three steps.** A test with $h^3$ needs an upper bound on $\mathop{\mathrm{tr}}h^6$. Equivalently, take the two ends of a two-step walk on edges and count the four-step walks between them. Call the average $Z$. The missing statement is $Z\le250$ or less for every graph. The Cauchy inequality gives only about 500. A floating-point forecast without prisms or bent returns puts the bound on $k$ near $7.5$ at $Z=250$ and near $4.8$ at $Z=150$, before the terms with $\tau$ are used. It is not a theorem.
 * **Why the lemma does not give this.** Two edges that are opposite in two cubes have four common opposite edges. Together these six edges cover 12 vertices and span 22 edges, against a limit of 24. A third edge opposite to the same four would make 31 edges on 14 vertices, against a limit of 30, so it is excluded. Larger families in which the four common edges vary pass this count. On paper, a family of 19 edges that are pairwise opposite in two cubes is not excluded, and $Z$ near 320 remains possible. The next step is a rule that forbids such families.
 * **Cubes.** Most coincidences come from edges that are opposite in two cubes at once. [`cube_limit`](../lean/Conway99/DoubleCubes.lean) allows two cubes at a pair of opposite corners in the generic case. A smaller number of cubes would lower the constant 500 and also the upper bound for $m$.
@@ -114,7 +114,7 @@ These are floating-point forecasts of the largest value of the bound on $k$, not
 | Also at most two cubes at each pair and wider row weights | 8.6 | not computed |
 | Joint test with row weights and the stronger bent form below | 8.4 | 8.3 |
 
-**None of these gives $k\le7$, and the gap is about five percent.** The worst case has $\theta$ between 5 and 8. For $\theta=0$ the first test gives $7.5$. The second column concerns $g=29$. A grid contains six prisms and a prism lies in at most one grid, so 29 grids give at least 174 prisms and $\mu\ge\tfrac{116}{77}$.
+**None of these gives $`k\le7`$, and the gap is about five percent.** The worst case has $\theta$ between 5 and 8. For $\theta=0$ the first test gives $7.5$. The second column concerns $g=29$. A grid contains six prisms and a prism lies in at most one grid, so 29 grids give at least 174 prisms and $\mu\ge\tfrac{116}{77}$.
 
 A new input is needed. The candidates are the bound on $Z$ above, or an argument that large $\theta$ forces fewer coincidences of two-step walks.
 

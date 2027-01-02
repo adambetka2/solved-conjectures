@@ -2,7 +2,7 @@
 
 [Statement and scope](../PROOF.md)
 
-The mechanism separating compressible membranes ($\alpha = 0$) from Kirchhoff bending ($\alpha \in [1,2)$) is that Kirchhoff bending constrains limiting deformations to be isometries ($\nabla' y^T \nabla' y = I$, freezing the area element $|\partial_1 y \wedge \partial_2 y| = 1$), whereas membranes allow arbitrary in-plane stretch.
+The mechanism separating compressible membranes ($\alpha = 0$) from Kirchhoff bending ($`\alpha \in [1,2)`$) is that Kirchhoff bending constrains limiting deformations to be isometries ($\nabla' y^T \nabla' y = I$, freezing the area element $|\partial_1 y \wedge \partial_2 y| = 1$), whereas membranes allow arbitrary in-plane stretch.
 
 1. **Separable thermodynamic pressure-shift gap** ([ThermodynamicGap.lean](../lean/MembranePressure/ThermodynamicGap.lean)). Consider any separable compressible density $W(F) = A(F_1, F_2) + B(F_3) + \Phi(\det F)$ on $\det F > 0$ ($+\infty$ otherwise), where $A : \mathbb{R}^{3\times 2} \to \mathbb{R}$ is continuous and convex, $B \ge 0$ is continuous at $0$ with $B(0) = 0$, and the elastic contribution has a strictly increasing attained determinant profile $e(d) = \min_{\det F = d}(A(F_1,F_2) + B(F_3))$. Define the bulk and pure-volumetric Gibbs minima
 
@@ -35,7 +35,7 @@ The mechanism separating compressible membranes ($\alpha = 0$) from Kirchhoff be
 
      we obtain strict energy gaps separating `flatEmbedding 1` and `flatEmbedding γ(π)` for every $\pi > -1$ with $\pi \neq 0$, proving that the minimizers of $\mathcal{E}^\pi_{\mathrm{mem}}$ depend strictly on $\pi$ on every measurable planar domain $S$ with $0 < |S| < \infty$ (`kruzikRiva_minimizers_depend_on_pressure`).
 
-3. **Smooth isotropic $p = 4$ physical counterexample** ([IsotropicModel.lean](../lean/MembranePressure/IsotropicModel.lean)). To rule out any strengthening of Conjecture (2.1) with full physical hypotheses (isotropy, $C^\infty$ smoothness, stress-free $SO(3)$ well, $p > 3$ with no lower bound on $\pi$, and linear determinant control (1.6b)), take
+3. **Smooth isotropic $`p = 4`$ physical counterexample** ([IsotropicModel.lean](../lean/MembranePressure/IsotropicModel.lean)). To rule out any strengthening of Conjecture (2.1) with full physical hypotheses (isotropy, $C^\infty$ smoothness, stress-free $SO(3)$ well, $p > 3$ with no lower bound on $\pi$, and linear determinant control (1.6b)), take
 
    $$
    W_{\mathrm{iso},4}(F) := \frac{|F|_F^4}{12} + \frac{1}{\det F} - \frac{7}{4} \quad (\det F > 0).

@@ -91,7 +91,7 @@ The differential core of $P$ is one of these stable primes, so it contains $f$. 
 
 ### 5. A characteristic direction from a finite frame
 
-The [weighted frame argument](../../../partial/gromov-42-smooth-targets/docs/weighted_frame.md) supplies a basis and a scale $t$ with $0<|t|<1$. In this basis all the columns $Z_u=t^{|u|}y_u$ are integral, some are the standard axes, and at least one of length $N\ge d$ has a unit entry. To obtain the scale, choose $N$ so words shorter than $N$ already span. Maximize $|t|\le1$ subject to the length-$N$ columns being integral in a basis of shorter weighted columns. The inequalities for each basis have positive exponents $N-|u|$, hence attained thresholds. A maximal determinant basis makes the short columns integral as well. If the threshold is less than one, some length-$N$ inequality is tight.
+The [weighted frame argument](../../../partial/gromov-42-smooth-targets/docs/weighted_frame.md) supplies a basis and a scale $t$ with $0<|t|<1$. In this basis all the columns $Z_u=t^{|u|}y_u$ are integral, some are the standard axes, and at least one of length $N\ge d$ has a unit entry. To obtain the scale, choose $N$ so words shorter than $N$ already span. Maximize $|t|\le1$ subject to the length-$`N`$ columns being integral in a basis of shorter weighted columns. The inequalities for each basis have positive exponents $N-|u|$, hence attained thresholds. A maximal determinant basis makes the short columns integral as well. If the threshold is less than one, some length-$`N`$ inequality is tight.
 
 In the new frame put $B_i=t A_i$. The recurrence
 ```math

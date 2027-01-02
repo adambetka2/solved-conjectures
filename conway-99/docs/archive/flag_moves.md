@@ -88,7 +88,7 @@ So these relations alone give no contradiction within reach.
 
 **The number 99 does not help here.** The rule $A^2+A=12I+2J$ becomes $\Pi\beta\Pi\beta\Pi=\tfrac{12}{196}\Pi-\tfrac1{14}\Pi\beta\Pi$ on these vectors. Every term contains $\Pi$. Now require in addition that $\Pi$ kills every vector obtained from $w$ by the moves. The rule then holds trivially. The test stays feasible under this stronger requirement up to length 7 for $d=14$, with margins $.078,.061,.036,.017,.014$ at lengths 3 to 7. These agree with the margins without the requirement. So the rule gives no contradiction at these lengths. An earlier version of this note expected it to matter for longer words. That would need the requirement itself to become infeasible.
 
-**Coincidences are missing.** The moves permute an actual finite set, and different words can lead to the same edge. The [relations behind $k\le9$](spectral_relations.md#at-most-nine-dimensions) come from such coincidences. The algebra does not see them. Products of weights on different edges are also absent, since the test is linear in $w$.
+**Coincidences are missing.** The moves permute an actual finite set, and different words can lead to the same edge. The [relations behind $`k\le9`$](spectral_relations.md#at-most-nine-dimensions) come from such coincidences. The algebra does not see them. Products of weights on different edges are also absent, since the test is linear in $w$.
 
 ## Verification
 

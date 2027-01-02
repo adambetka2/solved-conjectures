@@ -20,7 +20,7 @@ Proof sketch. See the [theorem statements and Lean sources](../PROOF.md).
    - 3D even $S_3$-mean-zero vibrating gap: $\int (w_{xx}^2 + w_{yy}^2 + w_{zz}^2) \ge 40\pi^4 \int w^2$ (`anti3d_vibrating_gap`).
 
 4. **Unit-cube upper and lower bounds by mollified trial functions** ([TrialBound.lean](../lean/ClampedPlate/TrialBound.lean)):
-   Mollifying the rescaled $C^1$ piecewise-$C^2$ product profile $\prod_{j=1}^d (1 + \cos(2\pi x_j))\mathbf{1}_{|x_j| < 1/2}$ via Jensen's inequality yields rigorous $C_c^\infty$ upper bounds matching the Fourier lower bounds:
+   Mollifying the rescaled $C^1$ piecewise-$`C^2`$ product profile $\prod_{j=1}^d (1 + \cos(2\pi x_j))\mathbf{1}_{|x_j| < 1/2}$ via Jensen's inequality yields rigorous $C_c^\infty$ upper bounds matching the Fourier lower bounds:
    ```math
    12\pi^4 \le \Lambda_1(1,1) \le \frac{128}{9}\pi^4, \qquad 5\pi^2 \le \Lambda_{\mathrm{buck}}(1,1) \le \frac{16}{3}\pi^2, \qquad 21\pi^4 \le \Lambda_1^{(3)}(1,1,1) \le \frac{80}{3}\pi^4.
    ```

@@ -8,7 +8,7 @@ Join two distinct partners when an edge of the graph runs between them. A partne
 ```math
 r_L+\max(t_L-1,0)=d_L.
 ```
-This computes the rank of the **square** after deletion. The [rank of $R$ itself](../../lean/Conway99/PrismDeletion.lean) equals $\mathop{\mathrm{rank}}S$ for every $L$.
+This computes the rank of the **square** after deletion. The [rank of $`R`$ itself](../../lean/Conway99/PrismDeletion.lean) equals $\mathop{\mathrm{rank}}S$ for every $L$.
 
 ## Proof
 

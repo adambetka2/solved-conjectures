@@ -4,7 +4,7 @@
 
 Keep the [locked statement](../../lean/Conway99/MathlibStatement.lean) and the [square space](square_correspondence.md) of dimension $m$ for graphs with parameters $99,14,1,2$. The best ceiling in Lean is $m\le723$, by [`gap_ceiling`](../../lean/Conway99/RunTotal.lean). The target is a bound near 450. This note measures how far each order of trace argument could go, so that work is spent on one that can reach the target.
 
-**Everything here is numerical. No bound on $m$ is proved in this note.**
+**Everything here is numerical. No bound on $`m`$ is proved in this note.**
 
 ## The two subspaces
 

@@ -6,7 +6,7 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 ```math
 m\le861,\quad m\le790,\quad m\le766,\quad m\le760,\quad m\le754,\quad m\le750,\quad m\le741 .
 ```
-The previous bound was [865](joint_trace.md). With the lower bound of [the edge gap](edge_gap.md) the interval is $288\le m\le741$. It is compatible with existence. By [the value of $m$](square_value.md) a contradiction from this dimension needs $m\le286$, and no bound near 300 is proved here.
+The previous bound was [865](joint_trace.md). With the lower bound of [the edge gap](edge_gap.md) the interval is $288\le m\le741$. It is compatible with existence. By [the value of $`m`$](square_value.md) a contradiction from this dimension needs $m\le286$, and no bound near 300 is proved here.
 
 ## Prisms in the second moment
 
