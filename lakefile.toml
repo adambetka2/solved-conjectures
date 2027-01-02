@@ -486,6 +486,12 @@ roots = ["BalabanBlocking"]
 globs = ["BalabanBlocking", "BalabanBlocking.+"]
 
 [[lean_lib]]
+name = "BlockingEnergy"
+srcDir = "yang-mills/proofs/blocking-energy/lean"
+roots = ["BlockingEnergy"]
+globs = ["BlockingEnergy", "BlockingEnergy.+"]
+
+[[lean_lib]]
 name = "CubeGap"
 srcDir = "yang-mills/proofs/cube-gap/lean"
 roots = ["CubeGap"]
@@ -567,9 +573,3 @@ name = "CoverEntropy"
 srcDir = "conjectures/partial/cover-entropy/lean"
 roots = ["CoverEntropy"]
 globs = ["CoverEntropy", "CoverEntropy.+"]
-
-[[lean_lib]]
-name = "BlockingEnergy"
-srcDir = "yang-mills/proofs/blocking-energy/lean"
-roots = ["BlockingEnergy"]
-globs = ["BlockingEnergy", "BlockingEnergy.+"]

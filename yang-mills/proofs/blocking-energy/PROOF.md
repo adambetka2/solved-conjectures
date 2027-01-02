@@ -83,7 +83,8 @@ Uniform control of the normalized blocked density at every depth is a different 
 | [Polar.lean](lean/BlockingEnergy/Polar.lean) | Closest unitary matrix with determinant correction |
 | [Periodic.lean](lean/BlockingEnergy/Periodic.lean) | Transfer to tori |
 | [Wilson.lean](lean/BlockingEnergy/Wilson.lean) | The Wilson action and the theorems |
+| [Audit.lean](lean/BlockingEnergy/Audit.lean) | Axiom check of the main theorems |
 
-Build with `lake build BlockingEnergy`. Check the axioms and replay the proofs in the kernel with `sh scripts/verify.sh blocking-energy`. The theorems use only `propext`, `Classical.choice` and `Quot.sound`. A separate agent that had not seen the proof translated the statements back into words and found no definitional error.
+Build with `lake build BlockingEnergy`. Check the axioms and replay the proofs in the kernel with `sh scripts/run.sh BlockingEnergy yang-mills/proofs/blocking-energy/lean/BlockingEnergy none`. The theorems use only `propext`, `Classical.choice` and `Quot.sound`. A separate agent that had not seen the proof translated the statements back into words and found no definitional error.
 
 Adam Betka directed the research. Claude Opus 5.6 found the argument and wrote the Lean proof.
