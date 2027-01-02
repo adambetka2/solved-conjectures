@@ -56,7 +56,7 @@ The regular classical construction uses the corrected single-offset 4D free sadd
 
 [Compact blocking geometry](docs/compact_geometry.md) · [Positive concentration](docs/positive_concentration.md) · [Wilson contact positivity](docs/contact_positivity.md) · [Compact restoration](docs/compact_restoration.md)
 
-[Wilson action under repeated blocking](../proofs/blocking-energy/PROOF.md) is verified in Lean. It bounds the action of every compact four-dimensional field uniformly in the number of blocking steps. It does not control normalized probabilities or signed weights.
+[Wilson action under repeated blocking](../proofs/blocking-energy/PROOF.md) is verified in Lean. For a fixed blocking map on four-dimensional $SU(N)$ fields, the total action bound is uniform in depth for compatible periodic fields and for summable action on $\mathbb Z^4$. The local bound applies to arbitrary fields. It does not control normalized probabilities or signed weights.
 
 The compact restoration note derives finite-window normalization identities, symmetric local selection, a joint long-range compensator and current-marginal absolute continuity with singular old history kernels. The uniform compact induction, including failed and mismatched branches, remains the normalization gate.
 

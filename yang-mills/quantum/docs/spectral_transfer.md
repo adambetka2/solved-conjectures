@@ -51,7 +51,11 @@ The [finite model](../lean/Digitization/Capacity/CoherentStates.lean) uses a fin
   $$\frac{\log_2 m_n}{(E_n/p_\epsilon)^\alpha}\longrightarrow\frac{K}{\log 2}.$$
   The proof first fixes $p>p_\epsilon$ so the logarithm of the converse prefactor is constant in $n$. It then lets $p$ approach $p_\epsilon$.
 
-This gives a specific input for the physical counting program. The pointwise limit is needed along the same sequence of regulated systems at each fixed rescaling. The Lean proof leaves that limit as a hypothesis. Infinite systems and references, general communication protocols, the small-error limit, and the thermal estimates below remain outside this formalization.
+This gives a specific input for the physical counting program. The pointwise limit is needed along the same sequence of regulated systems at each fixed rescaling. The Lean proof leaves that limit as a hypothesis. For small errors, [`threshold_limit`](../lean/Digitization/Capacity/SpectralRegister.lean) gives $p_\epsilon/\epsilon^2\to1$. In the same finite model [`coherent_tail`](../lean/Digitization/Capacity/SpectralRegister.lean) proves the [coherent tail bound](coherent_capacity.md#lower-bound-coherent-high-energy-tails) for every $0<p<1$ by taking equal test amplitudes in `flagged_test`.
+
+[`small_error_growth`](../lean/Digitization/Capacity/RegisterGrowth.lean) allows $E_n>0$ to vary and $0<\epsilon_n<1$ to tend to zero. Write $L_n(c)=\log N_n(cE_n/\epsilon_n^2)$. Assume $L_n(1)\to\infty$ and $L_n(c)/L_n(1)\to c^\alpha$ for every fixed $c>0$ along this sequence. Then $\log m_n/L_n(1)\to1$ for the least feasible dimensions. For $0<c<1$ take $p=\epsilon_n^2/c$. The coherent lower bound eventually retains a fixed positive fraction of $N_n(cE_n/\epsilon_n^2)-1$. For $c>1$ the projection cutoff eventually lies below $cE_n/\epsilon_n^2$. Letting $c$ approach one from both sides gives the limit.
+
+Infinite systems and references, general communication protocols and the thermal estimates below remain outside this formalization.
 
 Run these commands from the repository root to build the library and replay the [capacity audit](../lean/Digitization/Capacity/Audit.lean).
 

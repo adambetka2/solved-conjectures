@@ -190,8 +190,14 @@ private lemma recover_bound [FiniteDimensional ℂ H] (v : Fin D → H) (hv : Or
     rw [Real.sq_sqrt (by positivity)]
     exact register_overlap v hv K hK
 
-theorem finite_register_lower : RegisterLower := by
-  intro H _ _ _ ι _ m D A u v K E ε p hu hAu hv _ hD hp hp1 hε hlt hE hK hAcc
+theorem flagged_test [FiniteDimensional ℂ H]
+    (A : H →ₗ[ℂ] H) (u : H) (v : Fin D → H) (K : ι → H →ₗ[ℂ] H)
+    (E ε p : ℝ) (hu : ‖u‖ = 1) (hAu : A u = 0) (hv : Orthonormal ℂ v)
+    (hD : 0 < D) (hp : 0 < p) (hp1 : p < 1)
+    (hE : p * (∑ j, expect A (v j)) ≤ D * E) (hK : Register K m)
+    (hAcc : Accurate A K E ε) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a^2+b^2=1) :
+    (a*Real.sqrt (1-p)+b*Real.sqrt p)^2 ≤
+      ε + (a*Real.sqrt (1-p)+b*Real.sqrt p*Real.sqrt (m/(D : ℝ)))^2 := by
   have hd : 0 < (D : ℝ) := by exact_mod_cast hD
   let d := Real.sqrt D
   let r := Real.sqrt (1-p)
@@ -202,8 +208,6 @@ theorem finite_register_lower : RegisterLower := by
   have hs : 0 < s := Real.sqrt_pos.mpr hp
   have hr2 : r^2 = 1-p := Real.sq_sqrt (by linarith)
   have hs2 : s^2 = p := Real.sq_sqrt hp.le
-  obtain ⟨a,b,ha,hb,hab,heig⟩ := optimum_test hr hs (by linarith)
-  rw [hs2] at heig
   let ψ := flagged u v r (s/d)
   let w := flagged u v a (b/d)
   have hψ : ‖ψ‖ ^ 2 = 1 := by
@@ -229,10 +233,8 @@ theorem finite_register_lower : RegisterLower := by
     rw [hh]
     have hbr : b/d * (s/d) * D = b*s := by rw [div_mul_div_comm, ← sq, hd2, div_mul_cancel₀ _ hd.ne']
     rw [Complex.ofReal_add, ← hbr, Complex.ofReal_mul (b/d * (s/d)), Complex.ofReal_natCast]
-  rw [hid, Complex.norm_real, Real.norm_eq_abs, sq_abs, heig] at ht
+  rw [hid, Complex.norm_real, Real.norm_eq_abs, sq_abs] at ht
   let t := Real.sqrt (m/(D : ℝ))
-  have ht0 : 0 ≤ t := Real.sqrt_nonneg _
-  have ht2 : t^2 = m/(D : ℝ) := Real.sq_sqrt (by positivity)
   have hrec := recover_bound v hv u hu K hK hr (div_nonneg hs.le hd0.le) ha (div_nonneg hb hd0.le)
   have hscale : b/d * (s/d) * Real.sqrt (m*D : ℝ) = b*s*t := by
     rw [div_mul_div_comm, ← sq, hd2, div_mul_eq_mul_div, mul_div_assoc]
@@ -243,9 +245,27 @@ theorem finite_register_lower : RegisterLower := by
       rw [← hd2, sq, ← div_div_eq_mul_div, mul_div_cancel_right₀ _ hd0.ne']
     rw [he]
   rw [hscale] at hrec
-  have hsum : (a*r)^2 + loss p ≤ ε + (a*r+b*s*t)^2 := by
-    change _ - (∑ i, ‖⟪flagged u v a (b/d), act (K i) (flagged u v r (s/d))⟫_ℂ‖ ^ 2) ≤ ε at ht
-    linarith
+  change (a*r+b*s)^2 ≤ ε + (a*r+b*s*t)^2
+  change _ - (∑ i, ‖⟪flagged u v a (b/d), act (K i) (flagged u v r (s/d))⟫_ℂ‖ ^ 2) ≤ ε at ht
+  linarith
+
+theorem finite_register_lower : RegisterLower := by
+  intro H _ _ _ ι _ m D A u v K E ε p hu hAu hv _ hD hp hp1 hε hlt hE hK hAcc
+  have hd : 0 < (D : ℝ) := by exact_mod_cast hD
+  let r := Real.sqrt (1-p)
+  let s := Real.sqrt p
+  have hr : 0 ≤ r := Real.sqrt_nonneg _
+  have hs : 0 < s := Real.sqrt_pos.mpr hp
+  have hr2 : r^2 = 1-p := Real.sq_sqrt (by linarith)
+  have hs2 : s^2 = p := Real.sq_sqrt hp.le
+  obtain ⟨a,b,ha,hb,hab,heig⟩ := optimum_test hr hs (by linarith)
+  rw [hs2] at heig
+  let t := Real.sqrt (m/(D : ℝ))
+  have ht0 : 0 ≤ t := Real.sqrt_nonneg _
+  have ht2 : t^2 = m/(D : ℝ) := Real.sq_sqrt (by positivity)
+  have hsum := flagged_test A u v K E ε p hu hAu hv hD hp hp1 hE hK hAcc a b ha hb hab
+  change (a*r+b*s)^2 ≤ ε + (a*r+b*s*t)^2 at hsum
+  rw [heig] at hsum
   have hx : Real.sqrt (p*(1-p)) = r*s := by
     rw [Real.sqrt_mul hp.le, mul_comm]
   apply dimension_bound hp hp1 hε hlt hd m

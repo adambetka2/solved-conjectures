@@ -10,7 +10,7 @@ N(\Lambda)=\operatorname{rank}{\bf1}_{[0,\Lambda]}(A).
 $$
 Assume the spectral projectors appearing below have finite rank. Write $d_*(E,\epsilon)$ for the least quantum register dimension of an encode–decode channel which preserves every system–reference state $\rho$ with $\operatorname{Tr}A\rho_S\le E$ to trace distance at most $\epsilon$. There is no preshared entanglement or alternative quantum channel; classical branch labels may be allowed in the lower bound. Trace distance means $\frac12\|\rho-\sigma\|_1$.
 
-The [finite register model](../lean/Digitization/Capacity/RegisterProtocol.lean) lets the decoder use a classical branch label. The [trace criterion](../lean/Digitization/Capacity/TraceTests.lean) handles every finite ensemble with a finite reference and a bound on its total mean energy. The small-error asymptotics and the infinite-dimensional formulation in this note remain analytical.
+The [finite register model](../lean/Digitization/Capacity/RegisterProtocol.lean) lets the decoder use a classical branch label. The [trace criterion](../lean/Digitization/Capacity/TraceTests.lean) handles every finite ensemble with a finite reference and a bound on its total mean energy. [`coherent_tail`](../lean/Digitization/Capacity/SpectralRegister.lean) gives the boxed lower bound below in this finite model. [`small_error_growth`](../lean/Digitization/Capacity/RegisterGrowth.lean) gives the small-error limit for sequences of finite systems under the counting hypotheses stated [here](spectral_transfer.md#lean-verification). The infinite-dimensional formulation and the extension to arbitrary Schmidt weights remain analytical.
 
 ## Lower bound: coherent high-energy tails
 
