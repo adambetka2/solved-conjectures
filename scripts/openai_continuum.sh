@@ -33,15 +33,7 @@ mkdir -p .scratch
 work=$(mktemp -d "$PWD/.scratch/openai-continuum-check.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/YangMills"
-rev=c1bb5a5566b2bad9d593980d470439f815895317
-source_file() {
-  file=YangMills/"$1".lean
-  if [ -n "$src" ]; then cp "$src/$file" "$work/$file"
-  else curl -fsSL --proto '=https' --proto-redir '=https' \
-    "https://raw.githubusercontent.com/yang-mills-group/OpenAI-YM-20261104/$rev/lean/$file" -o "$work/$file"
-  fi
-  [ "$(git hash-object --no-filters "$work/$file")" = "$2" ] || { echo "Unexpected source for $file at $rev" >&2; exit 1; }
-}
+. scripts/wilson_source.sh
 source_file Geometry a0df1b6f50f915ac09918664d84fb6887de57d1f
 source_file Wightman 8d9b0211bd08a476c6df0be1ec1643deec585883
 source_file WilsonLattice 2d9a78acf031b016d25840e5e9a28a001f7e010f
@@ -100,7 +92,7 @@ esac
 if [ "$CHECK_SHIFT" = full ]; then
   mkdir "$work/YangMills/PhysicalOPE"
   while read -r name blob; do source_file "$name" "$blob"; done < scripts/shift_hierarchy.tsv
-  uv run python scripts/audit.py patch "$work/YangMills"
+  uv run --no-cache --no-project python scripts/audit.py patch "$work/YangMills"
   while read -r name blob; do
     "$lean_cmd" --root="$work" -o "$work/YangMills/$name.olean" "$work/YangMills/$name.lean"
   done < scripts/shift_hierarchy.tsv
@@ -185,9 +177,9 @@ if [ "$CHECK_SHIFT" = full ]; then
   elif has simple; then cp yang-mills/lean/Wightman/ShiftSimple.lean "$work/ShiftSimple.lean"; compile ShiftSimple
   elif [ "${CHECK_OPPOSITE:-0}" = 1 ]; then cp yang-mills/lean/Wightman/OppositeRealizes.lean "$work/OppositeRealizes.lean"; compile OppositeRealizes; fi
 fi
-uv run python scripts/audit.py axioms "$work/$module.lean" "$work/log"
+uv run --no-cache --no-project python scripts/audit.py axioms "$work/$module.lean" "$work/log"
 set -- $(awk '/^#print axioms / { print $3 }' "$work/$module.lean")
 "$("$lean_cmd" --print-prefix)/bin/leanexport" "$module" -- "$@" > "$work/export"
-uv run python scripts/audit.py export "$work/export" "$@"
+uv run --no-cache --no-project python scripts/audit.py export "$work/export" "$@"
 lake check --from-export "$work/export" --paranoid
 echo "PARANOID KERNEL ACCEPTED $module!"

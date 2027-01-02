@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.ParamagneticShift
 public import MassGap.QuantumRigidity.WassersteinBessel
 public import PlaquetteDobrushin
 
@@ -31,9 +32,6 @@ private lemma su2Z_pos' (v : Fin 4 → ℝ) : 0 < su2Z v := by
     (hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) hM
   rw [integral_const, probReal_univ, one_smul] at hle
   exact lt_of_lt_of_le (Real.exp_pos _) hle
-
-private lemma qdot_e0' (u : SU2) (r : ℝ) : qdot u.1 (fun k => r * e0Vec k) = r * u.1 0 := by
-  unfold qdot e0Vec; simp; ring
 
 private lemma qdot_qmul_left_unit (a u : SU2) :
     qdot (a * u).1 (a.1) = u.1 0 := by
@@ -80,7 +78,7 @@ theorem su2Z_eq_norm_e0 (V : Fin 4 → ℝ) :
     refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
     dsimp only
     congr 1
-    rw [qdot_e0']
+    rw [YMMassGap.QuantumRigidity.DobrushinParamagneticShift.qdot_e0]
     have hdot : qdot (a * u).1 V = r * qdot (a * u).1 a.1 := by
       unfold qdot; simp_rw [hV_eq]; ring
     rw [hdot, qdot_qmul_left_unit]
@@ -121,11 +119,11 @@ theorem hasDerivAt_log_su2Z_e0' (r : ℝ) :
         convert hlin.exp using 1
         unfold F'; ring)
     have hfun : (fun t => su2Z (fun k => t * e0Vec k)) = fun t => ∫ u : SU2, F t u ∂su2Haar := by
-      funext t; unfold su2Z F; congr 1; funext u; rw [qdot_e0']
+      funext t; unfold su2Z F; congr 1; funext u; rw [YMMassGap.QuantumRigidity.DobrushinParamagneticShift.qdot_e0]
     rw [hfun]
     convert h.2 using 1
     apply integral_congr_ae; filter_upwards with u
-    unfold F'; rw [qdot_e0']
+    unfold F'; rw [YMMassGap.QuantumRigidity.DobrushinParamagneticShift.qdot_e0]
   exact hZ_deriv.log (su2Z_pos' (fun k => r * e0Vec k)).ne'
 
 theorem log_su2Z_e0_diff_bounds {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁) (hle : r₁ ≤ r₂) :

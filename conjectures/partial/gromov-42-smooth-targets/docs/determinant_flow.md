@@ -10,7 +10,7 @@ L_X(V)_{ij}=h(\nabla_i V,\partial_j X)+h(\nabla_j V,\partial_i X).
 ```
 There are $66$ independent components on the right and $67$ components of $V$. Given a symmetric tensor $g$, we want to obtain $V$ with $L_X(V)=g$ by a formula using finitely many derivatives of $X$ and $g$. The usual free-map construction would require $11$ independent first derivatives and $66$ independent second derivatives, all independent together in a space of dimension $67$.
 
-The [reduction to a residual point](../PROOF.md#theorem-2) asks what could prevent a differential right inverse on an open dense set. The obstruction that survives the earlier tests would give a nonzero module with two generators. Each two-row determinant acts by zero there. We keep the first-order correction to that zero action. It remembers the order in which the factors act, through their commutators.
+The [reduction to a residual point](lifting_estimates.md#theorem-2) asks what could prevent a differential right inverse on an open dense set. The obstruction that survives the earlier tests would give a nonzero module with two generators. Each two-row determinant acts by zero there. We keep the first-order correction to that zero action. It remembers the order in which the factors act, through their commutators.
 
 The key finiteness is a bound on the possible weights of this correction. The weight spaces themselves can be infinite-dimensional. For the bracket pattern below, the two orders of the determinant would force the largest weight to be $0$ and the smallest to be $2$. This rules out that pattern. The final step uses all choices of two rows to show that avoiding the pattern would leave too little freedom in the derivatives of $X$.
 

@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.FluxInstability
 public import MassGap.QuantumRigidity.FluxInstability
 
 @[expose] public section
@@ -17,10 +18,6 @@ open YMMassGap.QuantumRigidity.FluxInstability
 namespace YMMassGap.QuantumRigidity.QuaternionicBenignity4D
 
 section QuaternionicTransverseRotation
-
-private lemma su2_one_val' :
-    (1 : SU2).1 0 = 1 ∧ (1 : SU2).1 1 = 0 ∧ (1 : SU2).1 2 = 0 ∧ (1 : SU2).1 3 = 0 :=
-  ⟨rfl, rfl, rfl, rfl⟩
 
 private lemma su2_inv_val' (u : SU2) : u⁻¹.1 = SU2.qconj u.1 := rfl
 
@@ -91,7 +88,7 @@ theorem edgeDefect_second_variation_exact (B u_a u_b : SU2) (ξ_a ξ_b : Fin 3 �
   have h := plaquette_first_second_variation_exact u_a B 1 u_b ξ_a 0 0 ξ_b
   have hc0 : ∀ s : ℝ, su2Cayley (0 : Fin 3 → ℝ) s = 1 := fun s => by
     apply Subtype.ext; funext i
-    fin_cases i <;> simp [su2Cayley, r3NormSq, su2_one_val']
+    fin_cases i <;> simp [su2Cayley, r3NormSq, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
   have hP0 : u_a * B * (1 : SU2)⁻¹ * u_b⁻¹ = P₀ := by simp [P₀]
   have hfeq : (fun s => 1 - ((su2Cayley ξ_a s * u_a) * (su2Cayley 0 s * B) *
       (su2Cayley 0 s * 1)⁻¹ * (su2Cayley ξ_b s * u_b)⁻¹).1 0) = f := by
@@ -373,7 +370,7 @@ private lemma fluctConfig4_starFluct4_eq {L T : ℕ} [NeZero L] [NeZero T]
       simp only [_root_.mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one]
     · simp only [h1, h2, ↓reduceIte]
       have hc0 : su2Cayley (0 : Fin 3 → ℝ) s = 1 := by
-        apply Subtype.ext; funext i; fin_cases i <;> simp [su2Cayley, r3NormSq, su2_one_val']
+        apply Subtype.ext; funext i; fin_cases i <;> simp [su2Cayley, r3NormSq, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
       rw [hc0, one_mul]
 
 def starPlaqSite4 {L T : ℕ} [NeZero L] [NeZero T] (x : Site4 L T) (μ ν : Fin 4)
@@ -779,7 +776,7 @@ private lemma su2RotE3_inv' (θ : ℝ) : (su2RotE3 θ)⁻¹ = su2RotE3 (-θ) := 
   fin_cases i <;> simp [su2RotE3, su2_inv_val', SU2.qconj]
 
 private lemma su2RotE3_zero' : su2RotE3 0 = 1 := by
-  apply Subtype.ext; funext i; fin_cases i <;> simp [su2RotE3, su2_one_val']
+  apply Subtype.ext; funext i; fin_cases i <;> simp [su2RotE3, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
 
 private lemma isAbelianE3_ite (P : Prop) [Decidable P] {a b : SU2}
     (ha : IsAbelianE3 a) (hb : IsAbelianE3 b) : IsAbelianE3 (if P then a else b) := by
@@ -878,7 +875,7 @@ theorem wilsonDefect4_siteStar_su2_destroys_u1_metastable {L T : ℕ} (hL : 3 �
           simp only [hy1, ↓reduceIte]
           have hU1 : U_meta (stepSite4Neg x μ, μ) = 1 := h1.2 μ
           rw [hU1]
-          funext i; fin_cases i <;> simp [su2Ad, qIm, SU2.qmul, su2_one_val']
+          funext i; fin_cases i <;> simp [su2Ad, qIm, SU2.qmul, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
         · simp only [hy1, hy2, ↓reduceIte]
           exact hstar (y, μ) fun ⟨ν, b⟩ heq => by
             cases b <;> simp only [starLink4, Bool.false_eq_true, ↓reduceIte, Prod.mk.injEq] at heq
@@ -910,7 +907,7 @@ theorem wilsonDefect4_siteStar_su2_destroys_u1_metastable {L T : ℕ} (hL : 3 �
       · change 0 ≤ Real.cos (-α); rw [Real.cos_neg]; exact hcos_pos.le
       · change 0 ≤ Real.cos (-α); rw [Real.cos_neg]; exact hcos_pos.le
       · change 0 ≤ Real.cos α; exact hcos_pos.le
-      · rw [su2_one_val'.1]; norm_num
+      · rw [YMMassGap.QuantumRigidity.FluxInstability.su2_one_val.1]; norm_num
     exact mul_nonneg hp0_nn hnorm_nn
 
   let v_low : StarDir4 → SU2 := fun d =>
@@ -1449,14 +1446,14 @@ private lemma exists_su2_rot_to_e3 (w : Fin 3 → ℝ) :
   · refine ⟨1, ?_, ?_⟩ <;>
     · have hw0 : w 0 = 0 := by nlinarith [hr_sq, hr0]
       have hw1 : w 1 = 0 := by nlinarith [hr_sq, hr0]
-      simp [su2Ad, qIm, SU2.qmul, su2_one_val', hw0, hw1]
+      simp [su2Ad, qIm, SU2.qmul, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val, hw0, hw1]
   · have hr_pos : 0 < r := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hr0)
     by_cases hdown : r + w 2 = 0
     ·
       have hw0 : w 0 = 0 := by nlinarith [hr_sq, hdown]
       have hw1 : w 1 = 0 := by nlinarith [hr_sq, hdown]
-      exact ⟨1, by simp [su2Ad, qIm, SU2.qmul, su2_one_val', hw0, hw1],
-                by simp [su2Ad, qIm, SU2.qmul, su2_one_val', hw0, hw1]⟩
+      exact ⟨1, by simp [su2Ad, qIm, SU2.qmul, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val, hw0, hw1],
+                by simp [su2Ad, qIm, SU2.qmul, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val, hw0, hw1]⟩
     · have hadd_pos : 0 < r + w 2 := by
         have hle : w 2 ^ 2 ≤ r ^ 2 := by nlinarith [hr_sq]
         have hneg : -r ≤ w 2 := by nlinarith [sq_nonneg (w 2 + r)]
@@ -1611,13 +1608,13 @@ theorem pinnedBridgeSU2_local_min_is_global_min {N : ℕ} (hN : 1 ≤ N) (g : SU
   have hAd0 : ∀ g₀ : SU2, su2Ad g₀ 0 = 0 := fun g₀ => by
     funext i; fin_cases i <;> simp [su2Ad, qIm, SU2.qmul]
   have hξ₁'_0 : ξ₁' 0 = 0 := by
-    funext i; fin_cases i <;> simp [ξ₁', hq0, su2_one_val']
+    funext i; fin_cases i <;> simp [ξ₁', hq0, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
   have hξ₁'_N : ξ₁' ⟨N, Nat.lt_succ_self N⟩ = 0 := by
-    funext i; fin_cases i <;> simp [ξ₁', hqN, su2_one_val']
+    funext i; fin_cases i <;> simp [ξ₁', hqN, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
   have hξ₂'_0 : ξ₂' 0 = 0 := by
-    funext i; fin_cases i <;> simp [ξ₂', hq0, su2_one_val']
+    funext i; fin_cases i <;> simp [ξ₂', hq0, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
   have hξ₂'_N : ξ₂' ⟨N, Nat.lt_succ_self N⟩ = 0 := by
-    funext i; fin_cases i <;> simp [ξ₂', hqN, su2_one_val']
+    funext i; fin_cases i <;> simp [ξ₂', hqN, YMMassGap.QuantumRigidity.FluxInstability.su2_one_val]
   have hpin1 : IsPinnedFluct N ξ₁ := ⟨by simp [ξ₁, hξ₁'_0, hAd0], by simp [ξ₁, hξ₁'_N, hAd0]⟩
   have hpin2 : IsPinnedFluct N ξ₂ := ⟨by simp [ξ₂, hξ₂'_0, hAd0], by simp [ξ₂, hξ₂'_N, hAd0]⟩
 
@@ -1661,8 +1658,8 @@ theorem pinnedBridgeSU2_local_min_is_global_min {N : ℕ} (hN : 1 ≤ N) (g : SU
       rw [h3]; ring
     have htel : ∑ k : Fin N, ((q k.castSucc).1 3 - (q k.succ).1 3) = 0 := by
       have hneg_tel := fin_sum_succ_sub (fun k : Fin (N + 1) => (q k).1 3)
-      have h03 : (q 0).1 3 = 0 := by rw [hq0]; exact su2_one_val'.2.2.2
-      have hN3 : (q ⟨N, Nat.lt_succ_self N⟩).1 3 = 0 := by rw [hqN]; exact su2_one_val'.2.2.2
+      have h03 : (q 0).1 3 = 0 := by rw [hq0]; exact YMMassGap.QuantumRigidity.FluxInstability.su2_one_val.2.2.2
+      have hN3 : (q ⟨N, Nat.lt_succ_self N⟩).1 3 = 0 := by rw [hqN]; exact YMMassGap.QuantumRigidity.FluxInstability.su2_one_val.2.2.2
       have hflip : ∑ k : Fin N, ((q k.castSucc).1 3 - (q k.succ).1 3) =
           -(∑ k : Fin N, ((q k.succ).1 3 - (q k.castSucc).1 3)) := by
         rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun k _ => by ring

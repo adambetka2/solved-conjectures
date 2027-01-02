@@ -129,26 +129,31 @@ roots = ["Gromov.Physics"]
 name = "LocalDecomp"
 srcDir = "conjectures/partial/gromov-local-embeddings/lean"
 roots = ["Gromov.LocalDecomp"]
+globs = ["Gromov.LocalDecomp", "Gromov.LocalDecomp.AuditThreeSeven"]
 
 [[lean_lib]]
 name = "HigherOrderPDE"
 srcDir = "conjectures/partial/gromov-higher-order-pde/lean"
 roots = ["HigherOrderPDE"]
+globs = ["HigherOrderPDE", "HigherOrderPDE.Waring.FullRank", "HigherOrderPDE.Waring.Specialization"]
 
 [[lean_lib]]
 name = "YMMassGap"
 srcDir = "yang-mills/lean"
 roots = ["MassGap"]
+globs = ["MassGap", "MassGap.+"]
 
 [[lean_lib]]
 name = "Quantum"
 srcDir = "yang-mills/quantum/lean"
 roots = ["Gromov.Quantum"]
+globs = ["Gromov.Quantum", "Gromov.Quantum.+"]
 
 [[lean_lib]]
 name = "DPColoring"
 srcDir = "conjectures/solved/kaul-mudrock-dp-coloring/lean"
 roots = ["DPColoring"]
+globs = ["DPColoring", "DPColoring.Decision"]
 
 [[lean_lib]]
 name = "YMMain"
@@ -158,8 +163,7 @@ roots = ["Local", "Routes"]
 [[lean_lib]]
 name = "Results"
 srcDir = "lean"
-roots = ["All"]
-globs = ["All"]
+roots = ["All", "Integration", "YMLedger"]
 
 [[lean_lib]]
 name = "AmbientDiffeomorphisms"
@@ -414,8 +418,13 @@ roots = ["SpectralGraphs"]
 globs = ["SpectralGraphs", "SpectralGraphs.+"]
 
 [[lean_lib]]
+name = "SpectralTrace"
+srcDir = "conjectures/solved/duhamel-cazenave-spectral-graphs/lean"
+roots = ["Trace"]
+
+[[lean_lib]]
 name = "Conway99"
-srcDir = "conjectures/partial/conway-99-graph/lean"
+srcDir = "conway-99/lean"
 roots = ["Conway99"]
 globs = ["Conway99", "Conway99.+"]
 
@@ -435,7 +444,12 @@ globs = ["DPHypergraph", "DPHypergraph.+"]
 name = "DpThreshold"
 srcDir = "conjectures/partial/dp-threshold-complexity/lean"
 roots = ["DPThreshold"]
-globs = ["DPThreshold", "DPThreshold.+"]
+globs = ["DPThreshold"]
+
+[[lean_lib]]
+name = "VacuumAnalysis"
+srcDir = "yang-mills/analysis"
+roots = ["Tail", "Transport"]
 
 [[lean_lib]]
 name = "DpThresholdBridge"
@@ -534,7 +548,7 @@ roots = ["CubeDoubling"]
 
 [[lean_lib]]
 name = "Fusion"
-srcDir = "fusion/lean"
+srcDir = "frameworks/fusion/lean"
 roots = ["Fusion"]
 globs = ["Fusion", "Fusion.+"]
 
@@ -573,3 +587,45 @@ name = "CoverEntropy"
 srcDir = "conjectures/partial/cover-entropy/lean"
 roots = ["CoverEntropy"]
 globs = ["CoverEntropy", "CoverEntropy.+"]
+
+[[lean_lib]]
+name = "MembranePressure"
+srcDir = "conjectures/solved/kruzik-riva-membrane-pressure/lean"
+roots = ["MembranePressure"]
+globs = ["MembranePressure", "MembranePressure.+"]
+
+[[lean_lib]]
+name = "PearceyString"
+srcDir = "conjectures/solved/pearcey-benjamin-ono-string-equation/lean"
+roots = ["PearceyString"]
+globs = ["PearceyString", "PearceyString.+"]
+
+[[lean_lib]]
+name = "ClampedPlate"
+srcDir = "conjectures/solved/clamped-plate-rectangles/lean"
+roots = ["ClampedPlate"]
+globs = ["ClampedPlate", "ClampedPlate.+"]
+
+[[lean_lib]]
+name = "AllaireCompliance"
+srcDir = "conjectures/partial/allaire-compliance-local-minima/lean"
+roots = ["AllaireCompliance"]
+globs = ["AllaireCompliance", "AllaireCompliance.+"]
+
+[[lean_lib]]
+name = "WeakMitter"
+srcDir = "conjectures/partial/weak-mitter-conjecture/lean"
+roots = ["WeakMitter"]
+globs = ["WeakMitter", "WeakMitter.+"]
+
+[[lean_lib]]
+name = "ConservationLaws"
+srcDir = "conjectures/partial/arsie-lorenzoni-moro-conservation-laws/lean"
+roots = ["ConservationLaws"]
+globs = ["ConservationLaws", "ConservationLaws.+"]
+
+[[lean_lib]]
+name = "HigherMetrics"
+srcDir = "conjectures/partial/gromov-73-74-higher-isometric/lean"
+roots = ["HigherMetrics"]
+globs = ["HigherMetrics", "HigherMetrics.+"]

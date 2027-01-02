@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.SU2HamiltonianForm
 public import MassGap.QuantumRigidity.SU2HamiltonianForm
 public import MassGap.QuantumRigidity.SU2PlaquetteCommutator
 public import MassGap.QuantumRigidity.SU2HaarPath
@@ -24,11 +25,6 @@ def productHaar (n : ℕ) : Measure (SU2 × RestCfg n) :=
 
 instance (n : ℕ) : IsProbabilityMeasure (productHaar n) := by
   unfold productHaar; infer_instance
-
-private theorem cont_integrable {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X]
-    {μ : Measure X} [IsFiniteMeasure μ] {F : X → ℝ} (hF : Continuous F) :
-    Integrable F μ := hF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 def linkAvg (f : FullState n) (x : RestCfg n) : ℝ :=
   ∫ u : SU2, f.wave (u,x) ∂su2Haar
@@ -59,12 +55,12 @@ def fluctMass (f : FullState n) : ℝ :=
 theorem fullMass_eq_prod (f : FullState n) :
     fullMass f = ∫ z, f.wave z^2 ∂productHaar n := by
   unfold fullMass restMass FullState.slice productHaar
-  exact (integral_prod _ (cont_integrable (f.cont.pow 2))).symm
+  exact (integral_prod _ (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.pow 2))).symm
 
 theorem fullLinkK_eq_prod (f : FullState n) :
     fullLinkK f = ∫ z, ∑ i : Fin 3, (f.linkGrad i z)^2 ∂productHaar n := by
   unfold fullLinkK productHaar
-  exact (integral_prod _ (cont_integrable (continuous_finsetSum _ fun i _ => (f.link_cont i).pow 2))).symm
+  exact (integral_prod _ (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (continuous_finsetSum _ fun i _ => (f.link_cont i).pow 2))).symm
 
 theorem constantMass_nonneg (f : FullState n) : 0 ≤ constantMass f :=
   integral_nonneg fun _ => sq_nonneg _
@@ -76,14 +72,14 @@ theorem constantMass_eq_outer (f : FullState n) :
     constantMass f = ∫ x, linkAvg f x^2 ∂restHaar n := by
   unfold constantMass productHaar constantPart
   rw [integral_prod_symm (fun z : SU2 × RestCfg n => linkAvg f z.2^2)
-    (cont_integrable (((linkAvg_cont f).comp continuous_snd).pow 2))]
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (((linkAvg_cont f).comp continuous_snd).pow 2))]
   simp [integral_const,probReal_univ]
 
 theorem constant_cross (f : FullState n) :
     ∫ z, f.wave z*constantPart f z ∂productHaar n = constantMass f := by
   unfold productHaar constantPart
   rw [integral_prod_symm (fun z : SU2 × RestCfg n => f.wave z*linkAvg f z.2)
-    (cont_integrable (f.cont.mul ((linkAvg_cont f).comp continuous_snd)))]
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.mul ((linkAvg_cont f).comp continuous_snd)))]
   simp_rw [integral_mul_const]
   change (∫ x, linkAvg f x*linkAvg f x ∂restHaar n) = constantMass f
   simp_rw [← pow_two]
@@ -96,11 +92,11 @@ private theorem variance_expand (f : FullState n) :
       fun z => f.wave z^2-2*(f.wave z*constantPart f z)+(constantPart f z)^2 := by funext z; ring
   rw [heq, integral_add (f := fun z => f.wave z^2-2*(f.wave z*constantPart f z))
     (g := fun z => (constantPart f z)^2)
-    ((cont_integrable (f.cont.pow 2)).sub
-      ((cont_integrable (f.cont.mul (constantPart_cont f))).const_mul 2))
-    (cont_integrable ((constantPart_cont f).pow 2)),
+    ((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.pow 2)).sub
+      ((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.mul (constantPart_cont f))).const_mul 2))
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable ((constantPart_cont f).pow 2)),
     integral_sub (f := fun z => f.wave z^2) (g := fun z => 2*(f.wave z*constantPart f z))
-    (cont_integrable (f.cont.pow 2)) ((cont_integrable (f.cont.mul (constantPart_cont f))).const_mul 2),
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.pow 2)) ((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.mul (constantPart_cont f))).const_mul 2),
     integral_const_mul,constant_cross,← fullMass_eq_prod,constantMass]
   ring
 
@@ -120,12 +116,12 @@ theorem fluctMass_le_kinetic (f : FullState n) :
       (fun i u => f.link_deriv i u x)
     unfold axisEnergy at hh
     rw [← integral_finsetSum (s := Finset.univ) (f := fun i (u : SU2) => f.linkGrad i (u,x)^2)
-      (fun i _ => cont_integrable (((f.link_cont i).comp (continuous_id.prodMk continuous_const)).pow 2))] at hh
+      (fun i _ => YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (((f.link_cont i).comp (continuous_id.prodMk continuous_const)).pow 2))] at hh
     exact hh
   have hv : Integrable (fun z : SU2×RestCfg n => (f.wave z-constantPart f z)^2) (productHaar n) :=
-    cont_integrable ((f.cont.sub (constantPart_cont f)).pow 2)
+    YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable ((f.cont.sub (constantPart_cont f)).pow 2)
   have hk : Integrable (fun z : SU2×RestCfg n => ∑ i : Fin 3, (f.linkGrad i z)^2) (productHaar n) :=
-    cont_integrable (continuous_finsetSum _ fun i _ => (f.link_cont i).pow 2)
+    YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (continuous_finsetSum _ fun i _ => (f.link_cont i).pow 2)
   have hh := integral_mono hv.integral_prod_right (hk.integral_prod_right.const_mul (3*Real.pi^2)) hpt
   rw [integral_const_mul] at hh
   change (∫ x, ∫ u : SU2, (f.wave (u,x)-constantPart f (u,x))^2 ∂su2Haar ∂restHaar n) ≤
@@ -154,10 +150,10 @@ private theorem integral_cauchy_sq {X : Type*} [TopologicalSpace X] [CompactSpac
     have hfun : (fun x => (z*f x+g x)^2) =
       fun x => (z*z)*f x^2+(2*z)*(f x*g x)+g x^2 := by funext x; ring
     rw [hfun, integral_add (f := fun x => (z*z)*f x^2+(2*z)*(f x*g x)) (g := fun x => g x^2)
-      (((cont_integrable (hf.pow 2)).const_mul _).add ((cont_integrable (hf.mul hg)).const_mul _))
-      (cont_integrable (hg.pow 2)),
+      (((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hf.pow 2)).const_mul _).add ((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hf.mul hg)).const_mul _))
+      (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hg.pow 2)),
       integral_add (f := fun x => (z*z)*f x^2) (g := fun x => (2*z)*(f x*g x))
-        ((cont_integrable (hf.pow 2)).const_mul _) ((cont_integrable (hf.mul hg)).const_mul _),
+        ((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hf.pow 2)).const_mul _) ((YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hf.mul hg)).const_mul _),
       integral_const_mul,integral_const_mul] at hh
     dsimp [A,B,C]
     nlinarith
@@ -177,8 +173,8 @@ theorem observable_difference_sq (f : FullState n) (w : SU2×RestCfg n → ℝ)
   have hH : Continuous H := f.cont.add (constantPart_cont f)
   have hc := integral_cauchy_sq (μ := productHaar n) G H hG hH
   have hG2 : (∫ z, G z^2 ∂productHaar n) ≤ fluctMass f := by
-    apply integral_mono (cont_integrable (hG.pow 2))
-      (cont_integrable ((f.cont.sub (constantPart_cont f)).pow 2))
+    apply integral_mono (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hG.pow 2))
+      (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable ((f.cont.sub (constantPart_cont f)).pow 2))
     intro z
     have h := abs_le.mp (hwb z)
     have hsq : w z^2 ≤ 1 := by nlinarith
@@ -188,12 +184,12 @@ theorem observable_difference_sq (f : FullState n) (w : SU2×RestCfg n → ℝ)
   have hH2 : (∫ z, H z^2 ∂productHaar n) ≤ 4*fullMass f := by
     have hpt (z : SU2×RestCfg n) : H z^2 ≤ 2*(f.wave z^2+(constantPart f z)^2) := by
       unfold H; nlinarith [sq_nonneg (f.wave z-constantPart f z)]
-    have hh := integral_mono (cont_integrable (μ := productHaar n) (hH.pow 2))
-      (cont_integrable (μ := productHaar n) (continuous_const.mul
+    have hh := integral_mono (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (μ := productHaar n) (hH.pow 2))
+      (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (μ := productHaar n) (continuous_const.mul
         ((f.cont.pow 2).add ((constantPart_cont f).pow 2)))) hpt
     change (∫ z, H z^2 ∂productHaar n) ≤ ∫ z, 2*(f.wave z^2+(constantPart f z)^2) ∂productHaar n at hh
     rw [integral_const_mul, integral_add (f := fun z => f.wave z^2) (g := fun z => constantPart f z^2)
-      (cont_integrable (f.cont.pow 2)) (cont_integrable ((constantPart_cont f).pow 2)),
+      (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (f.cont.pow 2)) (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable ((constantPart_cont f).pow 2)),
       ← fullMass_eq_prod,← constantMass] at hh
     linarith [constantMass_le_mass f]
   have hmul := mul_le_mul hG2 hH2 (integral_nonneg fun z => sq_nonneg (H z))
@@ -202,7 +198,7 @@ theorem observable_difference_sq (f : FullState n) (w : SU2×RestCfg n → ℝ)
       fun z => w z*f.wave z^2-w z*(constantPart f z)^2 := by
     funext z; unfold G H; ring
   rw [heq, integral_sub (f := fun z => w z*f.wave z^2) (g := fun z => w z*(constantPart f z)^2)
-    (cont_integrable (hw.mul (f.cont.pow 2))) (cont_integrable (hw.mul ((constantPart_cont f).pow 2)))] at hc
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hw.mul (f.cont.pow 2))) (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (hw.mul ((constantPart_cont f).pow 2)))] at hc
   nlinarith
 
 def observedTrace (M : LocalModel n r k) (p : Fin k) (z : SU2×RestCfg n) : ℝ :=
@@ -225,7 +221,7 @@ theorem observedTrace_const_zero (M : LocalModel n r k) (p : Fin k) (f : FullSta
     ∫ z, observedTrace M p z*constantPart f z^2 ∂productHaar n = 0 := by
   unfold productHaar
   rw [integral_prod_symm (fun z : SU2×RestCfg n => observedTrace M p z*constantPart f z^2)
-    (cont_integrable ((observedTrace_cont M p).mul ((constantPart_cont f).pow 2)))]
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable ((observedTrace_cont M p).mul ((constantPart_cont f).pow 2)))]
   simp_rw [observedTrace,constantPart,integral_mul_const,stapleTrace_mean,zero_mul]
   simp
 
@@ -234,7 +230,7 @@ theorem observedTrace_const_square (M : LocalModel n r k) (p : Fin k) (f : FullS
       (1/4:ℝ)*constantMass f := by
   unfold productHaar
   rw [integral_prod_symm (fun z : SU2×RestCfg n => observedTrace M p z^2*constantPart f z^2)
-    (cont_integrable (((observedTrace_cont M p).pow 2).mul ((constantPart_cont f).pow 2)))]
+    (YMMassGap.QuantumRigidity.SU2HamiltonianForm.cont_integrable (((observedTrace_cont M p).pow 2).mul ((constantPart_cont f).pow 2)))]
   simp_rw [observedTrace,constantPart,integral_mul_const,stapleTrace_sq_mean,integral_const_mul]
   rw [constantMass_eq_outer]
 

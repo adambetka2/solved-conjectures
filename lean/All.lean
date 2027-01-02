@@ -94,3 +94,6 @@ public import HalvingStep
 public import CubeDoubling
 public import SurfaceGap
 public import Digitization
+public import MembranePressure
+public import WeakMitter
+public import ConservationLaws

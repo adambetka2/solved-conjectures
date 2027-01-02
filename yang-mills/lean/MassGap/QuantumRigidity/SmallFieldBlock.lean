@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.SU2DecayONeill
 public import MassGap.QuantumRigidity.SU2DecayONeill
 public import MassGap.QuantumRigidity.BlockStepBounds
 
@@ -231,54 +232,6 @@ theorem gaugeTransform4_blockTree_eq_one {L T : ℕ} [NeZero L] [NeZero T]
   unfold gaugeTransform4
   rw [hstep_x]; group
 
-private lemma integral_piHaar_split_pred' {E : Type} [Fintype E]
-    (p : E → Prop) [DecidablePred p] {f : (E → SU2) → ℝ} (hf : Continuous f) :
-    (∫ U, f U ∂piHaar E) =
-      ∫ u₁ : {e // p e} → SU2, ∫ u₂ : {e // ¬p e} → SU2,
-        f (fun e => if h : p e then u₁ ⟨e, h⟩ else u₂ ⟨e, h⟩)
-        ∂piHaar {e // ¬p e} ∂piHaar {e // p e} := by
-  let eEquiv : {e // p e} ⊕ {e // ¬p e} ≃ E := Equiv.sumCompl p
-  have hmp1 : MeasurePreserving
-      (MeasurableEquiv.sumPiEquivProdPi (fun _ : {e // p e} ⊕ {e // ¬p e} => SU2)).symm
-      ((piHaar {e // p e}).prod (piHaar {e // ¬p e}))
-      (piHaar ({e // p e} ⊕ {e // ¬p e})) := by
-    simpa [piHaar] using
-      MeasureTheory.measurePreserving_sumPiEquivProdPi_symm
-        (fun _ : {e // p e} ⊕ {e // ¬p e} => su2Haar)
-  have hmp2 : MeasurePreserving (fun W : ({e // p e} ⊕ {e // ¬p e}) → SU2 => W ∘ eEquiv.symm)
-      (piHaar ({e // p e} ⊕ {e // ¬p e})) (piHaar E) := by
-    have hmeas : Measurable (fun W : ({e // p e} ⊕ {e // ¬p e}) → SU2 => W ∘ eEquiv.symm) :=
-      measurable_pi_iff.mpr fun a => measurable_pi_apply (eEquiv.symm a)
-    refine ⟨hmeas, (Measure.pi_eq fun s hs => ?_).symm⟩
-    rw [Measure.map_apply hmeas (MeasurableSet.univ_pi hs)]
-    have hpre : (fun W : ({e // p e} ⊕ {e // ¬p e}) → SU2 => W ∘ eEquiv.symm) ⁻¹' Set.univ.pi s =
-        Set.univ.pi (fun b => s (eEquiv b)) := by
-      ext W; simp only [Set.mem_preimage, Set.mem_pi, Set.mem_univ, forall_true_left, Function.comp_apply]
-      exact ⟨fun h b => by simpa using h (eEquiv b), fun h a => by simpa using h (eEquiv.symm a)⟩
-    rw [hpre, piHaar, Measure.pi_pi]
-    exact eEquiv.prod_comp (fun a => su2Haar (s a))
-  let combine : ({e // p e} → SU2) × ({e // ¬p e} → SU2) → (E → SU2) :=
-    fun q e => if h : p e then q.1 ⟨e, h⟩ else q.2 ⟨e, h⟩
-  have hcomp : (fun W : ({e // p e} ⊕ {e // ¬p e}) → SU2 => W ∘ eEquiv.symm) ∘
-      (MeasurableEquiv.sumPiEquivProdPi (fun _ : {e // p e} ⊕ {e // ¬p e} => SU2)).symm = combine := by
-    funext ⟨u₁, u₂⟩ e
-    dsimp only [Function.comp_apply, combine, eEquiv]
-    by_cases h : p e <;> simp [Equiv.sumCompl, h, MeasurableEquiv.sumPiEquivProdPi]
-  have hmp : MeasurePreserving combine ((piHaar {e // p e}).prod (piHaar {e // ¬p e})) (piHaar E) := by
-    rw [← hcomp]; exact hmp2.comp hmp1
-  have hcomb_cont : Continuous combine := by
-    refine continuous_pi fun e => ?_
-    by_cases h : p e
-    · have heq : (fun q : ({e // p e} → SU2) × ({e // ¬p e} → SU2) => combine q e) =
-          fun q => q.1 ⟨e, h⟩ := funext fun q => by simp [combine, h]
-      rw [heq]; exact (continuous_apply (⟨e, h⟩ : {e // p e})).comp continuous_fst
-    · have heq : (fun q : ({e // p e} → SU2) × ({e // ¬p e} → SU2) => combine q e) =
-          fun q => q.2 ⟨e, h⟩ := funext fun q => by simp [combine, h]
-      rw [heq]; exact (continuous_apply (⟨e, h⟩ : {e // ¬p e})).comp continuous_snd
-  rw [← hmp.map_eq, integral_map hmp.measurable.aemeasurable hf.aestronglyMeasurable]
-  exact integral_prod _ ((hf.comp hcomb_cont).integrable_of_hasCompactSupport
-    (HasCompactSupport.of_compactSpace _))
-
 theorem blockTreeGauge4D_fixes_tree_and_preserves_haar (L T : ℕ) [NeZero L] [NeZero T]
     {F : Config4 (2 * L) (2 * T) → ℝ} (hF_cont : Continuous F)
     (hF_inv : ∀ (g : Site4 (2 * L) (2 * T) → SU2) (U : Config4 (2 * L) (2 * T)),
@@ -291,8 +244,8 @@ theorem blockTreeGauge4D_fixes_tree_and_preserves_haar (L T : ℕ) [NeZero L] [N
       unfold fixBlockTree4; split_ifs <;> [exact continuous_const; exact continuous_apply e]
   have hFfix_cont : Continuous (fun U : Config4 (2 * L) (2 * T) => F (fixBlockTree4 U)) :=
     hF_cont.comp hfix_cont
-  rw [integral_piHaar_split_pred' (isBlockTreeLink4 (L := L) (T := T)) hF_cont,
-      integral_piHaar_split_pred' (isBlockTreeLink4 (L := L) (T := T)) hFfix_cont]
+  rw [YMMassGap.QuantumRigidity.Sharp4DSU2DecayAndOneill.integral_piHaar_split_pred (isBlockTreeLink4 (L := L) (T := T)) hF_cont,
+      YMMassGap.QuantumRigidity.Sharp4DSU2DecayAndOneill.integral_piHaar_split_pred (isBlockTreeLink4 (L := L) (T := T)) hFfix_cont]
   refine integral_congr_ae (Eventually.of_forall fun u₁ => ?_)
   let U₁ : Config4 (2 * L) (2 * T) := fun e => if h : isBlockTreeLink4 e then u₁ ⟨e, h⟩ else 1
   let g : Site4 (2 * L) (2 * T) → SU2 := blockTreeGaugeField4 U₁

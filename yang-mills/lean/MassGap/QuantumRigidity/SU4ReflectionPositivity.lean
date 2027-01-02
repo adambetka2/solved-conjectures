@@ -1,5 +1,6 @@
 module
 
+import all MassGap.VolumeGap.TransferKernel
 public import MassGap.QuantumRigidity.SU4LocalRigidity
 public import MassGap.QuantumRigidity.MinimalContinuum
 public import MassGap.VolumeGap.TransferOperator
@@ -619,13 +620,6 @@ private lemma sum_su4Inner_eq_sum_coord {a b c : ℕ} (x y : SpaceRectSU4 a b c)
   refine Finset.sum_congr rfl fun e _ => ?_
   exact su4Inner_eq_sum32 (x e) (y e)
 
-private lemma sum_prod_pow_eq_su4 {ι : Type*} [Fintype ι] (f g : ι → ℝ) (k : ℕ) :
-    (∑ i : ι, f i * g i) ^ k =
-      ∑ s : Fin k → ι, (∏ j : Fin k, f (s j)) * (∏ j : Fin k, g (s j)) := by
-  rw [Fintype.sum_pow]
-  refine Finset.sum_congr rfl fun s _ => ?_
-  rw [Finset.prod_mul_distrib]
-
 private lemma su4WilsonKernelApprox_eq_gaugeAvg (a b c : ℕ) [NeZero a] [NeZero b] [NeZero c]
     (β : ℝ) (M : ℕ) (x y : SpaceRectSU4 a b c) :
     su4WilsonKernelApprox a b c β M x y =
@@ -652,7 +646,7 @@ private lemma su4WilsonKernelApprox_eq_gaugeAvg (a b c : ℕ) [NeZero a] [NeZero
     dsimp only [F]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [mul_pow, sum_su4Inner_eq_sum_coord, sum_prod_pow_eq_su4]
+    rw [mul_pow, sum_su4Inner_eq_sum_coord, YMMassGap.VolumeGap.sum_prod_pow_eq]
     rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_div, Finset.mul_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
     unfold monomFnSU4; ring

@@ -24,6 +24,8 @@ __pycache__/
 !/yang-mills/data/hodge_one_loop.txt
 !/yang-mills/data/square_gap.txt
 !/yang-mills/data/frustrated_background.txt
+!/yang-mills/data/pinned_slice.txt
+!/yang-mills/data/cube_defect.txt
 /yang-mills/analysis/q8_results.txt
 /yang-mills/quantum/data/*.png
 /conjectures/partial/plurality-is-stablest/draft/

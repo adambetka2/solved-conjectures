@@ -1,5 +1,6 @@
 module
 
+import all MassGap.QuantumRigidity.SU2ElectricPacket
 public import MassGap.QuantumRigidity.SU2ElectricPacket
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
@@ -104,9 +105,6 @@ theorem rot_continuous (i : Fin 3) : Continuous (rotPath i) := by
   refine Continuous.subtype_mk (continuous_pi fun j => ?_) _
   fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
-private theorem cont_haar_integrable {f : SU2 → ℝ} (hf : Continuous f) : Integrable f su2Haar :=
-  hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
 theorem square_interval (q : ℝ → ℝ) (hq : Continuous q) (t : ℝ) (ht : 0 ≤ t) :
     (∫ s in (0:ℝ)..t, q s)^2 ≤ t*(∫ s in (0:ℝ)..t, q s^2) := by
   let A := ∫ s in (0:ℝ)..t, q s
@@ -178,7 +176,7 @@ theorem step_sq_pos (i : Fin 3) (f g : SU2 → ℝ)
   have hI : Integrable (fun u : SU2 => ∫ s in (0:ℝ)..t, g (rotPath i s*u)^2) su2Haar := by
     simpa only [intervalIntegral.integral_of_le ht] using hi'
   have hh := integral_mono
-    (cont_haar_integrable (((hf.comp (continuous_const.mul continuous_id)).sub hf).pow 2))
+    (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (((hf.comp (continuous_const.mul continuous_id)).sub hf).pow 2))
     (hI.const_mul t) (fun u => path_pointwise_sq i f g hg hd u t ht)
   rw [integral_const_mul, ← intervalIntegral_integral_swap hi] at hh
   simp_rw [integral_su2Haar_mul_left (f := fun u => g u^2)] at hh
@@ -236,15 +234,15 @@ theorem translate_sq (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
   have hd2 : Continuous d2 := by unfold d2; fun_prop
   have hd3 : Continuous d3 := by unfold d3; fun_prop
   have hmono := integral_mono
-    (cont_haar_integrable (((hf.comp (continuous_const.mul continuous_id)).sub hf).pow 2))
-    (cont_haar_integrable (continuous_const.mul (((hd1.pow 2).add (hd2.pow 2)).add (hd3.pow 2))))
+    (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (((hf.comp (continuous_const.mul continuous_id)).sub hf).pow 2))
+    (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (continuous_const.mul (((hd1.pow 2).add (hd2.pow 2)).add (hd3.pow 2))))
     hpt
   change (∫ u : SU2, (f (v*u)-f u)^2 ∂su2Haar) ≤
       ∫ u : SU2, 3*(d1 u^2+d2 u^2+d3 u^2) ∂su2Haar at hmono
   rw [integral_const_mul, integral_add (f := fun u => d1 u^2+d2 u^2) (g := fun u => d3 u^2)
-    ((cont_haar_integrable (hd1.pow 2)).add (cont_haar_integrable (hd2.pow 2))) (cont_haar_integrable (hd3.pow 2)),
+    ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hd1.pow 2)).add (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hd2.pow 2))) (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hd3.pow 2)),
     integral_add (f := fun u => d1 u^2) (g := fun u => d2 u^2)
-      (cont_haar_integrable (hd1.pow 2)) (cont_haar_integrable (hd2.pow 2))] at hmono
+      (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hd1.pow 2)) (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hd2.pow 2))] at hmono
   have he1 : (∫ u : SU2, d1 u^2 ∂su2Haar) =
       ∫ u : SU2, (f (R*u)-f u)^2 ∂su2Haar := by
     have hfun : (fun u : SU2 => d1 u^2) =
@@ -307,17 +305,17 @@ theorem haar_poincare (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
     have hfun : (fun v : SU2 => (f v-f u)^2) =
         fun v => f v^2-(2*f u)*f v+f u^2 := by funext v; ring
     rw [hfun, integral_add (f := fun v => f v^2-(2*f u)*f v) (g := fun _ => f u^2)
-      ((cont_haar_integrable (hf.pow 2)).sub ((cont_haar_integrable hf).const_mul _)) (integrable_const _),
+      ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hf.pow 2)).sub ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 hf).const_mul _)) (integrable_const _),
       integral_sub (f := fun v => f v^2) (g := fun v => (2*f u)*f v)
-      (cont_haar_integrable (hf.pow 2)) ((cont_haar_integrable hf).const_mul _),
+      (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hf.pow 2)) ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 hf).const_mul _),
       integral_const_mul,integral_const,probReal_univ,one_smul]
   simp_rw [hinner] at hh
   have hdouble : (∫ u : SU2, B-2*f u*A+f u^2 ∂su2Haar)=2*(B-A^2) := by
     have hfun : (fun u : SU2 => B-2*f u*A+f u^2) = fun u => B-(2*A)*f u+f u^2 := by funext u; ring
     rw [hfun,integral_add (f := fun u => B-(2*A)*f u) (g := fun u => f u^2)
-      ((integrable_const B).sub ((cont_haar_integrable hf).const_mul _)) (cont_haar_integrable (hf.pow 2)),
+      ((integrable_const B).sub ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 hf).const_mul _)) (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hf.pow 2)),
       integral_sub (f := fun _ => B) (g := fun u => (2*A)*f u)
-      (integrable_const B) ((cont_haar_integrable hf).const_mul _),
+      (integrable_const B) ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 hf).const_mul _),
       integral_const_mul,integral_const,probReal_univ,one_smul]
     change B-2*A*A+B=_
     ring
@@ -325,9 +323,9 @@ theorem haar_poincare (f : SU2 → ℝ) (g : Fin 3 → SU2 → ℝ)
   have hv : (∫ u : SU2, (f u-A)^2 ∂su2Haar) = B-A^2 := by
     have hfun : (fun u : SU2 => (f u-A)^2) = fun u => f u^2-(2*A)*f u+A^2 := by funext u; ring
     rw [hfun,integral_add (f := fun u => f u^2-(2*A)*f u) (g := fun _ => A^2)
-      ((cont_haar_integrable (hf.pow 2)).sub ((cont_haar_integrable hf).const_mul _)) (integrable_const _),
+      ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hf.pow 2)).sub ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 hf).const_mul _)) (integrable_const _),
       integral_sub (f := fun u => f u^2) (g := fun u => (2*A)*f u)
-      (cont_haar_integrable (hf.pow 2)) ((cont_haar_integrable hf).const_mul _),
+      (YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 (hf.pow 2)) ((YMMassGap.QuantumRigidity.SU2ElectricPacket.integrable_su2 hf).const_mul _),
       integral_const_mul,integral_const,probReal_univ,one_smul]
     change B-2*A*A+A^2=_
     ring
