@@ -3,7 +3,7 @@
 Let $G$ have parameters $(99,14,1,2)$ and let $Q$ have columns forming a basis of its rational $3$-eigenspace. Use the paired differences $B_L$ of any ordering of each triangle $L$ as in [crossing kernels](crossing_span.md). With $U_L=Q^TB_L$, put
 ```math
  C(t)=\sum_L t_L U_L\begin{pmatrix}0&1\\-1&0\end{pmatrix}U_L^T,
- \qquad p(t)=\operatorname{Pf}C(t).
+ \qquad p(t)=\mathop{\mathrm{Pf}}C(t).
 ```
 A sign vector $\varepsilon$ assigns $-1$ on a set $s$ and $1$ elsewhere. Write $\varepsilon^L$ for the flip of coordinate $L$ and
 ```math

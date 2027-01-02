@@ -25,15 +25,15 @@ has rank at most $r$. Indeed its kernel contains the second projection of $\ker 
 
 ## The cost of averaging
 
-The first projection is injective on $S$ and preserves the lengths of its second components. Orthogonal projection therefore gives $|t|\le |b|$ with $(t,b)\perp S$. Let $P$ project onto the first projection of $S$. We have $\operatorname{rank}P+n+r\le 2q$. For any $w=(s,c)$ set
+The first projection is injective on $S$ and preserves the lengths of its second components. Orthogonal projection therefore gives $|t|\le |b|$ with $(t,b)\perp S$. Let $P$ project onto the first projection of $S$. We have $\mathop{\mathrm{rank}}P+n+r\le 2q$. For any $w=(s,c)$ set
 ```math
 R w=P(s-ct),\qquad w'=(s-Rw,c).
 ```
 Then $(s-Rw,cb)$ is orthogonal to $S$. In particular its pairing with every $Jv$ vanishes and its scalar form has rank at most $r$. [NullProjection](../lean/Gromov/EqualMetrics/NullProjection.lean) constructs these witnesses. [RadicalGraph](../lean/Gromov/EqualMetrics/RadicalGraph.lean) retains just the bounded operator, its rank bound and these two conditions for all $w$. These requirements are closed, since matrix rank can drop in a limit. Bounded operators in finite dimensions give a compact space of witnesses. No continuity of the chosen $P$ is required.
 
-At the same $x$, take all admissible shifts $s$ and one witness $(t,r,P)$ of largest $r$. Every $D(s,b)$ has rank at most $r$. On the span of $(s,1)$ the image under $R$ has dimension $d\le 2p-r$. In fact $v\mapsto\langle dF(v),Rw\rangle$ represents the tangential constraint on $w$, which has rank $n$ on the whole space and vanishes on that span. So at most $\operatorname{rank}P-n$ dimensions remain. Choose $d$ generators whose residuals form a basis. Every vector in the span is a linear combination of these generators plus a vector killed by $R$. The last vector equals its own $w'$ and also costs at most $r$ in rank. Consequently
+At the same $x$, take all admissible shifts $s$ and one witness $(t,r,P)$ of largest $r$. Every $D(s,b)$ has rank at most $r$. On the span of $(s,1)$ the image under $R$ has dimension $d\le 2p-r$. In fact $v\mapsto\langle dF(v),Rw\rangle$ represents the tangential constraint on $w$, which has rank $n$ on the whole space and vanishes on that span. So at most $\mathop{\mathrm{rank}}P-n$ dimensions remain. Choose $d$ generators whose residuals form a basis. Every vector in the span is a linear combination of these generators plus a vector killed by $R$. The last vector equals its own $w'$ and also costs at most $r$ in rank. Consequently
 ```math
-\operatorname{rank}D \le r(d+1)\le r(2p+1-r)\le p(p+1).
+\mathop{\mathrm{rank}}D \le r(d+1)\le r(2p+1-r)\le p(p+1).
 ```
 The last inequality uses integer $r$. The lifted span is closed, so this applies to the closed convex hull. See [RadicalRank](../lean/Gromov/EqualMetrics/RadicalRank.lean). A first bound using only the dimension of the affine normal fiber is $2p(p+1)$, proved separately in [PlaneObstruction](../lean/Gromov/EqualMetrics/PlaneObstruction.lean).
 
@@ -45,7 +45,7 @@ Use the compact set of bounded shifts satisfying the tangential constraint
 ```math
 C(x,t)(v)=\langle t,dF_xv\rangle-\langle G(x),dG_xv\rangle=0
 ```
-and $\operatorname{rank}D(t,G(x))\le p(p+1)$. Its center image has interior. [CriticalImage](../lean/Gromov/EqualMetrics/CriticalImage.lean) proves that for smooth maps this forces the differential of the center map to be onto on the kernel of $dC$ somewhere on the compact set. This statement requires no regular value assumption on $C$. Its proof uses a minimal compact subset covering an open set, induction in level charts and Hausdorff dimension for the flat case.
+and $\mathop{\mathrm{rank}}D(t,G(x))\le p(p+1)$. Its center image has interior. [CriticalImage](../lean/Gromov/EqualMetrics/CriticalImage.lean) proves that for smooth maps this forces the differential of the center map to be onto on the kernel of $dC$ somewhere on the compact set. This statement requires no regular value assumption on $C$. Its proof uses a minimal compact subset covering an open set, induction in level charts and Hausdorff dimension for the flat case.
 
 For a variation $(u,s)$ with $dC(u,s)=0$ we have
 ```math

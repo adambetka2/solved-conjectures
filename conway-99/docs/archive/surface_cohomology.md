@@ -23,21 +23,21 @@ $$
 $$
 
 This is [`surface_identity`](../../lean/Conway99/SurfaceIdentity.lean), with the inequality for $m$ in [`square_surface_bound`](../../lean/Conway99/SurfaceClasses.lean). The constant is $693-98-342$. The edges give $693$ by `edge_dimension`, the cuts $98$ by `cut_dimension`, and $342=2421-2079$ comes from the commutant of $A$ and the exact count `even_dimension_exact`. With $288\le m$ from [`edge_gap_bounds`](../../lean/Conway99/EdgeGap.lean) one gets [`surface_classes`](../../lean/Conway99/SurfaceClasses.lean),
-$$
+```math
  35+h^1\le h^2 .
-$$
+```
 So every such graph has at least 35 independent classes. An [equivalent count](parity_defect.md) by homology was found on paper in a parallel note.
 
 ## Spheres
 
 For a nonadjacent pair $uv$ join $a\in N(u)$ to $b\in N(v)$ when they are adjacent. On the 26 vertices of $N(u)\cup N(v)$ this graph has degree 2, and each cycle cuts a sphere out of $z_{uv}$. Every coboundary has sum zero over each sphere, not only over $z_{uv}$. This is [`sphere_closed`](../../lean/Conway99/SphereClasses.lean). Let $h_s$ be the dimension of the face functions with sum zero over all spheres, modulo coboundaries. Then
-$$
+```math
  h^2\le h_s+n
-$$
+```
 for any family of $n$ linear functionals which, on cocycles, control all spheres but one at each nonadjacent pair. This is [`sphere_generators`](../../lean/Conway99/SphereCount.lean). Taking all spheres but one at each pair gives `sphere_split` and
-$$
+```math
  2m+2h^1\le506+2h_s+s,\qquad 70+2h^1\le2h_s+s,
-$$
+```
 where $s$ sums, over ordered nonadjacent pairs, the number of cycles minus one. These are `sphere_bound` and `sphere_supply`. If no $z_{uv}$ splits then $h_s=h^2\ge35$.
 
 The bound by $s$ is far from sharp, since one sphere can serve several pairs. A cube serves four. The version with a chosen family is the one to use.

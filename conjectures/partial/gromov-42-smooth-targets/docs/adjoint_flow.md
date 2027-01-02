@@ -4,7 +4,7 @@ The target stays [Gromov 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content
 
 **Partial result.** The rank loss in [the symbol projection argument](symbol_projection.md) can be computed from the additional span of horizontal derivatives of normal determinants for a suitable family of genuine adjoint equations. It is zero or grows by at least one per degree. The second branch remains open. The bound on a single Taylor axis controls a different space.
 
-All theorem names below are in `Gromov.CurvedNonlinear.Characteristic.Flow` unless qualified. Let $s=n(n+1)/2$, $n>0$, $q>s$. Let $R$ be the polynomial ring in map and connection jets, $A=R[\zeta]$ the symbol ring, $L\subset A^s$ the [leading adjoint relations](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) and $\mathfrak a=\operatorname{Ann}(A^s/L)$. The [multiplier ideal](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) $I\subset R$ consists of scalars clearing all value rows in the prolonged adjoint equations. Fix $p:R\to K$ into a characteristic-zero field. Assume $P=\ker p$ fails [Tests](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean), so it has no triangular list of $n+1$ equations with nonzero diagonal partial derivatives modulo $P$ in positive-order map jets.
+All theorem names below are in `Gromov.CurvedNonlinear.Characteristic.Flow` unless qualified. Let $s=n(n+1)/2$, $n>0$, $q>s$. Let $R$ be the polynomial ring in map and connection jets, $A=R[\zeta]$ the symbol ring, $L\subset A^s$ the [leading adjoint relations](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) and $\mathfrak a=\mathop{\mathrm{Ann}}(A^s/L)$. The [multiplier ideal](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean) $I\subset R$ consists of scalars clearing all value rows in the prolonged adjoint equations. Fix $p:R\to K$ into a characteristic-zero field. Assume $P=\ker p$ fails [Tests](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean), so it has no triangular list of $n+1$ equations with nonzero diagonal partial derivatives modulo $P$ in positive-order map jets.
 
 ## A finite set of derivatives
 
@@ -20,13 +20,13 @@ In particular $H_{\zeta_i}=D_i$. [uniform_axes](../lean/Gromov/CurvedNonlinear/T
 ```math
  c\zeta_j^e\in B_i+P[\zeta],\qquad B_i=(D_i^{k_a}M_a:a\in S).
 ```
-A separating prime would contradict escape. An ultrafilter argument makes the choice uniform. [uniform_degree](../lean/Gromov/CurvedNonlinear/Tools/AxisDegree.lean) projects to degree $D>b$ for a uniform $b$. For each $i,P,D$ there is a common $c\notin P$ such that each $c\zeta^m$ of degree $D$ is the degree-$D$ component of some element of $B_i$. The adjugate argument lifts this component before specialization. Other components are unrestricted.
+A separating prime would contradict escape. An ultrafilter argument makes the choice uniform. [uniform_degree](../lean/Gromov/CurvedNonlinear/Tools/AxisDegree.lean) projects to degree $D>b$ for a uniform $b$. For each $i,P,D$ there is a common $c\notin P$ such that each $c\zeta^m$ of degree $D$ is the degree-$`D`$ component of some element of $B_i$. The adjugate argument lifts this component before specialization. Other components are unrestricted.
 
 ## The multivariate rank formula
 
 Fix a finite set $T$ of monomial exponents. For an $A$-submodule $M\subseteq A^s$ take the $K$-span
 ```math
- W(M)=\operatorname{span}_K\{\zeta^t p([u]_D):t\in T,\ u\in M\},
+ W(M)=\mathop{\mathrm{span}}\nolimits_K\{\zeta^t p([u]_D):t\in T,\ u\in M\},
 ```
 where $p$ acts coefficientwise. Put $U_D=W(L)$ and let $V_i=W(B_i^+A^s)$ where $B_i^+$ uses only probes with $k_a>0$. Write $\mathcal B$ for the set of pairs $(s',t+m)$ of a symmetric slot and a monomial exponent with $t\in T$, $|m|=D$. Each pair is counted once.
 
@@ -37,7 +37,7 @@ where $p$ acts coefficientwise. Put $U_D=W(L)$ and let $V_i=W(B_i^+A^s)$ where $
 ```
 Indeed, the order-zero terms of $B_i$ multiply every coordinate vector into $L$. Splitting off those terms in the degree projection supplies every basis vector after specialization. The definition of $C_i$ counts only directions contributed by the positive derivatives. In particular its value is independent of the axis once the degree estimate applies.
 
-[common_degree](../lean/Gromov/CurvedNonlinear/Tools/GeometricBound.lean) constructs, for every sufficiently large $D$ depending on $p$, one finite family $E$ of actual adjacent pairs, homogeneous in leading degree $D$. It spans the specialized degree-$D$ leading equations. Its Taylor rows generate locally along every nonzero line over every extension. To see the simultaneous coverage, raise each generator of degree $w$ to degree $D$ by including its multiples by $\zeta_j^{D-w}$ for all $j$. At least one of these factors is invertible along each line. The family is chosen before $i,T$.
+[common_degree](../lean/Gromov/CurvedNonlinear/Tools/GeometricBound.lean) constructs, for every sufficiently large $D$ depending on $p$, one finite family $E$ of actual adjacent pairs, homogeneous in leading degree $D$. It spans the specialized degree-$`D`$ leading equations. Its Taylor rows generate locally along every nonzero line over every extension. To see the simultaneous coverage, raise each generator of degree $w$ to degree $D$ by including its multiples by $\zeta_j^{D-w}$ for all $j$. At least one of these factors is invertible along each line. The family is chosen before $i,T$.
 
 [geometric_bound](../lean/Gromov/CurvedNonlinear/Tools/GeometricBound.lean) bounds the generic minus specialized shifted rank $\Delta_p(E,T)$ by $C_i(D,T)$. [sharp_loss](../lean/Gromov/CurvedNonlinear/Tools/SharpLoss.lean) makes the family complete over the fraction field of $R$ as well. A [nonzero multiplier](../lean/Gromov/CurvedNonlinear/Tools/ConnectionVariation.lean) fills the generic coefficient space. For this choice,
 ```math

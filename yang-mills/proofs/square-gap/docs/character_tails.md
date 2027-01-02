@@ -31,7 +31,7 @@ Let $X=g\cdot x$, $Y=g\cdot y$, and $t=x\cdot y$. Differentiating along left mul
 ```math
 E[F'(X)G(Y)(t-XY)+F(X)((1-Y^2)G'(Y)-3YG(Y))]=0.
 ```
-This uses the [Haar integration by parts](../../../lean/MassGap/Compensation/Dilation.lean) and [Parseval identity for the three rotations](../../../lean/MassGap/RouteAssembly/SU2SchwingerDyson.lean). Write $J_{k,n}=E[X^k U_n(Y)]$. The polynomial recursion gives $(1-y^2)U'_n(y)=(n+2)yU_n(y)-(n+1)U_{n+1}(y)$. It follows that
+This uses the [Haar integration by parts](../../../lean/MassGap/Compensation/Dilation.lean) and [Parseval identity for the three rotations](../../../lean/MassGap/RouteAssembly/SU2SchwingerDyson.lean). Write $J_{k,n}=E[X^k U_n(Y)]$. The polynomial recursion gives $`(1-y^2)U'_n(y)=(n+2)yU_n(y)-(n+1)U_{n+1}(y)`$. It follows that
 ```math
 (k+3)J_{k,1}=2kt J_{k-1,0},\quad
 (k+n+4)J_{k,n+2}=(n-k)J_{k,n}+2ktJ_{k-1,n+1}

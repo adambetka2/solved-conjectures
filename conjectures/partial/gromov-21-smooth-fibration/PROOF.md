@@ -39,7 +39,7 @@ G_i'G_j''-G_j'G_i''=s^2\varphi'^3\big(F_i'F_j''-F_j'F_i''\big)(\varphi)\ne0 .
 
 **Step 7. Homogeneous targets.** Replace $s$ by $s^{1/(\alpha+1)}$. Homogeneity of $h$ in $y$ gives speed $v$, and the minor computation of Step 3 is unchanged. (`curved_target_transport`) Two examples satisfy the hypotheses: $(1+y_0^2/|y|^2)|w|^2$ with $\alpha=0$, and $(|y|^2+y_0^2)|w|^2$ with $\alpha=1$, which is smooth everywhere. (`homogCurvedMetric_angularWarped`, `homogCurvedMetric_polyWarped`, `contDiff_polyWarpedMetric`)
 
-**Step 8. The free torus in $\mathbb R^6$.** Put $\theta_1=2\pi N\alpha_{u_1}(x_1)$, $\theta_2=2\pi\alpha_{u_2}(x_2)$, $\beta=\ell_{u_1}/(2\pi N)$ and $\gamma=\sqrt{(\ell_{u_2}/2\pi)^2-\beta^2}$, which is positive by the length condition. The map
+**Step 8. The free torus in $`\mathbb R^6`$.** Put $\theta_1=2\pi N\alpha_{u_1}(x_1)$, $\theta_2=2\pi\alpha_{u_2}(x_2)$, $\beta=\ell_{u_1}/(2\pi N)$ and $\gamma=\sqrt{(\ell_{u_2}/2\pi)^2-\beta^2}$, which is positive by the length condition. The map
 ```math
 F=\big(\beta\cos\theta_1\cos\theta_2,\ \beta\cos\theta_1\sin\theta_2,\ \beta\sin\theta_1\cos\theta_2,\ \beta\sin\theta_1\sin\theta_2,\ \gamma\cos\theta_2,\ \gamma\sin\theta_2\big)
 ```

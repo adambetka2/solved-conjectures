@@ -1,6 +1,6 @@
 # Simultaneous crossings on a weighted basis
 
-Let $G$ have parameters $(99,14,1,2)$. Give the triangles arbitrary orderings. Fix any [binary triangle basis](binary_bases.md) $U$ and any sign set $s$. Write $D=[B_L]_{L\in U}$ for the paired differences and $E$ for the rational $3$-eigenspace. Use $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and
+Let $G$ have parameters $(99,14,1,2)$. Give the triangles arbitrary orderings. Fix any [binary triangle basis](binary_bases.md) $U$ and any sign set $s$. Write $D=[B_L]_{L\in U}$ for the paired differences and $E$ for the rational $3$-eigenspace. Use $`J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)`$ and
 ```math
  M(t)=\sum_{L\in U} B_L J B_L^\top + t\, W_{\mathrm{out}},
  \qquad W_{\mathrm{out}}=\sum_{L\notin U} (-1)^{[L\in s]} B_L J B_L^\top .
@@ -17,7 +17,7 @@ For each of the 27 selected triangles there is a rational $r_L$ with $-1 < r_L <
 ```
 Each replacement starts from the same weighted matrix. The singular matrices and coefficients may differ. The theorem does not change all 27 coefficients at once.
 
-The output space $\operatorname{im}(M(t)X-D)$ equals the rational image of the **original** [crossing block](forest_transfer.md) on $U$ with common orientation $s$. This is equality of subspaces. It gives no identification of individual columns or of short relations between them. The 54 outputs lie in the 44-dimensional $-4$ eigenspace by [the transfer result](forest_transfer.md), so at least ten independent relations follow by rank-nullity alone.
+The output space $\mathop{\mathrm{im}}(M(t)X-D)$ equals the rational image of the **original** [crossing block](forest_transfer.md) on $U$ with common orientation $s$. This is equality of subspaces. It gives no identification of individual columns or of short relations between them. The 54 outputs lie in the 44-dimensional $-4$ eigenspace by [the transfer result](forest_transfer.md), so at least ten independent relations follow by rank-nullity alone.
 
 The construction uses a second weight on the unselected triangles. Whether an independent basis can be made pivotal at equal magnitudes, $t=1$, remains unresolved. Even such a basis would still need an argument contradicting the graph parameters.
 

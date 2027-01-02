@@ -34,9 +34,9 @@ For $r\ge6$ assume the result in dimension $r-3$. Let $H$ be the zero-mean $(2r-
 ```
 Rotating the two rows of a pair by $-(ux+vy)$, one row reads the even monomials and the other the odd ones, with multipliers $i^{p+q}u^pv^q$. Any $s$ columns of one parity give an evaluation matrix that is a Vandermonde matrix on the distinct nodes $2^{p+(k+1)q}$, up to signs. (`nonsingular`) The layout of rows and columns by parity and the expansion of the determinant are `layout`, `even_layout`, `odd_layout` and `assemble`. The component count is $2s+\big||E|-|O|\big|=N$.
 
-**Step 4. Even orders $k=2m\ge6$.** Add $m$ components $H(Ny)$ with $H''=g_m$ from Step 2. These rows vanish on every column involving $x$, so in the Laplace expansion they can only select the pure $y$ derivatives of orders $2,4,\dots,2m$. Their minor is a power of $N$ times the determinant of Step 2, and the remaining minor is the Vandermonde minor of Step 3. Here $N=1$ suffices. (`even_free`)
+**Step 4. Even orders $`k=2m\ge6`$.** Add $m$ components $H(Ny)$ with $H''=g_m$ from Step 2. These rows vanish on every column involving $x$, so in the Laplace expansion they can only select the pure $y$ derivatives of orders $2,4,\dots,2m$. Their minor is a power of $N$ times the determinant of Step 2, and the remaining minor is the Vandermonde minor of Step 3. Here $N=1$ suffices. (`even_free`)
 
-**Step 5. Odd orders $k=2m+1\ge9$.** Add three components $H(Nx)$ and $m-1$ components $L(Ny)$ with $H^{(2m-3)}=g_3$ and $L^{(5)}=g_{m-1}$. The added rows can only select odd pure columns. The unique largest power of $N$ comes from the orders
+**Step 5. Odd orders $`k=2m+1\ge9`$.** Add three components $H(Nx)$ and $m-1$ components $L(Ny)$ with $H^{(2m-3)}=g_3$ and $L^{(5)}=g_{m-1}$. The added rows can only select odd pure columns. The unique largest power of $N$ comes from the orders
 ```math
 x:\ 2m-3,\,2m-1,\,2m+1,\qquad y:\ 5,7,\dots,2m+1 .
 ```

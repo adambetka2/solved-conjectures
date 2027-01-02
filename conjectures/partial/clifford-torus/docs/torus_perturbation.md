@@ -11,7 +11,7 @@ On [page 5 of Gromov's survey](https://www.ihes.fr/~gromov/wp-content/uploads/20
 Write $X(x)=(\cos x_i,\sin x_i)_{i=1}^3$, with periods $2\pi$, $X_0=(X,0)$ and $g_0=I_3$. Write $\Phi(F)=(dF)^T dF$. The proposed conclusions are as follows.
 
 1. In every smooth neighborhood of $X_0$ there is a real analytic embedding $F$ with $\Phi(F)=g_0$ satisfying [RegularFlatTorusImmersion 3 7](../../gromov-local-embeddings/lean/Gromov/LocalDecomp/Statement.lean#L115). Consequently for every smooth neighborhood of $X_0$, every smooth metric in a sufficiently small smooth neighborhood of $g_0$ has an isometric embedding in that map neighborhood.
-2. For every $0\lt r\lt R$ and $\epsilon>0$ there is $\eta>0$ such that a real analytic metric extending holomorphically to $|\operatorname{Im}x_i|\lt R$ with $\|g-g_0\|_R\lt\eta$ has a real analytic isometric embedding $Y$ with $\|Y-X_0\|_r\lt\epsilon$. The norms here are supremum norms on the indicated strips. There is also a proposed version for real analytic metrics small in a finite smooth norm, with no prescribed output strip.
+2. For every $0\lt r\lt R$ and $\epsilon>0$ there is $\eta>0$ such that a real analytic metric extending holomorphically to $|\mathop{\mathrm{Im}}x_i|\lt R$ with $`\|g-g_0\|_R\lt\eta`$ has a real analytic isometric embedding $Y$ with $`\|Y-X_0\|_r\lt\epsilon`$. The norms here are supremum norms on the indicated strips. There is also a proposed version for real analytic metrics small in a finite smooth norm, with no prescribed output strip.
 
 Gromov does not fix a topology in that paragraph. Neither assertion requires analytic dependence on a perturbation parameter. In fact differentiable lifting of every path through $X_0$ fails. For $i\ne j$ the $(i,j)$ entry of $D\Phi_{X_0}V$ is a sum of two periodic derivatives, so it has mean zero. A constant off-diagonal change violates this. The aim is openness at $X_0$ through exact flat embeddings arbitrarily close to it.
 
@@ -22,13 +22,13 @@ The [local embedding project](../../gromov-local-embeddings/PROOF.md) records a 
 **Unchecked route to the analytic targets.** The [fixed-cone proof](../PROOF.md) suggests a way to avoid solving the moving-frame ODE. This section describes the additional argument that still needs formalization. Its conclusions have no Lean status.
 
 Let $a_i+ib_i$ be the weighted phase-rotated circles in the cone calculation, with weights $(6,3,2)/7$. For complex inputs use the separate holomorphic extensions of $a_i,b_i$. Set
-$$
+```math
 U=c+\sum_i a_i,\qquad V=\sum_i b_i,\qquad \rho^2=U^2+V^2 .
-$$
+```
 Keep the last four output coordinates of the old cone and replace its first three by
-$$
+```math
 \Psi(U,V)=\left(\frac{U^2-V^2}{2\rho},\frac{UV}{\rho},\frac{\sqrt3}{2}\rho\right).
-$$
+```
 For each fixed strip the two sums are bounded. For sufficiently large real $c$, the binomial series about $\rho/c=1$ defines the positive-real branch uniformly on the closure and on a slightly wider strip. Differentiating gives $d\Psi^T d\Psi=I_2$. Alternatively the radial and angular unit vectors go to $(\cos(2\theta)/2,\sin(2\theta)/2,\sqrt3/2)$ and $(-\sin(2\theta),\cos(2\theta),0)$ on the real slice, then holomorphic continuation gives the identity throughout the strip. The derivative of the translation is zero. The full map stays exactly flat.
 
 Subtract $\Psi(c,0)$ from the first three outputs. By homogeneity, Taylor expansion at $(1,0)$ gives $d\Psi_{(1,0)}(\sum a_i,\sum b_i)+O(1/c)$ uniformly on the wider strip. The two columns of this derivative are orthonormal. A fixed real orthogonal change of the seven outputs therefore takes the limiting six-frame, including the original rotations, to the padded standard one. Cauchy estimates give convergence of all fixed derivatives on narrower strips. Injectivity on the real torus should follow directly from the chord bound for the standard map, $|X(x)-X(y)|\ge (2/\pi)|x-y|$ for principal angle differences, and a smaller bound on the derivative of the error.
@@ -41,7 +41,7 @@ Subtract $\Psi(c,0)$ from the first three outputs. By homogeneity, Taylor expans
 
 ## A flat family with moving hyperplanes
 
-Put $z_*=X(0)$ and $w=z-z_*$. Take a polynomial covector $u(t)$ on $\mathbb R^6$ and a scalar polynomial $k(t)$. For $z$ near the Clifford torus define $t$ by
+Put $`z_*=X(0)`$ and $`w=z-z_*`$. Take a polynomial covector $u(t)$ on $\mathbb R^6$ and a scalar polynomial $k(t)$. For $z$ near the Clifford torus define $t$ by
 
 $$
 t+u(t)w=0.
@@ -63,7 +63,7 @@ F_{ij}=A X_{ij}-\frac{k(t)}{D}N a_i a_j,\qquad
 a_i=u(t)X_i,\quad X_i=\partial_iX .
 $$
 
-The omitted term in $dB$ is $kN(u(t)w+t)\,dt=0$. Hence $F$ is exactly flat. Choose the initial frame and translation to give the padded inclusion for $k=0$. Shrinking $k$ makes the maps arbitrarily close to $X_0$ on the strip and in every fixed smooth norm on the real torus. A sufficiently small $C^1$ perturbation of the compact embedding is an embedding.
+The omitted term in $dB$ is $`kN(u(t)w+t)\,dt=0`$. Hence $F$ is exactly flat. Choose the initial frame and translation to give the padded inclusion for $k=0$. Shrinking $k$ makes the maps arbitrarily close to $X_0$ on the strip and in every fixed smooth norm on the real torus. A sufficiently small $C^1$ perturbation of the compact embedding is an embedding.
 
 We need three conditions in addition to the size bounds.
 
@@ -82,7 +82,7 @@ $$
 v=(\tfrac12\cos 2\theta,\tfrac12\sin 2\theta,\tfrac{\sqrt3}2).
 $$
 
-The remaining four directions pass through unchanged. Let $P$ project to that rotated plane and write $Pz_*=\rho_* e_r(\theta_*)$, where $\rho_*>0$ by the weights $6,3,2$ in the first rotated coordinate. Locally put $t=\rho_*\sin(\theta-\theta_*)$ and $u=e_\theta(\theta)^T P$. Then $t=-u z_*$ and $u z=0$. The plane part of $A$ is $v e_r^T+v'e_\theta^T$ where the prime on $v$ here denotes the angle derivative. Its angle derivative is $(v+v'')e_\theta^T$. Thus $N=(v+v'')/\sqrt3$ in the first three outputs and $k=\sqrt3\,d\theta/dt$ give the frame equations. The translation is fixed by the value at $z_*$. This recovers the cone as a germ.
+The remaining four directions pass through unchanged. Let $P$ project to that rotated plane and write $`Pz_*=\rho_* e_r(\theta_*)`$, where $`\rho_*>0`$ by the weights $6,3,2$ in the first rotated coordinate. Locally put $`t=\rho_*\sin(\theta-\theta_*)`$ and $u=e_\theta(\theta)^T P$. Then $`t=-u z_*`$ and $u z=0$. The plane part of $A$ is $v e_r^T+v'e_\theta^T$ where the prime on $v$ here denotes the angle derivative. Its angle derivative is $(v+v'')e_\theta^T$. Thus $N=(v+v'')/\sqrt3$ in the first three outputs and $`k=\sqrt3\,d\theta/dt`$ give the frame equations. The translation is fixed by the value at $`z_*`$. This recovers the cone as a germ.
 
 Use the cone's initial frame for the polynomial test. Rigid motions of the output preserve the multiplier condition, since they mix the adjoint equations by a constant invertible matrix and preserve their prolongations. At $w=0$ one has $t=0,D=1$. Implicit differentiation and the frame equations make the eight-jet polynomial in the coefficients through degree eight of $u,k$. The cone germ supplies a nonzero evaluation using its Taylor coefficients. A nonzero real polynomial cannot vanish on the open set allowed above. We may choose $k$ arbitrarily small there and then apply the fixed rigid motion aligning the initial frame and value with $X_0$. This argument uses only the germ of the cone. The cone itself need not lie in the small-coefficient family globally.
 
@@ -103,7 +103,7 @@ Take a minimal prime $Q$ over $I'$ inside $P_0$. It cannot be stable under all $
 
 In $R'[\xi_1,\xi_2,\xi_3]$ take the ideal of polynomials vanishing modulo $Q$ on $(D_i f)_i$ for all $f\in Q$. The project gives the following ingredients.
 
-* [Slice.prime](../../gromov-42-curved-targets/lean/Gromov/Curved/Slice/Cone.lean#L23) and [Vanishes.bracket](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBracket.lean#L72) make this a prime closed under the bracket with $\{\xi_i,f\}=D_if$ for base functions.
+* [Slice.prime](../../gromov-42-curved-targets/lean/Gromov/Curved/Slice/Cone.lean#L23) and [Vanishes.bracket](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBracket.lean#L72) make this a prime closed under the bracket with $`\{\xi_i,f\}=D_if`$ for base functions.
 * [minor_vanishes](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalMinor.lean#L49) puts every six-row determinant of the normal and symbol equations in this ideal. The normal coefficients must annihilate $U$ identically before specialization.
 * [specialize](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalValuation.lean#L67) and nonstability give a prime $G$ above it, restricting to $P_0$ and missing some $\xi_i$.
 
@@ -126,7 +126,7 @@ $$
 Indeed arbitrary symbol rows give $dF(E\xi)=0$ and $dF$ is isometric. For the normal rows use the rows of the universal polynomial matrix
 
 $$
-\det(U^T U) I_7-U\operatorname{adj}(U^TU)U^T .
+\det(U^T U) I_7-U\mathop{\mathrm{adj}}(U^TU)U^T .
 $$
 
 They annihilate $U$ identically and become the normal projection. All the $F_{ij}$ are normal since the metric is constant. Thus these rows and the symbol rows form a stack with six columns and all maximal minors zero. No choice of a moving normal before specialization is needed.

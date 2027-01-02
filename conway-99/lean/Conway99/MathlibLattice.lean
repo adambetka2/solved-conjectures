@@ -2,7 +2,7 @@ module
 
 public import Conway99.RannouLattice
 public import Conway99.OddEigenvectors
-public import Conway99.MathlibAutomorphisms
+public import Conway99.GraphConversion
 
 @[expose] public section
 set_option autoImplicit false

@@ -6,22 +6,22 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 
 ## One corner
 
-Let $x$ be a vertex. Write $N=N(x)$, $O=V\setminus(N\cup\{x\})$, $M=A[N,N]$, $C=A[N,O]$, $B=A[O,O]$. For a symmetric far matrix $X$ taking signs $s=\pm1$ on opposite diagonals, write $r_x=X[O,x]$. The two cases use the equation $AX-sXA+(1-s)X/2=0$. Define
-$$
+Let $x$ be a vertex. Write $N=N(x)$, $`O=V\setminus(N\cup\{x\})`$, $M=A[N,N]$, $C=A[N,O]$, $B=A[O,O]$. For a symmetric far matrix $X$ taking signs $s=\pm1$ on opposite diagonals, write $r_x=X[O,x]$. The two cases use the equation $AX-sXA+(1-s)X/2=0$. Define
+```math
  (\Psi_x X)_y=\sum_{a\in N,\ a\not\sim y}X_{ay},\qquad y\in O .
-$$
+```
 Then the column equation is
-$$
+```math
  \left(B+\tfrac{1-s}{2}I\right)r_x=s\Psi_x X.
-$$
+```
 No square incident to $x$ occurs in $\Psi_x$. An exterior square has at most two corners in $N$. Any two such corners are a matched pair, since otherwise the square would have $x$ as a vertex. Each of the seven matched edges has twelve squares avoiding $x$, so 84 exterior squares have two such corners. Another $14(84-12)-168=840$ have one. The other 1071 have none.
 
 In square coordinates, normalized to one entry per square, let $H_x$ count the 84 double occurrences as undirected edges between the two remaining corners in $O$. Each $y\in O$ belongs to two of these edges. For each of the two neighbors $a$ of $y$ in $N$ there is exactly one square through $y,a$ and the mate of $a$ in $N$. The unused corner lies in $O$ because it cannot be in $N$ or equal to $x$. This gives
-$$
+```math
  \Psi_x\Psi_x^*=12I+sH_x.
-$$
+```
 The two rows have coefficients of relative sign $s$. For the opposite case the Gram matrix of the full 84 equations is therefore
-$$
+```math
  (B+I)^2+12I-H_x=25I+B+2J-C^t C-H_x .
-$$
+```
 These are paper calculations. The decisive quantity is the overlap between the external parts when the four versions of the same coordinate are combined.

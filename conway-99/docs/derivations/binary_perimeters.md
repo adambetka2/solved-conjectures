@@ -7,21 +7,21 @@ Paper calculations from 30 December 2026. Equation labels refer to the full sequ
 ## Binary perimeters outside a neighborhood
 
 In the [binary calculation](binary_tests.md#seventy-one-equations-at-a-vertex) there is a large family of automatic solutions. For an arbitrary binary edge weight $w$ put
-$$
- (\delta w)(Q)=\sum_{e\in Q}w_e,\qquad \mathcal P=\operatorname{im}\delta .
-$$
+```math
+ (\delta w)(Q)=\sum_{e\in Q}w_e,\qquad \mathcal P=\mathop{\mathrm{im}}\delta .
+```
 Each edge contributes a cut at one endpoint, so $\mathcal P\subseteq\ker\beta$. Only square coordinates are used here. In particular **no triangle equation** is imposed on $w$. Compare the [surface complex](../archive/surface_cohomology.md), where triangles are also coordinates.
 
 Write $L_x$ for the 1008 squares meeting $N[x]$, and $E_x$ for the 1071 others. Identify vectors on $E_x$ with vectors extended by zero. Define
-$$
+```math
  c_x^{\rm per}=\dim(\mathcal P\cap\mathbb F_2^{E_x}),\qquad
- \eta_x=\dim\operatorname{image}
+ \eta_x=\dim\mathop{\mathrm{image}}
    \big(\ker\beta_{*,E_x}\longrightarrow\mathbb F_2^{2079}/\mathcal P\big).
-$$
+```
 **Theorem on paper.** For every vertex,
-$$
+```math
  \boxed{c_x^{\rm per}\le43,\qquad 2m\le869+\eta_x .} \tag{B6}
-$$
+```
 In particular $m\ge551$ forces $\eta_x\ge233$ at **every** vertex. Reaching $m\ge450$ also requires $\eta_x\ge31$ everywhere. A proof that $\eta_x\le232$ somewhere would give the upper target. No such bound on the quotient is assumed.
 
 ### Reducing the edge weights
@@ -51,9 +51,9 @@ There are also at least $2j$ **forced-zero** ordinary edges. Each of at least $4
 Let $H$ have as edges one free class disjoint from the links and as vertices its incident sites. Each neighborhood in $H$, read as a set of label pairs, is a union of cycles. Indeed all weights on paths would meet a link or a forced end. In particular every degree is at least three. No neighbor of $ab$ in $H$ can use either label $a,b$.
 
 Write $n$ for the number of vertices of $H$, and $h$ for the number of different labels used by these sites. Every label used occurs in at least four sites. More precisely, if it occurs at $p$, then for each $q$ adjacent to $p$ in $H$ the cycle at $q$ has one other site with that label. These sites are distinct as $q$ varies, since otherwise two sites would have the label and two such $q$ as common neighbors in the original graph. Thus
-$$
+```math
  2n\ge4h,\qquad h\ge5,
-$$
+```
 the second bound coming from the two labels of a site and at least three more on a neighborhood cycle.
 
 We show $n\ge13$. If $h=5$, all ten label pairs occur, and each site is joined to all three disjoint pairs. Two sites sharing a label have this label and the remaining disjoint pair as common neighbors. Thus they cannot be adjacent in the original graph and no other site can see both. There are exactly fifteen edges among the ten sites. The 74 outside sites have at most $74+15$ contacts with these ten sites, since only adjacent pairs can share an outside witness and each has just one. But the ten sites have $10(12-3)=90$ contacts to make.
@@ -61,10 +61,10 @@ We show $n\ge13$. If $h=5$, all ten label pairs occur, and each site is joined t
 If $n\le12$ there is now only the equality case $h=6,n=12$. Each label occurs four times, so the pairs used are the edges of a complete graph on six labels with a perfect matching removed. Denote the missing pairs by $a,a'$, $b,b'$, $c,c'$. These primes refer to the removed matching, which need not be the original mate matching. All degrees in $H$ are three by the distinct witnesses just proved. At $ab$ the neighbors must therefore be the three edges of a triangle on the four remaining letters. They are $a'b',a'c,b'c$ after naming the last pair. In turn the triangle of neighbors at $a'c$ must contain $ab$ and so must use $a,b,c'$. The same holds at $b'c$. Thus $a'c,b'c$ have common neighbors $ab,ac',bc'$ even before counting their common parent. This contradicts the two-neighbor condition.
 
 Consequently any class of this second kind needs at least $\lceil3\cdot13/2\rceil=20$ ordinary edges. If there are $b$ such classes, the disjoint counts give
-$$
+```math
  4j+20b\le420,\qquad
  20(j+b)\le420+16\cdot21=756 .
-$$
+```
 Hence $j+b\le37$. Including the six dimensions for mate weights proves $c_x^{\rm per}\le43$. Finally (B2) gives $2m-826\le c_x^{\rm per}+\eta_x$, proving (B6). $\square$
 
 The same argument applies to the [reductions of the rational pairs](commuting_pairs.md#a-binary-test-on-1071-squares). If $m\ge551$, those reductions have dimension at least 91. At least $91-43=48$ independent classes of this more restricted kind remain after quotienting by arbitrary binary perimeters.
@@ -72,10 +72,10 @@ The same argument applies to the [reductions of the rational pairs](commuting_pa
 ### Accounting for the kernel of the perimeter map
 
 Let $h^1$ be the binary dimension of edge weights with zero sums on all triangles and squares, modulo vertex cuts, as in [the surface identity](../../lean/Conway99/SurfaceIdentity.lean). Let $t$ be the dimension of triangle labels such that at every square the sum of the labels on the triangles of the four sides is zero. Then
-$$
+```math
  c_x^{\rm per}+h^1+t\le44,\qquad
  2m+h^1+t\le870+\eta_x. \tag{B7}
-$$
+```
 In particular $t\ge1$ by constant labels.
 
 Indeed, take edge weights with zero square sums everywhere. The triangle sums of such a weight $w$ give labels in the space of dimension $t$. To check this, regard $w$ as a symmetric matrix supported on edges, and use $D(Z)=AZ+ZA$ over $\mathbb F_2$. The matrix $w+Dw$ has those triangle sums as constant entries on each triangle and is zero on nonedges. Since $A^2=A$ in this field, $D^2=D$, so $D(w+Dw)=0$. Reading at a nonedge gives the required four labels. Conversely assigning to each edge the label of its triangle realizes each such labeling with zero square sums. The kernel of the triangle reading modulo cuts has dimension $h^1$.
@@ -85,9 +85,9 @@ The normalization in the proof of (B6) clears a spanning tree and is unique modu
 ## Binary edge weights at a triangle
 
 Fix a triangle $T$ with wings $U_1,U_2,U_3$, exterior $O$ and $j=p_T$ prism mates. Put $W=T\cup U_1\cup U_2\cup U_3$. Consider binary edge weights with zero triangle sums everywhere and zero square sums on every square meeting $W$, modulo vertex cuts. Let $a_T$ denote the dimension of this space in this section. We claim
-$$
+```math
  \boxed{h^1\le a_T\le14,\qquad j<12\ \Longrightarrow\ a_T\le12.} \tag{B8}
-$$
+```
 In particular $h^1\le12$. If every triangle had twelve prism mates then [the pairing count](triangle_columns.md#pairing-cycles-and-prisms) would count every position on every cycle at every root. The link labels would satisfy $t_{i+2}=\bar t_i$ and have period four. Each cycle would have to be a grid cycle, since no site repeats. This contradicts [the grid packing argument](triangle_columns.md#excluding-six-grids-everywhere).
 
 The difference $a_T-h^1$ bounds the contribution of edge weights with zero triangle sums to the square-coordinate space supported on squares wholly in $O$. In fact it is exactly the dimension of their exterior perimeter images under the stated local vanishing. This is separate from the 43 in (B6), where all edge weights were allowed and only one closed neighborhood was removed.
@@ -97,9 +97,9 @@ The difference $a_T-h^1$ bounds the contribution of edge weights with zero trian
 Use a vertex cut to clear the edges on $T$ and from $T$ to its wings. This is possible by the triangle sum on $T$ and the single contact of each wing vertex with $T$. The remaining edges inside $W$ are automatically zero, by the triangles on the internal mates and the squares on the matchings across wings.
 
 For $p\in O$ the two edges from $p$ into $U_i$ have the same weight $b_i(p)$ by the square through vertex $i$ of $T$. A cut at $p$ adds one to all three $b_i(p)$. Record the three differences
-$$
+```math
  d_{ij}(p)=b_i(p)+b_j(p)\qquad(1\le i<j\le3).
-$$
+```
 
 These differences determine the class. If they vanish, clear all the $b_i(p)$ by cuts. Suppose that a nonzero weight remains on the edges inside $O$, and let $P$ be its incident vertices. Each active edge $pq$ has its third triangle vertex in $O$ by the zero triangle sum. Now each of the six neighbors $u$ of $q$ in the wings is nonadjacent to $p$, since $pq$ has its triangle inside $O$. The other common neighbor $r$ of $p,u$ must be in $O$ and $pr$ must be active, by the square $p,q,u,r$. Different $u$ give different $r$, since $q,r$ already have $p$ as a common neighbor. Hence every vertex in $P$ has at least seven active neighbors.
 

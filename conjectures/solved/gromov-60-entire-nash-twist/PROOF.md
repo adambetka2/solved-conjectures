@@ -14,7 +14,7 @@ Comparing coefficients of the binary form in $(u,v)$, this says $\sum e_i^p=1$, 
 
 **Step 1. Jets of polynomials.** On triples $(x,u,v)$ put $`J_f=u\,f(x)+v\,f'(x)`$ for $f\in\mathbb C[x]$. These functions form a linear space $\mathcal J$. Write $U=u=J_1$ and $V=v$. Let $\mathcal P_p$ be the span of $p$-th powers of elements of $\mathcal J$. (`jets`, `basic`)
 
-**Step 2. The square and the cube of $V$.** Direct expansion gives
+**Step 2. The square and the cube of $`V`$.** Direct expansion gives
 ```math
 V^2=J_x^2-J_1J_{x^2},\qquad
 V^3=J_x^3-\tfrac32J_1J_xJ_{x^2}+\tfrac12J_1^2J_{x^3}.

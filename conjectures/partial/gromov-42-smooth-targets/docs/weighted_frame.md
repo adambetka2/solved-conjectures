@@ -24,7 +24,7 @@ First fix an unweighted basis $y_{u_1},\ldots,y_{u_d}$ of short words, and let $
 ```
 All exponents are positive. Each nonvacuous inequality gives an attained upper threshold by taking a root in $K$. Take the minimum together with $1$, then the maximum over the finitely many short bases. Choose $t$ attaining it.
 
-At this scale choose a basis maximizing the absolute determinant among the short weighted columns. Cramer's rule makes every short weighted column integral in this basis. Since at least one short basis already gives integrality at length $N$, the new one does too. If $|t|<1$ and all length-$N$ coordinates were small, the threshold for this new basis would strictly exceed $|t|$, a contradiction. This uses only finite extrema. See [ColumnChart](../lean/Gromov/CurvedNonlinear/Tools/ColumnChart.lean), [PowerThreshold](../lean/Gromov/CurvedNonlinear/Tools/PowerThreshold.lean), [WeightedBasis](../lean/Gromov/CurvedNonlinear/Tools/WeightedBasis.lean) and [WordBasis](../lean/Gromov/CurvedNonlinear/Tools/WordBasis.lean).
+At this scale choose a basis maximizing the absolute determinant among the short weighted columns. Cramer's rule makes every short weighted column integral in this basis. Since at least one short basis already gives integrality at length $N$, the new one does too. If $|t|<1$ and all length-$`N`$ coordinates were small, the threshold for this new basis would strictly exceed $|t|$, a contradiction. This uses only finite extrema. See [ColumnChart](../lean/Gromov/CurvedNonlinear/Tools/ColumnChart.lean), [PowerThreshold](../lean/Gromov/CurvedNonlinear/Tools/PowerThreshold.lean), [WeightedBasis](../lean/Gromov/CurvedNonlinear/Tools/WeightedBasis.lean) and [WordBasis](../lean/Gromov/CurvedNonlinear/Tools/WordBasis.lean).
 
 ## Reduction of the connection
 
@@ -58,7 +58,7 @@ For $A=B_i$, $B=B_j$, $O=O_{ij}$ one has
 ```
 Multiply by $B^b$ and take traces. Cyclicity makes the left side zero. Cancel $t$ in the integral domain **before** reducing. After reduction, commutativity of $C_i,C_j$ and cyclicity make the $m+1$ summands equal. Characteristic zero gives
 ```math
-\operatorname{tr}(C_i^m C_j^b\,\overline{O_{ij}})=0 \qquad(m,b\ge0).
+\mathop{\mathrm{tr}}(C_i^m C_j^b\,\overline{O_{ij}})=0 \qquad(m,b\ge0).
 ```
 By linearity one may replace the powers by any two polynomials in the respective matrices. See [CommutatorTrace](../lean/Gromov/CurvedNonlinear/Tools/CommutatorTrace.lean).
 
@@ -68,14 +68,14 @@ There is a common left eigenvector $v\ne0$ with $v C_i=\xi_i v$ and $\xi\ne0$. I
 
 Fix a pair $i,j$. There is a nonzero idempotent $P_{ij}$ commuting with both matrices and supported on their joint generalized eigenspace with eigenvalues $\xi_i,\xi_j$. To see this for one matrix, put $T=C_i-\xi_i I$ and write its characteristic polynomial as $X^m Q(X)$ with $Q(0)\ne0$. Cayley–Hamilton gives a polynomial $G$ in $T$ such that $T^m TG=T^m$. Then $e=I-(TG)^{m+1}$ is idempotent, $eT$ is nilpotent, and $ve=v$. Multiply the two commuting idempotents to obtain $P_{ij}$. By the trace identity,
 ```math
-\operatorname{tr}(P_{ij}\overline{O_{ij}})=0.
+\mathop{\mathrm{tr}}(P_{ij}\overline{O_{ij}})=0.
 ```
 See [SpectralProjection](../lean/Gromov/CurvedNonlinear/Tools/SpectralProjection.lean).
 
-Write $P'=P_{ij}$. For any $X$ commuting with $P'$ and any derivative $\delta$, differentiating $(P')^2=P'$ gives $P'(\delta P')P'=0$ and hence $\operatorname{tr}((\delta P')X)=0$. This also applies to $X=I$. Since $P'(C_i-\xi_i I)$ is nilpotent,
+Write $P'=P_{ij}$. For any $X$ commuting with $P'$ and any derivative $\delta$, differentiating $(P')^2=P'$ gives $P'(\delta P')P'=0$ and hence $\mathop{\mathrm{tr}}((\delta P')X)=0$. This also applies to $X=I$. Since $P'(C_i-\xi_i I)$ is nilpotent,
 ```math
-\operatorname{tr}(P'C_i)=\xi_i\operatorname{tr}(P'),\qquad
-\operatorname{tr}(P'\delta C_i)=(\delta\xi_i)\operatorname{tr}(P').
+\mathop{\mathrm{tr}}(P'C_i)=\xi_i\mathop{\mathrm{tr}}(P'),\qquad
+\mathop{\mathrm{tr}}(P'\delta C_i)=(\delta\xi_i)\mathop{\mathrm{tr}}(P').
 ```
 The corresponding equations hold for $j$. The trace of $P'$ is its positive rank in characteristic zero. Dividing by this trace in the equation for $\overline{O_{ij}}$ gives
 ```math

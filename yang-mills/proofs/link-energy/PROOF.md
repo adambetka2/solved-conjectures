@@ -1,6 +1,6 @@
 # Electric energy on one SU(N) link
 
-Fix $N\ge2$ and a link $e$ in a finite product of SU($N$) with Haar probability. Write $t(U)=\operatorname{Re}\operatorname{tr}(U)/N$. The $k$ plaquettes through $e$ have traces $t(s_pu)$, where $u$ is the selected link and each staple $s_p$ is an oriented product of three other links.
+Fix $N\ge2$ and a link $e$ in a finite product of SU($N$) with Haar probability. Write $t(U)=\mathop{\mathrm{Re}}\mathop{\mathrm{tr}}(U)/N$. The $k$ plaquettes through $e$ have traces $t(s_pu)$, where $u$ is the selected link and each staple $s_p$ is an oriented product of three other links.
 
 Let $M(f)=\int|f|^2$, and let $K_e(f)$ be the sum of the integrated squared derivatives along a Frobenius orthonormal basis of $\mathfrak{su}(N)$ on $e$. For continuous real or complex waves with continuous derivatives along each axis, put
 ```math
@@ -32,7 +32,7 @@ p_R(U)=\max\{0,1-\|U-I\|_F^2/R^2\}^2.
 **4. Magnetic cost.** Pair $U$ and $U^{-1}$ in the packet average. For every staple $s$,
 ```math
 t(sU)+t(sU^{-1})-2t(s)
-=-\frac1N\operatorname{Re}\operatorname{tr}\big(s(U-I)(U-I)^*\big).
+=-\frac1N\mathop{\mathrm{Re}}\mathop{\mathrm{tr}}\big(s(U-I)(U-I)^*\big).
 ```
 The absolute value is at most $`\|U-I\|_F^2/N`$. Translation to $a$ therefore costs at most $JR^2/(2N)$ per plaquette. Taking infima gives
 ```math
@@ -42,7 +42,7 @@ Set $R^2=\sqrt{\kappa/(\kappa+Jk)}$. The real and imaginary parts contribute add
 
 ## Round SU(2) normalization
 
-With the three unit quaternion rotations, the [degree-$p$ packet](../electric-packets/PROOF.md) gives
+With the three unit quaternion rotations, the [degree-$`p`$ packet](../electric-packets/PROOF.md) gives
 ```math
 E_0-E_F\le \kappa\frac{3p^2}{4p+1}+Jk\frac{3}{2p+3}.
 ```

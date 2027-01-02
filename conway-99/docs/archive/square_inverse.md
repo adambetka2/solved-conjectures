@@ -10,7 +10,7 @@ W=\sum_L(-1)^{[L\in s]}W_L,\quad R=11A+44I-2J,\quad M=3I-A+RWR,\quad D=\det M.
 ```
 Define
 ```math
-U_L=RB_L,\qquad X_L=\operatorname{adj}(M)U_L,\qquad Y_L=77WX_L-DB_L .
+U_L=RB_L,\qquad X_L=\mathop{\mathrm{adj}}(M)U_L,\qquad Y_L=77WX_L-DB_L .
 ```
 The identities $AX_L=3X_L$ and $AY_L=-4Y_L$ hold for every $L$ and $s$. For $U_L^tX_L=-a_L Q$ the weight at $L\notin s$ that makes the compression of the modified skew form singular is $(a_L-D)/a_L$. Both $a_L$ and $D$ are odd. Only some choices of $s,L$ are known to put this weight in the interval $(-1,1)$.
 
@@ -34,7 +34,7 @@ Write $H_{NL}=U_N^tX_L$ and $c_{LN}=\det H_{NL}=77^2\mathcal A_N(X_L)$. The [blo
 ```math
 D H'_{FL}=D'H_{FL}+2H_{FN}Q H'_{NL}.
 ```
-This follows by applying the original adjugate to the modified equation for $X'_L$. Taking $F=N$ gives $(D-2a_N)H'_{NL}=D'H_{NL}$. Taking $F=L$ and using $H_{LN}QH_{NL}=-c_{LN}Q$ now gives [Corners.variation_eq](../../lean/Conway99/LinkVariation.lean),
+This follows by applying the original adjugate to the modified equation for $`X'_L`$. Taking $F=N$ gives $`(D-2a_N)H'_{NL}=D'H_{NL}`$. Taking $F=L$ and using $H_{LN}QH_{NL}=-c_{LN}Q$ now gives [Corners.variation_eq](../../lean/Conway99/LinkVariation.lean),
 ```math
 (D-2a_N)(Da'_L-D'a_L)=2 D' c_{LN}.
 ```
@@ -60,7 +60,7 @@ For $P_L=T_LQT_L^t$ one has $AP_LA=144W_L$. The [commuting extension](../../lean
 ```math
 C_L=12W_L+P_L
 ```
-is skew and commutes with $A$. Its entry at $xu$ is $12(W_L)_{xu}$ and at $vy$ it is $(W_L)_{xu}$. It also has entries on nonedges. The [energy calculation](pair_rigidity.md) tests whether adding such extensions can cancel these additional entries. Recovering a sign one square at a time does not give a parallel orientation of the graph.
+is skew and commutes with $A$. Its entry at $xu$ is $`12(W_L)_{xu}`$ and at $vy$ it is $`(W_L)_{xu}`$. It also has entries on nonedges. The [energy calculation](pair_rigidity.md) tests whether adding such extensions can cancel these additional entries. Recovering a sign one square at a time does not give a parallel orientation of the graph.
 
 A fresh reviewer checked the definitions and quantifiers without reading the proofs. The thirteen roots below reported only the standard axioms and the kernel accepted the export.
 

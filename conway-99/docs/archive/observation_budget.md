@@ -9,23 +9,23 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 ## The budget
 
 Let $G$ be any graph with Mathlib parameters $99,14,1,2$. Write $M$ for the [square space](square_correspondence.md), $m=\dim M$, $R\subseteq M$ for the 231-dimensional space of triangle rotations, $k$ for the dimension of the edge kernel and $p$ for that of the [period space](balanced_periods.md). An observation is any rational linear map $\rho$ on matrices, with values in any vector space. Put
-$$
+```math
 q_\rho=\dim\frac{(M\cap\ker\rho)+R}{R},\qquad
-\ell_\rho=\operatorname{rank}(\rho|_M)-\operatorname{rank}(\rho|_R).
-$$
+\ell_\rho=\mathop{\mathrm{rank}}(\rho|_M)-\mathop{\mathrm{rank}}(\rho|_R).
+```
 Thus $q_\rho$ counts the classes that $\rho$ cannot see, and $\ell_\rho$ is the loss.
 
 **Theorem.** For every observation $\rho$,
-$$
+```math
 q_\rho+\ell_\rho=m-231=67+p-k\ge57 .
-$$
+```
 In particular $q_\rho+\ell_\rho\le56$ holds if and only if $k\ge p+11$.
 
 *Proof.* Since $R\subseteq M$, the kernel of $M\cap\ker\rho\to M/R$ is $R\cap\ker\rho$. Hence
-$$
+```math
 q_\rho=\dim(M\cap\ker\rho)-\dim(R\cap\ker\rho)
-=(m-\operatorname{rank}\rho|_M)-(231-\operatorname{rank}\rho|_R).
-$$
+=(m-\mathop{\mathrm{rank}}\rho|_M)-(231-\mathop{\mathrm{rank}}\rho|_R).
+```
 This is the first equality. The second is the exact identity $m+k=298+p$ of [`period_rank`](../../lean/Conway99/BalancedPeriods.lean). The inequality uses $p\ge0$ and $k\le10$ from [`edge_ten`](../../lean/Conway99/EdgeGap.lean). $\square$
 
 The sum does not depend on $\rho$. Reading more columns moves dimensions from $q_\rho$ to $\ell_\rho$ and leaves the total unchanged.
@@ -89,9 +89,9 @@ Run `lake build +Conway99.ObservationBudget` from the repository root. The state
 
 | Statement | Content |
 | --- | --- |
-| `observation_identity` | $q_\rho+231+\operatorname{rank}\rho\vert_M=m+\operatorname{rank}\rho\vert_R$ |
-| `observation_budget` | $q_\rho+\operatorname{rank}\rho\vert_M+k=67+p+\operatorname{rank}\rho\vert_R$ |
-| `observation_floor` | $57+\operatorname{rank}\rho\vert_R\le q_\rho+\operatorname{rank}\rho\vert_M$ |
+| `observation_identity` | $q_\rho+231+\mathop{\mathrm{rank}}\rho\vert_M=m+\mathop{\mathrm{rank}}\rho\vert_R$ |
+| `observation_budget` | $q_\rho+\mathop{\mathrm{rank}}\rho\vert_M+k=67+p+\mathop{\mathrm{rank}}\rho\vert_R$ |
+| `observation_floor` | $57+\mathop{\mathrm{rank}}\rho\vert_R\le q_\rho+\mathop{\mathrm{rank}}\rho\vert_M$ |
 | `observation_threshold` | The threshold 56 is equivalent to $k\ge p+11$. |
 | `pair_threshold` | $q_{xy}\le10$ at an edge implies $k\ge p+11$. |
 | `rank_threshold` | If every nonzero element of one primitive pencil has rank above 40 then $k\ge p+11$. |

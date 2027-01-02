@@ -1,6 +1,6 @@
 # Gram bounds for the SU(2) Wilson transfer
 
-On a periodic spatial lattice of sides $a,b,c$, let $n=3abc$ and let $T$ be the [Wilson transfer](../../lean/MassGap/VolumeGap/TransferOperator.lean) with coupling $\beta\ge0$ and top eigenvalue $\lambda_0$. Write $P_d$ for orthogonal projection onto the degree-$d$ frame below.
+On a periodic spatial lattice of sides $a,b,c$, let $n=3abc$ and let $T$ be the [Wilson transfer](../../lean/MassGap/VolumeGap/TransferOperator.lean) with coupling $\beta\ge0$ and top eigenvalue $\lambda_0$. Write $P_d$ for orthogonal projection onto the degree-$`d`$ frame below.
 
 **Theorem.** For $d+1\ge4e\beta$ and every finite real sum $f$ of eigenvectors with eigenvalues at least $\lambda_0 e^{-B}$,
 ```math
@@ -36,7 +36,7 @@ B_{ij}=\int F_i(x)F_j(x)\,d\mu(x).
 ```
 Write $Z_K(j)$ for the integral of the product of $K$ around a periodic chain of length $j$. For any $q>0$ with $qK\le A\le K$ pointwise, [trace_bounds](../../lean/MassGap/QuantumRigidity/GramTrace.lean#L100) gives, for every integer $j>0$,
 ```math
-q^j Z_K(j)\le M(j)=\operatorname{tr}(B^j)=Z_A(j)\le Z_K(j).
+q^j Z_K(j)\le M(j)=\mathop{\mathrm{tr}}(B^j)=Z_A(j)\le Z_K(j).
 ```
 The equality follows by integrating consecutive feature products. The inequalities follow by multiplying the pointwise bounds around the chain. Operator norm convergence on its own would give no such control of the sum over excited states.
 

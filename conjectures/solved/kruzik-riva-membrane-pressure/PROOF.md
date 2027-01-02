@@ -16,7 +16,7 @@ $$
 W^\pi(F) := W(F) + \pi \det F, \qquad (W^\pi)_0(\xi) := \inf_{a \in \mathbb{R}^3} W^\pi(\xi \mid a) \quad (\xi \in \mathbb{R}^{3\times 2}).
 $$
 
-The authors identify the $\Gamma$-limit of the rescaled 3D membrane energies as $\mathcal{E}^\pi_{\mathrm{mem}}(y) = \int_S \mathcal{Q}(W^\pi)_0(\nabla' y(x'))\,dx'$, where $\mathcal{Q}$ is the quasiconvex envelope. Conjecture (2.1) (p. 15; Eq. (0.1), p. 4) asserts that there exists a constant $c_\pi \in \mathbb{R}$ such that
+The authors identify the $\Gamma$-limit of the rescaled 3D membrane energies as $`\mathcal{E}^\pi_{\mathrm{mem}}(y) = \int_S \mathcal{Q}(W^\pi)_0(\nabla' y(x'))\,dx'`$, where $\mathcal{Q}$ is the quasiconvex envelope. Conjecture (2.1) (p. 15; Eq. (0.1), p. 4) asserts that there exists a constant $`c_\pi \in \mathbb{R}`$ such that
 
 $$
 \mathcal{Q}(W^\pi)_0(\xi) = \mathcal{Q}W_0(\xi) + c_\pi \qquad \text{for all } \xi \in \mathbb{R}^{3\times 2}.
@@ -24,8 +24,8 @@ $$
 
 In Lean, [Quasiconvexity.lean](lean/MembranePressure/Quasiconvexity.lean) defines Morrey quasiconvexity (`IsQuasiconvex`) on $Q = (0,1)^2$ against $C^1_c(Q; \mathbb{R}^3)$ test maps (`IsTestMap`) and defines two operations.
 
-- `quasiconvexEnvelope f ξ`: $\sup\{ g(\xi) \mid g : \mathbb{R}^{3\times 2} \to \mathbb{R}\text{ measurable, locally bounded and quasiconvex},\; g \le f \}$;
-- `quasiconvexCellEnvelope f ξ`: $\inf_{\varphi \in C^1_c(Q;\mathbb{R}^3)} \int_Q f(\xi + \nabla\varphi(x))\,dx$.
+- `quasiconvexEnvelope f ξ`: $`\sup\{ g(\xi) \mid g : \mathbb{R}^{3\times 2} \to \mathbb{R}\text{ measurable, locally bounded and quasiconvex},\; g \le f \}`$;
+- `quasiconvexCellEnvelope f ξ`: $`\inf_{\varphi \in C^1_c(Q;\mathbb{R}^3)} \int_Q f(\xi + \nabla\varphi(x))\,dx`$.
 
 The first operation defines the envelope in the formal statement. The [paper](docs/membrane_pressure.pdf) discusses the choice of test class. The cell expression is a separate upper bound. The formal minimizer comparisons use gradient fields and affine competitors. They do not formalize the full Sobolev admissible class.
 

@@ -4,7 +4,7 @@
 
 [Frankl.conjecture_iff](lean/Frankl/Reduction.lean) reduces this to ruling out a smallest finite counterexample. One can retain a witness to nonemptiness and a distinguishing coordinate for each pair of members, including when some members are infinite. For the resulting finite family $F$ we minimize the number of members, then the number of points used. All auxiliary families use the same ambient type as $F$. The parameters $r,n,t,c$ are natural numbers.
 
-Write $F\vee G=\{A\cup B:A\in F,\ B\in G\}$ and let $d_F(x)$ count the members containing $x$.
+Write $`F\vee G=\{A\cup B:A\in F,\ B\in G\}`$ and let $d_F(x)$ count the members containing $x$.
 
 ## Two families with complementary degrees
 

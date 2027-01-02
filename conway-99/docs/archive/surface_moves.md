@@ -11,31 +11,31 @@ The local goal is to remove faces at vertices while keeping earlier vertices cle
 ## The reduction
 
 For a face chain $c$, let $\partial c$ count incidence at each edge, $w(c)$ count incidence at each vertex and $\ell(c)$ count its squares, all modulo two. Put
-$$
+```math
  R=\{c:\partial c=0,\ w(c)=0,\ \ell(c)=0\}.
-$$
+```
 For each nonedge $ij$ define $z_{ij}$ by adding the four triangles on the sides of its square to the square coefficients of $X\mapsto(AX+XA)_{ij}$ on equal square diagonals. See [the calculation of closure](parity_defect.md#what-the-surfaces-measure). Let $Z$ be their span.
 
 For a simple four-cycle $i,u,j,v$ in the complement graph, set
-$$
+```math
  b(i,j;u,v)=z_{iu}+z_{iv}+z_{ju}+z_{jv}.
-$$
+```
 Chords are allowed. Let $B$ be the span of these changes. The useful quantity is
-$$
+```math
  t=\dim(R/B).
-$$
+```
 It satisfies the following proposed inequality for rational $m$ and binary $m_2$,
-$$
+```math
  \boxed{m\le m_2\le298+t-\beta_1}.
-$$
+```
 Here $\beta_1$ is the binary cycle dimension left after imposing triangle and square boundaries. So $t\le102$ would give 400 and $t\le51$ would give 349. For less stringent targets one can instead bound the number of generators of $R$ modulo the explicit changes $b$.
 
 ### Why these changes preserve all three conditions
 
 Write $\mathcal N$ for the nonedge coordinates and $Z(c)=\sum_{ij}c_{ij}z_{ij}$ for $c\in\mathcal N$. For this paragraph $\delta$ sends an unordered pair to the sum of its two endpoints. The key identities are
-$$
+```math
  \ell(Z(c))=0,\qquad w(Z(c))=A\,\delta c.
-$$
+```
 The first follows from the 24 terms contributing to each square sum, counted with multiplicity. For the second, inspect the link at $x$. Its vertices are the fourteen neighbors of $x$. Each pair of them gives one face at $x$, a triangle if they are adjacent and a square otherwise. The link is a complete graph. The selected faces at $x$ give an edge set in the link.
 
 * If $x$ is neither an endpoint nor adjacent to either endpoint, the link of $z_{ij}$ there is empty.
@@ -48,9 +48,9 @@ The parity is one exactly at exclusive neighbors, giving the second identity. Ea
 ### Why all allowable changes are generated
 
 In fact $B=R\cap Z$. On symmetric zero-diagonal matrices let $D(X)=AX+XA$ over $\mathbb F_2$ as in [the parity calculation](parity_defect.md#where-equality-should-hold). Given $c$ on nonedges, extend it by zero to edges and let $c'$ be $D(c)$ restricted to nonedges. Then
-$$
+```math
  Z(c')=Z(c),\qquad \delta c'=A\delta c,\qquad \sum c'_{ij}=0
-$$
+```
 where the last sum counts each nonedge once.
 
 To check the first identity it suffices to compare the square coordinates because the chains are closed. Those coordinates pair $D(c)$ with the equal-diagonal vectors. Now $D^2=D$, and deleting edge entries before applying $D$ changes its nonedge output by equal values on opposite diagonals. Such values pair to zero in characteristic two. For the second identity, row sums of $D(c)$ are $A\delta c$ because 14 is even. Each single input nonedge contributes the four sides of its square to the edge part, so deleting those leaves the row sums unchanged. It leaves 24 nonedge terms, proving the third identity.
@@ -59,23 +59,23 @@ If $Z(c)\in R$, then $c'$ is an even-size Eulerian edge set in the complement. S
 
 ### The dimension count
 
-Put $H=\ker\partial/Z$. The [surface calculation](parity_defect.md#what-the-surfaces-measure) gives $m_2=253+\dim H-\beta_1$. Each closed chain contains an even number of triangles, by summing all edge incidences. Hence $w$ has even coordinate sum. Its image on $Z$ is exactly $\operatorname{im}A$, since the nonedge graph is connected, $\delta\mathcal N$ is the even-sum hyperplane and $A\mathbf1=0$ on an odd number of vertices. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean) the dimension of this image is 54.
+Put $H=\ker\partial/Z$. The [surface calculation](parity_defect.md#what-the-surfaces-measure) gives $m_2=253+\dim H-\beta_1$. Each closed chain contains an even number of triangles, by summing all edge incidences. Hence $w$ has even coordinate sum. Its image on $Z$ is exactly $\mathop{\mathrm{im}}A$, since the nonedge graph is connected, $\delta\mathcal N$ is the even-sum hyperplane and $A\mathbf1=0$ on an odd number of vertices. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean) the dimension of this image is 54.
 
 Therefore
-$$
- H\longrightarrow (\mathbf1^\perp/\operatorname{im}A)\oplus\mathbb F_2,\qquad
+```math
+ H\longrightarrow (\mathbf1^\perp/\mathop{\mathrm{im}}A)\oplus\mathbb F_2,\qquad
  [c]\longmapsto([w(c)],\ell(c))
-$$
-has rank at most $98-54+1=45$. Its kernel is $R/B$. Indeed one can correct $w$ inside $\operatorname{im}A$ by adding an element of $Z$ without changing $\ell$, and the allowed changes in $R$ were computed above. This gives the proposed bound. Surjectivity onto those 45 dimensions is unnecessary.
+```
+has rank at most $98-54+1=45$. Its kernel is $R/B$. Indeed one can correct $w$ inside $\mathop{\mathrm{im}}A$ by adding an element of $Z$ without changing $\ell$, and the allowed changes in $R$ were computed above. This gives the proposed bound. Surjectivity onto those 45 dimensions is unnecessary.
 
 ## Clearing a triangle
 
 A chain in $R$ has an Eulerian link with an even number of edges at each vertex. In a complete graph these edge sets are spanned by four-cycles, by splitting cycles into triangles and pairing triangles along shared edges.
 
-At $x$, take a desired link four-cycle with opposite pairs $\{i,j\}$ and $\{b,d\}$. Choose a spare neighbor $a$ outside these four and different from the mates of $b,d$. Let $u$ be the common neighbor of $a,b$ other than $x$, and $v$ the common neighbor of $a,d$ other than $x$. The only neighbors of $u$ in $N(x)$ are $a,b$ and the only ones of $v$ are $a,d$. Thus all four required nonedges exist. The link at $x$ of $b(i,j;u,v)$ is
-$$
+At $x$, take a desired link four-cycle with opposite pairs $`\{i,j\}`$ and $`\{b,d\}`$. Choose a spare neighbor $a$ outside these four and different from the mates of $b,d$. Let $u$ be the common neighbor of $a,b$ other than $x$, and $v$ the common neighbor of $a,d$ other than $x$. The only neighbors of $u$ in $N(x)$ are $a,b$ and the only ones of $v$ are $a,d$. Thus all four required nonedges exist. The link at $x$ of $b(i,j;u,v)$ is
+```math
  \triangle(i,a,b)+\triangle(i,a,d)+\triangle(j,a,b)+\triangle(j,a,d),
-$$
+```
 which is exactly the requested four-cycle. Adding such changes clears all faces at $x$.
 
 Now fix a triangle and process its vertices in order. At the second vertex use only the remaining thirteen neighbors as labels. One of them is adjacent to the first vertex. Choose the opposite pair $i,j$ avoiding that label. Both $u,v$ are also nonadjacent to the first vertex because their two labels avoid it. All four terms of the change therefore miss the first vertex. At the third vertex use the twelve remaining neighbors. None is adjacent to either previous vertex, by uniqueness of the common neighbor of adjacent vertices. Again $u,v$ miss both earlier vertices. There are enough choices for $a$ at each stage. This proves the local reduction on paper.

@@ -7,7 +7,7 @@
 For a finite simple strongly regular graph with parameters $(v,d,1,2)$ work over $\mathbb Q$. Let $M$ be the symmetric matrices $Y$ supported on distinct nonedges with opposite signs on square diagonals and $AY+YA+Y=0$. Let $R$ be the span of triangle rotations, and put $m=\dim M$. For any triangle $T$ set
 
 $$
-Q_T=\operatorname{image}\bigl(\{Y\in M:Y e_x=0\text{ for all }x\in T\}\longrightarrow M/R\bigr),
+Q_T=\mathop{\mathrm{image}}\bigl(\{Y\in M:Y e_x=0\text{ for all }x\in T\}\longrightarrow M/R\bigr),
 \qquad c_T=\dim(M/R)-\dim Q_T.
 $$
 
@@ -85,10 +85,10 @@ $$
 \preceq\sum_{\{i,i'\}\text{ nonmates}}(v_i+v_{i'})(v_i+v_{i'})^\top=24I .
 $$
 
-Taking the trace on their span gives $r_x\ge\sum_C\|s_C\|^2/(6\ell_C)$. Check the cost $3-2j_C/7-\|s_C\|^2/(6\ell_C)$ against $71\ell_C/168$.
+Taking the trace on their span gives $`r_x\ge\sum_C\|s_C\|^2/(6\ell_C)`$. Check the cost $`3-2j_C/7-\|s_C\|^2/(6\ell_C)`$ against $71\ell_C/168$.
 
 * On a four-cycle all four labels are distinct. A repeat at distance two repeats a site. With four distinct axes the cost is $13/7-1/6=71/42$. With exactly one matched pair the root, labels and sites induce 17 edges. The two unpaired labels have degree three and share the degree-four root, excluded by [missing_edge](../../lean/Conway99/NineMoments.lean). Two matched pairs give a grid, at cost $17/7$, exceeding the allowance by $31/42$.
-* A five-cycle uses at least three axes since two axes give only four sites. Its odd length gives $\|s_C\|^2\ge1$, so $15/7-1/30\le5\cdot71/168$.
+* A five-cycle uses at least three axes since two axes give only four sites. Its odd length gives $`\|s_C\|^2\ge1`$, so $15/7-1/30\le5\cdot71/168$.
 * For $\ell_C\ge6$ two axes already give the estimate $17/7\le6\cdot71/168$.
 
 Each grid cycle at a root uses a whole grid through it, and that grid determines the cycle. Thus the average number of grid cycles is at most $9g/99=g/11$ for $g$ grids. The proposed estimate becomes

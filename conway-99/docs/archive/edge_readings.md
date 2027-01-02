@@ -16,8 +16,8 @@ R_{i+1}=R_i\cap\ker O\cap T^{-1}R_i\cap K^{-1}R_i,\qquad
 H_i=R_i\cap Z.
 $$
 
-* [`reading_dimension`, `reading_rank` and `reading_first`](../../lean/Conway99/ReadingRanks.lean) give $\dim D=1981$, $\operatorname{rank}(O|_D)\le594$ and $R_1=D\cap\ker O$. The edge values have zero row sums by $L^3X=49LX$. In particular $\dim R_1\ge1387$.
-* [`reading_force_zero`](../../lean/Conway99/ReadingSpace.lean) uses $\langle X,KX\rangle=\|LX\|^2$ on opposed matrices. By [`reading_hidden_step` and `reading_interval`](../../lean/Conway99/ReadingSteps.lean), $T(R_{i+1}),K(R_{i+1})\subset H_i$ and
+* [`reading_dimension`, `reading_rank` and `reading_first`](../../lean/Conway99/ReadingRanks.lean) give $\dim D=1981$, $\mathop{\mathrm{rank}}(O|_D)\le594$ and $R_1=D\cap\ker O$. The edge values have zero row sums by $L^3X=49LX$. In particular $\dim R_1\ge1387$.
+* [`reading_force_zero`](../../lean/Conway99/ReadingSpace.lean) uses $`\langle X,KX\rangle=\|LX\|^2`$ on opposed matrices. By [`reading_hidden_step` and `reading_interval`](../../lean/Conway99/ReadingSteps.lean), $T(R_{i+1}),K(R_{i+1})\subset H_i$ and
 
 $$
 \dim R_{i+1}+\ell-\dim H_i\le m\le\dim R_{i+1}.
@@ -62,16 +62,16 @@ done
 ## A limit to three readings
 
 For the same unrestricted graph and rational spaces, write $F$ for projection onto the $-4$ eigenspace and $n$ for the dimension of [`negativeTests`](balanced_dimension.md#negative-eigenspace-test). Test
-$$
+```math
 B=\{X\in D:FXF=0\},\qquad \dim B=1090+n,\qquad
 \dim R_2\ge496+n .
-$$
+```
 The reason to try this is that on $B$, $LX$ lies wholly in the positive block, so $O=0$ and $K=7T$. Only $OT$ can be new, and its rank is at most 594. If this succeeds one needs an additional rank of at least $96+n$ beyond the three readings to reach 400. [`negative_rank`](../../lean/Conway99/BalancedForms.lean) and [`negative_potentials`](../../lean/Conway99/BalancedCancellation.lean) supply the initial dimension count. The [recent ring calculation](ring_patterns.md) bounds $m$ by 723 using a different rank test.
 
 [`ReadingModes.lean`](../../lean/Conway99/ReadingModes.lean) proves this limit. `reading_positive_iff` identifies $B$ with the orthogonal complement of $P$ of the whole negative block inside the full 2079-dimensional sign space. `reading_positive_rank`, `reading_positive_shift`, `reading_positive_step` and `reading_positive_count` give the two counts and the identity above. `reading_three_limit` gives
-$$
+```math
 r+n\le1485,\qquad \dim R_2\ge496+n .
-$$
+```
 Thus the three readings lose at least $297+n$ ranks relative to $3\cdot594$. `reading_four_needed` says $m\le400$ requires $e\ge96+n$. This is a necessary bound on the full residual rank of $K$. It does not assert that four more edge readings realize the rank. To certify the upper bound with seven readings, their increment must reach $1581-r$.
 
 All nine declarations compiled with `lake build +Conway99.ReadingModes`, use only the three standard axioms, passed the independent kernel replay and received a proof-blind statement check for the seven main claims.
@@ -79,22 +79,22 @@ All nine declarations compiled with `lake build +Conway99.ReadingModes`, use onl
 ## Reading one eigenspace first
 
 The revised targets on 30 December are $450\le m\le550$ with the same graph and coefficient field. Consider the positive projection $E$ at eigenvalue 3, and set
-$$
+```math
 B_-=\{X\in D:EXE=0\},\quad
-n_+=\dim\{Y=Y^t:AY=3Y,\ PY=0,\ \operatorname{tr}Y=0\},\quad
+n_+=\dim\{Y=Y^t:AY=3Y,\ PY=0,\ \mathop{\mathrm{tr}}Y=0\},\quad
 q_-=\dim L(B_-).
-$$
-On paper, $\dim B_-=595+n_+$. Indeed $P$ on the 1485 positive forms has rank $1484-n_+$, including the 98 vertex potentials in its range. To see the latter, project $E\,\operatorname{diag}(b)\,E$ onto opposite signs. On a nonedge $ij$ with opposite $uv$ the difference between the two entries of this form, multiplied by $49$, is
-$$
+```
+On paper, $\dim B_-=595+n_+$. Indeed $P$ on the 1485 positive forms has rank $1484-n_+$, including the 98 vertex potentials in its range. To see the latter, project $`E\,\mathop{\mathrm{diag}}(b)\,E`$ onto opposite signs. On a nonedge $ij$ with opposite $uv$ the difference between the two entries of this form, multiplied by $49$, is
+```math
  -\frac{19}{11}(b_i+b_j-b_u-b_v)
  -\frac{2}{11}((Ab)_i+(Ab)_j-(Ab)_u-(Ab)_v).
-$$
+```
 Here the coefficient includes the two common neighbors of a diagonal. The operator $19I+2A$ is invertible. Therefore every opposed matrix orthogonal to the projected positive forms is centered. Rank subtraction gives the count.
 
 Now $LX=-7FXF$ on $B_-$ and the left hand side has zero entries on the diagonal and edges. Thus $q_-$ is the rank of the negative block on this subspace. The question is whether
-$$
+```math
  45\le q_--n_+\le145,\qquad m=595+n_+-q_- .
-$$
+```
 The equality is by rank and nullity. The inequalities are targets only. Computing either dimension individually without controlling their difference would need a separate bound on the other one.
 
 For $B_+$ use the earlier condition $FXF=0$. Let $N$ denote the block tested first, so that $B_\pm=D\cap\ker N$. The following diagnostics on the same nine graphs use successive kernels of $N,OT,NT$ on $D$. Both versions were computed modulo 1000003 and 65539, with identical dimensions. These are computations outside Lean.

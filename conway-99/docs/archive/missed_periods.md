@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. The [outer surface bound](outer_surfaces.md) gives $m+k\le398+d_T$ for each triangle $T$, where $d_T$ is the dimension of the periods missed at $T$. No bound on $d_T$ is known. Can two or more triangles together replace that bound? If the periods missed at both of two triangles were only zero, then $p\le200$ and $m\le498-k$.
 
-**No new bound on $m$ comes out of this.** The reduction below is proved. The hypothesis it needs is not, and the tests show that it is a restatement of an upper bound on $p$, not a route to one.
+**No new bound on $`m`$ comes out of this.** The reduction below is proved. The hypothesis it needs is not, and the tests show that it is a restatement of an upper bound on $p$, not a route to one.
 
 ## Terms
 

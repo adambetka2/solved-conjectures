@@ -1,7 +1,6 @@
 module
 
-public import Conway99.MathlibStatement
-public import Mathlib.Algebra.Order.Group.End
+public import Conway99.GraphConversion
 public import Conway99.NineSubgroups
 
 @[expose] public section
@@ -11,21 +10,7 @@ namespace Conway99
 
 section MathlibAutomorphisms
 
-variable {V : Type*}
-
-def autMulEquiv (H : _root_.SimpleGraph V) :
-    SimpleGraph.Aut (SimpleGraph.ofMathlib H) ≃* (H ≃g H) where
-  toFun σ := { toEquiv := σ.toEquiv, map_rel_iff' := σ.map_rel_iff' }
-  invFun f := { toEquiv := f.toEquiv, map_rel_iff' := f.map_rel_iff' }
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-
-variable [Fintype V] [DecidableEq V]
-
-theorem isConway99_ofMathlib (H : _root_.SimpleGraph V) [DecidableRel H.Adj]
-    (h : H.IsSRGWith 99 14 1 2) : IsConway99 (SimpleGraph.ofMathlib H) :=
-  (isStronglyRegular_iff_isSRGWith (SimpleGraph.ofMathlib H) 99 14 1 2).mpr h
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
 theorem card_graphAut_dvd_54 (H : _root_.SimpleGraph V) [DecidableRel H.Adj]
     (h : H.IsSRGWith 99 14 1 2) : Nat.card (H ≃g H) ∣ 54 := by

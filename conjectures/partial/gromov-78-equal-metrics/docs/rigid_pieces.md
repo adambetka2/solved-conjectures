@@ -14,7 +14,7 @@ At least one motion graph contains the entire contact plane. The closed value-eq
 
 Intersect all motion graphs containing the contact plane at $x$ to obtain $P(x)$. Only finitely many subspaces occur. For each such $P$ take the closed set $C_P$ of points of the cube whose contact plane lies in $P$. On $C_P$ one motion works for every point, so $|F(x)-F(y)|_2=|G(x)-G(y)|_2$. With sufficiently small $\varepsilon$ each $C_P$ has maximum-norm diameter below $1/8$.
 
-Color these sets by $\dim P$, between $n+1$ and $q+1$. Every point has a unique smallest active plane $P(x)$ under inclusion. In particular it belongs to no other set with that plane's color. This gives a continuous weight system. Choose $a_P\in C_P$ and set $s_P(x)=\operatorname{dist}(x,C_P)$. Use
+Color these sets by $\dim P$, between $n+1$ and $q+1$. Every point has a unique smallest active plane $P(x)$ under inclusion. In particular it belongs to no other set with that plane's color. This gives a continuous weight system. Choose $a_P\in C_P$ and set $s_P(x)=\mathop{\mathrm{dist}}(x,C_P)$. Use
 ```math
 w_P(x)=(1/8-\|a_P-x\|_\infty)_+
  \prod_{Q\ne P,\ \dim Q=\dim P}(s_Q(x)-s_P(x))_+ .

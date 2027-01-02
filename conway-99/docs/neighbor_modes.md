@@ -7,9 +7,9 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 For a finite simple graph with Mathlib parameters $99,14,1,2$ seek $450\le m\le550$ for $m=\dim_{\mathbb Q}\mathrm{squareSpace}(G)$. Ultimately a strict crossing on this same rational dimension would disprove existence. Use the [extension to edge coordinates](pair_cuts.md#why-the-difference-is-231) to study **all fourteen columns** at the neighbors of an arbitrary vertex, simultaneously. This is a different choice of representative from the positive cut eigenspace.
 
 Write $D$ for the symmetric mixed matrices with opposite values on square diagonals, allowing edge entries. For a vertex $x$, let $D_r(x)$ consist of members of $D$ whose columns at every neighbor of $x$ belong to the adjacency eigenspace for $r$. The column may be zero. The initial proposed statements are
-$$
+```math
 m\le200+\dim D_3(x),\qquad m\le330+\dim D_{-4}(x).
-$$
+```
 The intended argument uses the skew block on the neighbors after fixing the root column, then the eigenspaces supported on its 84 nonneighbors. A further aim is to prescribe pairs of zero columns in the neighborhood and control the remaining dimensions. The target for the upper estimate is $\dim D_3(x)\le350$ or $\dim D_{-4}(x)\le220$ at one vertex. For crossing below 450 these targets become 249 or 119.
 
 ## Cost of the conditions
@@ -21,30 +21,30 @@ Let $N=N(x)$ and $O=V\setminus N[x]$. The column $Xe_x$ has separate sum zero on
 Set $Z=(A-rI)X$ with $r=3$ or $-4$, and let $s$ be the other eigenvalue. The restriction of $Z$ to $N\times N$ is skew because $X$ vanishes there. Its row sums on $N$ vanish, since $XAe_x=0$. Killing that block therefore costs at most $\binom{13}2=78$. This is proved by removing one label, then using one new entry per earlier label in the skew block.
 
 Each column of $Z$ belongs to the $s$-eigenspace. The columns at $N$ now vanish on $N$ and sum to zero. The [local dimensions](../lean/Conway99/LocalColumns.lean) for eigenvalues $3,-4$ are 40 and 30. The cost of killing all remaining columns of $Z$ indexed by $N$ is thus at most $13\cdot30$ when $r=3$, and $13\cdot40$ when $r=-4$. Consequently
-$$
+```math
 m+364\le96+78+390+\dim D_3(x),\qquad
 m+364\le96+78+520+\dim D_{-4}(x).
-$$
+```
 Conversely every element of $D_r(x)$ already vanishes in column $x$. Indeed the mixed equation gives $(2r+1)X_{ij}=0$ on $N\times N$. For $i\in N$ this implies $rX_{xi}=0$ by the eigenvector equation. On the nonneighbors use the opposite square. Thus no extra root condition is needed in the definition of $D_r(x)$.
 
 The existing lower bound $m\ge289$ forces $\dim D_3(x)\ge89$ at **every** vertex. These matrices can have nonzero entries on edges.
 
 ## Prescribing pairs
 
-For an edge $xy$, set $B=(N(x)\cup N(y))\setminus\{x,y\}$. This set has 25 vertices. Each has at most two neighbors in $B$. Indeed a neighbor of $x$ has one common neighbor with $x$ and at most two with $y$, one of the latter being $x$ itself. The common neighbor $z$ of $x,y$ is isolated in $B$.
+For an edge $xy$, set $`B=(N(x)\cup N(y))\setminus\{x,y\}`$. This set has 25 vertices. Each has at most two neighbors in $B$. Indeed a neighbor of $x$ has one common neighbor with $x$ and at most two with $y$, one of the latter being $x$ itself. The common neighbor $z$ of $x,y$ is isolated in $B$.
 
 Restriction of each rational eigenspace to $B$ is onto. It is enough to check that no nonzero vector $w$ supported on $B$ is killed by the corresponding orthogonal projector. Such a vector must satisfy
-$$
+```math
  Aw=r w+c\mathbf1,\qquad
  (r,c)=(3,t/9)\ \text{or}\ (-4,2t/11),\qquad t=\sum_i w_i.
-$$
+```
 The equations at $x,y$ sum to $2c=t+w_z$. At $z$ we have $rw_z+c=0$. In each case $t=c=0$. Since $|r|>2$, taking a component of largest absolute value proves $w=0$. The dimensions after vanishing on $B$ are exactly 29 and 19 for $3,-4$.
 
 An axis at $x$ is the matched pair $y,z$ of another triangle $xyz$. In $D_r(x)$ the column at $y$ lies in the local eigenspace vanishing on $N(x)$, of dimension 40 or 30. Once $Xe_y=0$ the block on $N(y)$ also vanishes, so the column at $z$ vanishes on all of $B$. The cost to remove both columns is at most 69 or 49. Write $D_r(x,S)$ for the space after prescribing zero columns on $S$, the union of any $n$ axes at $x$. For $0\le n\le7$ such sets always exist and
-$$
+```math
 m\le200+69n+\dim D_3(x,S),\qquad
 m\le330+49n+\dim D_{-4}(x,S).
-$$
+```
 
 | Hypothesis | Columns prescribed zero in the neighborhood | Lower bound in the indicated space |
 |---|---|---|

@@ -31,7 +31,7 @@ This excludes $r=1$ at every vertex without the paper argument above. By the [pa
 
 These two cases pass every count that was tried, on paper. Each nonzero edge has eleven opposite edges of the other sign and one of weight zero. This fixes the number of squares with each pattern of weights around the square.
 
-| $r$ | $+\,+\,-\,-$ | $+\,-\,0\,0$ | $+\,0\,-\,0$ | $0\,0\,0\,0$ |
+| $r$ | $`+\,+\,-\,-`$ | $`+\,-\,0\,0`$ | $`+\,0\,-\,0`$ | $`0\,0\,0\,0`$ |
 | --- | --- | --- | --- | --- |
 | 2 | 99 | 99 | 891 | 990 |
 | 4 | 594 | 198 | 990 | 297 |
@@ -42,7 +42,7 @@ All are nonnegative integers with sum 2079, so these counts do not exclude a ker
 
 **Conjecture.** On thin weights $h\ge-\tfrac d2$ for $d\ge6$.
 
-For $d=14$ this says $h\ge-7$, far from the value $-11$ needed by the edge kernel. It would give $k=0$ and $m\ge298$. In matrix form it reads $\operatorname{tr}(AXAX)\ge-(\tfrac d2+1)\operatorname{tr}X^2$ for the matrix $X$ of a thin weight.
+For $d=14$ this says $h\ge-7$, far from the value $-11$ needed by the edge kernel. It would give $k=0$ and $m\ge298$. In matrix form it reads $\mathop{\mathrm{tr}}(AXAX)\ge-(\tfrac d2+1)\mathop{\mathrm{tr}}X^2$ for the matrix $X$ of a thin weight.
 
 | Graph | $d$ | Least $h$ on thin weights | $-d/2$ | Edge kernel |
 | --- | --- | --- | --- | --- |
@@ -63,13 +63,13 @@ Also on paper and unchecked, for 99 vertices. Let $w$ be an integral weight in t
 ## A test for one weight
 
 A flag is a vertex $x$ with an ordered pair of neighbours $a,b$ that are not adjacent. Let $s$ be the other common neighbour of $a,b$, and $a'$ the third vertex of the triangle on $xa$. Three involutions act on flags.
-$$
+```math
 \alpha(x;a,b)=(x;b,a),\qquad \beta(x;a,b)=(a;x,s),\qquad \gamma(x;a,b)=(x;a',b).
-$$
+```
 They satisfy $(\alpha\beta)^4=(\alpha\gamma)^4=1$, and $\beta\gamma$ has no fixed order. Let $E$ average over $b$ and $\Pi$ over all flags at $x$. Then $E$ commutes with $\beta$ and $\gamma$, $E\alpha\gamma\alpha=E$, and
-$$
+```math
 E\alpha E=\tfrac1{d-2}\,(d\,\Pi-1-\gamma)E .
-$$
+```
 These relations were confirmed on the full flag sets of three graphs.
 
 An edge weight $w$ becomes a vector fixed by $\beta$ and $E$. Thin means $\Pi w=0$ and $w+\gamma w+\beta\gamma w=0$. The edge kernel adds $w+\alpha w+\beta\alpha w+\alpha\beta\alpha w=0$. So the edge kernel is nonzero only if this algebra has a positive functional with these properties. That can be tested with words of bounded length by semidefinite programming. The method treats one weight at a time.
@@ -88,7 +88,7 @@ So these relations alone give no contradiction within reach.
 
 **The number 99 does not help here.** The rule $A^2+A=12I+2J$ becomes $\Pi\beta\Pi\beta\Pi=\tfrac{12}{196}\Pi-\tfrac1{14}\Pi\beta\Pi$ on these vectors. Every term contains $\Pi$. Now require in addition that $\Pi$ kills every vector obtained from $w$ by the moves. The rule then holds trivially. The test stays feasible under this stronger requirement up to length 7 for $d=14$, with margins $.078,.061,.036,.017,.014$ at lengths 3 to 7. These agree with the margins without the requirement. So the rule gives no contradiction at these lengths. An earlier version of this note expected it to matter for longer words. That would need the requirement itself to become infeasible.
 
-**Coincidences are missing.** The moves permute an actual finite set, and different words can lead to the same edge. The [relations behind $k\le9$](spectral_relations.md#at-most-nine-dimensions) come from such coincidences. The algebra does not see them. Products of weights on different edges are also absent, since the test is linear in $w$.
+**Coincidences are missing.** The moves permute an actual finite set, and different words can lead to the same edge. The [relations behind](spectral_relations.md#at-most-nine-dimensions) $`k\le9`$ come from such coincidences. The algebra does not see them. Products of weights on different edges are also absent, since the test is linear in $w$.
 
 ## Verification
 

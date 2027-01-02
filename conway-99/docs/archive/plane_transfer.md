@@ -4,7 +4,7 @@ The question is [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf), with
 
 ## Statement
 
-Let $A$ be the adjacency matrix of an $\operatorname{srg}(99,14,1,2)$. Let $E$ and $F$ denote its rational eigenspaces for $3$ and $-4$, respectively. Arbitrarily order the vertices of each triangle $L$ as $x,y,z$. Write
+Let $A$ be the adjacency matrix of an $\mathop{\mathrm{srg}}(99,14,1,2)$. Let $E$ and $F$ denote its rational eigenspaces for $3$ and $-4$, respectively. Arbitrarily order the vertices of each triangle $L$ as $x,y,z$. Write
 ```math
   B_L=[e_x-e_z,\ e_y-e_z],\qquad
   J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
@@ -30,7 +30,7 @@ The graph equation $A^2=12I-A+2J$ implies $CR=RC=0$ and $R^2=77R$. Thus $R$ is 7
 
 Modulo two, $W=A$ because every edge lies on exactly one triangle, $R=A$ and $A^2=A$. Consequently $M=I$ modulo two, and $D$ is odd. This uses [FaceWeights](../../lean/Conway99/FaceWeights.lean), which also counts the 231 triangles.
 
-For any $L$ put $U=RB_L$ and $X=\operatorname{adj}(M)U$. We have
+For any $L$ put $U=RB_L$ and $X=\mathop{\mathrm{adj}}(M)U$. We have
 ```math
  MX=DU,\qquad CX=0,\qquad RX=77X,\qquad U^t X=-aJ_2
 ```

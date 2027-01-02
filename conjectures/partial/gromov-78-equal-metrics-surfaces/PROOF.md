@@ -20,7 +20,7 @@ is a compact, connected smooth surface with a smooth unit normal field, and the 
 
 With $d=3$ and $3\cdot4/2=6<7$ this gives the surface case. (`gromov78_embedded_surfaces`)
 
-**Step 4. The surfaces $\Sigma_g$.** Let $F$ be the defining polynomial. On $\Sigma_g$ the gradient of $F$ never vanishes, so slices of $F$ give smooth charts and the inclusion is an immersion. $\Sigma_g$ is closed and bounded, hence compact, and it is path-connected. The normalized gradient is a smooth unit normal. Its intersection with $`\{z=0\}`$ is the circle of radius $4g+2$ and the $g$ unit circles centred at $(4k,0)$. Step 3 then applies. (`surfaceEq_regular`, `surfaceChart`, `surfaceEmbed_immersion`, `surfaceSet_isCompact`, `surfaceUnitNormal_smooth`, `surfaceUnitNormal_ortho`, `surface_equator_circles`, `gromov78_surface_genus`)
+**Step 4. The surfaces $`\Sigma_g`$.** Let $F$ be the defining polynomial. On $\Sigma_g$ the gradient of $F$ never vanishes, so slices of $F$ give smooth charts and the inclusion is an immersion. $\Sigma_g$ is closed and bounded, hence compact, and it is path-connected. The normalized gradient is a smooth unit normal. Its intersection with $`\{z=0\}`$ is the circle of radius $4g+2$ and the $g$ unit circles centred at $(4k,0)$. Step 3 then applies. (`surfaceEq_regular`, `surfaceChart`, `surfaceEmbed_immersion`, `surfaceSet_isCompact`, `surfaceUnitNormal_smooth`, `surfaceUnitNormal_ortho`, `surface_equator_circles`, `gromov78_surface_genus`)
 
 **Remark.** Two inputs stay outside Lean: that every closed orientable smooth surface embeds in $\mathbb R^3$ (equivalently, is diffeomorphic to some $\Sigma_g$), and that $\Sigma_g$ has genus $g$. Lean describes the equator of $\Sigma_g$ but does not compute its genus.
 

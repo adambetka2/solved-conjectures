@@ -58,9 +58,9 @@ are $K_{a'b'}-cK_{ab}$.
 All inputs are symmetric rational matrices vanishing on edges and the
 diagonal. The lost rank counts the dimension in the image of the map to
 $K$ annihilated by all measurements. By `wedge_ranks`,
-$$
+```math
  m+r_D+d_D=2012,\qquad m+r_S+d_S=2079.
-$$
+```
 `wedge_upper` gives $m\le400$ if $r_D\ge1612$ or $r_S\ge1679$.
 `wedge_lower` gives $m\ge301$ if $r_D+d_D\le1711$ or $r_S+d_S\le1778$.
 
@@ -81,9 +81,9 @@ By [WedgeGraphTest](../../lean/Conway99/WedgeGraphTest.lean),
 `wedge_readings`, the zero measurements for the symmetric case are
 equivalent to vanishing of the sum and the mixed difference of the four
 entries at every wedge. For $r=Y\mathbf1$, `wedge_load_identity` gives
-$$
+```math
  (AKA)_{xx}=2r_x+4(Ar)_x .
-$$
+```
 Simultaneously switching the two labels in the neighborhood of $x$
 negates each contributing entry of $K$, so the left side vanishes.
 The matrix $2A+I$ is invertible since its square is $49I+8J$.

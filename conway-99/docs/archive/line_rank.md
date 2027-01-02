@@ -6,7 +6,7 @@ The Gram matrix of the sums of the three negative spectral marks on each triangl
 
 [Conway99.Ternary.rank_identity](../../lean/Conway99/LineRank.lean) and [Conway99.Ternary.gram_rank](../../lean/Conway99/LabelDimension.lean) give
 ```math
- \operatorname{rank} M+2\dim K=46,\qquad \operatorname{rank} M\ge26.
+ \mathop{\mathrm{rank}} M+2\dim K=46,\qquad \mathop{\mathrm{rank}} M\ge26.
 ```
 
 ## Comparing the public rank bound
@@ -25,16 +25,16 @@ Take any $c\in K$. Write $n_i$ for its three class sizes and $m_i=3w_i-n_i$ as i
 ```math
  9h_i=21m_i+2(n_i-n_j)(n_i-n_k)
 ```
-then gives $3\mid m_i$, hence $3\mid n_i$. Thus $c^tc=0$. Polarizing shows $K\subseteq K^\perp=\operatorname{im}B^t$. See [IsotropicLabels](../../lean/Conway99/IsotropicLabels.lean).
+then gives $3\mid m_i$, hence $3\mid n_i$. Thus $c^tc=0$. Polarizing shows $K\subseteq K^\perp=\mathop{\mathrm{im}}B^t$. See [IsotropicLabels](../../lean/Conway99/IsotropicLabels.lean).
 
-We have $B\mathbf1=0$ and $B^tB=I+A$ since a vertex is on seven triangles and an edge is on one. In particular $Ec=c$ for $c\in K$, using $\mathbf1^tc=0$. Thus $K$ lies in both $\operatorname{im}E$ and $\operatorname{im}EB^t$. Left multiplication by $B$ subtracts $\dim K$ from the rank of each map. Transposing gives
+We have $B\mathbf1=0$ and $B^tB=I+A$ since a vertex is on seven triangles and an edge is on one. In particular $Ec=c$ for $c\in K$, using $\mathbf1^tc=0$. Thus $K$ lies in both $\mathop{\mathrm{im}}E$ and $\mathop{\mathrm{im}}EB^t$. Left multiplication by $B$ subtracts $\dim K$ from the rank of each map. Transposing gives
 ```math
- \operatorname{rank}(BEB^t)=\operatorname{rank}(EB^t)-\dim K
- =\operatorname{rank}(BE)-\dim K=45-2\dim K.
+ \mathop{\mathrm{rank}}(BEB^t)=\mathop{\mathrm{rank}}(EB^t)-\dim K
+ =\mathop{\mathrm{rank}}(BE)-\dim K=45-2\dim K.
 ```
 See [IncidencePlane](../../lean/Conway99/IncidencePlane.lean).
 
-Put $N=BEB^t$. Then $NB=BE(I-E+J)=0$ and $B^tN=0$. Now $M=N+J$ and $MB$ is a matrix of ones. Therefore $\operatorname{im} M=\operatorname{im} N + \langle\mathbf1\rangle$. This sum is direct since $B^t\mathbf1=\mathbf1$. This proves the identity. The lower bound follows from the [bound on the dimension of $K$](ternary_rank.md).
+Put $N=BEB^t$. Then $NB=BE(I-E+J)=0$ and $B^tN=0$. Now $M=N+J$ and $MB$ is a matrix of ones. Therefore $\mathop{\mathrm{im}} M=\mathop{\mathrm{im}} N + \langle\mathbf1\rangle$. This sum is direct since $B^t\mathbf1=\mathbf1$. This proves the identity. The lower bound follows from the [bound on the dimension of](ternary_rank.md) $`K`$.
 
 Since the constants belong to $K$, the identity leaves the even ranks from 26 through 44. It gives no contradiction in that interval.
 

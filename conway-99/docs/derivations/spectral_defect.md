@@ -18,6 +18,6 @@ Equivalently, in `three_fifty_of_spectral_floor` the average eigenvalue of $\mat
 
 ### 2. Local Möbius-ladder obstruction in the fourth moment
 
-A positive summand $\mathrm{twoSteps}_{a,b}\,\mathrm{twoSteps}_{a,b^{\mathrm{symm}}}$ in `mobiusMass G` requires non-returning $2$-step parallel walks $a\to d_1\to b$ and $a\to d_2\to b^{\mathrm{symm}}$. When the eight endpoint vertices of $a,b,d_1,d_2$ are distinct, the four squares form an $8$-vertex $3$-regular Möbius $4$-ladder (Wagner graph $M_8$), which contains four squares rather than the six squares of an untwisted $3$-cube $Q_3$.
+A positive summand $`\mathrm{twoSteps}_{a,b}\,\mathrm{twoSteps}_{a,b^{\mathrm{symm}}}`$ in `mobiusMass G` requires non-returning $2$-step parallel walks $a\to d_1\to b$ and $a\to d_2\to b^{\mathrm{symm}}$. When the eight endpoint vertices of $a,b,d_1,d_2$ are distinct, the four squares form an $8$-vertex $3$-regular Möbius $4$-ladder (Wagner graph $M_8$), which contains four squares rather than the six squares of an untwisted $3$-cube $Q_3$.
 
 Around one dart, arranging ten $3$-cubes and twenty Wagner graphs along a $10$-cycle on the external neighbors satisfies degree $14$, one common neighbor on edges and at most two common neighbors on nonedges, so local two-step incidence rules alone do not force $\mathrm{mobiusMass}(G)\le161\cdot1386$.

@@ -1,10 +1,10 @@
 # Binary triangle bases
 
-For a graph with parameters $(99,14,1,2)$, let $A$ be the adjacency matrix over $\mathbb F_2$. It satisfies $A^2=A$. For each triangle $L$ order its vertices as $(x,y,z)$ and put $B_L=[e_x+e_z,e_y+e_z]$. A [binary triangle basis](../../lean/Conway99/BinaryImage.lean) is a set of $27$ triangles for which the $54$ columns of the blocks $AB_L$ form a basis of $\operatorname{im}A$. The property is [independent of the orderings](../../lean/Conway99/BasisParity.lean).
+For a graph with parameters $(99,14,1,2)$, let $A$ be the adjacency matrix over $\mathbb F_2$. It satisfies $A^2=A$. For each triangle $L$ order its vertices as $(x,y,z)$ and put $B_L=[e_x+e_z,e_y+e_z]$. A [binary triangle basis](../../lean/Conway99/BinaryImage.lean) is a set of $27$ triangles for which the $54$ columns of the blocks $AB_L$ form a basis of $\mathop{\mathrm{im}}A$. The property is [independent of the orderings](../../lean/Conway99/BasisParity.lean).
 
 ## Counts
 
-Write $N,N(L),N(L,M)$ for the total number of bases and the numbers containing a given triangle or pair. [`binary_basis_parity_theorem`](../../lean/Conway99/BinaryBases.lean) gives $\dim\operatorname{im} A=54$, $N$ and every $N(L)$ odd, and for distinct $L,M$,
+Write $N,N(L),N(L,M)$ for the total number of bases and the numbers containing a given triangle or pair. [`binary_basis_parity_theorem`](../../lean/Conway99/BinaryBases.lean) gives $\dim\mathop{\mathrm{im}} A=54$, $N$ and every $N(L)$ odd, and for distinct $L,M$,
 ```math
  N(L,M)\equiv 1+\det(B_L^T A B_M)\pmod 2.
 ```
@@ -22,7 +22,7 @@ For an ordered set of paired differences $D$ from a binary basis, $\det(D^T R D)
 
 ## Forests through a triangle or pair
 
-Write $D$ for the matrix of paired differences, denoted $B$ in [triangle forests](triangle_forest.md), and $P$ for the orthogonal projector onto the rational $3$-eigenspace. For **every** binary basis $U$, every choice of orderings and every bijection from $`\mathrm{Fin}\,27`$ onto $U$, [`binary_basis_forest`](../../lean/Conway99/BasisForest.lean) gives a selection with $\operatorname{rank}(PD)=54$ and $\det(D^T(A_{\mathbb Z}+4I)D)$ odd. Its two-edge graph is a forest with $45$ odd components, at least $18$ of them isolated. For every indexing of the components,
+Write $D$ for the matrix of paired differences, denoted $B$ in [triangle forests](triangle_forest.md), and $P$ for the orthogonal projector onto the rational $3$-eigenspace. For **every** binary basis $U$, every choice of orderings and every bijection from $`\mathrm{Fin}\,27`$ onto $U$, [`binary_basis_forest`](../../lean/Conway99/BasisForest.lean) gives a selection with $\mathop{\mathrm{rank}}(PD)=54$ and $\det(D^T(A_{\mathbb Z}+4I)D)$ odd. Its two-edge graph is a forest with $45$ odd components, at least $18$ of them isolated. For every indexing of the components,
 ```math
   \det M=121k,\qquad
   \det(D^T(A_{\mathbb Z}+4I)D)=11\cdot7^{10}k,\qquad

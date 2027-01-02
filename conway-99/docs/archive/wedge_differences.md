@@ -3,9 +3,9 @@
 For [Problem 2](https://oeis.org/A248380/a248380.pdf) use the [locked statement](../../lean/Conway99/MathlibStatement.lean), including asymmetric graphs. The question remains whether any graph satisfying the four parameters exists. The intermediate target is $301\le m\le400$ for the [rational square space](square_correspondence.md). A possible route uses two incidence matrices with 2079 rows and 2079 columns. This note is exploratory.
 
 For each pair of distinct triangles $xaa',xbb'$ through a common vertex, take the difference
-$$
+```math
 X_{ab}-X_{a'b}-X_{ab'}+X_{a'b'}.
-$$
+```
 The four entries come from four different induced squares. Changing the order within either pair only changes a row sign. We consider the two maps $W_+,W_-$ obtained by putting equal or opposite weights on the two diagonals. At general valency $2s$ the count of rows and columns is $v\binom s2$. If the mixed differences detect an explicit structural part of either square space, we can try to bound the remaining rank using the incidence geometry.
 
 ## Fixed examples
@@ -54,4 +54,4 @@ $J_\pm X=(B^t X B)_{TU}$ for intersecting distinct triangles $T,U$, with $B$ the
 | G7 | 42 | 3347 | 0 | 0 |
 | G8 | 39 | 3688 | 0 | 1 |
 
-If $J_+X=0$, fix $T=xaa'$ and sum over all $U$ through $x$. This gives $(XA)_{ax}+(XA)_{a'x}=0$. On $C$ the matrix $XA$ is symmetric. Applying the same argument at the other two vertices gives three equations in the three edge values of $XA$, forcing all three to vanish in characteristic different from two. Thus a possible kernel must also satisfy the quiet equations. For $J_-$ the edge matrix is skew on $M$, and the three equations allow a circulation on each triangle. None of these calculations establishes an upper bound on the rank of the image at 99 vertices.
+If $J_+X=0$, fix $T=xaa'$ and sum over all $U$ through $x$. This gives $`(XA)_{ax}+(XA)_{a'x}=0`$. On $C$ the matrix $XA$ is symmetric. Applying the same argument at the other two vertices gives three equations in the three edge values of $XA$, forcing all three to vanish in characteristic different from two. Thus a possible kernel must also satisfy the quiet equations. For $J_-$ the edge matrix is skew on $M$, and the three equations allow a circulation on each triangle. None of these calculations establishes an upper bound on the rank of the image at 99 vertices.

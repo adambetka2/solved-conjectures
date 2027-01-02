@@ -11,13 +11,13 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 Let $C$ be the space of symmetric rational matrices supported on distinct nonadjacent pairs, equal on the two diagonals of every square and commuting with $A$. Call $X\in C$ quiet if $AX$ vanishes on every edge. Write $q$ for the dimension of the quiet matrices.
 
 **Theorem.** Every quiet matrix is a period, and
-$$
+```math
 p\le230+q,\qquad m+k\le528+q .
-$$
+```
 
 *Proof.* For $X\in C$ the product $AX$ is symmetric. Its diagonal is zero because $X$ vanishes on edges. Let $f$ be its values on edges. From $A^2=12I-A+2J$ the sum of $f$ over the edges at a vertex is twice the row sum of $X$.
 
-Let $B$ be a symmetric edge weight and $L(B)=AB+BA+B$. Since $X$ commutes with $A$ and vanishes on edges, $\operatorname{tr}(XL(B))=2\operatorname{tr}(fB)$. A period has zero row sums and is orthogonal to $L(B)$ for every thin $B$, meaning zero sums at vertices and on triangles. Hence $f$ has zero vertex sums and is orthogonal to the thin weights. The symmetric edge weights with zero vertex sums have dimension $693-99=594$, since $A+14I$ is invertible. The thin weights have dimension 364. So $f$ lies in a space of dimension $594-364=230$. The periods with $f=0$ are the quiet matrices.
+Let $B$ be a symmetric edge weight and $L(B)=AB+BA+B$. Since $X$ commutes with $A$ and vanishes on edges, $\mathop{\mathrm{tr}}(XL(B))=2\mathop{\mathrm{tr}}(fB)$. A period has zero row sums and is orthogonal to $L(B)$ for every thin $B$, meaning zero sums at vertices and on triangles. Hence $f$ has zero vertex sums and is orthogonal to the thin weights. The symmetric edge weights with zero vertex sums have dimension $693-99=594$, since $A+14I$ is invertible. The thin weights have dimension 364. So $f$ lies in a space of dimension $594-364=230$. The periods with $f=0$ are the quiet matrices.
 
 Conversely let $X$ be quiet. The row sums of $X$ vanish by the formula for vertex sums. So $X$ is orthogonal to $J-I-A$ and to all $L(B)$ with $B$ thin, which are the conditions for a period. The second inequality is [`period_rank`](../../lean/Conway99/BalancedPeriods.lean). $\square$
 
@@ -70,9 +70,9 @@ Quiet periods are not combinations of grids. The matrix of a single grid does no
 The [column method](column_cycles.md) asked whether a square-space matrix with a zero column is a rotation. The [observation budget](observation_budget.md) shows that this cannot hold. The same question for periods has a different answer.
 
 For a vertex set $S$ let $u_S$ be the dimension of the periods whose columns at all vertices of $S$ vanish. A column of a period has 84 possible entries with sum zero. Hence
-$$
+```math
 p\le83|S|+u_S .
-$$
+```
 If a single column determines every period then $m\le381$. If the columns in $S$ determine them then $m+k\le298+83|S|$.
 
 Few columns are needed in the seven graphs tested. G2 was not run. The third column of the table gives the dimension of the periods that vanish on one column, over all 243 vertices. The last column gives the dimensions left after each of several columns chosen from random candidates.

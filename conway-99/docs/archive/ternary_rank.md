@@ -2,7 +2,7 @@
 
 Let $G$ have parameters $(99,14,1,2)$, as in [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf). Let $B$ be the $231$ by $99$ matrix over $\mathbb F_3$ with $B_{L,y}=1$ for $y\in L$ and zero otherwise, where $L$ runs through all triangles. Then
 ```math
-\operatorname{rank} B\ge 89.
+\mathop{\mathrm{rank}} B\ge 89.
 ```
 This is [Conway99.Ternary.incidence_rank](../../lean/Conway99/LabelDimension.lean). It uses no automorphism hypothesis. The motivation for studying the kernel is the question on ternary representations in [Djematene's work on the 243-vertex graphs](https://github.com/amazing-source/strongly-regular-graphs-research/blob/main/papers/srg243_eight/srg243_eight.tex).
 
@@ -50,7 +50,7 @@ Suppose $\dim K\ge11$. Then $\dim W=3$ for every $x$. Moreover any assignment at
 
 Write $N$ for the active count and $I=84-N$. The weight average gives $N\ge78$. Since $N$ is even and each inactive outer vertex has two different inactive outer partners, $I=0,4,6$. For each of the 26 nonzero words $t$ and each of the 26 nonzero marks $l$ set
 ```math
- k_t=(\operatorname{wt}(t)-54)/6,\quad S=\sum_t k_t,\quad
+ k_t=(\mathop{\mathrm{wt}}(t)-54)/6,\quad S=\sum_t k_t,\quad
  u_l=\sum_{t:l(t)=0}k_t,\quad a_l=\#\{y:f_y=l\}.
 ```
 Every mark is nonzero on 18 words. Of the eight words killed by $l$, six detect any mark other than $0,l,-l$. Hence

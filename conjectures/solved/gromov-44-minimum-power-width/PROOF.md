@@ -74,7 +74,7 @@ P(\hat A)=s,\quad T(\hat A,\hat A,\hat B)=T(\hat A,\hat B,\hat B)=P(\hat B)=0,\q
 ```
 (`sOfY`, `uncompA`, `uncompB`, `uncomp_alg`, `uncomp_cross_partial`) The whole line $y\in\mathbb R$ corresponds to $|s|<1$.
 
-**Step 4. An analytic solution near $x=0$.** There is $\varepsilon>0$ and real-analytic $\hat A,\hat B$ on $|x|<\varepsilon$, $|s|<11/8$ satisfying the system of Step 3. (`exists_ck_solution`) It is obtained as a Cauchy–Kovalevskaya problem in $x$:
+**Step 4. An analytic solution near $`x=0`$.** There is $\varepsilon>0$ and real-analytic $\hat A,\hat B$ on $|x|<\varepsilon$, $|s|<11/8$ satisfying the system of Step 3. (`exists_ck_solution`) It is obtained as a Cauchy–Kovalevskaya problem in $x$:
 
 - The initial data at $x=0$ are built from the fourth-difference weights $w=(1,-4,6,-4,1)$ at the nodes $r=(-2,-1,0,1,2)$, whose moments $\sum_ir_i^kw_i$ vanish for $k\le3$ and equal $24$ for $k=4$. With $`B^*_i=w_i^{1/3}`$, $`A^*_i=r_iB^*_i`$, $`C^*_i=r_i^2B^*_i`$ as leading coefficients in $s$, these moments give initial series that satisfy the constraints at $x=0$ and have invertible Jacobians. A rescaling by a small $\delta$ makes the data fit the radius $11/8$. (`BStar`, `AStar`, `CStar`, `J0_ker_eq_zero`, `exists_initData`)
 - The algebraic constraints drop rank at $s=0$. Introducing $q=T(\hat A,\hat A,\partial_s\hat B)$ and splitting $\hat A=\tilde A+\mu\hat B$ with $\mu$ independent of $s$ removes the resulting pole and leaves a nonsingular first-order analytic system for $(\tilde A,\hat B,q)$.

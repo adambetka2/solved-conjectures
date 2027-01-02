@@ -18,7 +18,7 @@ Let $S$ be the four-link log density $b\tau(U_0U_1U_2^{-1}U_3^{-1})+\sum_i h_i\c
 ```math
 \|P_{-i}F\|^2\le
 \left(1+\tfrac95 m_i^2\right)\frac{b^2}{4}\,
-\operatorname{cap}\left((\|h_i\|-b)_+\right)\|F\|^2
+\mathop{\mathrm{cap}}\left((\|h_i\|-b)_+\right)\|F\|^2
 ```
 where $P_{-i}$ projects onto the closed space of functions of the three other links under the Gibbs law. The local cap is $1/(1+\sqrt{9+k^2})$. The aim is to compare the numerator and denominator of the regression variance separately with the corresponding quantities for a two-spin model.
 
@@ -46,7 +46,7 @@ In the actual law and in the reference law the unnormalized integrals are
 J_K(F)=\int k_a(u,x)k_b(y,x)K(y,c)F(x,y)\,dx\,dy
 \qquad (K=D\text{ or }K=k_{4m}).
 ```
-For an observable $f(x)$ the regression $g(y)$ is the same under both laws. The reference is a [two-link section](../lean/SquareGap/Range/ReferencePins.lean) of a square with the other two spins fixed to the identity. Its maximal correlation squared is at most $q^2=b^2\operatorname{cap}((a-b)_+)/4$. Applying this to $f$ and $g$ gives
+For an observable $f(x)$ the regression $g(y)$ is the same under both laws. The reference is a [two-link section](../lean/SquareGap/Range/ReferencePins.lean) of a square with the other two spins fixed to the identity. Its maximal correlation squared is at most $q^2=b^2\mathop{\mathrm{cap}}((a-b)_+)/4$. Applying this to $f$ and $g$ gives
 ```math
 J_{k_{4m}}((g-z)^2)\le q^2 J_{k_{4m}}(f^2)
 ```

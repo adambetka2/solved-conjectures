@@ -109,7 +109,7 @@ A geometric form may help. For $X$ in $Z(0)$ add a multiple of the projector to 
 
 ## A pattern in the known graphs
 
-The bound $m\le648+q$ in [the remainder modulo 2](binary_remainder.md) needs $q\le25$ for $m\le673$. **No bound on $q$ is proved.** In G1 to G6 and G8 every member of that space has equal entries on at least one pair of opposite sides in every square. In G7 the space is one-dimensional and nothing can fail.
+The bound $m\le648+q$ in [the remainder modulo 2](binary_remainder.md) needs $q\le25$ for $m\le673$. **No bound on $`q`$ is proved.** In G1 to G6 and G8 every member of that space has equal entries on at least one pair of opposite sides in every square. In G7 the space is one-dimensional and nothing can fail.
 
 This does not come from the squares near a vertex. For G4 and G5 the conditions were added in order of distance from vertex 0. The 4400 squares meeting its closed neighborhood have rank 4389. After 5800 squares 206 dimensions remain, and random members still break the pattern in a quarter of the squares at the vertex, as unrelated values would. With all squares 6 and 7 dimensions remain and the pattern holds. So it describes the final space and gives no way to bound it. These are computations outside Lean.
 

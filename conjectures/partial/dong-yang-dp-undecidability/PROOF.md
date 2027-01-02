@@ -43,7 +43,7 @@ B(q)+\mathop{\mathrm{fix}}(\rho(z))\,q^{\,n-4}+O\big(2^{|E|}(\mathop{\mathrm{fix
 ```
 where $B$ is a polynomial collecting the edge sets of rank at most four with trivial loop images. (`flat_rank4_estimate`, `flat_rank4_of_involution`)
 
-**Step 6. Actions with trivial $z$.** If $\rho(z)=1$ but some generator acts nontrivially, then only single $7$-cycles contribute at rank six, with total $`+M\,q^{n-7}`$ where $M\ge1$ is the sum of their moved counts. Higher ranks contribute $O(Mq^{n-8})$. So the count exceeds $P(G,q)$ for large $q$. (`flat_branch2_exclusion`, `branch2_of_rho_z_one`)
+**Step 6. Actions with trivial $`z`$.** If $\rho(z)=1$ but some generator acts nontrivially, then only single $7$-cycles contribute at rank six, with total $`+M\,q^{n-7}`$ where $M\ge1$ is the sum of their moved counts. Higher ranks contribute $O(Mq^{n-8})$. So the count exceeds $P(G,q)$ for large $q$. (`flat_branch2_exclusion`, `branch2_of_rho_z_one`)
 
 **Step 7. The extension.** Adjoin fresh generators $h,z$ to $\langle X\mid R\rangle$ with relations $z=[g,h]$ and $z^2=1$, and cyclically reduce the relators. A finite action of the new group moves $z$ if and only if a finite action of $\Gamma$ moves $g$. One direction is restriction. For the other take two copies of an action moving $g$ and let $h$ swap the two copies of one point moved by $g$. (`extendPres`, `exists_action_seeing_z_iff`) Finite permutation actions may be replaced by finite groups. (`hasFinActionSeeingGen_iff_finGroup`)
 
@@ -55,7 +55,7 @@ If no finite action moves $z$, every flat cover has trivial $z$. Steps 2 and 6 e
 
 The four equivalences follow. $\qquad\blacksquare$ (`dong_yang_problem2_reduction`)
 
-**Step 9. The $Q_8$ graph.** Apply Step 3 to
+**Step 9. The $`Q_8`$ graph.** Apply Step 3 to
 ```math
 Q_8=\langle a,b,z\mid z^2=1,\ a^2=z,\ b^2=z,\ z=[a,b]\rangle .
 ```

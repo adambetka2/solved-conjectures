@@ -4,7 +4,7 @@
 
 Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked statement](../../lean/Conway99/MathlibStatement.lean) unchanged. For every graph with Mathlib parameters $99,14,1,2$ lower the ceiling on the dimension $m$ of the [square space](square_correspondence.md) from 723 to 550 without global traces or moments.
 
-**It was not reached. The proved interval is still $289\le m\le723$.** This note gives a method whose measured strength on the known graphs is enough for 550. The estimate it needs at 99 vertices is not proved.
+**It was not reached. The proved interval is still $`289\le m\le723`$.** This note gives a method whose measured strength on the known graphs is enough for 550. The estimate it needs at 99 vertices is not proved.
 
 ## The method
 
@@ -14,7 +14,7 @@ A member $X$ of the square space satisfies $AX+XA+X=0$. A large entry $X_{ij}$ t
 | --- | --- | --- |
 | `spread_dimension` | $M\subseteq\mathbb Q^n$, $c_i\ge0$, and $f_i^2\le c_i\sum_jf_j^2$ for all $f\in M$ and all $i$ | $\dim M\le\sum_ic_i$ |
 | `spread_shares` | $X_{ij}^2\le c_{ij}\sum_{x,y}X_{xy}^2$ for all $X$ in the square space and all distinct nonadjacent $i,j$, with $c\ge0$ | $m\le\sum c_{ij}$ over ordered nonadjacent pairs |
-| `spread_ceiling` | The same with one constant $c$, for the parameters $99,14,1,2$ | $m\le8316\,c$ |
+| `spread_ceiling` | The same with one constant $c$, for the parameters $99,14,1,2$ | $`m\le8316\,c`$ |
 | `spread_threshold` | $378X_{ij}^2\le25\sum_{x,y}X_{xy}^2$, for the same parameters | $m\le550$ |
 
 The first is unconditional. The other three are conditional on the displayed inequality. Sums run over ordered pairs. The principle is known in geometric analysis, where a bound for the largest value of a solution bounds the number of independent solutions. No source was checked for it here.

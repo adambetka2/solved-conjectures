@@ -12,7 +12,7 @@ H\colon[0,1]\times\mathrm{Sol}(I)\to\mathrm{Sol}(I\sqcup J),\qquad H(0,A)=(A,0),
 ```
 and the same in the regular case. So the padding map $A\mapsto(A,0)$ is homotopic to a constant map.
 
-**Corollary (manifolds, odd $p$).** Let $M$ be a smooth, Hausdorff, second countable manifold of dimension $n\ge1$, let $p$ be odd, and let $\sigma$ be a continuous field of symmetric $p$-tensors on $M$. Then the hypothesis on $B$ holds: there are $B\in\mathrm{Sol}(J)$ with $S_p+n$ terms and $B'\in\mathrm{Sol}^{\mathrm{reg}}(J\sqcup J)$ with $2(S_p+n)$ terms, and the padding maps by $B$ and by $B'$ are homotopic to constant maps for every $I$.
+**Corollary (manifolds, odd $`p`$).** Let $M$ be a smooth, Hausdorff, second countable manifold of dimension $n\ge1$, let $p$ be odd, and let $\sigma$ be a continuous field of symmetric $p$-tensors on $M$. Then the hypothesis on $B$ holds: there are $B\in\mathrm{Sol}(J)$ with $S_p+n$ terms and $B'\in\mathrm{Sol}^{\mathrm{reg}}(J\sqcup J)$ with $2(S_p+n)$ terms, and the padding maps by $B$ and by $B'$ are homotopic to constant maps for every $I$.
 
 For even $p$ a solution need not exist, since a sum of even powers is nonnegative. The unpadded spaces are not classified.
 

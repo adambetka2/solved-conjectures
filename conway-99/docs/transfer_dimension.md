@@ -6,9 +6,9 @@ Let $G$ have parameters $(99,14,1,2)$. Order the vertices of each triangle arbit
 ```
 [`Corners.transfer_binary_rank`, `Corners.transfer_rational_rank` and `Corners.crossing_rational_rank`](../lean/Conway99/TransferDimension.lean) give
 ```math
- \operatorname{rank}_{\mathbb F_2}(Y_U\bmod2)\ge12,\quad
- \operatorname{rank}_{\mathbb Q}Y_U\ge12,\quad
- \operatorname{rank}_{\mathbb Q}C_U\ge12.
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb F_2}(Y_U\bmod2)\ge12,\quad
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb Q}Y_U\ge12,\quad
+ \mathop{\mathrm{rank}}\nolimits_{\mathbb Q}C_U\ge12.
 ```
 This applies in particular to the triangles at a [single orientation with simultaneous crossings](archive/simultaneous_crossings.md). The bound does not require the flips to be pivotal or the source columns to be independent.
 
@@ -19,7 +19,7 @@ It suffices to treat $27$ triangles. Write $T=A+I$ over $\mathbb F_2$. By [`Corn
 [`BinarySupport`](../lean/Conway99/BinarySupport.lean) and [`DualSupport`](../lean/Conway99/DualSupport.lean) use the neighbor-count second moment. Nonzero kernel words for $T$ or $A$ have weight at least eight. At weight eight the support induces a matching for $T$ and an independent set for $A$. Every fiber on four-sets has size at most four for each operator.
 
 - If $n-k\le52$, let $p,q$ count the pairs and four-sets above. Let $j$ count the four-sets among them with an internal degree at least two in $G$. Such a four-set is alone in its $T$-fiber. The other four-sets have at most four preimages, and all pairs have distinct images. Hence $4|W|\ge4+4p+q+3j$. [`primal_count_bound_twelve`](../lean/Conway99/ComponentDensity.lean) proves that the right side exceeds $8192$ by bounding internal triangle incidences, cross-component edges and the number of neighbors outside the union.
-- If $n-k\ge53$, restrict $A$ to vectors constant on each of the [components](../lean/Conway99/TriangleComponents.lean) and arbitrary outside their union. Pairing against $W$ and using [binary rank $54$](archive/binary_bases.md) bounds the image dimension by $\dim W+54-(n-k)$. Counting images of small supports on the outside vertices and the three-vertex components yields [`dual_rank_ge_twelve`](../lean/Conway99/DualSupport.lean).
+- If $n-k\ge53$, restrict $A$ to vectors constant on each of the [components](../lean/Conway99/TriangleComponents.lean) and arbitrary outside their union. Pairing against $W$ and using [binary rank](archive/binary_bases.md) $`54`$ bounds the image dimension by $\dim W+54-(n-k)$. Counting images of small supports on the outside vertices and the three-vertex components yields [`dual_rank_ge_twelve`](../lean/Conway99/DualSupport.lean).
 
 A [nonzero minor modulo two](../lean/Conway99/ModularRank.lean) stays nonzero over $\mathbb Q$. Finally, $77H(s_L,L)X(s_L,L)=u_{s_L,L}Y(s_L,L)$ and the turn $u_{s_L,L}$ is odd. This preserves rank over $\mathbb Q$.
 

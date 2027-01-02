@@ -5,9 +5,9 @@
 ## Target
 
 For every finite simple graph $G$ with those parameters, every choice $c$ of triangle orderings and every vertex $x$, prove that
-$$
+```math
 X\longmapsto (A+4I)Xe_x
-$$
+```
 is injective on the rational subspace $\mathrm{residual}(c)$ of [SquareBoundary](../../lean/Conway99/SquareBoundary.lean). Here $A$ is adjacency and $e_x$ is a coordinate vector. The goal includes the case $Xe_x=0$. There is no assumption on automorphisms or prism count.
 
 [Natal and Al-saadi, Lemma 1](https://arxiv.org/pdf/2610.16266v2) give multiplicities 40 and 30 on the nonneighbors. Our image has dimension at most 40, whereas the domain has dimension at least 41. Thus injectivity would disprove existence. The existing theorem on residual columns already implies failure of injectivity at each vertex under existence. A proof must independently eliminate the whole kernel. [Davis and Codex](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/conway-99-transport/DIRECTED.md) eliminate a skew matrix supported on edges commuting with adjacency. Here the matrices are symmetric and supported on nonedges.
@@ -27,9 +27,9 @@ The statement [recovery_iff_nonexistence](../../lean/Conway99/ColumnRecovery.lea
 Take the difference of two inputs with equal observations and put $M=M_r$. It vanishes on edges and the diagonal, has zero row sums and is supported on columns in the closed neighborhood of $x$. The matrix $M(A-rI)$ is symmetric. The row of $M$ at $x$ is zero, so symmetry and the row sums give $(r+1)M_{yx}=0$ for every $y$.
 
 Only the columns in $N(x)$ remain. Let $i,k$ be a matched pair there. For another neighbor $j$ outside this pair, complete $x,i,y,j$ to a square. The only neighbors of $y$ in $N(x)$ are $i,j$. Comparing entries of $M(A-rI)$ across the transpose at $(i,y)$ and $(k,y)$ gives
-$$
+```math
 M_{yk}=M_{ij},\qquad -rM_{yk}=M_{kj}.
-$$
+```
 Interchanging $i,k$ and using the other square gives $M_{ij}=r^2M_{ij}$. Thus the rows on $N(x)$ vanish. Symmetry now gives $M_{yk}=rM_{yi}$ for arbitrary $y$ and likewise with $i,k$ exchanged. This proves [star_vanishing](../../lean/Conway99/ColumnRecovery.lean#L147).
 
 Finally $AX=rX$ gives $AX+XA+X=(2r+1)X$. The left side takes equal values on opposite diagonals, while the right takes opposite values. Hence $X=0$ by [shifted_column_zero](../../lean/Conway99/ColumnRecovery.lean#L43).
@@ -37,18 +37,18 @@ Finally $AX=rX$ gives $AX+XA+X=(2r+1)X$. The left side takes equal values on opp
 ## Detection on an edge
 
 Put $L(X)=AX+XA+X$ and $C(X)=AX-XA$. For balanced $X$, the identity $A^2=12I-A+2J$ and zero row sums give
-$$
+```math
 L^2(X)+C^2(X)=49X.
-$$
-For $X\in R_c$ there is a symmetric $B$ supported on edges and the diagonal with $L(X)=L(B)$. If $C(X)=0$, pairing $L^2(X)=49X$ with $X-B$ gives $49\operatorname{tr}(X^2)=0$ since $L$ is self-adjoint and $\operatorname{tr}(XB)=0$. This gives [residual_commuting](../../lean/Conway99/ColumnRecovery.lean#L239). Pairing the displayed identity with $X$ instead gives [residual_strict](../../lean/Conway99/ColumnRecovery.lean#L265) for every nonzero $X\in R_c$,
-$$
+```
+For $X\in R_c$ there is a symmetric $B$ supported on edges and the diagonal with $L(X)=L(B)$. If $C(X)=0$, pairing $L^2(X)=49X$ with $X-B$ gives $49\mathop{\mathrm{tr}}(X^2)=0$ since $L$ is self-adjoint and $\mathop{\mathrm{tr}}(XB)=0$. This gives [residual_commuting](../../lean/Conway99/ColumnRecovery.lean#L239). Pairing the displayed identity with $X$ instead gives [residual_strict](../../lean/Conway99/ColumnRecovery.lean#L265) for every nonzero $X\in R_c$,
+```math
 \|L(X)\|_F^2=49\|X\|_F^2-\|C(X)\|_F^2<49\|X\|_F^2.
-$$
+```
 
 Let $M=M_{-4}$ and $S=M+M^t=L(X)+7X$. Around any square $i,u,j,v$ the equality and sign equations give
-$$
+```math
  S_{ij}S_{uv}=L(X)_{ij}^2-49X_{ij}^2.
-$$
+```
 At least one such product is strictly negative by the norm inequality, since $X$ vanishes on the diagonal and the edges. This is [residual_sign_change](../../lean/Conway99/ColumnRecovery.lean#L287). One endpoint of each diagonal must have a nonzero column in $M$, so some adjacent pair has two nonzero columns by [edge_detection](../../lean/Conway99/ColumnRecovery.lean#L309). It follows that observations on any vertex cover determine $X$ in $R_c$ by [cover_recovery](../../lean/Conway99/ColumnRecovery.lean#L324).
 
 ## Remaining implication

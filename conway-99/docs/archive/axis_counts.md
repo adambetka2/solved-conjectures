@@ -58,7 +58,7 @@ b(y)\ge p(y)=
 
 ## The seven axes
 
-For $y$ with head $b$ and $Q(y)$ with head $d$, put $w(b,d)=4+\operatorname{sgn}(n_b-n_d)$. We charge $w(b,d)p(y)$ at $y$. Because the contributing $z$ in the sector all have head $d$, we can weight pairs by these same rates. After extending the sum to all active pairs, reversing pairs shows that the total charge is at most $4\sum b(y)$, since $w(b,d)+w(d,b)=8$. The formal proof in [SectorWeights.lean](../../lean/Conway99/SectorWeights.lean) also allows for the loss of the parallel flip when other vertices have uncovered squares.
+For $y$ with head $b$ and $Q(y)$ with head $d$, put $w(b,d)=4+\mathop{\mathrm{sgn}}(n_b-n_d)$. We charge $w(b,d)p(y)$ at $y$. Because the contributing $z$ in the sector all have head $d$, we can weight pairs by these same rates. After extending the sum to all active pairs, reversing pairs shows that the total charge is at most $4\sum b(y)$, since $w(b,d)+w(d,b)=8$. The formal proof in [SectorWeights.lean](../../lean/Conway99/SectorWeights.lean) also allows for the loss of the parallel flip when other vertices have uncovered squares.
 
 The target at the root is $6(D-14)\le4\sum b(y)$ over active points. It suffices to consider $D\ge15$. No indegree or outdegree equals one by the $R,Q$ pairings. A head of indegree two gets eight points via $Q$, each supplying $p(y)\ge1$. With two such heads the charge is at least 48. With just one the other head at each of these eight points has indegree at least three, so the charge is at least 40. This covers $D\le20$ whenever an indegree is two.
 

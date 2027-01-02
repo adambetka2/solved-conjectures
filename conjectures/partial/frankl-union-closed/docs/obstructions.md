@@ -10,8 +10,10 @@ For $`F=\{\varnothing,\{x\},\{x,a\},\{x,b\},\{x,a,b\}\}`$ the numbers of pairs i
 
 Suppose $G$ is union-closed on $V$ and $D$ is a nonempty family of subsets stable under $Y\mapsto Y\setminus X$ for all $X\in G$. Write $p_i(G)=d_G(i)/|G|$. One proposed proof would find nonnegative point weights $w$ with
 
-$$\sum_i w_i p_i(G)\ge\log_2 |G|,\qquad
-\sum_i w_i p_i(D)\le\log_2 |D|\quad\text{for every such }D.$$
+$$
+\sum_i w_i p_i(G)\ge\log_2 |G|,\qquad
+\sum_i w_i p_i(D)\le\log_2 |D|\quad\text{for every such }D.
+$$
 
 Taking $D$ to consist of complements of members of $G$ would imply Frankl's inequality. Here is why the proposal fails, even restricting $D$ to intersection-closed families.
 

@@ -4,7 +4,7 @@
 
 **Maps allowing a degenerate common tensor.** Fix $n,q\ge 1$, $k\ge 2$, and a positive integer $r$ or $r=\infty$. On every nonempty Hausdorff second-countable smooth boundaryless $n$-manifold the following approximation property holds exactly when $q\ge n$. Given continuous $f_1,\ldots,f_k$ into $\mathbb R^q$, a compact subset $K$ and $\varepsilon>0$, there exist global $C^r$ maps $g_a$ with identical Euclidean pullbacks everywhere and $`\|g_a-f_a\|<\varepsilon`$ on $K$. Here “on every” is inside the equivalence. The obstruction uses $\mathbb R^n$. See [the statement and source notes](docs/equal_pullbacks.md) and [the Lean proof](lean/Gromov/EqualMetrics/MapThreshold.lean).
 
-**Immersions in the range $q\ge 2n$.** For the same manifolds and any positive finite number of maps, including one, $q\ge 2n$ suffices for global smooth immersions with the same positive definite pullback and the same approximation requirement. The proof uses the [immersion statement](docs/common_immersions.md) and its [Lean implementation](lean/Gromov/EqualMetrics/ImmersionRange.lean). This leaves $n< q<2n$ outside this sufficient range.
+**Immersions in the range $`q\ge 2n`$.** For the same manifolds and any positive finite number of maps, including one, $q\ge 2n$ suffices for global smooth immersions with the same positive definite pullback and the same approximation requirement. The proof uses the [immersion statement](docs/common_immersions.md) and its [Lean implementation](lean/Gromov/EqualMetrics/ImmersionRange.lean). This leaves $n< q<2n$ outside this sufficient range.
 
 **Fine approximation.** Both conclusions above hold with $`\|g_a(x)-f_a(x)\|_\infty<\varepsilon(x)`$ at every $x\in M$ for any continuous $\varepsilon:M\to(0,\infty)$. This allows unbounded data and errors tending to zero at infinity. See [the precise statements](docs/fine_approximation.md) and [the Lean proof](lean/Gromov/EqualMetrics/FineThreshold.lean).
 
@@ -20,13 +20,13 @@ Consequently universal approximation by immersions fails for $n\ge3$, $q=n+1$, e
 
 Write $s_n=n(n+1)/2$ and $T^n=\mathbb R^n/\mathbb Z^n$. A pair $(f_1,f_2)$ has equal metrics if and only if the map $(f_1,f_2)\colon M\to\mathbb R^{q,q}$ is isotropic for the split form $|y_1|^2-|y_2|^2$.
 
-**Theorem 1 (above $s_n$).** Let $n\ge1$, $q>s_n$ and $m\ge1$. For continuous $f_1,\dots,f_m\colon\mathbb R^n\to\mathbb R^q$, a compact $K\subset\mathbb R^n$ and $\varepsilon>0$, there are smooth immersions $g_1,\dots,g_m\colon\mathbb R^n\to\mathbb R^q$ that all induce the same metric on $\mathbb R^n$ and satisfy $|g_a-f_a|<\varepsilon$ on $K$. If the $f_a$ are $\mathbb Z^n$-periodic, the $g_a$ can be chosen $\mathbb Z^n$-periodic and $\varepsilon$-close everywhere, which gives the statement on $T^n$.
+**Theorem 1 (above $`s_n`$).** Let $n\ge1$, $q>s_n$ and $m\ge1$. For continuous $f_1,\dots,f_m\colon\mathbb R^n\to\mathbb R^q$, a compact $K\subset\mathbb R^n$ and $\varepsilon>0$, there are smooth immersions $g_1,\dots,g_m\colon\mathbb R^n\to\mathbb R^q$ that all induce the same metric on $\mathbb R^n$ and satisfy $|g_a-f_a|<\varepsilon$ on $K$. If the $f_a$ are $\mathbb Z^n$-periodic, the $g_a$ can be chosen $\mathbb Z^n$-periodic and $\varepsilon$-close everywhere, which gives the statement on $T^n$.
 
-**Theorem 2 ($q=n$).** Let $M$ be a connected Hausdorff smooth $n$-manifold with more than one point. If $f_1,f_2\colon M\to\mathbb R^n$ are smooth, induce equal metrics, and $(f_1,f_2)$ is an immersion, then $f_2=Of_1+c$ with $O$ orthogonal. Hence there are continuous $f_1,f_2$, a compact $K$ and $\varepsilon>0$ admitting no such approximation.
+**Theorem 2 ($`q=n`$).** Let $M$ be a connected Hausdorff smooth $n$-manifold with more than one point. If $f_1,f_2\colon M\to\mathbb R^n$ are smooth, induce equal metrics, and $(f_1,f_2)$ is an immersion, then $f_2=Of_1+c$ with $O$ orthogonal. Hence there are continuous $f_1,f_2$, a compact $K$ and $\varepsilon>0$ admitting no such approximation.
 
 **Theorem 3 (dimension one without immersion).** For $n=q=1$, smooth $m$-tuples with $|f_1'|=\dots=|f_m'|$ are $C^0$-dense on compact subsets of $\mathbb R$ and among $1$-periodic functions.
 
-**Theorem 4 (rigidity below $s_n$).** Let $q< s_n$ and $M$ connected. For a generic smooth $f_1\colon M\to\mathbb R^q$, every smooth $f_2$ with the same induced metric is $Of_1+c$ with $O$ orthogonal.
+**Theorem 4 (rigidity below $`s_n`$).** Let $q< s_n$ and $M$ connected. For a generic smooth $f_1\colon M\to\mathbb R^q$, every smooth $f_2$ with the same induced metric is $Of_1+c$ with $O$ orthogonal.
 
 **Theorem 5 (isotropic maps).** If $q_++q_-\le s_n+n$, no isotropic immersion of an open set of $\mathbb R^n$ into $\mathbb R^{q_+,q_-}$ admits a prolonged differential right inverse of the linearized metric operator. In particular equal-metric pairs are never infinitesimally invertible when $s_n<2q\le s_n+n$. At $(n,q_+,q_-)=(2,3,3)$, just above the band, there is an isotropic immersion with an explicit first-order smooth right inverse.
 

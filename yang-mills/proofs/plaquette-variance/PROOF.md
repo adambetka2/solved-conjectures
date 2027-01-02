@@ -1,10 +1,10 @@
 # Plaquette variance at strong coupling
 
-Use the [finite SU(N) form](../link-energy/PROOF.md) with $\kappa>0$ and $J\ge0$. Fix any of the $k$ plaquettes through the selected link. Its observable is $O=\operatorname{Re}\operatorname{tr}(U_p)/N$.
+Use the [finite SU(N) form](../link-energy/PROOF.md) with $\kappa>0$ and $J\ge0$. Fix any of the $k$ plaquettes through the selected link. Its observable is $O=\mathop{\mathrm{Re}}\mathop{\mathrm{tr}}(U_p)/N$.
 
 **Theorem.** For each $N\ge2$ there is an $\varepsilon_N>0$ independent of the volume. Every normalized real or complex form state with $E(f)\le E_0+b$ and $b+Jk\le\kappa\varepsilon_N$ satisfies
 ```math
-\operatorname{Var}_{|f|^2}(O)\ge
+\mathop{\mathrm{Var}}\nolimits_{|f|^2}(O)\ge
 \begin{cases}
 1/8 & N=2,\\
 1/(4N^2) & N\ge3.
@@ -16,7 +16,7 @@ Use the [finite SU(N) form](../link-energy/PROOF.md) with $\kappa>0$ and $J\ge0$
 
 **1. Haar average.** Freeze the other links. Haar translation removes the staple. The first moment is zero. Each real diagonal entry has second moment $1/(2N)$ by row symmetry, phase invariance and the unit column norm. For $N\ge3$ changing the signs of one chosen row and a third row kills each cross term. For $N=2$ the diagonal entries are complex conjugates. Hence the Haar second moment $s$ is $1/4$ for $N=2$ and $1/(2N^2)$ otherwise. ([`trace_reSq_mean`](../../lean/MassGap/QuantumRigidity/SUNMoments.lean#L230))
 
-**2. Solve the two Poisson equations.** Write $L=-\sum_iX_i^2$ for the selected-link Laplacian in the Frobenius basis, $c=N-1/N$, $z=\operatorname{tr}U_p$ and $w=\operatorname{tr}(U_p^2)$. The [basis contractions](../../lean/MassGap/QuantumRigidity/SUNCompleteness.lean) and the [product rule](../../lean/MassGap/QuantumRigidity/SUNQuadraticTrace.lean) give, with $\alpha=2N-4/N$,
+**2. Solve the two Poisson equations.** Write $L=-\sum_iX_i^2$ for the selected-link Laplacian in the Frobenius basis, $c=N-1/N$, $z=\mathop{\mathrm{tr}}U_p$ and $w=\mathop{\mathrm{tr}}(U_p^2)$. The [basis contractions](../../lean/MassGap/QuantumRigidity/SUNCompleteness.lean) and the [product rule](../../lean/MassGap/QuantumRigidity/SUNQuadraticTrace.lean) give, with $\alpha=2N-4/N$,
 ```math
 LO=cO,\qquad L(z^2)=\alpha z^2+2w,\qquad Lw=\alpha w+2z^2,\qquad
 L|z|^2=2N(|z|^2-1).
@@ -24,7 +24,7 @@ L|z|^2=2N(|z|^2-1).
 Thus $L(O/c)=O$. For $N\ge3$ take
 ```math
 P=\frac1{2N^2}\left(\frac{|z|^2}{2N}+
-\frac{\alpha\operatorname{Re}(z^2)-2\operatorname{Re}w}{\alpha^2-4}\right).
+\frac{\alpha\mathop{\mathrm{Re}}(z^2)-2\mathop{\mathrm{Re}}w}{\alpha^2-4}\right).
 ```
 For $N=2$ take $P=|z|^2/16$. In both cases $LP=O^2-s$. ([`secondPoisson_lap`](../../lean/MassGap/QuantumRigidity/SUNPlaquettePoisson.lean#L150))
 

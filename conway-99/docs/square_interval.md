@@ -30,10 +30,10 @@ Read one section at a time. These paper arguments retain the original notation, 
 ## Question on 30 December 2026
 
 [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf#page=1) is the existence question in the [locked statement](../lean/Conway99/MathlibStatement.lean). [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) lists the parameter set as undecided. This note asks, for **every** finite simple graph with parameters $(99,14,1,2)$, including a graph with trivial automorphism group, whether
-$$
+```math
 450\le m\le550,\qquad
 m=\dim_{\mathbb Q}\{X\in D:AX+XA+X=0\}.
-$$
+```
 Here $A$ is adjacency, and $D$ consists of symmetric matrices supported on distinct nonadjacent pairs with opposite entries on the two diagonals of each square. This is [`squareSpace`](../lean/Conway99/ShiftTrace.lean) in the repository notation. The [lower estimate](../lean/Conway99/EdgeNine.lean) and [upper estimate](../lean/Conway99/RunTotal.lean) at the start of this analysis give $289\le m\le723$. The [balanced space](archive/balanced_dimension.md) has dimension $b$ and uses different equations. The proposed interval for $m$ would still leave existence open. Contradictory bounds on the same dimension would answer the question negatively.
 
 The question is which linear dependencies can be constructed and which can be excluded directly from the incidence geometry. The work here is on paper. Following Adam's direction of 30 December, this project has stopped using trace and moment estimates on either bound.
@@ -78,9 +78,9 @@ The [neighborhood calculation](derivations/outer_support.md#the-full-neighborhoo
 ## Linear algebra used throughout
 
 Write $M$ for the square space. The adjacency relation is $A^2=12I-A+2J$ with $J$ the all-ones matrix. In addition to constants the vertex space has eigenspaces $E,F$ at $3,-4$, of dimensions $54,44$. Their projections are
-$$
+```math
  P_E=(4I+A-2J/11)/7,\qquad P_F=(3I-A+J/9)/7.
-$$
+```
 The mixed equation $AX+XA+X=0$ on symmetric matrices holds exactly when $X=B+B^t$ with $B=P_F X P_E$. This follows by restriction to the eigenblocks. Such matrices kill constants. For any set $S$, write $E_S,F_S$ for vectors in the respective eigenspaces vanishing on $S$. We work over the rationals unless another field is specified.
 
 The neighborhoods are matchings of seven edges. Thus the 693 edges lie in 231 triangles and every nonedge determines its unique square. A triangle rotation is $[A,K]=AK-KA$ for a skew matrix with unit cyclic weights on that triangle and zero elsewhere. Its row sums vanish. The quadratic relation makes the commutator mixed, and the skew weights cancel at edges, on the diagonal and in the sum of the two opposite entries. These 231 matrices are [independent](../lean/Conway99/SquareSplit.lean). Write $R$ for their span.

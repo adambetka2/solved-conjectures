@@ -2,9 +2,9 @@
 
 ## Question on 30 December 2026
 
-Keep the [locked statement](../lean/Conway99/MathlibStatement.lean). The bound $m\ge298-k$ becomes $m\ge298$ if the edge kernel is zero. The [bound $k\le8$](dense_sets.md) averages over all weights, so it cannot exclude a single one. What can be said about one nonzero weight without averages or traces?
+Keep the [locked statement](../lean/Conway99/MathlibStatement.lean). The bound $m\ge298-k$ becomes $m\ge298$ if the edge kernel is zero. The [bound](dense_sets.md) $`k\le8`$ averages over all weights, so it cannot exclude a single one. What can be said about one nonzero weight without averages or traces?
 
-**The interval $290\le m\le723$ does not change.** The result below restricts a single weight. It does not show $k=0$ and it does not lower $k\le8$.
+**The interval $`290\le m\le723`$ does not change.** The result below restricts a single weight. It does not show $k=0$ and it does not lower $k\le8$.
 
 A weight is a symmetric rational matrix $X$ supported on edges and the diagonal with $AX+XA+X=0$. Its diagonal is zero and its sums over vertex stars, triangles and squares vanish. Put $d_x=\sum_yX_{xy}^2$ and $S=\sum_xd_x$.
 
@@ -25,26 +25,26 @@ The third and fourth statements are the same result in two forms, and the last o
 ## Proof
 
 **Zero rows push weight away.** The twelve edges opposite to $e$ have weights with sum $-11w_e$. Expanding the squares gives
-$$
+```math
 \sum_e\ \sum_{f\text{ opposite to }e}(w_e+w_f)^2=2\sum_ew_e^2 .
-$$
+```
 Take an edge $e=ab$ with $w_e\ne0$ and a neighbor $z\in Z$ of $a$ or $b$. The third vertex of the triangle on $ab$ is not in $Z$, since otherwise the triangle sum gives $w_e=0$. So $z$ lies on an edge opposite to $e$, and that edge has weight zero. Different $z$ give different edges, since an opposite edge with both ends in $Z$ would give $w_e=0$ by the square sum. Let $n(a)$ be the number of neighbors of $a$ in $Z$. Then $e$ has at least $n(a)+n(b)$ opposite edges of weight zero. Each contributes $w_e^2$ to the inner sum at $e$ and again to the inner sum at the zero edge. Hence
-$$
+```math
 2\sum_{e=ab}(n(a)+n(b))\,w_e^2\le2\sum_ew_e^2,
-$$
+```
 which is $\sum_an(a)d_a\le\tfrac12S$. This is the first statement.
 
 **Loads are not concentrated.** By [`kernel_load`](../lean/Conway99/KernelLoad.lean) $11d_x\le(Ad)_x$, so $11\sum d_x^2\le d^tAd$. The matrix $3I-A+J/9$ is positive semidefinite, so $d^tAd\le3\sum d_x^2+S^2/9$. Subtracting gives the second statement.
 
 **Eight rows.** Let $|Z|=8$, let $\zeta$ be its indicator and $y=A\zeta+\tfrac12\zeta$. Then $\sum y_x=116$ and $\sum y_x^2=226$ by $A^2+A=12I+2J$. The first statement says $\sum d_xy_x\le\tfrac12S$. With $c=\tfrac{125}{6633}$,
-$$
+```math
 0\le\sum_x\Big(d_x-cS+\tfrac{S}{134}\,y_x\Big)^2\le-\frac{1447}{1185096}\,S^2 .
-$$
+```
 So $S=0$. $\square$
 
 With seven rows the best constant of this kind is positive, about $0.0003$. Summing only over the vertices outside $Z$ also excludes seven zero rows if those vertices span at most three edges. That refinement was found in review and is on paper only.
 
-**Grids.** Every vertex $v$ outside a grid has exactly one neighbor $s$ in it, so $(X\mathbf1_S)_v=X_{vs}$. The hypotheses of `grid_rows` thus make nine rows vanish.
+**Grids.** Every vertex $v$ outside a grid has exactly one neighbor $s$ in it, so $`(X\mathbf1_S)_v=X_{vs}`$. The hypotheses of `grid_rows` thus make nine rows vanish.
 
 ## Sharpness of the first statement
 
@@ -75,9 +75,9 @@ Suppose further that the nonzero edges are the edges between a vertex set $S$ an
 So excluding these weights becomes a question about vertex sets with that property. The cut has at most 445 edges because $A+4I\ge0$, so at most 222 of the 2079 squares are divided three to one. The spectral conditions and counts tried here do not exclude such a set. If all vertices have the same number of cut edges there is none, by [`signed_cut`](../lean/Conway99/SignedDegrees.lean).
 
 With $r_x$ the number of entries $1$ in row $x$, $t_x$ the number of triangles at $x$ whose two edges at $x$ are both nonzero, and $q_x$ and $z_x$ the numbers of squares with weights $1,-1,0,0$ in which $x$ lies on both or on neither of the nonzero edges, one also has
-$$
+```math
 \sum_{y\sim x}r_y=15r_x-2t_x-q_x+z_x .
-$$
+```
 This follows from the identity for $(A-11I)d$ in [spectral relations](archive/spectral_relations.md#weights-in-the-edge-kernel-spread-out). The corresponding equation holds for all 30 weights of this kind in the rook graph and all 138 in the dodecahedron graph found with small coefficients.
 
 ## Verification

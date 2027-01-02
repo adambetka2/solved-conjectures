@@ -7,31 +7,31 @@ Keep the [locked statement](../../lean/Conway99/MathlibStatement.lean) and the [
 ## Setting
 
 Let $D$ be the 2079-dimensional space of symmetric matrices supported on nonadjacent pairs with opposite values on the diagonals of every square, and let $L(X)=AX+XA+X$. The square space is given in $D$ by the equations $L(X)_{xy}=0$ at the 4158 nonadjacent pairs. For a set $R$ of vertices let $g(R)$ be the rank of the equations with $x\in R$ or $y\in R$. Then
-$$
+```math
 m\le2079-g(R)
-$$
+```
 for every $R$. The number of these equations is $84|R|$ minus the number of nonadjacent pairs in $R$.
 
 ## Forced relations
 
 Let $W$ be a skew matrix supported on $R\times R$ with row sums zero. The matrix $[A,W]$ is symmetric and supported on pairs meeting $R$. Since $A^2+A=12+2J$,
-$$
+```math
 L([A,W])=[A^2+A,W]=2[J,W]=0 .
-$$
+```
 So $[A,W]$ is a relation between the equations at $R$. These relations have dimension $\binom{|R|-1}2$.
 
 More generally let $W$ be any skew matrix with row sums zero for which $[A,W]$ is supported, apart from edges and the diagonal, on pairs meeting $R$. Then $[A,W]$ is a relation in the same way. If $R$ contains the closed neighborhoods of two vertices $z$ and $z'$, this applies to
-$$
+```math
 W=(e_z-e_{z'})g^t-g(e_z-e_{z'})^t
-$$
+```
 for every vector $g$ with sum zero. So a set containing two full closed neighborhoods has many further relations, about one for each vertex outside $R$.
 
 ## How many vertices would be needed
 
 Let $R$ have $\rho$ vertices and span $e$ edges, and suppose the only relations are the commutators with $W$ supported on $R\times R$. Then
-$$
+```math
 g(R)=84\rho-\binom\rho2+e-\binom{\rho-1}2 .
-$$
+```
 For $\rho=27$ this is $1592+e$. With $e=51$ it is 1643 and would give $m\le436$. The bound $m\le450$ needs $e\ge37$, or a few more vertices. The two closed neighborhoods of the ends of an edge have 27 vertices and span 51 edges. They cannot be used unchanged, because the wider commutators add about 72 relations and leave a bound near 510. Exchanging one or two vertices of one neighborhood for outer vertices removes most of these.
 
 ## Test on a known graph
@@ -61,7 +61,7 @@ The same computation for the Gewirtz graph, with parameters $56,10,0,2$ and $L(X
 | Rank | 131 to 132 | 210 to 213 | 282 to 284 | 347 to 352 | 376 to 379 | 405 | 405 |
 | Relations beyond commutators | 0 | 0 | 0 | 0 | 0 | 24 to 28 | 92 to 100 |
 
-Only the commutators occur until the total rank is reached. So random vertices give independent equations whatever the value of $m$ is, and the agreement in the first table says nothing about the total rank for 99 vertices. The formula for $g(R)$ with $\rho=27$ is a restatement of the problem and **not a sign that $m\le436$ holds**.
+Only the commutators occur until the total rank is reached. So random vertices give independent equations whatever the value of $m$ is, and the agreement in the first table says nothing about the total rank for 99 vertices. The formula for $g(R)$ with $\rho=27$ is a restatement of the problem and **not a sign that $`m\le436`$ holds**.
 
 ## Obstacle
 

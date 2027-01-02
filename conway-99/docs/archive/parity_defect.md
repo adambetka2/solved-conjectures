@@ -12,51 +12,51 @@ These are research notes. No new statement in this file has been verified in Lea
 
 Work in the $4851$-dimensional space $\Omega$ of symmetric zero-diagonal matrices over $\mathbb F_2$. Pair matrices by the dot product on **unordered** pairs. The sum over ordered pairs would be identically zero. Write $U$ for the 693 edge coordinates and $B$ for the 4158 nonedge coordinates. The square space $S$ of equal diagonals has dimension 2079 since the squares pair off the nonedges. Inside $B$ it equals its orthogonal complement. Thus $S^\perp=U\oplus S$ in $\Omega$.
 
-Put $D(X)=AX+XA$. It is self-adjoint on unordered pairs, since moving one endpoint along an edge is reversible. Also $D^2=D$ by $A^2=A$. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean), $\dim\operatorname{im} A=54$, leaving 45 dimensions in $\ker A$. Identify $u\wedge v$ with $uv^t+vu^t$. The operator $D$ acts by $Au\wedge v+u\wedge Av$, hence as the identity on mixed wedges and zero on the two pure parts. Consequently
-$$
- \operatorname{rank}D=54\cdot45=2430,\qquad
- K=\ker D,\quad \dim K=2421,\quad K^\perp=\operatorname{im}D.
-$$
+Put $D(X)=AX+XA$. It is self-adjoint on unordered pairs, since moving one endpoint along an edge is reversible. Also $D^2=D$ by $A^2=A$. By [`finrank_binaryImage`](../../lean/Conway99/BinaryImage.lean), $\dim\mathop{\mathrm{im}} A=54$, leaving 45 dimensions in $\ker A$. Identify $u\wedge v$ with $uv^t+vu^t$. The operator $D$ acts by $Au\wedge v+u\wedge Av$, hence as the identity on mixed wedges and zero on the two pure parts. Consequently
+```math
+ \mathop{\mathrm{rank}}D=54\cdot45=2430,\qquad
+ K=\ker D,\quad \dim K=2421,\quad K^\perp=\mathop{\mathrm{im}}D.
+```
 
 For $X\in S$, $D(X)$ vanishes on edges. At an edge $xy$ the common triangle contributes zero, and every remaining term at $x$ is paired with an equal term at $y$ by the opposite diagonal of the corresponding square. It follows that the kernel of [`turning`](../../lean/Conway99/ParityRank.lean) on $S$ consists of $X\in S$ such that $D(X)\in S$. Splitting $X$ into $X+D(X)$ and $D(X)$ gives
-$$
+```math
  \ker(\mathrm{turning}|_S)=C_2\oplus M_2,\qquad C_2=S\cap K,\quad M_2=S\cap K^\perp.
-$$
+```
 Pairing $K$ with $S$ now gives
-$$
+```math
  \dim(K\cap S^\perp)=2421-(2079-m_2)=342+m_2 .
-$$
+```
 
 Edge restriction of $K\cap S^\perp$ has kernel $C_2$. Its image is exactly the 231-dimensional space of weights constant on each triangle. Indeed, for an edge weight $b$ the value of $D(b)$ on an edge is the sum of the other two weights on its triangle, and at a nonedge it is the sum of the four sides of its square. Thus $D(b+X)=0$ with $X\in S$ forces triangle constancy. Conversely, for triangle-constant $b$, the matrix $b+D(b)$ is a commuting extension in $U\oplus S$ with edge restriction $b$.
 
 These calculations give the proposed exact identities
-$$
+```math
  \dim C_2=111+m_2,\qquad
  \boxed{r+2m_2=1968},\qquad
  r+2m=1968-2(m_2-m).
-$$
+```
 The inequality $r+2m\le1968$ already follows in Lean from `square_rank`. Equality in the binary calculation alone would give no larger lower bound for $r$.
 
 ## What the surfaces measure
 
-Use the graph with the triangles and squares attached as faces. Let $\partial$ take a face to its boundary edges over $\mathbb F_2$, and write $\beta_1=595-\operatorname{rank}\partial$, since the graph is connected. Keep $\beta_1$ in the calculation. For example, Theorem 6.1 of [Kempton, Münch and Yau](https://arxiv.org/pdf/1710.01264#page=12) on cycle spaces excludes characteristic two.
+Use the graph with the triangles and squares attached as faces. Let $\partial$ take a face to its boundary edges over $\mathbb F_2$, and write $\beta_1=595-\mathop{\mathrm{rank}}\partial$, since the graph is connected. Keep $\beta_1$ in the calculation. For example, Theorem 6.1 of [Kempton, Münch and Yau](https://arxiv.org/pdf/1710.01264#page=12) on cycle spaces excludes characteristic two.
 
 A closed face chain is determined by its square coordinates, because each edge lies in just one triangle. The closed face chains have dimension
-$$
- 2079+231-\operatorname{rank}\partial=1715+\beta_1 .
-$$
-For each nonedge $ij$, take the coefficients on squares in $X\mapsto D(X)_{ij}$ for $X\in S$, and add the four triangles on the sides of the square through $ij$. This is the chain $z_{ij}$ of [the surfaces proposal](square_parity.md#surfaces).
+```math
+ 2079+231-\mathop{\mathrm{rank}}\partial=1715+\beta_1 .
+```
+For each nonedge $ij$, take the coefficients on squares in $`X\mapsto D(X)_{ij}`$ for $X\in S$, and add the four triangles on the sides of the square through $ij$. This is the chain $`z_{ij}`$ of [the surfaces proposal](square_parity.md#surfaces).
 
 Here is a way to check closure. Let $s$ insert square values equally on both diagonals, $E$ take edge weights to square perimeter sums, and $\pi$ replace an edge weight by the sum of the three weights on its triangle. Then
-$$
+```math
  D(b)=b+\pi b+s(Eb),\qquad D(s(Eb))=s(E\pi b)
-$$
+```
 by $D^2=D$. Reading the second identity at $ij$ says exactly that the pairing of the square part of $z_{ij}$ with $Eb$ equals the sum of the four triangle perimeters against $b$. Since this holds for every $b$, $\partial z_{ij}=0$.
 
 The span of the $z_{ij}$ has dimension $2079-\dim C_2=1968-m_2$ by its square coordinates. Set $h=\dim(\ker\partial/\langle z_{ij}\rangle)$. Subtracting gives
-$$
+```math
  m_2=253+h-\beta_1.
-$$
+```
 The sufficient targets are $h-\beta_1\le146$ for $m\le399$ and $h-\beta_1\le96$ for $m\le349$. This formulation does not require the individual spheres and prisms to generate every closed surface. Any classes outside their span count against the same budget.
 
 ## Which binary solutions lift
@@ -64,13 +64,13 @@ The sufficient targets are $h-\beta_1\le146$ for $m\le399$ and $h-\beta_1\le96$ 
 Give the two diagonals of each square opposite signs over the integers. For a vector $x$ on squares, let $X$ be this signed matrix and let $Lx$ record $AX+XA+X$ on both diagonals of each square. On edges the opposite signs cancel, and diagonal entries vanish by support. Thus $\dim_{\mathbb Q}\ker L=m$.
 
 Write $b_s$ for the dimension over $\mathbb F_2$ of the reductions modulo two of solutions to $Lx=0\bmod 2^s$. The Smith form over the integers gives
-$$
+```math
  b_1=m_2,\qquad b_s=m+\#\{i: d_i\ne0,\ 2^s\mid d_i\},
-$$
+```
 where $d_i$ are the Smith factors. In particular a flat step $b_s=b_{s+1}$ need not persist. If $\delta_s=b_1-b_s$ then even the known inequality gives
-$$
+```math
  r+2\delta_s+2m\le1968 .
-$$
+```
 The sufficient thresholds for $r+2\delta_s$ are 1170 for $m\le399$, 1270 for $m\le349$ and 1394 for $m\le287$. The last one contradicts [`edge_gap_bounds`](../../lean/Conway99/EdgeGap.lean). This is separate from the [lifting problem on triangle labels](../triangle_lifts.md).
 
 ## Fixed examples on 243 vertices
@@ -112,13 +112,13 @@ These computations are outside Lean. The [projected period proposal](period_penc
 ## Row sums over arbitrary coefficients
 
 The signed system already forces zero row sums over any abelian coefficient group. This argument is on paper. Put $z=X\mathbf1$. The sum of all row sums is zero since each square carries two opposite signs. The unordered sum of $X_{uv}$ over distinct pairs in $N(i)$ is $-z_i$. Nonadjacent pairs there are in bijection with the nonneighbors of $i$ by completing the square. In particular $(AXA)_{ii}=-2z_i$. Since $AX$ has zero diagonal, the unordered sum of the entries of $AX+XA$ over the same pairs is
-$$
+```math
  (A^2XA)_{ii}=2z_i+2(Az)_i .
-$$
+```
 Summing the equations gives $(I+2A)z=0$, while the ordinary row sums give $(15I+A)z=0$. Hence $29z=0$. Squaring the first operator gives $(49I+8J)z=0$, so $49z=0$ as well. The two integers are coprime. Adding row equations cannot remove any of the spurious binary solutions.
 
 For the edge kernel, let $w$ send a binary face chain to its vertex incidences and write $\delta$ for the vertex coboundary on edges. Suppose a primitive integral edge solution reduces to a coboundary $\delta a$ modulo two. Write $b_{ij}=a_i+a_j+2c_{ij}$ with the vertex bits lifted to integers. The unsigned face equations imply $\partial^t c=w^t a$ modulo two, so $a$ annihilates $w(\ker\partial)$. In particular, if this image has dimension 98 and $\beta_1=0$, the rational edge kernel vanishes. More generally
-$$
+```math
  k\le \beta_1+98-\dim w(\ker\partial).
-$$
+```
 Indeed the integral kernel is saturated, so its reduction retains dimension $k$. Its image in binary cohomology has dimension at most $\beta_1$ and the remaining coboundaries lose the one constant vertex direction. The all-ones vector annihilates $w(\ker\partial)$ because summing all edge boundaries shows that a closed chain uses an even number of triangles. Even $k=0$ would still require three period directions to reach 301.

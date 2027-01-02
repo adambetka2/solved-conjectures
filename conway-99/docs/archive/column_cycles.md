@@ -15,11 +15,11 @@ For $u$ nonadjacent to $x$ and $i$ a common neighbor of $x,u$, take the third po
 There are two choices of $i$, and their two partners are distinct and nonadjacent. Otherwise an edge would have two common neighbors. Following a second pairing at one partner gives a fourth site. Each class therefore contains at least four of the 84 sites. The proof of [column_dimension](../../lean/Conway99/ColumnCycles.lean) uses only these four sites per class. It gives column rank at least 63 for $R$. On $M$ the column rank is at most 83 by the zero sum.
 
 By [class_identity and column_class_bounds](../../lean/Conway99/ColumnClasses.lean),
-$$
- \dim Q_x=m-231-\operatorname{rank}(\mathrm{col}_x|_M)
-                    +\operatorname{rank}(\mathrm{col}_x|_R),\qquad
+```math
+ \dim Q_x=m-231-\mathop{\mathrm{rank}}(\mathrm{col}_x|_M)
+                    +\mathop{\mathrm{rank}}(\mathrm{col}_x|_R),\qquad
  \dim Q_x\ge37,\qquad m\le251+\dim Q_x.
-$$
+```
 The [column_witness](../../lean/Conway99/ColumnClasses.lean) lies outside $R$ and vanishes on the whole principal block on the closed neighborhood of $x$. For two nonadjacent neighbors of $x$, the opposite diagonal contains $x$. The representative need not have zero curl. The [column_generation_test](../../lean/Conway99/ColumnClasses.lean) assumes $M_x\subseteq R$ for some vertex of each graph. This assumption remains open. Even $\dim Q_x\le29$ would imply $m\le280$.
 
 ## Adjacent vertices
@@ -28,19 +28,19 @@ Test whether the remaining classes can be controlled after also setting the colu
 
 Write $Z=M_x$, $B=Z\cap R$ and $U$ for the 72 vertices adjacent to neither endpoint. In $Z$, column $y$ vanishes outside $U$ by the block vanishing above. For $T$ reading this column on $U$, [second_column_rank](../../lean/Conway99/PairSites.lean) gives $\dim T(Z)\le71$ by the column sum. Also $M_{xy}=Z\cap\ker T=M_x\cap M_y$.
 
-Let $z$ complete $xy$ to a triangle. For $i\in N(y)\setminus\{x,z\}$, pair $u,v\in U$ if $i,u,v$ is a triangle. This gives one incidence at each of $u,v$. For a fixed $i$, remove from its 14 neighbors the two common neighbors of $i,x$ and their two mates in the local matching at $i$. At least ten neighbors remain, each paired within $U$. The twelve choices of $i$ give at least 120 incidences by [pair_incidence](../../lean/Conway99/PairLinks.lean). A site $u$ has incidence count $d_u\le2$, since $i$ must be a common neighbor of $u,y$.
+Let $z$ complete $xy$ to a triangle. For $`i\in N(y)\setminus\{x,z\}`$, pair $u,v\in U$ if $i,u,v$ is a triangle. This gives one incidence at each of $u,v$. For a fixed $i$, remove from its 14 neighbors the two common neighbors of $i,x$ and their two mates in the local matching at $i$. At least ten neighbors remain, each paired within $U$. The twelve choices of $i$ give at least 120 incidences by [pair_incidence](../../lean/Conway99/PairLinks.lean). A site $u$ has incidence count $d_u\le2$, since $i$ must be a common neighbor of $u,y$.
 
 Rotations for these pairs have zero $x$ column by [turn_disjoint](../../lean/Conway99/PairMoves.lean). Hence the basis elements at paired sites agree modulo $T(B)$. For any class $C$, one has
-$$
+```math
  8 + 3\sum_{u\in C}d_u \le 8|C|.
-$$
+```
 For $|C|\ge4$ use $d_u\le 2$. With three sites at least one must have $d_u<2$, since two partners of a site are nonadjacent. With at most two sites, $d_u\le|C|-1$. The argument in [capacity_rank](../../lean/Conway99/FiberRank.lean) sums this inequality and bounds the quotient dimension by the number of distinct images of the basis vectors. Consequently [pair_move_rank](../../lean/Conway99/PairMoves.lean) gives $8\dim T(B)\ge3\cdot120$, or $\dim T(B)\ge45$.
 
 The [pair_class_identity and pair_class_bounds](../../lean/Conway99/PairClasses.lean) now read
-$$
+```math
  \dim Q_{xy}=\dim Q_x-\dim T(Z)+\dim T(B),\qquad
  11\le\dim Q_{xy},\qquad m\le277+\dim Q_{xy}.
-$$
+```
 For every edge [pair_witness](../../lean/Conway99/PairClasses.lean) gives a square-space matrix outside $R$ with both columns zero. It vanishes on the two neighborhood blocks separately. Cross entries between the two exclusive neighborhoods may be nonzero. The witness may depend on the edge. For the upper bound, finding just one edge per graph with $\dim Q_{xy}\le3$ would imply $m\le280$. The [pair_generation_test](../../lean/Conway99/PairClasses.lean) instead assumes full generation by rotations at one edge. Both upper bound premises are open.
 
 ## Verification
@@ -55,22 +55,22 @@ The calculations below are **unchecked proposals**. The verified argument stops 
 
 For a triangle $T=xyz$ take $Q_T$ to be the classes represented with all three columns zero. Write $c_T$ for the loss in dimension from $M/R$ to $Q_T$. The quantity to bound is $c_T+\dim Q_T$, with target 49 and contradiction threshold 56. Bounding the loss alone cannot settle the problem. The first test should be whether vanishing on $T$ forces the representative to be a rotation, or leaves only a small space modulo rotations.
 
-Let $X,Y,Z$ be the twelve neighbors outside $T$ of $x,y,z$ respectively and $D$ the 60 sites with no neighbor on $T$. A representative $B$ with all three columns zero kills the three wing indicators because $BA=-AB-B$. Its three principal wing blocks vanish by the two-diagonal sign rule. **The cross blocks need not vanish by that rule.** For example $B_{X,Y}$ has zero row and column sums and vanishes on the perfect matching between the wings. A useful next test is to eliminate the wing-to-$D$ blocks from the mixed equation and identify which cross blocks can still occur modulo rotations fixing the three columns. Each far site has two labels in each wing. Each wing identifies the 60 sites with its 60 unordered nonmate pairs. Compare [Zhang's projection on the sixty sites](https://github.com/mxym/math/blob/bf79c228b571440c34d05adfe23fbc7bda78f33e/research/conway-99/progress/2026-12-29-226-triangle60/README.md).
+Let $X,Y,Z$ be the twelve neighbors outside $T$ of $x,y,z$ respectively and $D$ the 60 sites with no neighbor on $T$. A representative $B$ with all three columns zero kills the three wing indicators because $BA=-AB-B$. Its three principal wing blocks vanish by the two-diagonal sign rule. **The cross blocks need not vanish by that rule.** For example $B_{X,Y}$ has zero row and column sums and vanishes on the perfect matching between the wings. A useful next test is to eliminate the wing-to-$`D`$ blocks from the mixed equation and identify which cross blocks can still occur modulo rotations fixing the three columns. Each far site has two labels in each wing. Each wing identifies the 60 sites with its 60 unordered nonmate pairs. Compare [Zhang's projection on the sixty sites](https://github.com/mxym/math/blob/bf79c228b571440c34d05adfe23fbc7bda78f33e/research/conway-99/progress/2026-12-29-226-triangle60/README.md).
 
 ### Estimating the loss
 
 At $x$, the 84 sites are the nonmate pairs of labels in $N(x)$. Join two sites when they form a triangle with a common label. This gives a union of cycles. Write $c_x$ for their number and $c_{x|T}$ for the number avoiding both labels $y,z$. Put opposite values $a_i,-a_i$ on each of the seven matched pairs in $N(x)$. For each cycle sum the values of the labels on its successive links. Let $r_x$ be the rank of these cycle sums as functions of the seven variables. The sums test the seven extra rotations through $x$ after quotienting by the coordinate differences.
 
 For $p_T$ the number of prisms on $T$, the candidate sequential estimate to check is
-$$
+```math
 c_T\le (c_x-1-r_x)+(11+c_{y|T})+(11-p_T+c_{z|T}).
-$$
+```
 The second term comes from a graph of 72 sites with 60 pairing edges. The third uses 60 sites with $48+p_T$ pairing edges. In each, a path component costs one coordinate and a cycle costs one more than the vertex count minus the edge count predicts. Check that the retained cycles are exactly those avoiding both excluded labels before applying this formula. Average over orders of $T$. A cycle using $j$ distinct matched pairs survives at $7-j$ choices of the excluded pair.
 
 For the rank term, a cycle with successive label values $v_1,\ldots,v_l$ satisfies
-$$
+```math
 \frac4l\left(\sum_i v_i\right)^2\le\sum_i(v_i+v_{i+1})^2 .
-$$
+```
 The right sides sum to $24\sum_{j=1}^7 a_j^2$ since each nonmate pair occurs once. Thus each four-cycle on four distinct axes contributes 4 to a trace bounded by $24r_x$. For a four-cycle with exactly one matched pair among its four labels, test the [nine-vertex obstruction](prism_moments.md#opposite-corners) on $x$, the four labels and the four sites. The proposed set has 17 edges and its two degree-three vertices share $x$. Two matched pairs give a grid, for which the [grid-period lower bound](period_grids.md) is relevant.
 
 ### Routes set aside

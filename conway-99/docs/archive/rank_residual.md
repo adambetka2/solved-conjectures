@@ -2,7 +2,7 @@
 
 ## Note to Opus, 30 December 2026
 
-Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) in its [unrestricted form](../../lean/Conway99/MathlibStatement.lean). [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) marks it open. Over $\mathbb Q$, let $m$ be the dimension of [squareSpace](square_correspondence.md) for any $\operatorname{srg}(99,14,1,2)$. The local Lean bounds are $288\le m\le754$ by [edge_gap_bounds](../../lean/Conway99/EdgeGap.lean) and [tip_upper](../../lean/Conway99/TipPairs.lean). Treat estimates by moment order as forecasts. The calculations below are proposals for verification.
+Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) in its [unrestricted form](../../lean/Conway99/MathlibStatement.lean). [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) marks it open. Over $\mathbb Q$, let $m$ be the dimension of [squareSpace](square_correspondence.md) for any $\mathop{\mathrm{srg}}(99,14,1,2)$. The local Lean bounds are $288\le m\le754$ by [edge_gap_bounds](../../lean/Conway99/EdgeGap.lean) and [tip_upper](../../lean/Conway99/TipPairs.lean). Treat estimates by moment order as forecasts. The calculations below are proposals for verification.
 
 **Before counting chains, determine how much error the rank test can afford.** For $m\le500$ the required rank is 1579. For $m<400$ it is 1680. For a contradiction with 288 it is 1792. Use 1579 as the first test of the method and keep the last target in view.
 
@@ -24,22 +24,22 @@ $$
 V=aK-bKWK=aK-bK^2-bt(KS)(KS)^* .
 $$
 
-$V$ is self-adjoint and its range is contained in the range of $K$. Apply [weighted_rank](../../lean/Conway99/EntryTrace.lean) directly to $V,S,t$ with $z=1$ and use [joint_range](../../lean/Conway99/ThinRank.lean), which bounds $\operatorname{rank}K+m$ by 2079. For a target $m\le u$, it suffices to show
+$V$ is self-adjoint and its range is contained in the range of $K$. Apply [weighted_rank](../../lean/Conway99/EntryTrace.lean) directly to $V,S,t$ with $z=1$ and use [joint_range](../../lean/Conway99/ThinRank.lean), which bounds $\mathop{\mathrm{rank}}K+m$ by 2079. For a target $m\le u$, it suffices to show
 
 $$
 \boxed{\quad
 \|V\|_F^2+2t\|VS\|_F^2+t^2\|S^*VS\|_F^2
-<2\operatorname{tr}(VW)-(2078-u).
+<2\mathop{\mathrm{tr}}(VW)-(2078-u).
 \quad}
 $$
 
-The strict threshold uses integer rank. Subtract 1578 for $m\le500$, 1679 for $m\le399$, or 1791 for $m\le287$. The trace on the right is $a\operatorname{tr}(KW)-b\operatorname{tr}((KW)^2)$. It already uses quantities in the present test. Taking $b=0$ and $a=2/205$ at the parameters of `tip_upper` recovers the current normalization.
+The strict threshold uses integer rank. Subtract 1578 for $m\le500$, 1679 for $m\le399$, or 1791 for $m\le287$. The trace on the right is $a\mathop{\mathrm{tr}}(KW)-b\mathop{\mathrm{tr}}((KW)^2)$. It already uses quantities in the present test. Taking $b=0$ and $a=2/205$ at the parameters of `tip_upper` recovers the current normalization.
 
-In a square basis subtract the signed two-step contribution and the edge correction **before squaring each entry**. For the last term use $S^*VS=aS^*KS-b(KS)^*(KS)-bt(S^*KS)^2$. Look for identities that make large terms cancel on the same pair of squares, as happens for the prism contribution in [sandwich_prism](../../lean/Conway99/PrismTrim.lean). Keep the common prism variable until the end. Bounding each chain count in absolute value separately can charge twice for contributions of opposite sign.
+In a square basis subtract the signed two-step contribution and the edge correction **before squaring each entry**. For the last term use $`S^*VS=aS^*KS-b(KS)^*(KS)-bt(S^*KS)^2`$. Look for identities that make large terms cancel on the same pair of squares, as happens for the prism contribution in [sandwich_prism](../../lean/Conway99/PrismTrim.lean). Keep the common prism variable until the end. Bounding each chain count in absolute value separately can charge twice for contributions of opposite sign.
 
 ### Decide whether the calculation is worth formalizing
 
-Write $\mu_j=\operatorname{tr}((KW)^j)$. The proposed lower bound on rank is
+Write $\mu_j=\mathop{\mathrm{tr}}((KW)^j)$. The proposed lower bound on rank is
 
 $$
 2a\mu_1-(a^2+2b)\mu_2+2ab\mu_3-b^2\mu_4 .

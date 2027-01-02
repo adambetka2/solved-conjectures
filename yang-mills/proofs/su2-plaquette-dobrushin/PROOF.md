@@ -25,7 +25,7 @@ uniformly in the number of links, and covariances decay exponentially in the dis
 
 **Step 1. Expansion of one plaquette.** Elementary Taylor bounds with Chebyshev orthogonalization control the exponential of one plaquette term without Bessel functions. (`chebyshev_taylor4_id`, `exp_sub_taylor3_bounds`, `exp_mul_taylor4_remainder`, `vmf_absorption_bounds`, `vmf_absorption_perturbation_le`) This gives the density bound of Result 1. (`normalized_density_ratio_le`, `plaq_marginal_density_ratio_le`)
 
-**Step 2. Moments on $S^3$.** The mean cosine and anisotropy of the von Mises–Fisher measure are bounded by explicit algebraic functions. (`su2Aniso2_eq_quadrupole`, `su2Aniso2_pos`, `su2Aniso2_le_sqrt_bound`, `su2Aniso2_le_sq_div_sixteen`) Writing a perturbed covariance as the unperturbed one plus a correction gives the covariance bound. (`pertCov_eq_cov_add`, `perturbed_vmf_cov_stability`)
+**Step 2. Moments on $`S^3`$.** The mean cosine and anisotropy of the von Mises–Fisher measure are bounded by explicit algebraic functions. (`su2Aniso2_eq_quadrupole`, `su2Aniso2_pos`, `su2Aniso2_le_sqrt_bound`, `su2Aniso2_le_sq_div_sixteen`) Writing a perturbed covariance as the unperturbed one plus a correction gives the covariance bound. (`pertCov_eq_cov_add`, `perturbed_vmf_cov_stability`)
 
 **Step 3. Certificates.** The loads are monotone in $\beta$, and at each endpoint they are bounded by exact rational inequalities with rational enclosures of $e^\beta$ and square roots. (`plaq_endpoint_cert`, `plaqBlockLoad_isotropic_lt`, `plaqBlockLoad_temporal_gauge_lt`, `plaqBlockLoad_periodic_temporal_axial_lt`) This proves Result 2.
 

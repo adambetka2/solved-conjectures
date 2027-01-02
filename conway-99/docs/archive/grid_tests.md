@@ -53,20 +53,20 @@ $$
 L(J_S)=7J_S+\psi\mathbf 1^t+\mathbf 1\psi^t .
 $$
 
-For symmetric $Y$ with $L(Y)=0$ the row sums vanish, so $0=\operatorname{tr}(J_SL(Y))=7\operatorname{tr}(J_SY)$. Thus $J_S$ is orthogonal to $D+R$, the sum of the opposite-sign space and the mixed space. Repeating the count of [`dimension_sum`](../../lean/Conway99/ShiftTrace.lean) with `gridTests` in place of `tests` gives `grid_dimension`.
+For symmetric $Y$ with $L(Y)=0$ the row sums vanish, so $0=\mathop{\mathrm{tr}}(J_SL(Y))=7\mathop{\mathrm{tr}}(J_SY)$. Thus $J_S$ is orthogonal to $D+R$, the sum of the opposite-sign space and the mixed space. Repeating the count of [`dimension_sum`](../../lean/Conway99/ShiftTrace.lean) with `gridTests` in place of `tests` gives `grid_dimension`.
 
 **The class of a grid is not a known test.** Put
 
 $$
-W_S=2079J_S+1232(\psi\mathbf 1^t+\mathbf 1\psi^t)-233J-24255\operatorname{diag}(\psi)-4851A_S+2025I+81A ,
+W_S=2079J_S+1232(\psi\mathbf 1^t+\mathbf 1\psi^t)-233J-24255\mathop{\mathrm{diag}}(\psi)-4851A_S+2025I+81A ,
 $$
 
-where $A_S$ is the adjacency matrix of the subgraph induced on $S$. On the diagonal $L(W_S)$ equals $\psi_i(9\cdot2079+36\cdot1232-24255-8\cdot4851)+(2\cdot1232-29\cdot233+2025+28\cdot81)=0$. On an edge $ij$ with third point $t$ it equals $\psi_i\psi_j(7\cdot2079-3\cdot4851)+(\psi_i+\psi_j)(2079+18\cdot1232-24255)+(2\cdot1232-29\cdot233+2\cdot2025+3\cdot81)=0$, using $\psi_i\psi_t=\psi_i\psi_j$. Hence $\operatorname{tr}(W_SL(B))=\operatorname{tr}(L(W_S)B)=0$ for $B\in Z$. The row sums of $W_S$ are $97020\psi_i-8820$, so $\operatorname{tr}(W_SJ)=0$. Thus $W_S$ annihilates `tests`.
+where $A_S$ is the adjacency matrix of the subgraph induced on $S$. On the diagonal $L(W_S)$ equals $\psi_i(9\cdot2079+36\cdot1232-24255-8\cdot4851)+(2\cdot1232-29\cdot233+2025+28\cdot81)=0$. On an edge $ij$ with third point $t$ it equals $\psi_i\psi_j(7\cdot2079-3\cdot4851)+(\psi_i+\psi_j)(2079+18\cdot1232-24255)+(2\cdot1232-29\cdot233+2\cdot2025+3\cdot81)=0$, using $\psi_i\psi_t=\psi_i\psi_j$. Hence $\mathop{\mathrm{tr}}(W_SL(B))=\mathop{\mathrm{tr}}(L(W_S)B)=0$ for $B\in Z$. The row sums of $W_S$ are $97020\psi_i-8820$, so $\mathop{\mathrm{tr}}(W_SJ)=0$. Thus $W_S$ annihilates `tests`.
 
 For grids $S,T$ put $n=|S\cap T|$. Two grids sharing a nonadjacent pair coincide by [`grid_corner`](../../lean/Conway99/GridIncidence.lean), so distinct grids meet in a clique and
 
 $$
-\operatorname{tr}(W_TJ_S)=2268-2772\,N_{TS},\qquad N_{SS}=9,\qquad N_{TS}=n(n-1)\ \ (S\ne T).
+\mathop{\mathrm{tr}}(W_TJ_S)=2268-2772\,N_{TS},\qquad N_{SS}=9,\qquad N_{TS}=n(n-1)\ \ (S\ne T).
 $$
 
 The diagonal value is $-22680$, which proves `grid_outside`. The integer matrix $N$ is congruent to the identity modulo 2, so its determinant is odd. If $\sum_Sc_SJ_S$ lies in `tests` and $\sum_Sc_S=0$, pairing with every $W_T$ gives $Nc=0$ and hence $c=0$. The coefficient vectors of sum zero therefore inject into the quotient by `tests`, which is `grid_rank`. Combining with `grid_dimension` and [`tests_dimension`](../../lean/Conway99/ShiftTrace.lean) gives `grid_count_bound`. The remaining statements follow from $k\le12$ and the two identities above. At $g\le1$ they do not improve on the existing bounds $298\le m+k$, $286\le m$ and $43+s\le b$, except that `grid_square_sum` gives $299$ at $g=1$. With $s\le11$ the hypothesis of `grid_hundred` needs $g\ge47$.
@@ -88,7 +88,7 @@ The reduced operator of [square correspondences](square_correspondence.md) was c
 
 ## Automorphisms of order two
 
-Grids are not the only source. Let $\sigma$ be an automorphism of $G$ with $\sigma^2=1$ and exactly one fixed vertex, as in part 5 of [PROOF.md](../../PROOF.md), and let $P_\sigma$ be its permutation matrix. If $x$ and $\sigma x$ are distinct and nonadjacent, $\sigma$ permutes their two common neighbours and cannot fix both, so it exchanges them. Hence $P_\sigma$ takes equal values on the two diagonals of every square. For any $X$ commuting with $A$ and any symmetric $Y$ with $L(Y)=0$, the identities $AYA=-12Y$ and $\operatorname{tr}(XL(Y))=0$ give $\operatorname{tr}(XAY)=24\operatorname{tr}(XY)$ and $49\operatorname{tr}(XY)=0$. Thus $P_\sigma$ is orthogonal to $D+R$. This is not in Lean, and it is not decided whether $P_\sigma$ lies in `gridTests`.
+Grids are not the only source. Let $\sigma$ be an automorphism of $G$ with $\sigma^2=1$ and exactly one fixed vertex, as in part 5 of [PROOF.md](../../PROOF.md), and let $P_\sigma$ be its permutation matrix. If $x$ and $\sigma x$ are distinct and nonadjacent, $\sigma$ permutes their two common neighbours and cannot fix both, so it exchanges them. Hence $P_\sigma$ takes equal values on the two diagonals of every square. For any $X$ commuting with $A$ and any symmetric $Y$ with $L(Y)=0$, the identities $AYA=-12Y$ and $\mathop{\mathrm{tr}}(XL(Y))=0$ give $\mathop{\mathrm{tr}}(XAY)=24\mathop{\mathrm{tr}}(XY)$ and $49\mathop{\mathrm{tr}}(XY)=0$. Thus $P_\sigma$ is orthogonal to $D+R$. This is not in Lean, and it is not decided whether $P_\sigma$ lies in `gridTests`.
 
 In the graph on 243 vertices the reflections $x\mapsto c-x$ are automorphisms of this kind. Numerically each gives a class outside `tests`, one in every nontrivial character block, which is 242 of the 1484.
 
@@ -118,7 +118,7 @@ with the last term present only if an automorphism of order two exists. For a gr
 
 The requested bound also needs $g\le22$. The [prism inequalities](../../lean/Conway99/PrismBounds.lean) `prism_balance` and `prism_grid_bound` give only $24P+45g\le22869$. The [Davis catalog](https://github.com/1337isnot1337/conway-99/blob/main/CONTENTS.md) lists a bound of 120 grids and a construction with eleven disjoint grids. Those files were not read or replayed here.
 
-A trace estimate without grids does not reach the target. The orthogonal projections to the commutant of $A$ and to the matrices supported on nonadjacent pairs with equal diagonals have product of trace $266999/231$, from the entries $6/11,\,9/77,\,-2/77$ and $4/9,\,-8/63,\,1/63$ of the two spectral projections. This would give $\dim C\le1155$ for the dual space of [balanced dimension](balanced_dimension.md) and $m\le1088$. This estimate is an unchecked candidate. It is not in Lean.
+A trace estimate without grids does not reach the target. The orthogonal projections to the commutant of $A$ and to the matrices supported on nonadjacent pairs with equal diagonals have product of trace $266999/231$, from the entries $`6/11,\,9/77,\,-2/77`$ and $`4/9,\,-8/63,\,1/63`$ of the two spectral projections. This would give $\dim C\le1155$ for the dual space of [balanced dimension](balanced_dimension.md) and $m\le1088$. This estimate is an unchecked candidate. It is not in Lean.
 
 ## The targets 334 and 150
 

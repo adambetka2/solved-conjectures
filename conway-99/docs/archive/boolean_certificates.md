@@ -31,15 +31,15 @@ The statements are in [BooleanCertificates](../../lean/Conway99/BooleanCertifica
 | `certificate_reaches` | For every $c\ge791$, the bound $m\ge c$ for all such graphs holds if and only if a certificate exists. |
 | `certificate_thousand` | The case $c=1000$. |
 
-*Proof.* Soundness: evaluate the identity at the adjacency matrix of a graph. Every generator vanishes there, by $A^2+A=12I+2J$, so $1=0$. Completeness: for each 0/1 point $a$ let $\delta_a=\prod_v\ell_v$ with $\ell_v=x_v$ where $a_v=1$ and $\ell_v=1-x_v$ where $a_v=0$. Then $\sum_a\delta_a=1$. Modulo the first generators $q\,\delta_a\equiv q(a)\,\delta_a$ for every polynomial $q$. Without a graph, every point $a$ makes some generator $f$ nonzero, and $\delta_a\equiv f(a)^{-1}f\,\delta_a$. So each $\delta_a$, and hence $1$, lies in the ideal.
+*Proof.* Soundness: evaluate the identity at the adjacency matrix of a graph. Every generator vanishes there, by $A^2+A=12I+2J$, so $1=0$. Completeness: for each 0/1 point $a$ let $\delta_a=\prod_v\ell_v$ with $\ell_v=x_v$ where $a_v=1$ and $\ell_v=1-x_v$ where $a_v=0$. Then $\sum_a\delta_a=1$. Modulo the first generators $`q\,\delta_a\equiv q(a)\,\delta_a`$ for every polynomial $q$. Without a graph, every point $a$ makes some generator $f$ nonzero, and $`\delta_a\equiv f(a)^{-1}f\,\delta_a`$. So each $\delta_a$, and hence $1$, lies in the ideal.
 
 ## What this does and does not show
 
 * **`certificate_reaches` adds nothing beyond `certificate_iff`.** It is that equivalence combined with `thin_upper`. It proves no lower bound on $m$, and it says nothing about bounds $c\le790$. A version for every $c$ would need the dimension of the square space written as polynomial equations, which is not done.
 * **There is no ceiling.** Unlike the trace lineage below, the method is not stuck at any value below the truth.
 * **It does not show that a short certificate exists.** Completeness uses certificates of level about $9801$. Every complete proof system has a theorem like `certificate_reaches`, an exhaustive search included. So the theorem shows that the method has no built-in ceiling. It does not show that the method is practical.
-* **The real question is the least level.** Write $d_0$ for the smallest level of a certificate. The problem is decided at level $d_0$, and the cost of a level-$d$ test grows like the number of monomials of degree $d$ in 9801 variables. Symmetry of the system under relabelling the vertices reduces this, since a certificate can be averaged to a symmetric one. The [level tests](#level-tests) give $d_0>10$.
-* **Running it.** A level-$d$ test is a linear system over $\mathbb Q$. Adam approved running such tests on 30 December 2026. The results are in the next section.
+* **The real question is the least level.** Write $d_0$ for the smallest level of a certificate. The problem is decided at level $d_0$, and the cost of a level-$`d`$ test grows like the number of monomials of degree $d$ in 9801 variables. Symmetry of the system under relabelling the vertices reduces this, since a certificate can be averaged to a symmetric one. The [level tests](#level-tests) give $d_0>10$.
+* **Running it.** A level-$`d`$ test is a linear system over $\mathbb Q$. Adam approved running such tests on 30 December 2026. The results are in the next section.
 
 The completeness of certificates of this kind for 0/1 systems is a standard fact of proof complexity. No source for it was fetched, so none is cited, and no priority is claimed for the argument.
 
@@ -55,7 +55,7 @@ for all vertices $i\ne j$ and all edge sets $E$ on $0,\dots,98$ with at most $d-
 
 *Checks.* For $(9,4,1,2)$ the true counts of the $3\times3$ grid satisfy all $291$ equations of level $6$ (command `control`). For $(99,14,1,3)$, where $k(k-\lambda-1)\ne\mu(v-k-1)$, a certificate appears at level $2$.
 
-*Results for $(99,14,1,2)$.*
+*Results for $`(99,14,1,2)`$.*
 
 | Level | Graphs | Equations | Certificate | Free counts |
 | ---: | ---: | ---: | --- | ---: |
@@ -89,7 +89,7 @@ The reasons for the rows without a graph, apart from the first, are classical an
 
 *Reading.* On $99$ vertices every equation of level at most $49$ has a positive coefficient $99-|V|$ on its new vertex, so the reduction above applies up to that level. Up to level $10$ it leaves the free counts without any condition. In every tested system with $k(k-\lambda-1)=\mu(v-k-1)$, certificates appeared only after the vertices ran out. If that persists, $d_0\ge50$. At level $50$ the free counts alone are the graphs with minimum degree at least $3$ and at most $50$ edges, far more than can be enumerated, and on $13$ vertices the first conditions past the limit only fixed free counts. This is an extrapolation from the tests, not a theorem. Low-level tests of the method in this linear form do not decide the problem.
 
-*Why the linear form is blind.* The equations never use signs. Since $\lambda=1$, $K_4$ cannot occur. But for the graph $D$ made of two triangles on a common edge and one pendant edge at a vertex off that edge, the equations give only $L(K_4)=-95\,L(D)$, and $L(K_4)$ stays free. With $L\ge0$ both would vanish. The certificates that can use signs have the form $-1=\sum_rg_rf_r+\sum_ts_t^2$. They are sound, since a sum of squares is not negative at a graph, and complete, since they contain the certificates above. This form is not formalized. The counting programmes of [structural notes §16](structural_notes.md#16-rooted-positivity-with-the-eigenspace-projections-lean-lemma-script) are certificates of this kind on induced subgraphs. On eight vertices they exclude $(57,14,1,4)$, which the linear form does not exclude up to level 9, and for $(99,14,1,2)$ they found no contradiction at the sizes reached.
+*Why the linear form is blind.* The equations never use signs. Since $\lambda=1$, $K_4$ cannot occur. But for the graph $D$ made of two triangles on a common edge and one pendant edge at a vertex off that edge, the equations give only $`L(K_4)=-95\,L(D)`$, and $L(K_4)$ stays free. With $L\ge0$ both would vanish. The certificates that can use signs have the form $-1=\sum_rg_rf_r+\sum_ts_t^2$. They are sound, since a sum of squares is not negative at a graph, and complete, since they contain the certificates above. This form is not formalized. The counting programmes of [structural notes §16](structural_notes.md#16-rooted-positivity-with-the-eigenspace-projections-lean-lemma-script) are certificates of this kind on induced subgraphs. On eight vertices they exclude $(57,14,1,4)$, which the linear form does not exclude up to level 9, and for $(99,14,1,2)$ they found no contradiction at the sizes reached.
 
 ## The trace lineage is closed
 

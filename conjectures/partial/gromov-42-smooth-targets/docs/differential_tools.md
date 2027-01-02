@@ -20,9 +20,9 @@ The [source and literature review](involutivity_literature.md) explains the rest
 
 ### A transport equation on finite jets
 
-Fix $n>0$, $q>s_n$. Use the [universal adjoint system](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean). Write $R$ for the polynomial ring in map and connection jets, $A=R[\zeta]$ for the symbol ring, $V=A^{s_n}$, $L$ for the leading relations and $\mathfrak a=\operatorname{Ann}_A(V/L)$. The multiplier ideal $I\subseteq R$ consists of scalars taking every value row into the prolonged equations. A test at $P$ consists of $n+1$ equations in $P$ with a triangular Jacobian modulo $P$ and nonzero diagonal in positive-order map jets. See [`Tests`](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean).
+Fix $n>0$, $q>s_n$. Use the [universal adjoint system](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalSystem.lean). Write $R$ for the polynomial ring in map and connection jets, $A=R[\zeta]$ for the symbol ring, $V=A^{s_n}$, $L$ for the leading relations and $\mathfrak a=\mathop{\mathrm{Ann}}\nolimits_A(V/L)$. The multiplier ideal $I\subseteq R$ consists of scalars taking every value row into the prolonged equations. A test at $P$ consists of $n+1$ equations in $P$ with a triangular Jacobian modulo $P$ and nonzero diagonal in positive-order map jets. See [`Tests`](../../gromov-42-curved-targets/lean/Gromov/Curved/ConormalBudget.lean).
 
-Take $p:R\to K$ into a characteristic-zero field with $P=\ker p$ failing that test. Taylor expansion gives a ring map to the power series ring $`B=K[[t_*,t_1,\dots,t_n]]`$ using [`expand`](../lean/Gromov/CurvedNonlinear/Remaining/TaylorSupport.lean). Put $S=B[\zeta]$ and $F=S^{s_n}$. Transfer the [adjacent pairs](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) into $F\times F$ and take their **$B$-linear** span $G$. A pair $(u,v)$ records the top layer and the correction one degree below it. Define
+Take $p:R\to K$ into a characteristic-zero field with $P=\ker p$ failing that test. Taylor expansion gives a ring map to the power series ring $`B=K[[t_*,t_1,\dots,t_n]]`$ using [`expand`](../lean/Gromov/CurvedNonlinear/Remaining/TaylorSupport.lean). Put $S=B[\zeta]$ and $F=S^{s_n}$. Transfer the [adjacent pairs](../../gromov-42-curved-targets/lean/Gromov/Curved/GradedSlice.lean) into $F\times F$ and take their **$`B`$-linear** span $G$. A pair $(u,v)$ records the top layer and the correction one degree below it. Define
 
 ```math
 N=\text{image of the first projection of }G,\qquad
@@ -35,7 +35,7 @@ Both are $S$-modules, $N\subseteq W$, and $N$ is the $S$-span of the transferred
 a v+\sum_i \partial_{\zeta_i}a\,D_i u .
 ```
 
-Write $\mathfrak m_\xi=\ker(\mathrm{centre}_\xi)$ for evaluation of the parameters at zero and the symbol variables at $\xi$. Put $D_\xi^d=\mathfrak m_\xi^d F$. In this section, an observation is a $K$-linear functional $f$ on $F$. It has depth $d$ if it vanishes on $D_\xi^d$. [`finite_observations`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) proves $F/D_\xi^d$ finite-dimensional over $K$.
+Write $`\mathfrak m_\xi=\ker(\mathrm{centre}_\xi)`$ for evaluation of the parameters at zero and the symbol variables at $\xi$. Put $`D_\xi^d=\mathfrak m_\xi^d F`$. In this section, an observation is a $K$-linear functional $f$ on $F$. It has depth $d$ if it vanishes on $D_\xi^d$. [`finite_observations`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) proves $F/D_\xi^d$ finite-dimensional over $K$.
 
 [`transport_criterion`](../lean/Gromov/CurvedNonlinear/Tools/DualTransport.lean) gives an equivalent way to exclude $I\subseteq P$. There must be a constant $c$ such that, for every $d$ and every $f$ vanishing on $N+D_0^d$, there is an observation $g$ of depth $d+c$ satisfying
 
@@ -117,7 +117,7 @@ $$
 \forall e\ge d,\qquad d\le \Delta_{p,0}(T,e)+c.
 $$
 
-Here the seed **can depend on $d$**. In particular at $e=d$ the lower bound is $d-c$. The estimate does not require unbounded growth on one fixed finite table.
+Here the seed **can depend on** $`d`$. In particular at $e=d$ the lower bound is $d-c$. The estimate does not require unbounded growth on one fixed finite table.
 
 **Proof of growth.** If the localized correction module were killed by any power of $\mathfrak m_0$, clearing denominators would give a scalar $a$ nonzero at the origin such that $a\zeta_i^j$ kills the correction module. Choose a characteristic line over an extension field with $i$-th coordinate nonzero. Its restriction forces $a$ to vanish at the origin by [`over_line`](../lean/Gromov/CurvedNonlinear/Tools/DefectLine.lean), contradicting that choice. This proves [`line_powers`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean).
 
@@ -142,7 +142,7 @@ Take a prime $J\supseteq\mathfrak a$ over $P$ missing at least one symbol variab
 
 For a commutative ring, an ideal $J$ and a module $H$, [`FiniteAction.finite_powers`](../lean/Gromov/CurvedNonlinear/Tools/FiniteAction.lean) shows that if $JH$ is finitely generated then some finitely generated ideal $J'\subseteq J$ has $(J')^kH=J^kH$ for all $k$. This makes the radical condition in `nilpotence` sufficient for a common killing power.
 
-[`finite_action_gabber`](../lean/Gromov/CurvedNonlinear/Remaining/NoetherianGabber.lean) takes a commutative $\mathbb Q$-algebra $A$, a finite $A$-module $M$, an exact `FirstOrderDeform`, and a minimal prime $J$ over $\operatorname{Ann}M$. The first-order algebra term must be a finite sum $\sum_i D_i(a)E_i(b)$ for derivations $D_i,E_i$. If $J A_J M_J$ is finitely generated, the antisymmetrized bracket satisfies $`\{J,J\}\subseteq J`$. `finite_action_radical` gives the radical version if the local condition holds at every minimal prime. The existing Noetherian theorems remain available. Arbitrary first-order algebra deformations and automatic finite action over the universal jet ring are outside this result.
+[`finite_action_gabber`](../lean/Gromov/CurvedNonlinear/Remaining/NoetherianGabber.lean) takes a commutative $\mathbb Q$-algebra $A$, a finite $A$-module $M$, an exact `FirstOrderDeform`, and a minimal prime $J$ over $\mathop{\mathrm{Ann}}M$. The first-order algebra term must be a finite sum $\sum_i D_i(a)E_i(b)$ for derivations $D_i,E_i$. If $J A_J M_J$ is finitely generated, the antisymmetrized bracket satisfies $`\{J,J\}\subseteq J`$. `finite_action_radical` gives the radical version if the local condition holds at every minimal prime. The existing Noetherian theorems remain available. Arbitrary first-order algebra deformations and automatic finite action over the universal jet ring are outside this result.
 
 For the actual symbol module, [`component_alternative`](../lean/Gromov/CurvedNonlinear/Tools/ComponentLoss.lean) applies to each minimal component below a surviving direction. Either the local condition fails, or its contraction lies strictly below $P$, has unbounded map-jet tests and satisfies both [`Loss`](../../gromov-42-curved-targets/lean/Gromov/Curved/Degeneration/Loss.lean) and [`InfiniteLoss`](../../gromov-42-curved-targets/lean/Gromov/Curved/Degeneration/Consequence.lean). The alternatives need not be exclusive.
 

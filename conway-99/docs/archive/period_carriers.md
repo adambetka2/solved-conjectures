@@ -28,7 +28,7 @@ It bounds a dimension by a count of subgraphs. It uses no trace, no spectrum and
 | `grid_reach` | $p\le g$ | $m+k\le424$ |
 | `grid_reach_exact` | $p\le g$ | $m+k$ is $297+g$ or $298+g$ |
 
-The last three are conditional. The number 439 comes from [$P\le849$](grid_trade.md). The numbers 424 and 126 come from $27P+36g\le24948$ and $6g\le P$. By `six_prisms` the first form of the inequality implies the second. The parameters 99 and 14 enter through these counts, so the [barrier for local rules](moment_limits.md#a-barrier-for-local-rules) at 528 does not apply.
+The last three are conditional. The number 439 comes from $`P\le849`$ ([source](grid_trade.md)). The numbers 424 and 126 come from $27P+36g\le24948$ and $6g\le P$. By `six_prisms` the first form of the inequality implies the second. The parameters 99 and 14 enter through these counts, so the [barrier for local rules](moment_limits.md#a-barrier-for-local-rules) at 528 does not apply.
 
 A first unconditional step in this direction was already in Lean. [`quiet_square_bound`](../../lean/Conway99/QuietPeriods.lean) gives $m+k\le528+q$, where $q$ is the dimension of the periods $X$ with $AX=0$ on all edges.
 

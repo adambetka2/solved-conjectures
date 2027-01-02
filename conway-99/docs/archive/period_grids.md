@@ -4,7 +4,7 @@
 
 For every graph satisfying Mathlib's `G.IsSRGWith 99 14 1 2` whose only automorphism is the identity, prove $p\le g$. Here $p=\dim\mathrm{periodSpace}(G)$ and $g$ is the number of induced $K_3\square K_3$. The Lean statement is `PeriodsFromGrids` in [PeriodGrids](../../lean/Conway99/PeriodGrids.lean). **It is a definition of the target and has not been proved.**
 
-The theorem [`grid_period`](../../lean/Conway99/GridPeriods.lean) gives $g\le p+1$. The target therefore says $p\in\{g-1,g\}$. Without grids it says $p=0$.
+The theorem [`grid_period`](../../lean/Conway99/GridPeriods.lean) gives $g\le p+1$. The target therefore says $`p\in\{g-1,g\}`$. Without grids it says $p=0$.
 
 ## Proved in Lean
 
@@ -42,11 +42,11 @@ An approach is called dead only with a counterexample to its key lemma. Otherwis
 
 | Approach | State | Missing lemma | What would kill it |
 | --- | --- | --- | --- |
-| Integration of $X$ from edge weights | Open | An element of $C$ with zero grid sums lies in `edgeShifts` $+\,\mathbb Q(J-I-A)$. This version makes sense without grids, where it is equivalent to $p=0$. | An element of $C$ in one of the two graphs violating it. Tested numerically, none exists. |
+| Integration of $X$ from edge weights | Open | An element of $C$ with zero grid sums lies in `edgeShifts` $`+\,\mathbb Q(J-I-A)`$. This version makes sense without grids, where it is equivalent to $p=0$. | An element of $C$ in one of the two graphs violating it. Tested numerically, none exists. |
 | Forms on the $-4$ eigenspace | Open | Without grids, a trace-free form equal on all squares is zero, so $n=0$ in `matching_periods`. | A structural source of such forms other than grids. |
 | $n=0$ from the local rules alone | **Dead** | The same without excluding grids. | The graph on 243 vertices has a 121-dimensional space of such forms, 120 of them trace-free. |
 | Entrywise products, giving 0/1 matrices | **Dead** | $C$ is closed under entrywise products. | In the graph on 243 vertices a random element of $C$ commutes with $A$ but its entrywise square does not. |
-| Edge values of $AX$ | Parked | A bound on $K=\{X\in C: AX=0\text{ on edges}\}$. On paper a period has $(AX)_{ij}=\alpha_i+\alpha_j+\beta_T$ on edges with zero row sums, a space of dimension 230, so $p\le230+\dim K$. This is not in Lean. | In the graph on 243 vertices $\dim K=704$, so $K$ is not zero from local rules. |
+| Edge values of $AX$ | Parked | A bound on $`K=\{X\in C: AX=0\text{ on edges}\}`$. On paper a period has $(AX)_{ij}=\alpha_i+\alpha_j+\beta_T$ on edges with zero row sums, a space of dimension 230, so $p\le230+\dim K$. This is not in Lean. | In the graph on 243 vertices $\dim K=704$, so $K$ is not zero from local rules. |
 | Amply regular graphs without grids as a test bed | Parked | A replacement for $C$ outside strongly regular graphs. | The shift of a thin weight need not commute with $A$ when $A^2$ is not a combination of $I,A,J$. |
 | Integrality at 7 | Parked | Produce an integral thin $B$ with every square sum congruent to 1 modulo 7. | Any grid kills it. See below. |
 

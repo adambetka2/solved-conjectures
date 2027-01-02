@@ -46,7 +46,7 @@ Part 4 is the operator in Gromov's question. Its second component does not depen
 
 ## Proof
 
-**Step 1. Algebra of $\Psi_2$.** The operator is exactly quadratic. (`psi2_exact_quadratic`) $K$ is the symmetrization of $G$. (`extrinsic4_eq_symTen`) Moreover $`C_2(g)=-2\,\mathrm{DH}(f)`$, and $G$ is recovered from $K$ and second derivatives of $g$:
+**Step 1. Algebra of $`\Psi_2`$.** The operator is exactly quadratic. (`psi2_exact_quadratic`) $K$ is the symmetrization of $G$. (`extrinsic4_eq_symTen`) Moreover $`C_2(g)=-2\,\mathrm{DH}(f)`$, and $G$ is recovered from $K$ and second derivatives of $g$:
 ```math
 G_{ijkl}=K_{ijkl}-\tfrac16\big(C_2(g)_{ikjl}+C_2(g)_{iljk}\big).
 ```
@@ -62,7 +62,7 @@ G_{ijkl}=K_{ijkl}-\tfrac16\big(C_2(g)_{ikjl}+C_2(g)_{iljk}\big).
 
 **Step 6. Openness at all points.** For $\Psi_2$ and $\mathrm{VK}$ above the threshold, the multiplier ideal contains, for every set of at most $n$ jet coordinates, a nonzero element that does not involve them. (`idealAvoids_above`, `Axis.avoids`, `vk_avoids_small_sets`) The proof argues at a generic point of each component of the zero set of the ideal. If every element there involved some set of at most $n$ coordinates, a frame argument and a descent argument would give a contradiction. (`psi2_exclusion`, `psi2_descent_impossible`, `independent_oneJet_vk`, `rank_alternative_slack`) A polynomial certificate then gives $b$ in the ideal such that the maps whose jets avoid the zero set of $b$ at every point form a generic set. (`hasRegularCover_above`, `vk_regular_cover`, `strongGeneric_of_cover`, `higher_isometric_global_openness_of_cover`) With Step 5 for arbitrary $L$ this proves Part 3 of Theorem A and Part 3 of Theorem C. (`allPointsOpen_above`, `monge_ampere_all_points_openness`) There is a second proof for $\Psi_2$, by reduction to coordinate axes, with the same conclusion. (`Axis.all_points`, `Axis.general`) The cases $n=1,2$ also have separate proofs. (`gromov_73_74_all_points_openness_n1`, `gromov_73_74_all_points_openness_n2`)
 
-**Step 6a. From $\Psi_2$ to $\Omega_2$.** Let $\Gamma_{a,ij}=\tfrac12(\partial_ig_{ja}+\partial_jg_{ia}-\partial_ag_{ij})=\langle\partial_{ij}f,\partial_af\rangle$. For an immersion,
+**Step 6a. From $`\Psi_2`$ to $`\Omega_2`$.** Let $\Gamma_{a,ij}=\tfrac12(\partial_ig_{ja}+\partial_jg_{ia}-\partial_ag_{ij})=\langle\partial_{ij}f,\partial_af\rangle$. For an immersion,
 ```math
 H_{ijkl}=K_{ijkl}-\mathrm{Sym}\sum_{a,b}g^{ab}\Gamma_{a,ij}\Gamma_{b,kl},
 ```
@@ -70,7 +70,7 @@ so $H-K$ is a smooth function of $g$ and its first derivatives. (`secondForm_nor
 
 **Step 7. Rigidity below the dimension.** A linear map $B$ with $\sum_a(\sum_rB_{ar}t_r)^p=\sum_rt_r^p$ for all $t$ is a signed permutation when $p\ge3$. (`waring_preserver_is_signed_perm`) If the differentials $dX^a$ are linearly independent near $x_0$, equality $\Phi_p(Y)=\Phi_p(X)$ forces $`dY^a=\varepsilon_a\,dX^{\sigma(a)}`$ at each point, with $(\sigma,\varepsilon)$ depending on the point. (`pointwise_signed_perm_of_phiP_eq`) By continuity $(\sigma,\varepsilon)$ is constant on a ball, so $Y^a-\varepsilon_aX^{\sigma(a)}$ is constant there. The same holds for the linearized equation. (`waring_nonlinear_rigid_of_indep`, `waring_infinitesimal_rigid_of_indep`) Independence is a generic condition when $q\le n$. (`waring_rigid_generic`) For $2q\le p+1$ pairwise non-proportional differentials suffice, which is generic when $n\ge2$. (`waring_nonlinear_rigid_of_pairwiseNonProp`, `waring_infinitesimal_rigid_of_pairwiseNonProp`, `waring_rigid_beyond_generic`) This gives Part 3 of Theorem B.
 
-**Step 8. Identities for $\mathrm{VK}$.** $C_2$ of $\tfrac12(\nabla v)^{\top}\nabla v$ is $-\mathrm{DH}(v)$ and $C_2(\mathop{\mathrm{sym}}\nabla w)=0$. (`c2_metric_eq_neg_two_detHess`, `c2_symGrad_eq_zero`, `c2_VK_eq_neg_detHess`) Every $C_2(A)$ with $A$ symmetric has the symmetries of a curvature tensor and satisfies the second Bianchi identity. (`c2_curvatureCompat`, `detHess_curvatureCompat`) $\mathrm{VK}$ is exactly quadratic. (`vk_exact_quadratic`) Taking $e=\tfrac12\big((\nabla(v+\tilde v))^{\top}\nabla(v+\tilde v)-(\nabla v)^{\top}\nabla v\big)$ gives the last claim of Part 1 of Theorem C. (`detHess_diff_compact_compatible`)
+**Step 8. Identities for $`\mathrm{VK}`$.** $C_2$ of $\tfrac12(\nabla v)^{\top}\nabla v$ is $-\mathrm{DH}(v)$ and $C_2(\mathop{\mathrm{sym}}\nabla w)=0$. (`c2_metric_eq_neg_two_detHess`, `c2_symGrad_eq_zero`, `c2_VK_eq_neg_detHess`) Every $C_2(A)$ with $A$ symmetric has the symmetries of a curvature tensor and satisfies the second Bianchi identity. (`c2_curvatureCompat`, `detHess_curvatureCompat`) $\mathrm{VK}$ is exactly quadratic. (`vk_exact_quadratic`) Taking $e=\tfrac12\big((\nabla(v+\tilde v))^{\top}\nabla(v+\tilde v)-(\nabla v)^{\top}\nabla v\big)$ gives the last claim of Part 1 of Theorem C. (`detHess_diff_compact_compatible`)
 
 **Step 9. Two dimensions.** For $n=2$ the only component is
 ```math
@@ -78,7 +78,7 @@ so $H-K$ is a smooth function of $g$ and its first derivatives. (`secondForm_nor
 ```
 (`neg_c2_2d_eq`) If $e$ vanishes outside the $r$-ball, the zeroth and first moments of $`-C_2(e)_{1212}`$ vanish. Hence so do those of $`\mathrm{DH}(v+\tilde v)_{1212}-\mathrm{DH}(v)_{1212}`$. (`c2_moments_zero_of_off`, `detHess_diff_moments_zero`) Conversely, every $`f`$ vanishing outside the $`r`$-ball with these three moments zero equals $`-C_2(e)_{1212}`$ for a smooth symmetric $e$ vanishing outside the ball, with $`\|e\|_{C^s}\le C\|f\|_{C^s}`$. (`strain_potential_2d`) With Part 3 of Theorem C, this gives Part 4. $\qquad\blacksquare$ (`monge_ampere_2d_exact_iff`)
 
-**Step 10. Pointwise formulas for odd $p$.** A formula $H$ as in Part 4 of Theorem B is called a section.
+**Step 10. Pointwise formulas for odd $`p`$.** A formula $H$ as in Part 4 of Theorem B is called a section.
 
 * Lower bound. Differentiating in the data shows that $\sum_i dH_i(v,b)^p$ depends only on $v$. On a patch one can discard cancelling groups of powers, and the remaining differentials have full rank $n+s_{n,p}$. A rank inequality for connected families of products then gives $q\ge(p-1)s_{n,p}+n+s_{n,p}$. (`section_bound`) A separate argument gives $q\ge2(n+s_{n,p})$, for every $p\ge2$. (`section_lower_bound`)
 * Affine construction. There is a section of width $p(s_{n,p}+s_{n,p-1})$ that is affine in the data and has a linear readout of the point. (`universal_odd`) For every $p\ge2$ there is a signed version, with signs $\pm1$ in front of the powers, all $+1$ when $p$ is odd. (`universal_signed`) Sections affine in the data need $q\ge2p$, and for $n=1$ the minimum is $2p$. (`affine_lower_bound`, `affine_line_minimum`)

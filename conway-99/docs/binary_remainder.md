@@ -15,12 +15,12 @@ z\le54+q,\qquad m\le648+q .
 $$
 
 **Proof.** The eigenvalue 3 is odd. A rational space has at most the dimension of any space over $\mathbb F_2$ which contains the residues of its integral points. So $z$ is at most the dimension of the symmetric $X$ over $\mathbb F_2$ with $XA=X$ and the condition on 4-cycles. For such $X$ also $AX=X$, hence $X=AXA$ and
-$$
+```math
 X_{ii}=\sum_{a,b\sim i}X_{ab}=\sum_{a\sim i}X_{aa},
-$$
+```
 because the terms with $a\ne b$ cancel in pairs. The diagonal is therefore a vector fixed by $A$. Those vectors form the image of $A$, since $A^2=A$ modulo 2, and the image has dimension 54. The matrices with zero diagonal form $Q$.
 
-The matrix $A$ itself lies in $Q$, so $q\ge1$. This route cannot give less than 649, even if everything about $Q$ were known. To go further one needs the [version with a subspace $T$](block_tests.md#the-inequality) of the other eigenspace.
+The matrix $A$ itself lies in $Q$, so $q\ge1$. This route cannot give less than 649, even if everything about $Q$ were known. To go further one needs the [version with a subspace](block_tests.md#the-inequality) $`T`$ of the other eigenspace.
 
 ## Verified statements
 
@@ -85,7 +85,7 @@ On 30 December 2026 the request was widened to any proved bound below 723, by an
 
 **Two moments of a trace.** Put the smallest conceivable values into the [ring estimate](rank_barrier.md#ring-estimate) at zero prisms and coincidences. Replacing the bound for the cross term $C$ by 28000 gives about 697, and improving $C$, $L$ and $D$ together gives about 670. Each replacement needs an upper bound for a count of overlapping squares that is close to its average, and none is known.
 
-**The square of the contact operator.** Let $T$ be the compression of $X\mapsto AX+XA+X$ to the matrices with opposite signs on square diagonals, and $Z$ that of $X\mapsto AXA$. Then $T^2$ also kills the square space, so it can be added to the rank test. On matrices with zero row sums $2(Z+12)+T=T^2+B^*B$, where $B$ maps to the matrices with equal diagonals. The first-order gain depends only on $\zeta=\operatorname{tr}(ZT^2)/2079$. This is a sum of local counts around one square, with no long chains.
+**The square of the contact operator.** Let $T$ be the compression of $X\mapsto AX+XA+X$ to the matrices with opposite signs on square diagonals, and $Z$ that of $X\mapsto AXA$. Then $T^2$ also kills the square space, so it can be added to the rank test. On matrices with zero row sums $2(Z+12)+T=T^2+B^*B$, where $B$ maps to the matrices with equal diagonals. The first-order gain depends only on $\zeta=\mathop{\mathrm{tr}}(ZT^2)/2079$. This is a sum of local counts around one square, with no long chains.
 
 * On paper $\zeta=13.5$ when no prisms or cubes are present. A prism on a square adds about 12, and a 6-cycle at one of its diagonals adds $\tfrac34$. Two further counts of either sign were not bounded. The same formula gives $109.5$ at degree 22 before these corrections, and the measured mean in G7 is about 128.
 * The forecast shows no gain when $\zeta$ is near 17.5. At the worst points of the [ring inequalities](archive/ring_patterns.md#what-remains) without prisms, the cubes bring $\zeta$ to about 17. So $T^2$ does not lower 723 there, although it gains 65 to 135 dimensions in the graphs with 243 vertices.
