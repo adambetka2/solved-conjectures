@@ -60,6 +60,10 @@ The regular classical construction uses the corrected single-offset 4D free sadd
 
 The compact restoration note derives finite-window normalization identities, symmetric local selection, a joint long-range compensator and current-marginal absolute continuity with singular old history kernels. The uniform compact induction, including failed and mismatched branches, remains the normalization gate.
 
+[Local shape inverse](docs/shape_inverse.md) · [Held wall and pair retirement](docs/held_wall.md) · [Absolute selected Gaussian tails](docs/selected_tails.md) · [Positive Wilson star elimination](docs/wilson_stars.md) · [Continuum construction and thermal trace interface](docs/continuum_interface.md)
+
+The new analytical notes give a connected normalized inverse for admitted order-one shape changes, a fixed-pitch local held-wall reference and chronological pair absorption, direct selected-Gaussian tail and density-derivative estimates, and finite-stage recovery of strong graph weights. The Wilson star result is a separate finite Euclidean calculation. The thermal interface extracts a pressure squeeze from the November verified Wilson history activity bounds and identifies the same-bare rectangular transfer gap. These are not Lean-verified here; formalization should preserve their stated local hypotheses and distinguish them from the unresolved complete compact-history induction.
+
 The static compact estimates give a direct random-anchor bound, a fixed-connector obstruction, repeated-map raw energy witnesses and an exact selected Haar coordinate substitution. Positive ordinary high laws have joint normalized concentration; the noncommuting Gaussian reference is separate. The full Wilson contact determinant is positive in the stated normalized contact split. The localized negative-mass correction gives a positive coercive reference and an absolute determinant-removal budget, not a signed lower bound. The odd spatial-transfer spectrum proof draft is at fixed cutoff; its gap does not bound relative odd multiplicity.
 
 **Physical-scale analytical results and proof candidates**
