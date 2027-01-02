@@ -623,3 +623,9 @@ name = "HigherMetrics"
 srcDir = "conjectures/partial/gromov-73-74-higher-isometric/lean"
 roots = ["HigherMetrics"]
 globs = ["HigherMetrics", "HigherMetrics.+"]
+
+[[lean_lib]]
+name = "ConformalDecomposition"
+srcDir = "conjectures/partial/gromov-75-conformally-flat/lean"
+roots = ["ConformalDecomposition"]
+globs = ["ConformalDecomposition", "ConformalDecomposition.+"]
