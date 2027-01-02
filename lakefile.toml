@@ -567,3 +567,9 @@ name = "CoverEntropy"
 srcDir = "conjectures/partial/cover-entropy/lean"
 roots = ["CoverEntropy"]
 globs = ["CoverEntropy", "CoverEntropy.+"]
+
+[[lean_lib]]
+name = "BlockingEnergy"
+srcDir = "yang-mills/proofs/blocking-energy/lean"
+roots = ["BlockingEnergy"]
+globs = ["BlockingEnergy", "BlockingEnergy.+"]

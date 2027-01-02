@@ -56,6 +56,8 @@ The regular classical construction uses the corrected single-offset 4D free sadd
 
 [Compact blocking geometry](docs/compact_geometry.md) · [Positive concentration](docs/positive_concentration.md) · [Wilson contact positivity](docs/contact_positivity.md) · [Compact restoration](docs/compact_restoration.md)
 
+[Wilson action under repeated blocking](../proofs/blocking-energy/PROOF.md) is verified in Lean. It bounds the action of every compact four-dimensional field uniformly in the number of blocking steps. It does not control normalized probabilities or signed weights.
+
 The compact restoration note derives finite-window normalization identities, symmetric local selection, a joint long-range compensator and current-marginal absolute continuity with singular old history kernels. The uniform compact induction, including failed and mismatched branches, remains the normalization gate.
 
 The static compact estimates give a direct random-anchor bound, a fixed-connector obstruction, repeated-map raw energy witnesses and an exact selected Haar coordinate substitution. Positive ordinary high laws have joint normalized concentration; the noncommuting Gaussian reference is separate. The full Wilson contact determinant is positive in the stated normalized contact split. The localized negative-mass correction gives a positive coercive reference and an absolute determinant-removal budget, not a signed lower bound. The odd spatial-transfer spectrum proof draft is at fixed cutoff; its gap does not bound relative odd multiplicity.

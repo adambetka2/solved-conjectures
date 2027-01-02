@@ -85,6 +85,7 @@ public import DualThomsonOneLoop
 public import SmallFieldPeierls
 public import StrongCouplingGap
 public import BalabanBlocking
+public import BlockingEnergy
 public import CubeGap
 public import PlaquetteGap
 public import LangevinGap
