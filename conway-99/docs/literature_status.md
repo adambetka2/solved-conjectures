@@ -47,3 +47,24 @@ The [full comparison](archive/source_record.md) keeps the primary references, se
 The [local calculation W1–W2](derivations/commuting_pairs.md) concerns every root of every graph in the locked problem. For the rational fixed space of [squareChannel](../lean/Conway99/ChannelSpace.lean), restrict to matrices vanishing on the closed neighborhood columns. The target is dimension at least $2m-1011$ and injectivity of any exterior diagonal selection by reduction modulo two. The approach counts the row and column constraints on the allowed boundary positions. The sparse commuting matrices in the Davis comparison above have different support. A dimension ceiling of 90 at one root is still needed for $m\le550$. This is a local formalization project. Some searches were incomplete, including rate limits at Zenodo and Semantic Scholar and denied access at Preprints.org.
 
 **One-root target, 30 December 2026.** For every finite graph with Mathlib parameters $99,14,1,2$, find some root $x$ with $w_x=\dim_{\mathbb Q}\mathcal W_x\le90$ in [W1](derivations/commuting_pairs.md). This would give $m\le550$ even in the asymmetric case. [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) still lists existence as open. W1 and exterior injectivity are in Lean. W2 leaves the rank hypothesis open. Analyze residues of the supported differences modulo powers of two, retaining the zero columns at every level. The [triangle lift](diagonal_lifts.md) uses other supports. The [Davis catalog](https://github.com/1337isnot1337/conway-99/blob/main/CONTENTS.md) and [Zhang directory](https://github.com/mxym/math/tree/main/research/conway-99/progress) yielded no matching statement in the searches. Access gaps include Semantic Scholar, Preprints.org, LeanSearch and Hexagon. No priority claim.
+
+### Seidel signs, 2 January 2027
+
+[Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) remains open in
+[Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab51-100.html) and
+[Prove2Me](https://prove2.me/theorems/7bc34ad9-a7f2-480e-ac84-4cfe4cd5042a).
+The [finite-field identity](https://prove2.me/theorems/52256ae4-b362-4273-8348-bc537fea493f)
+uses the opposite Seidel sign and gives square zero.
+[ProofAtlas](https://www.proofatlas.ai/collaboration/conways-99-graph-conjecture/)
+compares rank and distance restrictions. The [Davis catalog](https://github.com/1337isnot1337/conway-99/blob/main/CONTENTS.md)
+and [Zhang's progress files](https://github.com/mxym/math/tree/df03536644bd0987a10ad6db1171e9ac10716ef0/research/conway-99/progress)
+were checked for related short-vector work. The local notes on binary kernel words and
+the centered lattice precede this work. The [one-zero condition](seidel_lifts.md) concerns
+the entire kernel modulo seven, even with no prescribed coordinate sum.
+An exclusion would still require an extra sign vector or another contradiction.
+
+The repository's preprint, citation, problem and formalization searches
+did not locate a resolution. Coverage was limited by rate limits or access
+failures at Zenodo, Preprints.org, Erdős Problems, conjectures.io and parts
+of Semantic Scholar. OpenAlex indexed follow-ups to related papers.
+No priority claim is made.

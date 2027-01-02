@@ -153,6 +153,10 @@ A [shorter test](docs/derivations/positive_forms.md#a-smaller-set-of-scalar-chec
 
 ## Other results
 
+For $S=I+2A-J$ over $\mathbb F_7$, [`seidel_signs_kernel_iff`](lean/Conway99/SeidelSigns.lean) determines every integral vector with one zero and 98 signs whose reduction lies in $\ker S$. With zero at $i$ it must equal the signed row at $i$ or its negative. Equivalently, [`seidel_minimal_sum`](lean/Conway99/SeidelSigns.lean) shows that the 98 terms $S_{ij}S_{\bullet j}$ for $j\ne i$ sum to zero and no proper nonempty subset does. The [lift estimates and verification](docs/seidel_lifts.md) leave open whether the rank bound and the simultaneous conditions force an additional relation.
+
+At $(99,14,1,2)$, for every edge $xy$, [`Wing.kernel_iff`](lean/Conway99/WingKernel.lean) gives exactly the multiples of $(A+I)(e_x-e_y)$ as the elements of $\ker_{\mathbb F_3} A$ supported on $N(x)\cup N(y)$. The generator is $1$ and $-1$ on the two wings and vanishes on the central triangle. Removing one wing vertex gives independent columns. See the [statement and checks](docs/seidel_lifts.md#two-adjacent-neighbourhoods).
+
 | Scope | Result and source |
 |---|---|
 | Statement | [Mathlib equivalence](lean/Conway99/MathlibStatement.lean) translates the [locked question](lean/Conway99/Statement.lean) to existence on `Fin 99`. The [local and finite formulations](docs/archive/earlier_results.md#equivalent-statements) are equivalent. |

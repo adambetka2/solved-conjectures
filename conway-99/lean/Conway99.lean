@@ -192,6 +192,7 @@ public import Conway99.LineSearch.Triple2ThirdB
 public import Conway99.LineSearch.Triple2ThirdC
 public import Conway99.LineSearch.Triple2ThirdD
 public import Conway99.NineSubgroups
+public import Conway99.GraphConversion
 public import Conway99.MathlibAutomorphisms
 public import Conway99.OrderSix
 public import Conway99.VertexOrbits
@@ -344,3 +345,5 @@ public import Conway99.HarmonicProjector
 public import Conway99.CommutatorLift
 public import Conway99.CubicResidual
 public import Conway99.TauCubicSplit
+public import Conway99.SeidelSigns
+public import Conway99.WingKernel
