@@ -18,6 +18,7 @@ Solutions to open problems, extensions and corpus proofs formalized in Lean. Rea
 | [Kružík–Riva 2.1 · Membrane pressure](conjectures/solved/kruzik-riva-membrane-pressure/PROOF.md) | ✅ | [DP nonpolynomiality · k-fold extension (k ≥ 1)](conjectures/solved/dp-kfold-color-functions/PROOF.md) | ✅ |
 | [Buoso–Freitas · Clamped rectangles](conjectures/solved/clamped-plate-rectangles/PROOF.md) | ✅ | [DP nonpolynomiality · Hypergraph extension (r ≥ 3)](conjectures/solved/dp-hypergraph-color-functions/PROOF.md) | ✅ |
 | [Gromov 55 · Elliptic surfaces (disproved on Bolza)](conjectures/solved/gromov-55-elliptic-surfaces-bolza/PROOF.md) | ✅ | [Duhamel–Cazenave · Spectral corpus (13 inequalities, 18 controls)](conjectures/solved/duhamel-cazenave-spectral-graphs/PROOF.md) | ✅ |
+| [Mitter · Affine multipliers in estimation algebras](conjectures/solved/mitter-conjecture/PROOF.md) | ✅ | | |
 
 ## Methods & Yang–Mills program
 

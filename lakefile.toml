@@ -608,7 +608,7 @@ globs = ["AllaireCompliance", "AllaireCompliance.+"]
 
 [[lean_lib]]
 name = "WeakMitter"
-srcDir = "conjectures/partial/weak-mitter-conjecture/lean"
+srcDir = "conjectures/solved/mitter-conjecture/lean"
 roots = ["WeakMitter"]
 globs = ["WeakMitter", "WeakMitter.+"]
 
