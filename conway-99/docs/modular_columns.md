@@ -4,7 +4,7 @@ For the [unrestricted existence question](../lean/Conway99/MathlibStatement.lean
 the [76-column criterion](column_weights.md#an-equivalent-construction-on-76-columns)
 uses a prescribed block $B$ of size 76 and a $76$ by $23$ incidence
 block $D$. This paper argument gives a criterion using **only the
-induced graph $`B`$** as input. For a suitable choice of the 76
+induced graph** $`B`$ as input. For a suitable choice of the 76
 vertices in any solution, every omitted entry is recoverable by the
 operations below, up to naming the omitted vertices. In this choice
 $D$ contains eleven distinct coordinate rows as actual rows, not

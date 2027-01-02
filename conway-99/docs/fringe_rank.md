@@ -16,7 +16,7 @@ This is a question about [Conway's Problem 2](https://oeis.org/A248380/a248380.p
 
 ## Choosing the triangle when grids are scarce
 
-If there is a vertex $x$ on no grid, **some triangle through that vertex has $`c_T\le2`$**. In particular this holds if there are at most ten grids in the graph, since each grid covers nine vertices. A rank of at most 528 at the selected triangle would suffice. This does not yet bound the rank.
+If there is a vertex $x$ on no grid, **some triangle through that vertex has** $`c_T\le2`$. In particular this holds if there are at most ten grids in the graph, since each grid covers nine vertices. A rank of at most 528 at the selected triangle would suffice. This does not yet bound the rank.
 
 To prove the assertion, use the [cell identities of Zhang, section 1](https://github.com/mxym/math/blob/f3c75aaec08c6c1f43c3d064af69a3bad85809c6/research/conway-99/unpublished-neighbor-sieve/grid-bound-12.md#1-cell-identities). The neighbors of $x$ consist of seven pairs called axes. For two axes $e$, the four sites $C_e$ are the other common neighbors of a choice of one point of each axis. Write $H_e$ for $C_e$, the two axes and $x$, and put $w_e=(A-3I)\mathbf1_{H_e}-\mathbf1$. These vectors are nonzero since $x$ is on no grid. For the triangle consisting of $x$ and axis $a$,
 ```math
@@ -43,7 +43,7 @@ The three columns on $T$ are recovered from the columns on $U$. Indeed for the d
  a_T=b_T+\eta_T,\qquad \boxed{\eta_T\ge32-j}. \tag{F2}
 ```
 
-To prove the inequality, there are [exactly $`32-j`$ triangles in $`O`$](derivations/outer_support.md#the-full-neighborhood-of-a-triangle). Put independent cyclic skew weights on these triangles in a matrix $K$. Then $X=[A,K]\in M$ has $X_{WW}=0$. If $X_{UO}=0$, then $A_{UO}K_{OO}=0$. For a fixed $o\in O$ consider the entries of $K e_o$. At most eight are nonzero and they sum to zero. Each position $t$ used has six neighbors in $U$. The sets of six for two positions $t,t'$ overlap in at most one element, since they already share $o$ as a neighbor. If $|K_{to}|$ is maximal and positive, sum the six equations at its neighbors. The opposite sign must have total absolute weight at least $6|K_{to}|$. Since both signs have equal weight, at least twelve positions would be needed. Thus $K=0$, proving (F2).
+To prove the inequality, there are [exactly $`32-j`$ triangles in](derivations/outer_support.md#the-full-neighborhood-of-a-triangle) $`O`$. Put independent cyclic skew weights on these triangles in a matrix $K$. Then $X=[A,K]\in M$ has $X_{WW}=0$. If $X_{UO}=0$, then $A_{UO}K_{OO}=0$. For a fixed $o\in O$ consider the entries of $K e_o$. At most eight are nonzero and they sum to zero. Each position $t$ used has six neighbors in $U$. The sets of six for two positions $t,t'$ overlap in at most one element, since they already share $o$ as a neighbor. If $|K_{to}|$ is maximal and positive, sum the six equations at its neighbors. The opposite sign must have total absolute weight at least $6|K_{to}|$. Since both signs have equal weight, at least twelve positions would be needed. Thus $K=0$, proving (F2).
 
 In particular, writing $d_T=540-b_T$ as in the [neighborhood calculation](derivations/outer_support.md#the-full-neighborhood-of-a-triangle), (F1) requires
 ```math

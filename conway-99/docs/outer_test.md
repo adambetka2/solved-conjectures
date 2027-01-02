@@ -1,6 +1,6 @@
 # The 39-vertex test
 
-[OuterTest.lean](../lean/Conway99/OuterTest.lean) proves the nullity estimate in [O2–O3](derivations/fringe_equations.md#testing-the-equations-on-39-vertices). It applies over $\mathbb Q$ to every [graph in the question](../lean/Conway99/MathlibStatement.lean), every triangle and every qualifying choice of evaluations. [LineLoss.lean](../lean/Conway99/LineLoss.lean) strengthens this to $m\le h\le m+12$ and $289\le h\le735$ for every such test. The [numerical bounds on $`m`$](../PROOF.md#current-bounds) remain unchanged.
+[OuterTest.lean](../lean/Conway99/OuterTest.lean) proves the nullity estimate in [O2–O3](derivations/fringe_equations.md#testing-the-equations-on-39-vertices). It applies over $\mathbb Q$ to every [graph in the question](../lean/Conway99/MathlibStatement.lean), every triangle and every qualifying choice of evaluations. [LineLoss.lean](../lean/Conway99/LineLoss.lean) strengthens this to $m\le h\le m+12$ and $289\le h\le735$ for every such test. The [numerical bounds on](../PROOF.md#current-bounds) $`m`$ remain unchanged.
 
 ## Equations and choices
 
@@ -81,7 +81,7 @@ At dimensions $5,6,7,8$ the successive upper bounds are $2,5,8,12$. Both line ar
 
 The error estimate alone gives neither premise. Even exact completion leaves the dimension of the resulting kernel to be bounded.
 
-For the other estimate in O3, let $a'$ be the rank of reading the 36 fringe columns of **$`X`$** on the partial kernel. At $s=f$, `outer_test_fringe` and $a'\le h\le m+12$ give $a'-12\le m\le a'+\dim M^o\le a'+45$ using [outer_gram_bound](../lean/Conway99/OuterGram.lean). Here $M^o$ consists of full solutions supported on $O\times O$. Replacing 45 by $16+3c$ requires the [sharper support estimate](derivations/outer_support.md#matrices-supported-outside-a-triangle), still on paper.
+For the other estimate in O3, let $a'$ be the rank of reading the 36 fringe columns of $`X`$ on the partial kernel. At $s=f$, `outer_test_fringe` and $a'\le h\le m+12$ give $a'-12\le m\le a'+\dim M^o\le a'+45$ using [outer_gram_bound](../lean/Conway99/OuterGram.lean). Here $M^o$ consists of full solutions supported on $O\times O$. Replacing 45 by $16+3c$ requires the [sharper support estimate](derivations/outer_support.md#matrices-supported-outside-a-triangle), still on paper.
 
 There is a second reduction at a single vertex $x$. Write $d_x$ for the dimension of the mixed matrices in `extendedSquares` vanishing on all columns of $N[x]$. The [last pair of neighbors](../lean/Conway99/NeighborModeLast.lean) gives $m\le643+d_x$ for every $x$ by `neighborMode_exterior` and `neighborMode_exterior_iff`. Thus $h\le655+d_x$. An estimate $d_x\le79$ at one vertex would improve the ceiling for $m$ to 722. This estimate is open.
 
@@ -175,7 +175,7 @@ Indeed if $a$ scalar readings have kernel contained in $L\mathcal K$ on $J_R(S)$
 
 ### A weaker local condition for 600
 
-There is also a test requiring equality with an exterior shift **only on $`U\times O`$**. It uses the [paper estimate for commuting matrices](derivations/outer_support.md#matrices-supported-outside-a-triangle) $\dim C^o\le17+3c$, where $C^o$ consists of members of $C_0$ supported on $O\times O$ and $c$ is the number of fringe components.
+There is also a test requiring equality with an exterior shift **only on** $`U\times O`$. It uses the [paper estimate for commuting matrices](derivations/outer_support.md#matrices-supported-outside-a-triangle) $\dim C^o\le17+3c$, where $C^o$ consists of members of $C_0$ supported on $O\times O$ and $c$ is the number of fringe components.
 
 Fix the same $u$. Pick $o\in P_u$ adjacent to none of the three neighbors of $u$ in $U$. This is possible since the mate edge completes on $T$ and the two other edges exclude at most two of the ten choices. On $`J_R(\{u\})`$ prescribe $B_{U,o}=0$. This costs at most 24 dimensions. Six entries already vanish on edges. Another three vanish since $Be_u=0$ kills the principal block on $N[u]$ by the square rule. The sums in the three wings vanish separately since $B$ kills $T$ and commutes with $A$. Each wing has nine available entries before using its sum.
 
@@ -302,7 +302,7 @@ Here is a paper reduction without pinning a fringe column. Write $J=J_R(\varnoth
 ```
 Thus $a_0$ counts independent failures of (5) jointly over all columns. It is also the dimension obtained by taking the same column quotients on the exact rectangular image $\mathcal Y_*(\varnothing)$ in (10). The relaxation $\mathcal Y(\varnothing)$ gives an upper bound.
 
-Let $E_0$ consist of edges on triangles wholly in $O$ which themselves lie on **no square wholly in $`O`$**. Put
+Let $E_0$ consist of edges on triangles wholly in $O$ which themselves lie on **no square wholly in** $`O`$. Put
 ```math
  s=\dim\{\Delta\in\mathbb Q^{O\times O}:
       \Delta^t=-\Delta,\ \Delta_{pz}=0\text{ if }\{p,z\}\notin E_0,\ G\Delta G^t=0\}.

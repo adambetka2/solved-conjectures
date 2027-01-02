@@ -60,7 +60,7 @@ This is precisely the dimension of the proposed image. $\square$
 
 ### Eliminating all outside edges
 
-Use only skew $Z$ supported on **nonedges inside $`O`$**, with $Z\mathbf1=0$, and $G\in G_0$. Put $Y=[A,Z]+G$. On this domain let $\mathcal L_T$ give the left-hand sides of the following equations.
+Use only skew $Z$ supported on **nonedges inside** $`O`$, with $Z\mathbf1=0$, and $G\in G_0$. Put $Y=[A,Z]+G$. On this domain let $\mathcal L_T$ give the left-hand sides of the following equations.
 
 1. For every square $iujv$ require $Y_{ij}+Y_{uv}=0$.
 2. On each triangle inside $O$, require the sum of its three edge entries to be zero.

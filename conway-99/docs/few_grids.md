@@ -41,7 +41,7 @@ The matrix of this system has integer entries, so it also has an integer solutio
 
 The Lean files count ordered pairs, so `lineSharing` equals $2e$.
 
-The last two rows assume the [period target](archive/period_grids.md) $p\le g$, which is open. Under it the lower and upper bounds for $m$ meet at $298+g-k$ for every $g\not\equiv3\pmod4$, and **no graph with at most 21 grids has $`m\ge320`$**. So a proof of $m\ge320$ for all graphs would, together with the target, exclude every graph with at most 21 grids.
+The last two rows assume the [period target](archive/period_grids.md) $p\le g$, which is open. Under it the lower and upper bounds for $m$ meet at $298+g-k$ for every $g\not\equiv3\pmod4$, and **no graph with at most 21 grids has** $`m\ge320`$. So a proof of $m\ge320$ for all graphs would, together with the target, exclude every graph with at most 21 grids.
 
 Dependent systems do occur for abstract patterns of shared lines. In 60000 random patterns with at most 12 members the only cases were $g\equiv3$ with $e$ even and $g\equiv7$ with $e$ odd modulo 8, as the theorem predicts. Whether such a pattern of grids occurs in a graph is not known.
 
@@ -101,7 +101,7 @@ The other term in $m=298+p-k$ cannot replace this. Even $k=0$ gives only $m\ge29
 
 ### How far each case is from 320
 
-By `grid_residue` and $m=298+p-k$, the bound $m\ge320$ follows from $k\le g-22$, or from $k\le g-23$ in the exceptional case $g\equiv3+4e\pmod8$. The known bound is [$`k\le8`$](dense_sets.md).
+By `grid_residue` and $m=298+p-k$, the bound $m\ge320$ follows from $k\le g-22$, or from $k\le g-23$ in the exceptional case $g\equiv3+4e\pmod8$. The known bound is $`k\le8`$ ([source](dense_sets.md)).
 
 | Grids | Sufficient bound on $k$ |
 | ---: | --- |

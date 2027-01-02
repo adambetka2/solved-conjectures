@@ -8,14 +8,13 @@ corners of a square. Also keep the operation exchanging the two diagonals of
 each square. The resulting object is an integral representation on pairs,
 with coordinate projections onto the different kinds of pairs. The
 sum and difference of the two moves factor the adjacency polynomial.
-The two moves and the three projections generate the [Jaeger algebra
-$`\mathcal J_4`$](#the-jaeger-algebra) over $\mathbb C$. For the parameters
+The two moves and the three projections generate the [Jaeger algebra](#the-jaeger-algebra) $`\mathcal J_4`$ over $\mathbb C$. For the parameters
 $(99,14,1,2)$ the [prism trace](#the-prism-trace-in-the-jaeger-algebra)
 belongs to this description. [Exchanging diagonals](#diagonal-exchange)
 requires a larger algebra. A single entrywise product of two matrices
 indexed by ordered pairs supplies the missing operation.
 
-A particularly useful part is [the map $`\Psi`$](#an-integral-test-for-all-three-primes).
+A particularly useful part is [the map](#an-integral-test-for-all-three-primes) $`\Psi`$.
 Give every square a weight that changes sign on exchanging diagonals.
 Record the sum of endpoint moves plus the weight itself, and record
 the difference of the moves up to vertex gradients on nonedges. Over
@@ -351,7 +350,7 @@ triangle, taking the extra $c-1$ columns gives the paper bound
 $h-m\le15$ on the space of missed outputs. This $h$ differs from the opposite-edge operator above
 and from binary cohomology. The dual restriction keeps the equations
 but asks for a representative with prescribed input columns zero. It
-gives [the dimension $`q`$](derivations/restricted_periods.md#removing-columns-of-periods)
+gives [the dimension](derivations/restricted_periods.md#removing-columns-of-periods) $`q`$
 with $p-3\le q\le p$ for two triangles sharing a vertex on paper.
 
 At 99 one can also see both signs at once. Let $\sigma$ exchange the
@@ -479,7 +478,7 @@ use one row per unordered nonedge. They give the entries above and
 ```
 This explains why the two counts alone cannot improve a prism bound by
 eliminating $P$. The matrices retain information beyond their traces.
-In particular, reducing **the very same $`W`$** modulo three tests a
+In particular, reducing **the very same** $`W`$ modulo three tests a
 [vertex labeling](#the-converse-test).
 
 ### Which vertex directions carry the prism count
@@ -783,7 +782,7 @@ $b_j=\dim_{\mathbb F_2}\mathop{\mathrm{red}}\nolimits_2 M_j$, so $b_1=m_2$.
 The subscript on $m_2$ denotes the field, not the lifting level.
 
 At 99 the uncentered binary commuting space has dimension
-[$`m_2+111`$](../lean/Conway99/BoundaryTurnTriangles.lean).
+$`m_2+111`$ ([Lean](../lean/Conway99/BoundaryTurnTriangles.lean)).
 [`face_balance_section`, `face_row_rank` and `face_centered_rank`](../lean/Conway99/FaceBalance.lean)
 identify its row image with
 ```math
@@ -1045,7 +1044,7 @@ supplemented by control of its image under the commutator test.
 One numerical consequence on paper shows how selective this test is.
 The rational kernel on signed squares has a saturated integral lattice
 of rank $m$. Its reduction has dimension $m$ and is contained in the
-ternary mixed kernel. By the [lower bound on $`m`$](../lean/Conway99/EdgeEight.lean)
+ternary mixed kernel. By the [lower bound on](../lean/Conway99/EdgeEight.lean) $`m`$
 and $r\le9$, the map $X\mapsto[DX]$ on that reduction has rank at
 least $m-r\ge290-9=281$. Even restricting to solutions that lift
 integrally, at least 281 independent directions remain visible after
@@ -1238,7 +1237,7 @@ The sum-zero vertex lattice $L_0$ splits off because 99 is a unit. Put
 The reduction of $I+2A-J$ kills constants and equals $2(A-3I)$ on
 the centered part. Thus $r$ is the [Seidel rank](archive/square_residues.md)
 with the convention there. The repository gives
-[$`r\le42`$](../lean/Conway99/ResidueLattice.lean).
+$`r\le42`$ ([Lean](../lean/Conway99/ResidueLattice.lean)).
 
 Let $R_b$ denote an eigenline for $t=b$. As $O$-modules the proposed
 description is
@@ -1327,7 +1326,7 @@ Four comparisons matter.
   two-token spectra. Here the fourth moment with the mask separates all
   eight because the prism counts in the paper are distinct.
 * G5 has 378 more prisms than G3. The earlier
-  [numerical estimates of $`m`$](archive/observation_budget.md#test-on-eight-graphs-with-243-vertices)
+  [numerical estimates of](archive/observation_budget.md#test-on-eight-graphs-with-243-vertices) $`m`$
   put G5 at 1536 and G3 at 1580. G6 and G7 have the same number of
   grids, 459, and the same three label dimensions, but quite different
   second turns and different estimates of $m$. Neither comparison is

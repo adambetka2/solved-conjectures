@@ -183,7 +183,7 @@ $|c_2|=3$. This contradiction excludes the opposite mate.
 
 The [nonopposite mate calculation](grid_mates.md) forces the mate
 of $r_x$ to be $r_{x-1}$, incompatible with a matching. Thus **no
-choice of $`B`$ works with this $`D`$**. The argument does not exclude
+choice of $`B`$ works with this** $`D`$. The argument does not exclude
 other incidence matrices.
 
 ## A restriction for arbitrary grids

@@ -6,7 +6,7 @@ Keep [Conway's Problem 2](https://oeis.org/A248380/a248380.pdf) and the [locked 
 ```math
 m\le861,\quad m\le790,\quad m\le766,\quad m\le760,\quad m\le754,\quad m\le750,\quad m\le741 .
 ```
-The previous bound was [865](joint_trace.md). With the lower bound of [the edge gap](edge_gap.md) the interval is $288\le m\le741$. It is compatible with existence. By [the value of $`m`$](square_value.md) a contradiction from this dimension needs $m\le286$, and no bound near 300 is proved here.
+The previous bound was [865](joint_trace.md). With the lower bound of [the edge gap](edge_gap.md) the interval is $288\le m\le741$. It is compatible with existence. By [the value of](square_value.md) $`m`$ a contradiction from this dimension needs $m\le286$, and no bound near 300 is proved here.
 
 ## Prisms in the second moment
 
@@ -35,8 +35,8 @@ For a self-adjoint $K$, any $S$ and $t\ge0$, the operator $`K(1+tSS^*)`$ is self
 
 The [projection onto thin weights](../../lean/Conway99/ThinProjection.lean) is $`\Theta=Q-Q\,e\,q\,\ell\,Q`$. Here $Q$ removes the average over each triangle, $\ell$ takes row sums, $e(g)_{ij}=g_i+g_j$ and $q=\tfrac3{11}E+\tfrac16F$. Its trace is $462-98=364$.
 
-* For a square with impulse $d$, the entries of $AdA$ on edges have squares summing to at most 104. At most eight triangles carry two entries of opposite sign, and none carries two of the same sign. Hence [$`\|Q(AdA)\|^2\le80`$](../../lean/Conway99/ImpulseTrim.lean), which gives $`\|KS\|^2\le41580f^2`$.
-* Removing triangle averages from the twelve opposite edges gives [$`\|QH\|^2\le5544`$](../../lean/Conway99/OppositeTrace.lean).
+* For a square with impulse $d$, the entries of $AdA$ on edges have squares summing to at most 104. At most eight triangles carry two entries of opposite sign, and none carries two of the same sign. Hence $`\|Q(AdA)\|^2\le80`$ ([Lean](../../lean/Conway99/ImpulseTrim.lean)), which gives $`\|KS\|^2\le41580f^2`$.
+* Removing triangle averages from the twelve opposite edges gives $`\|QH\|^2\le5544`$ ([Lean](../../lean/Conway99/OppositeTrace.lean)).
 * For opposite edges $xy$ and $ab$ with third vertices $z$ and $c$, the matching entry of the vertex correction is at most $1/198$, with equality when $zc$ is an edge. There are $1386\cdot12$ ordered pairs, so $\mathop{\mathrm{tr}}(\Theta H)\ge-84$.
 
 With $h=\mathop{\mathrm{tr}}(\Theta H)$ these give $\mathop{\mathrm{tr}}S^*KS=f(4004+h)$ and $\mathop{\mathrm{tr}}(S^*KS)^2\le f^2(49588+22h)$. Taking $(f,g,l,t,z)=(2,1,81,\tfrac{17}{20},42)$ forces $2079-m\ge1289$.

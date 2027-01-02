@@ -2,7 +2,7 @@
 
 ## Question on 30 December 2026
 
-Keep the [locked statement](../lean/Conway99/MathlibStatement.lean). The bound $m\ge298-k$ becomes $m\ge298$ if the edge kernel is zero. The [bound $`k\le8`$](dense_sets.md) averages over all weights, so it cannot exclude a single one. What can be said about one nonzero weight without averages or traces?
+Keep the [locked statement](../lean/Conway99/MathlibStatement.lean). The bound $m\ge298-k$ becomes $m\ge298$ if the edge kernel is zero. The [bound](dense_sets.md) $`k\le8`$ averages over all weights, so it cannot exclude a single one. What can be said about one nonzero weight without averages or traces?
 
 **The interval $`290\le m\le723`$ does not change.** The result below restricts a single weight. It does not show $k=0$ and it does not lower $k\le8$.
 

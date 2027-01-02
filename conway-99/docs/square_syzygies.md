@@ -313,7 +313,7 @@ Let $F_t$ count all free triples of value $t$, and $o_t$ the ordered triples wit
 ```math
  \sum F_t=139986,\quad \sum o_t=424116,\quad \sum Q_t=36G_9,\quad o_t\le 6 F_t .
 ```
-A level containing even one such triple with a grid frame has [$`Q_t\ge36`$](../lean/Conway99/SquareSyzygyGridRows.lean).
+A level containing even one such triple with a grid frame has $`Q_t\ge36`$ ([Lean](../lean/Conway99/SquareSyzygyGridRows.lean)).
 
 Define
 ```math
@@ -404,14 +404,14 @@ Here are the ingredients of the order bound. Write $n=|V(B)|$, $C=c(V(B))$ and $
 
 1. Suppose $n<18$. The closed ball of radius two at each node contains ten nodes. If $x\ne z$ have the same center, this ball at $x$ misses $z$ and all three neighbors of $z$. Even order leaves room for at most two further nodes. Each neighbor $d$ of $z$ requires [a further node](../lean/Conway99/SquareSyzygyChartInjection.lean) whose center is adjacent to both $c(x)$ and $c(d)$. These three nodes are distinct, proving injectivity.
 2. With $c$ injective, a [path of length three](../lean/Conway99/SquareSyzygyShortcutRepeat.lean) without immediate reversals has nonadjacent endpoint centers. Otherwise the endpoints and the middle label form a triangle in $G$. The [transfer](../lean/Conway99/SquareSyzygyShortcutTransfer.lean) gives two distinct labels with a common neighbor at each of its three vertices, contradicting the common-neighbor counts. This forces [disjointness](../lean/Conway99/SquareSyzygySeparateLabels.lean) of $C$ and $Y$.
-3. For $y\in Y$ write $e_y$ for the number of endpoints of edges labeled $y$, $a_y=|N_G(y)\cap C|$ and $u_y=n-e_y-a_y$. The edges with this label form a matching and $a_y\ge4$. Each endpoint has its other two neighbors among the $a_y$ nodes. The remaining $u_y$ nodes induce a graph of minimum degree at least two by label transfer, giving [$`u_y=0`$ or $`u_y\ge5`$](../lean/Conway99/SquareSyzygyUnusedNeighbors.lean).
+3. For $y\in Y$ write $e_y$ for the number of endpoints of edges labeled $y$, $a_y=|N_G(y)\cap C|$ and $u_y=n-e_y-a_y$. The edges with this label form a matching and $a_y\ge4$. Each endpoint has its other two neighbors among the $a_y$ nodes. The remaining $u_y$ nodes induce a graph of minimum degree at least two by label transfer, giving $`u_y=0`$ or $`u_y\ge5`$ ([Lean](../lean/Conway99/SquareSyzygyUnusedNeighbors.lean)).
 4. Testing the projection $(3I-A+J/9)/7$ on indicators of $C,Y$ gives the [inequality](../lean/Conway99/SquareSyzygyLabelTotal.lean)
 ```math
  \sum_{y\in Y}\big[8(18-n)+2(36-n)(a_y-4)\big]\le3n^2.
 ```
 The [five labels](../lean/Conway99/SquareSyzygyChartLabels.lean) around an edge first exclude $n=10$. For $n=12,14$ the [incidence bound](../lean/Conway99/SquareSyzygyLabelCost.lean) makes each summand at least $(n+1)e_y$, contradicting $\sum e_y=3n$.
-5. For $n=16$, [three labels with $`e_y>4`$ or five with $`a_y\ge6`$](../lean/Conway99/SquareSyzygyHeavyLabels.lean) are impossible. The first uses $a_y\ge8$ when $e_y>4$. For the second, five such labels together with five others violate positivity on [indicators weighted by $`9,10,4`$](../lean/Conway99/SquareSyzygyFiveLabels.lean). Fewer than ten labels require a label with $e_y>4$ and then some five labels have at least 32 incidences with $C$, above the limit of 31.
-6. Two different five-cycles sharing two successive edges give [three labels with $`e_y>4`$](../lean/Conway99/SquareSyzygyRingBranches.lean). Excluding this overlap forces [six distinct center neighbors](../lean/Conway99/SquareSyzygyRingNeighbors.lean) of the label of each edge of a five-cycle. These five distinct labels are impossible by step 5. This finishes the order bound.
+5. For $n=16$, [three labels with $`e_y>4`$ or five with](../lean/Conway99/SquareSyzygyHeavyLabels.lean) $`a_y\ge6`$ are impossible. The first uses $a_y\ge8$ when $e_y>4$. For the second, five such labels together with five others violate positivity on [indicators weighted by](../lean/Conway99/SquareSyzygyFiveLabels.lean) $`9,10,4`$. Fewer than ten labels require a label with $e_y>4$ and then some five labels have at least 32 incidences with $C$, above the limit of 31.
+6. Two different five-cycles sharing two successive edges give [three labels with](../lean/Conway99/SquareSyzygyRingBranches.lean) $`e_y>4`$. Excluding this overlap forces [six distinct center neighbors](../lean/Conway99/SquareSyzygyRingNeighbors.lean) of the label of each edge of a five-cycle. These five distinct labels are impossible by step 5. This finishes the order bound.
 
 Thus [squareSyzygy_short_repeated](../lean/Conway99/SquareSyzygyClawMinimum.lean) leaves only levels with no claws, $0<o_t<180$, $p_t<45$ and a repeated matched tag. If $m\ge551$ and $\rho_V\le L_V$, `squareSyzygy_repeated_obstruction` requires at least ten such levels for a single flat $g$. The argument below eliminates the remaining short levels.
 
@@ -433,14 +433,14 @@ The remaining short levels are excluded. Write $n_i$ for the number of ordered p
 ```
 Here are the steps.
 
-1. For a row $(j,k)$ at $i$, write $\tau_i(j,k)$ for the number of matched pairs between the two sets of common neighbors $C(i,j)$ and $C(i,k)$. Put $K_i=\sum_{(j,k)}\tau_i(j,k)$. A row with two matches forces [$`n_i\ge12`$](../lean/Conway99/SquareSyzygyLockedGrid.lean). Indeed, below twelve the [axis permutation](../lean/Conway99/SquareSyzygyRowMinimum.lean) fixes both coordinates of every matched row. With two matches the resulting sides in both directions complete the grid.
-2. With two matches at least one ordering has an axis step which drops to one match. At the destination the single match determines the axis. The square rules then [recover the ordered source](../lean/Conway99/SquareSyzygySingleTurn.lean). Thus [at most twice as many](../lean/Conway99/SquareSyzygyTurnBudget.lean) ordered rows have two matches as have one. This gives $3K_i\le5n_i$, and [$`2K_i+20\le5n_i`$](../lean/Conway99/SquareSyzygyTurnCost.lean) for $n_i\ge8$, using step 1 below twelve.
+1. For a row $(j,k)$ at $i$, write $\tau_i(j,k)$ for the number of matched pairs between the two sets of common neighbors $C(i,j)$ and $C(i,k)$. Put $K_i=\sum_{(j,k)}\tau_i(j,k)$. A row with two matches forces $`n_i\ge12`$ ([Lean](../lean/Conway99/SquareSyzygyLockedGrid.lean)). Indeed, below twelve the [axis permutation](../lean/Conway99/SquareSyzygyRowMinimum.lean) fixes both coordinates of every matched row. With two matches the resulting sides in both directions complete the grid.
+2. With two matches at least one ordering has an axis step which drops to one match. At the destination the single match determines the axis. The square rules then [recover the ordered source](../lean/Conway99/SquareSyzygySingleTurn.lean). Thus [at most twice as many](../lean/Conway99/SquareSyzygyTurnBudget.lean) ordered rows have two matches as have one. This gives $3K_i\le5n_i$, and $`2K_i+20\le5n_i`$ ([Lean](../lean/Conway99/SquareSyzygyTurnCost.lean)) for $n_i\ge8$, using step 1 below twelve.
 3. For each $b\in C(i,j)$ let $a$ be its other member. [Transfer](../lean/Conway99/SquareSyzygyLoadTransfer.lean) the row to $(b,k)$ at $a$. Assign it weight 4, reduced to 2 if $i$ has a neighbor in $C(b,k)$. These weights sum to $8-2\tau_i(j,k)$ for the original row. At each neighbor $a$ a [whole square](../lean/Conway99/SquareSyzygySquareShares.lean) receives at most 4. On either diagonal at most one endpoint is adjacent to $i$, and if both diagonals contribute then both weights are reduced. Hence $\sum_{a\sim i}n_a\ge8n_i-2K_i$. This proves the local inequality for $n_i\ge8$ and for all nonempty rows without matches.
 4. In the remaining case $n_i=4$ and some row has a match. Both members of $C(i,j)$ and both members of $C(i,k)$ [carry at least two squares each](../lean/Conway99/SquareSyzygyTipLoads.lean). Their loads sum to at least 32 as required.
 
 Apply the [projection](../lean/Conway99/SquareSyzygyLoadProjection.lean) $(3I-A+J/9)/7$ to $n$. Positivity gives $o_t\ge180$ whenever $W$ is nonempty and has no grid frame. This gives the [minimum of thirty](../lean/Conway99/SquareSyzygyOuterMinimum.lean) unordered triples. Together with the centered minimum it gives `squareSyzygy_no_short` and $W(g)\le0$ for every flat $g$, where $W(g)$ is the excess defined above.
 
-Consequently [squareSyzygy_free_grid_bound](../lean/Conway99/SquareSyzygyFlatDimension.lean) gives $5D\le19481+4g_9$. The existing bound $g_9\le126$ gives **$`D\le3997`$**. With the full block test,
+Consequently [squareSyzygy_free_grid_bound](../lean/Conway99/SquareSyzygyFlatDimension.lean) gives $5D\le19481+4g_9$. The existing bound $g_9\le126$ gives $`D\le3997`$. With the full block test,
 ```math
  99m+L_V\le53893+C_V,\qquad 98m+L_V\le53991+\rho_V .
 ```
@@ -525,7 +525,7 @@ Here is a [dimension bound](../lean/Conway99/SquareSyzygyRowBound.lean) for such
 ```
 For $d=1$ it gives $4\dim S\le\sum_i r_i(S)$. Larger $d$ reduces the cost. The following three ingredients explain the calculation.
 
-1. For $j\in N(x)$ let $c_j$ be the rank of row $j$ restricted to $N(x)$. Every matrix in $S_x$ vanishes there. Thus $r_j(S)-r_j(S_x)\ge c_j$. For $X,Y\in S$, read the rows of $X+w_jY$ at $j$, restricted to $N(x)$, with distinct rational weights $w_j$. If the readings all vanish and $xuyv$ is a square, then $X_{xy}+w_uY_{xy}=X_{xy}+w_vY_{xy}=0$. Both rows at $x$ are determined. This [two-row argument](../lean/Conway99/SquareSyzygyRowWeights.lean) proves [$`\sum c_j\ge2r_x(S)`$](../lean/Conway99/SquareSyzygyNeighborLoss.lean).
+1. For $j\in N(x)$ let $c_j$ be the rank of row $j$ restricted to $N(x)$. Every matrix in $S_x$ vanishes there. Thus $r_j(S)-r_j(S_x)\ge c_j$. For $X,Y\in S$, read the rows of $X+w_jY$ at $j$, restricted to $N(x)$, with distinct rational weights $w_j$. If the readings all vanish and $xuyv$ is a square, then $X_{xy}+w_uY_{xy}=X_{xy}+w_vY_{xy}=0$. Both rows at $x$ are determined. This [two-row argument](../lean/Conway99/SquareSyzygyRowWeights.lean) proves $`\sum c_j\ge2r_x(S)`$ ([Lean](../lean/Conway99/SquareSyzygyNeighborLoss.lean)).
 2. Put $r=r_x(S)>0$. The row at $x$ is nonzero somewhere in $S$ at [at least $`d+r-1`$ positions](../lean/Conway99/SquareSyzygyRowSupport.lean). Indeed one can set any $r-1$ such entries to zero and keep a nonzero row. Each of these active positions $i$ is outside $N[x]$, and $r_i(S_x)<r_i(S)$ by symmetry.
 3. Choose $x$ of least positive row rank. The [increments](../lean/Conway99/SquareSyzygyRowCost.lean) of $F_d$ are nonnegative and nondecreasing. By [convexity](../lean/Conway99/SquareSyzygyRowConvex.lean), at a row of rank at least $r$, a loss of $b$ dimensions decreases its cost by at least $bF_d(r)/r$. A loss of at least one decreases it by at least $F_d(r)-F_d(r-1)$. The [total decrease](../lean/Conway99/SquareSyzygyRowBudget.lean) from the root, its neighbors, and its active nonneighbors is therefore at least $r$, exactly the dimension lost on passing to $S_x$. Induct.
 
@@ -592,7 +592,7 @@ If $180\le o_t\le216$ this gives $W_t\le12(o_t-180)$. The same follows above 216
 ```
 This includes levels with $o_t=0$, since then $F_t\ge45$. It includes levels containing a grid frame by $W_t+5Q_t\le2o_t$, $36\le Q_t\le o_t$ and $o_t\le6F_t$.
 
-Summing gives $2160D\le8141364+1620g_9$. Equivalently [squareSyzygy_flat_saving](../lean/Conway99/SquareSyzygySavingTotal.lean) gives $20D\le75383+15g_9$. Hence **$`D\le3863`$**. With $L=L_V$ the [three upper tests](../lean/Conway99/SquareSyzygySavingTarget.lean) now read
+Summing gives $2160D\le8141364+1620g_9$. Equivalently [squareSyzygy_flat_saving](../lean/Conway99/SquareSyzygySavingTotal.lean) gives $20D\le75383+15g_9$. Hence $`D\le3863`$. With $L=L_V$ the [three upper tests](../lean/Conway99/SquareSyzygySavingTarget.lean) now read
 ```math
  99m+L\le53759+C_V,\quad
  98m+L\le53857+\rho_V,\quad
@@ -620,7 +620,7 @@ Evaluation on $H$ therefore has rank $|H|$. The [exterior positive dimension](..
  \dim\mathcal S_x\le327,\quad \dim\mathcal E\le667,\quad
  C_V\le765+e,\quad 99m+L_V\le54524+e.
 ```
-In particular **$`e\le24+L_V`$ implies $`m\le550`$**. The hypothesis `SquareSyzygyRootRecovery` alone now suffices. It says that on the kernel of the column sums the root table determines the canonical matrices, is signed on the squares and satisfies $BA=3B$. This is open. The weaker inequality on $e$ is also open.
+In particular **$`e\le24+L_V`$ implies** $`m\le550`$. The hypothesis `SquareSyzygyRootRecovery` alone now suffices. It says that on the kernel of the column sums the root table determines the canonical matrices, is signed on the squares and satisfies $BA=3B$. This is open. The weaker inequality on $e$ is also open.
 
 `lake build +Conway99.SquareSyzygyDefectCeiling` succeeded. The 23 further declarations used at most the three standard axioms and passed `leanchecker-paranoid`. A fresh reader checked the compiled definitions and the 15 principal statements.
 
@@ -689,7 +689,7 @@ If $A_S w=3w$, put $u=(B-3I)w$. Then $(B+2I)u=w$ and $A_S u=3u$ by $B^2-B-4I=A_S
 ```
 For $w\ne0$, $u\ne0$ and at least one triple sum of $u$ is nonzero. Starting with an integral multiple of a nonzero rational $w$ would give a [strict descent](../lean/Conway99/SquareSyzygyMinimalLattice.lean) of positive integers.
 
-Every assignment on $S^c$ [extends uniquely](../lean/Conway99/SquareSyzygyMinimalExtension.lean) to a full eigenvector at 3. The eigenvectors at $-4$ [sum to zero on $`S`$](../lean/Conway99/SquareSyzygyMinimalBasis.lean), are determined by their restriction there and take arbitrary values on any 44 of its vertices. Finally, [`squareSyzygy_minimal_rigid`](../lean/Conway99/SquareSyzygyMinimalReconstruction.lean) says that any second graph on the same vertex type with the same parameters and the same adjacencies incident to $S$ equals the first graph. The second graph need not be supplied with a flat function. This uniqueness is for a specified set of incidences. It does not imply a graph automorphism.
+Every assignment on $S^c$ [extends uniquely](../lean/Conway99/SquareSyzygyMinimalExtension.lean) to a full eigenvector at 3. The eigenvectors at $-4$ [sum to zero on](../lean/Conway99/SquareSyzygyMinimalBasis.lean) $`S`$, are determined by their restriction there and take arbitrary values on any 44 of its vertices. Finally, [`squareSyzygy_minimal_rigid`](../lean/Conway99/SquareSyzygyMinimalReconstruction.lean) says that any second graph on the same vertex type with the same parameters and the same adjacencies incident to $S$ equals the first graph. The second graph need not be supplied with a flat function. This uniqueness is for a specified set of incidences. It does not imply a graph automorphism.
 
 `lake build +Conway99.SquareSyzygyMinimalReconstruction` succeeded. The 27 additional declarations passed `leanchecker-paranoid` and used at most the three standard axioms. A fresh reader checked the compiled definitions and the 20 principal statements.
 

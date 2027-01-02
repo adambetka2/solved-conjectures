@@ -117,7 +117,7 @@ $$
 \forall e\ge d,\qquad d\le \Delta_{p,0}(T,e)+c.
 $$
 
-Here the seed **can depend on $`d`$**. In particular at $e=d$ the lower bound is $d-c$. The estimate does not require unbounded growth on one fixed finite table.
+Here the seed **can depend on** $`d`$. In particular at $e=d$ the lower bound is $d-c$. The estimate does not require unbounded growth on one fixed finite table.
 
 **Proof of growth.** If the localized correction module were killed by any power of $\mathfrak m_0$, clearing denominators would give a scalar $a$ nonzero at the origin such that $a\zeta_i^j$ kills the correction module. Choose a characteristic line over an extension field with $i$-th coordinate nonzero. Its restriction forces $a$ to vanish at the origin by [`over_line`](../lean/Gromov/CurvedNonlinear/Tools/DefectLine.lean), contradicting that choice. This proves [`line_powers`](../lean/Gromov/CurvedNonlinear/Tools/TableRank.lean).
 

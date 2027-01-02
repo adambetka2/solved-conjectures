@@ -110,7 +110,7 @@ Consequently $X$ vanishes on the principal block outside $T$. Apply the shorteni
 
 One can remove the private-neighbor hypothesis completely if one keeps the obstruction to lifting a weight on nonedges. This gives a way to use the compression even on large sets.
 
-For any vertex set $W$, put $w=|W|$ and $S=V(G)\setminus W$. Say that a pair meets $W$ when at least one endpoint belongs to it. Use a skew matrix $C$ supported on **nonedges meeting $`W`$**, with no loops. Define
+For any vertex set $W$, put $w=|W|$ and $S=V(G)\setminus W$. Say that a pair meets $W$ when at least one endpoint belongs to it. Use a skew matrix $C$ supported on **nonedges meeting** $`W`$, with no loops. Define
 ```math
  r=C\mathbf1,\qquad d=(12I-A)r/72,\qquad Z=AC-CA .
 ```

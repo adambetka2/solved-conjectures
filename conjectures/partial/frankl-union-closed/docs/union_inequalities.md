@@ -93,7 +93,7 @@ Thus the implication holds below $R$ and $M$ disproves the reverse there. The co
 * Every member of $F$ meeting $B$ contains at least three points of $B$.
 * Any two points in $B$ are joined in both directions by directed paths in the arrow graph of $F|_B$. A path of length zero is allowed. In particular every nonempty proper subset of $B$ has an arrow in $F$ from it into the rest of $B$.
 
-[Frankl.ClosedBlock.frequent](../lean/Frankl/ClosedBlock.lean) also locates a frequent point. Let $\varnothing\ne W\subseteq S$ have no arrow of $F$ from $W$ to $S\setminus W$. Suppose that for each nonempty $B\subseteq W$ whose induced arrow graph in $F$ is strongly connected there is an $R\in F$ with $1\le |R\cap B|\le 2$. Then some point **in $`W`$** belongs to at least half the members of $F$. [Frankl.ClosedBlock.alternative](../lean/Frankl/ClosedBlock.lean) gives the corresponding alternative for an arbitrary collection of layers. For the hypothesis one can take $W=S$ or a terminal strongly connected component. The arrow condition can be checked using paths inside $B$, or by testing for an outgoing arrow at each nonempty proper cut of $B$.
+[Frankl.ClosedBlock.frequent](../lean/Frankl/ClosedBlock.lean) also locates a frequent point. Let $\varnothing\ne W\subseteq S$ have no arrow of $F$ from $W$ to $S\setminus W$. Suppose that for each nonempty $B\subseteq W$ whose induced arrow graph in $F$ is strongly connected there is an $R\in F$ with $1\le |R\cap B|\le 2$. Then some point **in** $`W`$ belongs to at least half the members of $F$. [Frankl.ClosedBlock.alternative](../lean/Frankl/ClosedBlock.lean) gives the corresponding alternative for an arbitrary collection of layers. For the hypothesis one can take $W=S$ or a terminal strongly connected component. The arrow condition can be checked using paths inside $B$, or by testing for an outgoing arrow at each nonempty proper cut of $B$.
 
 ### Counting lost lifts
 
@@ -498,7 +498,7 @@ For each ordered triple take [an upper bound on the possible unions](../lean/Fra
 
 $$s^3 a+(2n+1)^3 b.$$
 
-Choose $|V|=128|T|+1$ and then $r\ge64$ sufficiently large. The pair difference is positive. The triple sum is [less than $`(s-1)(s-2)L'`$](../lean/Frankl/TripleGap.lean), since $(3n)(3n-1)n-(2n+1)^3>n^3/2$ and $s^3\le64n^3$. These constants only witness that finite choices exist.
+Choose $|V|=128|T|+1$ and then $r\ge64$ sufficiently large. The pair difference is positive. The triple sum is [less than](../lean/Frankl/TripleGap.lean) $`(s-1)(s-2)L'`$, since $(3n)(3n-1)n-(2n+1)^3>n^3/2$ and $s^3\le64n^3$. These constants only witness that finite choices exist.
 
 [Frankl.Phase.Buffered.separate](../lean/Frankl/SymmetricProducts.lean) takes the product over permutations of this list, on disjoint copies of the ground. All resulting entries have the same size $m$. Every distinct pair gives a product of size below $m$. Each triple of distinct indices has a corresponding absorbing family of size below $m$. Indeed the all-triples estimate bounds the sum over distinct triples by nonnegativity. The frequency bound survives averaging.
 

@@ -266,6 +266,6 @@ Since $\lambda > 0$ and $c_0 > 0$, the right-hand side is strictly negative for 
 1. AIM Problem 885, *Must observations be affine in every finite-dimensional Euclidean estimation algebra?*, [MColbrook/AIM](https://github.com/MColbrook/AIM/blob/main/problems/885-must-observations-be-affine-in-every-finite-dimensional-euclidean-estimation-algebra.md).
 2. X. Jiao, J. Kang, and J. Shi, *Finite-dimensional filter with non-maximal rank*, Communications in Information and Systems 25(4) (2025), 757–785, DOI `10.4310/CIS.260128101407` (Conjecture 4.1).
 3. X. Jiao and S. S.-T. Yau, *Weak Form Mitter Conjecture on Nonmaximal Rank Estimation Algebra: State Dimension 4 and Rank 3*, Journal of Systems Science and Complexity 38(1) (2025), 27–78, [PDF](https://jag.math.tsinghua.edu.cn/Publications/Control/466.pdf), DOI `10.1007/s11424-025-4138-z`.
-4. J. Chen and S. S.-T. Yau, *Finite-Dimensional Filters with Nonlinear Drift VII: Mitter Conjecture and Structure of $`\eta`$*, SIAM J. Control Optim. (1997), DOI `10.1137/S0363012994272836`.
+4. J. Chen and S. S.-T. Yau, *Finite-Dimensional Filters with Nonlinear Drift VII: Mitter Conjecture and Structure of* $`\eta`$, SIAM J. Control Optim. (1997), DOI `10.1137/S0363012994272836`.
 5. J. Kang, A. Salmon, and S. S.-T. Yau, *Nonexistence of finite-dimensional estimation algebras on closed smooth manifolds*, [arXiv:2410.08689](https://arxiv.org/html/2410.08689v1) (2024).
 6. D. Ocone, *Topics in Nonlinear Filtering Theory*, Ph.D. Thesis, MIT (1980).
